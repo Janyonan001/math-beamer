@@ -1,0 +1,434 @@
+\documentclass[aspectratio=169,13pt,t,fleqn] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{exam-zh-choices}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[4.3对数的概念]{4.3 对数}
+\subtitle{对数的概念}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.11.27}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+%\begin{frame}{内容概览}
+%	\tableofcontents
+%\end{frame}
+
+\section{对数的概念}
+
+\begin{frame}{问题引入}
+	在 4.2.1 的问题 1 中，由指数幂运算，我们能从 \(y=1.11^x\) 中求出经过 \(x\) 年后 B 地景区的游客人次为 2001 年的倍数 \(y\).
+
+	\vspace{1em}
+	反过来，如果要求经过多少年游客人次是 2001 年的 \(2\) 倍、\(3\) 倍、\(4\) 倍，即从
+	\[
+		2=1.11^x,\quad 3=1.11^x,\quad 4=1.11^x,\ \cdots
+	\]
+	中分别求出 \(x\)，该如何解决？
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		这就是\textbf{已知底数和幂的值，求指数}的问题，即本节要学习的\textbf{对数}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数的定义}
+	\begin{summarybox}[对数的定义]
+		一般地，如果 \(a^x=N\)（\(a>0\)，且 \(a\neq 1\)），那么数 \(x\) 叫做以 \(a\) 为底 \(N\) 的\textbf{对数}（logarithm），记作
+		\[
+			x=\log_a N,
+		\]
+		其中 \(a\) 叫做对数的\textbf{底数}，\(N\) 叫做\textbf{真数}.
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		例如：\(4^2=16\)，所以以 \(4\) 为底 \(16\) 的对数是 \(2\)，记作 \(\log_4 16=2\).
+
+		``\textbf{log}'' 是 logarithm（对数）的缩写.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数与指数的互化关系}
+	由对数的定义，得到对数与指数间的关系：
+	\vspace{0.5em}
+	\begin{center}
+		\begin{summarybox}[对数式与指数式的互化]
+			当 \(a>0\)，\(a\neq 1\) 时，
+			\[
+				a^x=N \quad\Longleftrightarrow\quad x=\log_a N.
+			\]
+		\end{summarybox}
+	\end{center}
+	\vspace{-1em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		
+		\begin{summarybox}[指数式]
+			\(a^x=N\)\\
+			底数 \(a\)，指数 \(x\)，幂 \(N\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[对数式]
+			\(x=\log_a N\)\\
+			底数 \(a\)，对数 \(x\)，真数 \(N\).
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{常用对数与自然对数}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[常用对数]
+			以 \(10\) 为底的对数叫做\textbf{常用对数}（common logarithm）.
+
+			把 \(\log_{10}N\) 记为 \(\lg N\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[自然对数]
+			在科技、经济及社会生活中常使用以无理数 \(e=2.718\,28\cdots\) 为底的对数，称为\textbf{自然对数}（natural logarithm）.
+
+			把 \(\log_e N\) 记为 \(\ln N\).
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		例如：\(\log_{10}5\) 记作 \(\lg 5\)；\(\log_e 3\) 记作 \(\ln 3\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{两个重要结论}
+	由指数与对数的关系，可以得到：
+	\begin{summarybox}[关于对数的结论]
+		\begin{enumerate}[(1)]
+			\item \textbf{负数和 \(0\) 没有对数}；
+			\item \(\log_a 1=0\)；
+			\item \(\log_a a=1\).
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{-1em}
+	\pause
+	\begin{prooft}
+		{\upshape(2)}：因为 \(a^0=1\)，所以 \(0=\log_a 1\)，即 \(\log_a 1=0\)；\\[5pt]
+
+		{\upshape(3)}: 因为 \(a^1=a\)，所以 \(1=\log_a a\)，即 \(\log_a a=1\).
+	\end{prooft}
+\end{frame}
+
+\section{例题分析}
+\begin{frame}{例1：指数式与对数式互化}
+	\begin{exam}
+		把下列指数式化为对数式，对数式化为指数式：
+		\[
+		\begin{array}{lll}
+		(1)\quad	5^4=625; & (2)\quad2^{-6}=\dfrac{1}{64}; & (3)\quad\left(\dfrac{1}{3}\right)^m=5.73;\\
+			 & & \\
+		(4)\quad	 \log_{\frac12}16=-4; & (5)\quad\lg 0.01=-2; & (6)\quad\ln 10=2.303.
+		\end{array}
+		\]
+	\end{exam}
+	
+	
+\end{frame}
+
+\begin{frame}{}
+	
+	\begin{solve}
+	
+		(1) \(\log_5 625=4\)；\qquad (2) \(\log_2 \dfrac{1}{64}=-6\)；\qquad (3) \(\log_{\frac13}5.73=m\).
+	
+		(4) \(\left(\dfrac12\right)^{-4}=16\)；\qquad (5) \(10^{-2}=0.01\)；\qquad (6) \(e^{2.303}=10\).
+	\end{solve}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{方法要点：}利用 \(a^x=N \Leftrightarrow x=\log_a N\)，底数不变，指数与对数互相对调，幂与真数互相对调.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：求各式中 \(x\) 的值}
+	\begin{exam}
+		求下列各式中 \(x\) 的值：
+		\begin{enumerate}[(1)]
+			\item \(\log_{64}x=-\dfrac{2}{3}\)；\qquad
+			\item \(\log_x 8=6\)；
+			\item \(\lg 100=x\)；\qquad
+			\item \(-\ln e^2=x\).
+		\end{enumerate}
+	\end{exam}
+
+\end{frame}
+
+\begin{frame}{例2（续）}
+	\begin{solve}
+		(1) 因为 \(\log_{64}x=-\dfrac{2}{3}\)，所以
+		\[
+		x=64^{-\frac23}=(4^3)^{-\frac23}=4^{-2}=\frac{1}{16}.
+		\]
+		(2) 因为 \(\log_x 8=6\)，所以 \(x^6=8\). 又 \(x>0\)，所以
+		\[
+			x=8^{\frac16}=(2^3)^{\frac16}=2^{\frac12}=\sqrt{2}.
+		\]
+		(3) 因为 \(\lg 100=x\)，所以 \(10^x=100=10^2\)，于是 \(x=2\).
+		
+		(4) 因为 \(-\ln e^2=x\)，所以 \(\ln e^2=-x\)，\(e^2=e^{-x}\)，于是 \(x=-2\).
+	\end{solve}
+
+\end{frame}
+
+\section{小结与作业}
+\begin{frame}{小结}
+	\begin{summarybox}[本节课的主要知识点：]
+		\begin{enumerate}
+			\item 对数的概念
+			\item 对数与指数的相互转化
+			\item 一个重要的对数恒等式：$\alert{\boxed{ a^{\log_aN} = N }}$,\quad 
+			例如：\( 3^{log_35} = 5\),\quad \( 10^{\lg9} = 9\),\quad \(\mathrm{e}^{\ln3} = 3\).
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P123 练习 1、2、3
+			\item 教材 P126 --- 127 习题 4.3：1、2
+		
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+% ========== 4.3.1 练习 第1题 ==========
+\begin{frame}[t]{练习1：指数式与对数式互化}
+	\begin{enumerate}
+		\item 把下列指数式写成对数式，对数式写成指数式：
+	\end{enumerate}
+
+	
+	\begin{choices}[label=\textcolor{xy_gold}{(\arabic*)},columns=2,left-indent=2em,top-sep=1em,]
+		\item $2^3 = 8$；
+		\item $e^{\sqrt{3}} = m$；
+		\item $27^{-\frac{1}{3}} = \dfrac{1}{3}$；
+		\item $\log_3 9 = 2$；
+		\item $\lg n = 2.3$；
+		\item $\log_3 \dfrac{1}{81} = -4$。
+	\end{choices}
+\end{frame}
+
+\begin{frame}[t]{练习1 解答}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		根据对数定义：$a^x = N \iff x = \log_a N$（$a>0$，$a\neq 1$）。
+		
+		\vspace{0.3em}
+		(1) $2^3 = 8 \;\Longrightarrow\; \log_2 8 = 3$；
+		
+		(2) $e^{\sqrt{3}} = m \;\Longrightarrow\; \ln m = \sqrt{3}$；
+		
+		(3) $27^{-\frac{1}{3}} = \dfrac{1}{3} \;\Longrightarrow\; \log_{27}\dfrac{1}{3} = -\dfrac{1}{3}$；
+		
+		(4) $\log_3 9 = 2 \;\Longrightarrow\; 3^2 = 9$；
+		
+		(5) $\lg n = 2.3 \;\Longrightarrow\; 10^{2.3} = n$；
+		
+		(6) $\log_3\dfrac{1}{81} = -4 \;\Longrightarrow\; 3^{-4} = \dfrac{1}{81}$。
+	\end{tcolorbox}
+	
+	
+\end{frame}
+
+% ========== 练习 第2题 ==========
+\begin{frame}[t]{练习2：求下列各式的值}
+	\begin{enumerate}\setcounter{enumi}{1}
+		\item 求下列各式的值：
+	\end{enumerate}
+%	\textbf{2.} 
+	
+	\vspace{0.5em}
+
+	\begin{choices}[label=(\arabic*),columns=2,left-indent=2em]
+		\item $\log_5 25$；
+		\item $\log_{0.4} 1$；
+		\item $\ln \dfrac{1}{e}$；
+		\item $\lg 0.001$。
+	\end{choices}
+\end{frame}
+
+\begin{frame}[t]{练习2 解答}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		(1) 因为 $5^2 = 25$，所以 $\alert{\log_5 25 = 2}$。
+		
+		\vspace{0.3em}
+		(2) 因为 $a^0 = 1$（$a>0$，$a\neq 1$），所以 $\alert{\log_{0.4} 1 = 0}$。
+		
+		\vspace{0.3em}
+		(3) $\ln\dfrac{1}{e} = \ln e^{-1} = \alert{-1}$。
+		
+		\vspace{0.3em}
+		(4) $\lg 0.001 = \lg 10^{-3} = \alert{-3}$。
+	\end{tcolorbox}
+\end{frame}
+
+% ========== 练习 第3题 ==========
+\begin{frame}[t]{练习3：求下列各式中 $x$ 的值}
+	\begin{enumerate}\setcounter{enumi}{2}
+		\item 求下列各式中 $x$ 的值：
+	\end{enumerate}
+ 
+\vspace{0.5em}
+	\begin{choices}[label=(\arabic*),columns=2,left-indent=2em]
+		\item $\log_{\frac{1}{3}} x = -3$；
+		\item $\log_x 49 = 4$；
+		\item $\lg 0.00001 = x$；
+		\item $\ln\sqrt{e} = -x$。
+	\end{choices}
+\end{frame}
+
+\begin{frame}[t]{练习3 解答}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		\begin{enumerate}[(1)]
+			\item 由 $\log_{\frac{1}{3}} x = -3$，得 $x = \left(\dfrac{1}{3}\right)^{-3} = 3^3 = \alert{27}$。
+			\item 由 $\log_x 49 = 4$，得 $x^4 = 49$，又 $x>0$，所以 $x = 49^{\frac{1}{4}} = (7^2)^{\frac{1}{4}} = \alert{\sqrt{7}}$。
+			\item 由 $\lg 0.00001 = x$，得 $10^x = 10^{-5}$，所以 $x = \alert{-5}$。
+			\item 由 $\ln\sqrt{e} = -x$，得 $\ln e^{\frac{1}{2}} = \dfrac{1}{2} = -x$，所以 $x = \alert{-\dfrac{1}{2}}$。
+		\end{enumerate}
+		
+	\end{tcolorbox}
+\end{frame}
+
+\end{document}

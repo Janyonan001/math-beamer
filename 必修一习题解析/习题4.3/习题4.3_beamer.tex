@@ -1,4 +1,4 @@
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,fleqn]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -8,55 +8,54 @@
 	\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
 	\setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
 }
-\usepackage{amsmath,amssymb,graphicx,tikz,booktabs,multicol,calligra}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepackage{tcolorbox}
-\tcbuselibrary{skins}
-\usepackage{XyygU}
-\usepackage{caption}
-\captionsetup[figure]{name=图,labelsep=period}
-
-\usetikzlibrary{arrows.meta,positioning,calc}
+%\usepackage{amsmath,amssymb,graphicx,tikz,booktabs,multicol,calligra}
+%\usepackage{pgfplots}
+%\pgfplotsset{compat=1.18}
+%\usepackage{tcolorbox}
+%\tcbuselibrary{skins}
+%\usepackage{XyygU}
+\usepackage{mybeamertemplate}
+%\usepackage{caption}
+%\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{exam-zh-choices}
+%\usetikzlibrary{arrows.meta,positioning,calc}
+%\RequirePackage{calligra}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{0pt plus 2pt minus 2pt}
 
 \title[习题4.3]{习题4.3 对数}
 \subtitle{复习巩固 \& 综合运用 \& 拓广探索}
-\author{}
+\author[好好学习，努力向上]{}
 \institute{}
-\date{2026-10-16}
+\date{2026-11-29}
 
 \begin{document}
 
 \begin{frame}
   \titlepage
 \end{frame}
+	
+\begin{frame}
+	\tableofcontents
+\end{frame}
 
 % ========== 复习巩固 第1题 ==========
+\section{复习巩固}
 \begin{frame}[t]{第1题：指数式与对数式互化}
 \textbf{1.} 把下列指数式写成对数式，对数式写成指数式：
 
-\vspace{0.3em}
-\begin{columns}[t]
-\begin{column}{0.5\textwidth}
-\begin{enumerate}
-  \item $3^x = 1$；
-  \item $4^x = \dfrac{1}{6}$；
-  \item $10^x = 6$；
-  \item $e^x = 25$；
-\end{enumerate}
-\end{column}
-\begin{column}{0.5\textwidth}
-\begin{enumerate}\setcounter{enumi}{4}
-  \item $x = \log_5 27$；
-  \item $x = \log_7\dfrac{1}{3}$；
-  \item $x = \lg 0.3$；
-  \item $x = \ln\sqrt{3}$。
-\end{enumerate}
-\end{column}
-\end{columns}
+	\begin{choices}[columns=4,label=(\arabic*),top-sep=1em,]
+		\item $3^x = 1$；
+		\item $4^x = \dfrac{1}{6}$；
+		\item $10^x = 6$；
+		\item $e^x = 25$;
+		\item $x = \log_5 27$；
+		\item $x = \log_7\dfrac{1}{3}$；
+		\item $x = \lg 0.3$；
+		\item $x = \ln\sqrt{3}$.
+	\end{choices}
+
 \end{frame}
 
 \begin{frame}[t]{第1题 解答}
@@ -75,13 +74,25 @@
 (1) 使式子 $\log_{(2x-1)}(2-x)$ 有意义的 $x$ 的取值范围是（\quad）。
 
 \vspace{0.3em}
-\hspace{2em}(A) $x>2$\hspace{2em}(B) $x<2$\hspace{2em}(C) $\dfrac{1}{2}<x<2$\hspace{2em}(D) $\dfrac{1}{2}<x<2$，且 $x\neq 1$
+\begin{choices}[label=(\Alph*),top-sep=0.5em]
+	\item $x>2$
+	\item $x<2$
+	\item $\dfrac{1}{2}<x<2$
+	\item $\dfrac{1}{2}<x<2$，且 $x\neq 1$
+\end{choices}
 
-\vspace{0.8em}
+
+\vspace{2em}
 (2) 若 $\lg a\,(a>0)$ 与 $\lg b\,(b>0)$ 互为相反数，则（\quad）。
-
 \vspace{0.3em}
-\hspace{2em}(A) $a+b=0$\hspace{2em}(B) $a-b=0$\hspace{2em}(C) $ab=1$\hspace{2em}(D) $\dfrac{a}{b}=1$
+\begin{choices}[label=(\Alph*),top-sep=0.5em]
+	\item $a+b=0$
+	\item $a-b=0$
+	\item $ab=1$
+	\item $\dfrac{a}{b}=1$
+\end{choices}
+
+
 \end{frame}
 
 \begin{frame}[t]{第2题 解答}
@@ -102,6 +113,7 @@ x < 2.
 \]
 所以 $\alert{\dfrac{1}{2}<x<2}$，且 $x\neq 1$。选 \alert{D}。
 
+\vspace{1em}
 (2) $\lg a$ 与 $\lg b$ 互为相反数，即 $\lg a + \lg b = 0$，所以 $\lg(ab) = 0$，$ab = 1$。选 \alert{C}。
 \end{tcolorbox}
 \end{frame}
@@ -110,38 +122,30 @@ x < 2.
 \begin{frame}[t]{第3题：求下列各式的值}
 \textbf{3.} 求下列各式的值：
 
-\vspace{0.3em}
-\begin{columns}[t]
-\begin{column}{0.5\textwidth}
-\begin{enumerate}
-  \item $\log_a 2 + \log_a\dfrac{1}{2}$；
-  \item $\log_3 18 - \log_3 2$；
-  \item $\lg\dfrac{1}{4} - \lg 25$；
-\end{enumerate}
-\end{column}
-\begin{column}{0.5\textwidth}
-\begin{enumerate}\setcounter{enumi}{3}
-  \item $2\log_5 25 - 3\log_2 64$；
-  \item $\log_2(\log_2 16)$；
-  \item $\log_2 25 \times \log_3 4 \times \log_5 9$。
-\end{enumerate}
-\end{column}
-\end{columns}
+\begin{choices}[columns=2,label=(\arabic*),top-sep=0.5em,linesep=0.5em]
+	\item $\log_a 2 + \log_a\dfrac{1}{2}$；
+	\item $\log_3 18 - \log_3 2$；
+	\item $\lg\dfrac{1}{4} - \lg 25$；
+	\item  $2\log_5 25 - 3\log_2 64$；
+	\item $\log_2(\log_2 16)$；
+	\item $\log_2 25 \times \log_3 4 \times \log_5 9$。
+\end{choices}
+
 \end{frame}
 
 \begin{frame}[t]{第3题 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
-(1) $\log_a 2 + \log_a\dfrac{1}{2} = \log_a 1 = \alert{0}$。
+	\begin{choices}[columns=1,label=(\arabic*),top-sep=0.5em,linesep=0.5em]
+		\item $\log_a 2 + \log_a\dfrac{1}{2} = \log_a 1 = \alert{0}$。
+		\item $\log_3 18 - \log_3 2 = \log_3 9 = \alert{2}$。
+		\item $\lg\dfrac{1}{4} - \lg 25 = \lg\dfrac{1/4}{25} = \lg\dfrac{1}{100} = \alert{-2}$。
+		\item $2\log_5 25 - 3\log_2 64 = 2\times 2 - 3\times 6 = 4 - 18 = \alert{-14}$。
+		\item $\log_2(\log_2 16) = \log_2 4 = \alert{2}$。
+		\item  利用换底公式：原式 $= \dfrac{\lg 25}{\lg 2}\cdot\dfrac{\lg 4}{\lg 3}\cdot\dfrac{\lg 9}{\lg 5} = \dfrac{2\lg 5}{\lg 2}\cdot\dfrac{2\lg 2}{\lg 3}\cdot\dfrac{2\lg 3}{\lg 5} = \alert{8}$。
+		
+		
+	\end{choices}
 
-(2) $\log_3 18 - \log_3 2 = \log_3 9 = \alert{2}$。
-
-(3) $\lg\dfrac{1}{4} - \lg 25 = \lg\dfrac{1/4}{25} = \lg\dfrac{1}{100} = \alert{-2}$。
-
-(4) $2\log_5 25 - 3\log_2 64 = 2\times 2 - 3\times 6 = 4 - 18 = \alert{-14}$。
-
-(5) $\log_2(\log_2 16) = \log_2 4 = \alert{2}$。
-
-(6) 换底公式：原式 $= \dfrac{\lg 25}{\lg 2}\cdot\dfrac{\lg 4}{\lg 3}\cdot\dfrac{\lg 9}{\lg 5} = \dfrac{2\lg 5}{\lg 2}\cdot\dfrac{2\lg 2}{\lg 3}\cdot\dfrac{2\lg 3}{\lg 5} = \alert{8}$。
 \end{tcolorbox}
 \end{frame}
 
@@ -150,12 +154,12 @@ x < 2.
 \textbf{4.} 求满足下列条件的 $x$ 的值：
 
 \vspace{0.5em}
-\begin{enumerate}
+\begin{choices}[label=(\arabic*)]
   \item $\ln x = \ln a + \ln b$；
   \item $\lg x = 3\lg n - \lg m$；
   \item $\log_a x = \dfrac{1}{2}\log_a b - \log_a c$；
   \item $\log_2[\log_3(\log_4 x)] = 0$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第4题 解答}
@@ -166,38 +170,34 @@ x < 2.
 
 (3) $\log_a x = \dfrac{1}{2}\log_a b - \log_a c = \log_a\dfrac{\sqrt{b}}{c}$，所以 $\alert{x = \dfrac{\sqrt{b}}{c}}$。
 
+
+\vspace{0.5em}
 (4) $\log_2[\log_3(\log_4 x)] = 0 \Rightarrow \log_3(\log_4 x) = 1 \Rightarrow \log_4 x = 3 \Rightarrow \alert{x = 64}$。
 \end{tcolorbox}
 \end{frame}
 
 % ========== 第5题 ==========
+\section{综合运用}
 \begin{frame}[t]{第5题：用 $\lg 2=a, \lg 3=b$ 表示}
 \textbf{5.} 已知 $\lg 2 = a$，$\lg 3 = b$，求下列各式的值：
 
 \vspace{0.5em}
-\begin{columns}[t]
-\begin{column}{0.5\textwidth}
-\begin{enumerate}
-  \item $\lg 6$；
-  \item $\log_3 4$；
-\end{enumerate}
-\end{column}
-\begin{column}{0.5\textwidth}
-\begin{enumerate}\setcounter{enumi}{2}
-  \item $\log_2 12$；
-  \item $\lg\dfrac{3}{2}$。
-\end{enumerate}
-\end{column}
-\end{columns}
+\begin{choices}[columns=2,label=(\arabic*),top-sep=0.5em,linesep=0.5em]
+	\item  $\lg 6$；
+	\item $\log_3 4$；
+	\item $\log_2 12$；
+	\item $\lg\dfrac{3}{2}$.	
+\end{choices}
+
 \end{frame}
 
 \begin{frame}[t]{第5题 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
-(1) $\lg 6 = \lg(2\times 3) = \lg 2 + \lg 3 = \alert{a+b}$。
+(1) $\lg 6 = \lg(2\times 3) = \lg 2 + \lg 3 = \alert{a+b}$。\\[4pt]
 
-(2) $\log_3 4 = \dfrac{\lg 4}{\lg 3} = \dfrac{2\lg 2}{\lg 3} = \alert{\dfrac{2a}{b}}$。
+(2) $\log_3 4 = \dfrac{\lg 4}{\lg 3} = \dfrac{2\lg 2}{\lg 3} = \alert{\dfrac{2a}{b}}$。\\[4pt]
 
-(3) $\log_2 12 = \dfrac{\lg 12}{\lg 2} = \dfrac{\lg(3\times 2^2)}{\lg 2} = \dfrac{b+2a}{a} = \alert{2+\dfrac{b}{a}}$。
+(3) $\log_2 12 = \dfrac{\lg 12}{\lg 2} = \dfrac{\lg(3\times 2^2)}{\lg 2} = \dfrac{b+2a}{a} = \alert{2+\dfrac{b}{a}}$。\\[4pt]
 
 (4) $\lg\dfrac{3}{2} = \lg 3 - \lg 2 = \alert{b-a}$。
 \end{tcolorbox}
@@ -220,7 +220,7 @@ x < 2.
 
 \hspace{2em}所以 $4^x = 4^{\log_4 3} = 3$，$4^{-x} = \dfrac{1}{3}$。
 
-\hspace{2em}故 $4^x + 4^{-x} = 3 + \dfrac{1}{3} = \alert{\dfrac{10}{3}}$。
+\hspace{2em}故 $4^x + 4^{-x} = 3 + \dfrac{1}{3} = \alert{\dfrac{10}{3}}$。\\[5pt]
 
 (2) $f(\log_3 2) = 3^{\log_3 2} = \alert{2}$。
 \end{tcolorbox}
@@ -271,6 +271,7 @@ x = \log_{1.065} 4 = \frac{\lg 4}{\lg 1.065} \approx \frac{0.60206}{0.02735} \ap
 \end{frame}
 
 % ========== 第9题 ==========
+\section{拓广探索}
 \begin{frame}[t]{第9题：每天进步与落后}
 \textbf{9.} 把 $(1+1\%)^{365}$ 看作每天"进步"率 $1\%$，一年后是 $1.01^{365}$；把 $(1-1\%)^{365}$ 看作每天"落后"率 $1\%$，一年后是 $0.99^{365}$。
 
@@ -281,22 +282,26 @@ x = \log_{1.065} 4 = \frac{\lg 4}{\lg 1.065} \approx \frac{0.60206}{0.02735} \ap
 \end{frame}
 
 \begin{frame}[t]{第9题 解答}
-\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+\begin{tcolorbox}[colback=orange!10,colframe=orange,,sidebyside,sidebyside align=top,title=\textbf{解},before skip=-0.5em]
 (1) 一年后比值：
-\[
-\frac{1.01^{365}}{0.99^{365}} = \left(\frac{1.01}{0.99}\right)^{365} \approx (1.0202)^{365} \approx 1481.
-\]
-即"进步"的约是"落后"的 $\alert{1481}$ 倍。
 
+\begin{align*}
+	\frac{1.01^{365}}{0.99^{365}} &= \left(\frac{1.01}{0.99}\right)^{365} \\
+	&\approx (1.0202)^{365}\\
+	 & \approx 1481.
+\end{align*}
+
+即"进步"的约是"落后"的 $\alert{1481}$ 倍。
+\tcblower
 (2) 设经过 $x$ 天后，$\left(\dfrac{1.01}{0.99}\right)^x = k$，则：
 \[
 x = \frac{\lg k}{\lg(1.01/0.99)} \approx \frac{\lg k}{0.0086}.
 \]
 
 \vspace{0.3em}
-$k=10$ 时，$x\approx \dfrac{1}{0.0086}\approx 116$ 天；
+$k=10$ 时，$x\approx \dfrac{1}{0.0086}\approx 116$ 天；\\[5pt]
 
-$k=100$ 时，$x\approx \dfrac{2}{0.0086}\approx 233$ 天；
+$k=100$ 时，$x\approx \dfrac{2}{0.0086}\approx 233$ 天；\\[5pt]
 
 $k=1000$ 时，$x\approx \dfrac{3}{0.0086}\approx 349$ 天。
 \end{tcolorbox}
