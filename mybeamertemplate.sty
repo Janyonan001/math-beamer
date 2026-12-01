@@ -5,7 +5,7 @@
 %%        \usepackage{mybeamer0}
 %%  说明：这是 mybeamer2 的"减法版"，只保留日常上课要用的部分：
 %%        校红配色(RGB) / 两端对齐 / 章节导航条 / 三色页脚 / 定高帧标题 /
-%%        右下角实心红色箭头。想调参数请改本文件里的数字，没有开关。
+%%        
 %% =====================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{mybeamer0}[2026/11/25 v0.1 minimal courseware theme]
@@ -65,7 +65,7 @@
 \setbeamercolor{section in head/foot shaded}{bg=xyyg,fg=white!55!xyyg}
 \setbeamercolor{alerted text}{fg=accent}
 \setbeamercolor{footleft}{bg=xyyg,fg=white}
-\setbeamercolor{footmid}{bg=xyyg!80,fg=white}
+\setbeamercolor{footmid}{bg=xyyg!95!black,fg=white}
 \setbeamercolor{footright}{bg=xyyg,fg=white}
 \setbeamercolor{block title}{bg=xyyg,fg=white}
 \setbeamercolor{block body}{bg=xyyg!10,fg=black}
@@ -83,12 +83,12 @@
 \setbeamertemplate{itemize items}[ball]
 \setbeamertemplate{enumerate items}[default]
 
-% 7. 页脚：左 30% 作者 | 中 45% 短标题 | 右 25% 页码，三处都居中、\small 字号
-\setbeamerfont{author in head/foot}{size=\small}
-\setbeamerfont{title in head/foot}{size=\small}
-\setbeamerfont{frame number}{size=\small}
+% 7. 页脚：左 30% 作者 | 中 40% 短标题 | 右 30% 日期，页码，三处都居中、\scriptsize 字号
+\setbeamerfont{author in head/foot}{size=\scriptsize}
+\setbeamerfont{title in head/foot}{size=\scriptsize}
+\setbeamerfont{frame number}{size=\scriptsize}
 \def\mb@pageinfo{%
-  \ifnum\value{framenumber}=1 \else \insertframenumber\,/\,\inserttotalframenumber\fi}
+  \ifnum\value{framenumber}=1 \insertdate \else \hfil \insertdate \hfil \insertframenumber\,/\,\inserttotalframenumber\hfil \fi}
 \setbeamertemplate{footline}{%
   \leavevmode
   \hbox to\paperwidth{%
@@ -97,12 +97,12 @@
         \hbox to\hsize{\hss\usebeamerfont{author in head/foot}\insertshortauthor\hss}%
       \vfil}%
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=0.45\paperwidth,ht=16pt,dp=0pt,vmode]{footmid}%
+    \begin{beamercolorbox}[wd=0.40\paperwidth,ht=16pt,dp=0pt,vmode]{footmid}%
       \vbox to 16pt{\vfil
         \hbox to\hsize{\hss\usebeamerfont{title in head/foot}\insertshorttitle\hss}%
       \vfil}%
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=0.25\paperwidth,ht=16pt,dp=0pt,vmode]{footright}%
+    \begin{beamercolorbox}[wd=0.30\paperwidth,ht=16pt,dp=0pt,vmode]{footright}%
       \vbox to 16pt{\vfil
         \hbox to\hsize{\hss\usebeamerfont{frame number}\mb@pageinfo\hss}%
       \vfil}%
@@ -129,26 +129,29 @@
   \end{beamercolorbox}%
 }
 
+% 10.标题页设定
+\setbeamertemplate{title}{%
+	\centerline{%
+		\begin{beamercolorbox}[wd=0.85\textwidth,sep=8pt,center,rounded=true,shadow=true]{title}%
+			{\usebeamerfont{title}\inserttitle\par}%
+			\ifx\insertsubtitle\empty\else%
+			\vskip0.25em{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+			\fi
+\end{beamercolorbox}}}
+
+%\defbeamertemplate{title}{default}[1][]{%
+%	\begin{beamercolorbox}[sep=8pt,center,#1]{title}
+%		\usebeamerfont{title}\inserttitle\par%
+%		\ifx\insertsubtitle\@empty%
+%		\else%
+%		\vskip0.25em%
+%		{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+%		\fi%     
+%	\end{beamercolorbox}%
+%}
+
 %\setbeamertemplate{navigation symbols}{}         % 关闭右下角导航按钮（否则会压住页脚）
 
-%% 10. 右下角导航箭头：◀◀ 上一节 | ◀ 上一页 ▶ 下一页 | ▶▶ 下一节 | 首页
-%\newcommand{\mb@navL}{\scalebox{2.3}{$\blacktriangleleft$}}
-%\newcommand{\mb@navR}{\scalebox{2.3}{$\blacktriangleright$}}
-%\newcommand{\mb@navbtn}[1]{\mbox{\hspace{1.2pt}#1\hspace{1.2pt}}}
-%\setbeamertemplate{navigation symbols}{%
-%  \hbox{%
-%    \color{xyyg}%
-%    \hyperlinksectionendprev{\mb@navbtn{\mb@navL\mb@navL}}%
-%    \hskip0.35em\textcolor{xyyg!45}{\rule[-2pt]{0.4pt}{9pt}}\hskip0.35em
-%    \hyperlinkslideprev{\mb@navbtn{\mb@navL}}%
-%    \hskip0.25em
-%    \hyperlinkslidenext{\mb@navbtn{\mb@navR}}%
-%    \hskip0.35em\textcolor{xyyg!45}{\rule[-2pt]{0.4pt}{9pt}}\hskip0.35em
-%    \hyperlinksectionstartnext{\mb@navbtn{\mb@navR\mb@navR}}%
-%    \hskip0.4em\textcolor{xyyg!45}{\rule[-2pt]{0.4pt}{9pt}}\hskip0.4em
-%    \hyperlinkpresentationstart{\mb@navbtn{\small 首页}}%
-%  }%
-%}
 
 \mode<all>
 \endinput
