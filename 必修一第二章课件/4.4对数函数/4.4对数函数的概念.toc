@@ -1,2 +1,0 @@
-\beamer@sectionintoc {1}{对数函数的概念}{3}{0}{1}
-\beamer@sectionintoc {2}{课堂小结}{14}{0}{2}
