@@ -1,0 +1,276 @@
+% !TeX TS-program = lualatex
+\documentclass[10pt,fleqn]{ctexart}
+\usepackage{amsmath, amssymb, amsthm} % 数学公式与符号支持
+\usepackage{tikz}
+\usepackage{tkz-base}
+\usepackage{tkz-euclide}
+\usepackage{tkz-elements}
+\usepackage{tkzexample-euclide}
+\usepackage[margin=2cm]{geometry}
+\usepackage[shortlabels]{enumitem}
+
+\newtheorem*{theorem}{定理}
+\usepackage[colorlinks]{hyperref}
+\title{经过椭圆外一点作椭圆的切线(尺规作法)}
+\author{金永权\thanks{金永权：夏邑县第一高级中学，\href{mailto:582703508@qq.com}{邮箱：582703508@qq.com}}}
+\date{2026-12-01}
+\pagestyle{plain}
+\begin{document}
+	\maketitle
+	\textbf{ 问题：}已知$F_1,F_2$是椭圆$O$的两个焦点，$M$是椭圆外一点，经过点$M$作椭圆的切线。
+	
+	\medskip
+	\textbf{ 作法：}
+	
+	\begin{enumerate}[(1),leftmargin=4em,topsep=3pt]
+		\item 以$M$为圆心，$MF_2$为半径作圆$M$；
+		\item 以$F_1$为圆心，$2a$(长轴长)为半径作圆$F_1$，与圆$M$交于$J_1,J_2$两点；
+		\item 连接$J_1F_1$,与椭圆交于点$P$，连接$J_2F_1$,与椭圆交于点$Q$；
+		\item 作直线$MP,MQ$；		
+	\end{enumerate}
+	则直线$MP,MQ$就是椭圆的两条切线。
+	
+	\bigskip
+	\directlua{
+	init_elements()
+	local a,b = 3, 2
+	c = math.sqrt(a^2 - b^2)
+	e = c/a
+	slope = 0
+	z.O = point(0,0)
+	z.F_1 = point(-c,0)
+	z.F_2 = point(c,0)
+	CO.el = conic(EL_radii(z.O,a,b,slope))
+	PA.el = CO.el:points(0,1,100)
+	z.M = point(5,6)
+	len = tkz.length(z.M,z.F_2)
+	len2 = 2*a
+	C.M = circle(z.M,z.F_2)
+	C.F_1 = circle(through(z.F_1,len2))
+	z.T = C.F_1.through
+	z.J_1,z.J_2 = intersection(C.M,C.F_1)
+	L.F_1J_1 = line (z.F_1,z.J_1)
+	L.F_1J_2 = line (z.F_1,z.J_2)
+	z.P,_ = intersection(CO.el,L.F_1J_1,{near=z.J_1})
+	z.Q,_ = intersection(CO.el,L.F_1J_2,{near=z.J_2})	
+	}
+	\begin{tikzpicture}[scale=0.55]
+		\tkzGetNodes
+		\tkzInit[xmin=-9.5,xmax=11.5,ymin=-8,ymax=12.9]
+		\tkzDrawXY[noticks]
+		\tkzDrawCoordinates[red,very thick](PA.el)
+		\tkzDrawLines[blue,thick](M,P M,Q)
+		\tkzDrawPoints[](O,F_1,F_2,Q,P,J_1,J_2,M)
+		\tkzLabelPoints[](F_1)
+		\tkzDrawCircles[](M,F_2 F_1,T)
+		\tkzDrawSegments[](F_1,J_1 F_1,J_2)
+		\tkzLabelPoints[above left](J_1,M,P)
+		\tkzLabelPoints[below right](Q,J_2)
+		\tkzLabelPoints[above](F_2)
+		\tkzLabelPoints[below left](O)
+	\end{tikzpicture}
+	
+	\newpage
+	\begin{proof}
+		\textbf{先分析已知条件（对应几何构造）：}
+		\begin{itemize}
+			\item 点 $P$ 在椭圆上，由椭圆定义有 $|PF_1| + |PF_2| = 2a$。
+			\item 圆 $C.F_1$ 以 $F_1$ 为圆心、半径为 $2a$。
+			\item 点 $J_1$ 在圆 $C.F_1$ 上，故 $|F_1J_1| = 2a$。
+			\item 点 $P$ 在直线 $F_1J_1$ 上，故 $|F_1J_1| = |F_1P| + |PJ_1|$。
+			\item 圆 $C.M$ 以 $M$ 为圆心且过 $F_2$、$J_1$，故 $|MF_2| = |MJ_1|$。
+		\end{itemize}
+				
+		\noindent \textbf{第一步：证明 $|PJ_1| = |PF_2|$}
+		
+		由已知条件，点 $P$ 在线段 $F_1J_1$ 上：
+		\[		
+		|F_1P| + |PJ_1| = |F_1J_1| = 2a
+		\]
+		又由椭圆定义：
+		\[		
+		|F_1P| + |PF_2| = 2a
+		\]
+		两式联立，消去 $|F_1P|$，得：
+		\[		
+		|PJ_1| = |PF_2|
+		\]
+
+		\noindent \textbf{第二步：证明 $\triangle PF_2M \cong \triangle PJ_1M$}
+		
+		在 $\triangle PF_2M$ 与 $\triangle PJ_1M$ 中：
+		\begin{itemize}
+			\item $|PF_2| = |PJ_1|$（由第一步得出）
+			\item $|MF_2| = |MJ_1|$（由已知条件，同圆 $C.M$ 的半径）
+			\item $|PM| = |PM|$（公共边）
+		\end{itemize}
+		根据 SSS（边边边）全等定理，得：
+		\[
+		\triangle PF_2M \cong \triangle PJ_1M
+		\]
+
+		\noindent \textbf{第三步：证明 $PM$ 平分 $\angle F_2PJ_1$}
+		
+		由第二步的全等关系，对应角相等：
+		\[
+		\angle MPF_2 = \angle MPJ_1
+		\]
+		即直线 $PM$ 是 $\angle F_2PJ_1$ 的角平分线。
+		
+
+		\noindent \textbf{第四步：利用光学性质得出结论}
+		
+		由于 $F_1$、$P$、$J_1$ 三点共线，$\angle F_2PJ_1$ 正是 $\angle F_1PF_2$ 的外角。
+		
+		根据椭圆的光学性质（椭圆上一点处的切线平分该点与两焦点连线所成夹角的外角），$\angle F_1PF_2$ 的外角平分线即为椭圆在该点的切线。
+		
+		既然直线 $PM$ 平分了外角 $\angle F_2PJ_1$，故 $PM$ 所在直线必为椭圆在点 $P$ 处的切线。\textbf{证明完毕。}
+	\end{proof}
+	
+	下面证明椭圆的光学性质。
+	
+	\begin{theorem}[椭圆的光学性质]
+		椭圆上一点 $P$ 处的切线，平分该点与两焦点连线所成夹角的外角。
+	\end{theorem}
+	
+	\begin{proof}[基于解析几何的代数证明]
+		\textbf{已知条件：}
+		\begin{itemize}
+			\item 椭圆标准方程：$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \quad (a > b > 0)$
+			\item 两焦点坐标：$F_1(-c, 0)$, $F_2(c, 0)$，其中 $c^2 = a^2 - b^2$
+			\item 椭圆上任意一点：$P(x_0, y_0)$，且 $y_0 \neq 0$
+		\end{itemize}
+		
+		\textbf{求证：} 椭圆在点 $P$ 处的切线 $l$ 平分 $\angle F_1PF_2$ 的外角。
+		
+		\bigskip
+		
+		\noindent \textbf{第一步：求切线 $l$ 的方向向量}
+		
+		对椭圆方程 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ 两边关于 $x$ 隐函数求导：
+		\[
+		\frac{2x}{a^2} + \frac{2y}{b^2} \cdot y' = 0
+		\]
+		解得导数（即切线斜率 $k$）：
+		\[
+		y' = -\frac{b^2 x}{a^2 y}
+		\]
+		将点 $P(x_0, y_0)$ 代入，得到切线 $l$ 的斜率：
+		\[
+		k = -\frac{b^2 x_0}{a^2 y_0}
+		\]
+		由此可得切线 $l$ 的一个方向向量为：
+		\[
+		\vec{m} = \left( a^2 y_0, -b^2 x_0 \right)
+		\]
+		
+		\bigskip
+		
+		\noindent \textbf{第二步：求入射光线与法线的向量}
+		
+		构造从焦点指向点 $P$ 的两个向量：
+		\[
+		\vec{PF_1} = (-c - x_0, -y_0), \quad \vec{PF_2} = (c - x_0, -y_0)
+		\]
+		设 $\vec{PF_1}$ 与切线方向 $\vec{m}$ 的夹角为 $\alpha$，$\vec{PF_2}$ 与切线方向 $\vec{m}$ 的夹角为 $\beta$。
+		
+		\bigskip
+		
+		\noindent \textbf{第三步：计算夹角的余弦值}
+		
+		利用向量点积公式 $\cos \theta = \frac{\vec{u} \cdot \vec{v}}{|\vec{u}| |\vec{v}|}$，分别计算 $\cos \alpha$ 和 $\cos \beta$。
+		
+		\begin{enumerate}
+			\item 计算 $\vec{PF_1} \cdot \vec{m}$：
+			\begin{align*}
+				\vec{PF_1} \cdot \vec{m} &= (-c - x_0)(a^2 y_0) + (-y_0)(-b^2 x_0) \\
+				&= -a^2 c y_0 - a^2 x_0 y_0 + b^2 x_0 y_0 \\
+				&= -a^2 c y_0 - (a^2 - b^2) x_0 y_0
+			\end{align*}
+			代入 $a^2 - b^2 = c^2$：
+			\[
+			\vec{PF_1} \cdot \vec{m} = -a^2 c y_0 - c^2 x_0 y_0 = -c y_0 (a^2 + c x_0)
+			\]
+			
+			\item 计算 $|\vec{PF_1}|$（焦半径公式）：
+			\begin{align*}				
+				|\vec{PF_1}| &= \sqrt{(x_0 + c)^2 + y_0^2} \\
+				\intertext{将 $y_0^2 = b^2 \left(1 - \frac{x_0^2}{a^2}\right) = \frac{b^2}{a^2}(a^2 - x_0^2)$ 代入：}				
+				|\vec{PF_1}| &= \sqrt{x_0^2 + 2cx_0 + c^2 + \frac{b^2}{a^2}(a^2 - x_0^2)} \\
+				&= \sqrt{x_0^2 \left(1 - \frac{b^2}{a^2}\right) + 2cx_0 + c^2 + b^2} \\
+				\intertext{再次利用 $1 - \frac{b^2}{a^2} = \frac{c^2}{a^2}$ 且 $c^2 + b^2 = a^2$：}				
+				|\vec{PF_1}| &= \sqrt{\frac{c^2}{a^2}x_0^2 + 2cx_0 + a^2} = \sqrt{\left(\frac{c}{a}x_0 + a\right)^2} = a + \frac{c}{a}x_0 = \frac{a^2 + cx_0}{a}
+			\end{align*}
+			
+			\item 得出 $\cos \alpha$：
+			\[
+			\cos \alpha = \frac{\vec{PF_1} \cdot \vec{m}}{|\vec{PF_1}| |\vec{m}|} = \frac{-c y_0 (a^2 + c x_0)}{\frac{a^2 + cx_0}{a} \cdot |\vec{m}|} = \frac{-a c y_0}{|\vec{m}|}
+			\]
+			
+			\item 同理计算 $\cos \beta$：
+			\begin{align*}
+				\vec{PF_2} \cdot \vec{m} &= (c - x_0)(a^2 y_0) + (-y_0)(-b^2 x_0) = a^2 c y_0 - c^2 x_0 y_0 = c y_0 (a^2 - c x_0) \\				
+				|\vec{PF_2}| &= a - \frac{c}{a}x_0 = \frac{a^2 - cx_0}{a} \\
+				\cos \beta &= \frac{c y_0 (a^2 - c x_0)}{\frac{a^2 - cx_0}{a} \cdot |\vec{m}|} = \frac{a c y_0}{|\vec{m}|}
+			\end{align*}
+		\end{enumerate}
+		
+		\bigskip
+		
+		\noindent \textbf{第四步：得出结论}
+		
+		对比第三步的结果，显然有：
+		\[
+		\cos \alpha = -\cos \beta
+		\]
+		因为 $\alpha, \beta \in [0, \pi]$，所以：
+		\[
+		\alpha + \beta = \pi
+		\]
+		这意味着向量 $\vec{PF_1}$ 和 $\vec{PF_2}$ 与切线方向向量 $\vec{m}$ 所成的角互补。
+		在几何图形上，这恰好说明切线 $l$ 将 $\angle F_1PF_2$ 的外角分成了两个相等的角。 \textbf{证明完毕。}
+	\end{proof}
+	
+	{\bfseries 附：作图代码}
+	\begin{tkzexample}[code only,normal]
+		\directlua{
+		init_elements()
+		local a,b = 3, 2
+		c = math.sqrt(a^2 - b^2)
+		e = c/a
+		slope = 0
+		z.O = point(0,0)
+		z.F_1 = point(-c,0)
+		z.F_2 = point(c,0)
+		CO.el = conic(EL_radii(z.O,a,b,slope))
+		PA.el = CO.el:points(0,1,100)
+		z.M = point(5,6)
+		len = tkz.length(z.M,z.F_2)
+		len2 = 2*a
+		C.M = circle(z.M,z.F_2)
+		C.F_1 = circle(through(z.F_1,len2))
+		z.T = C.F_1.through
+		z.J_1,z.J_2 = intersection(C.M,C.F_1)
+		L.F_1J_1 = line (z.F_1,z.J_1)
+		L.F_1J_2 = line (z.F_1,z.J_2)
+		z.P,_ = intersection(CO.el,L.F_1J_1,{near=z.J_1})
+		z.Q,_ = intersection(CO.el,L.F_1J_2,{near=z.J_2})	
+		}
+		\begin{tikzpicture}[scale=0.4]
+		\tkzGetNodes
+		\tkzInit[xmin=-9.5,xmax=11.5,ymin=-8,ymax=12.9]
+		\tkzDrawXY[noticks]
+		\tkzDrawCoordinates[red,very thick](PA.el)
+		\tkzDrawLines[blue,thick](M,P M,Q)
+		\tkzDrawPoints[](O,F_1,F_2,Q,P,J_1,J_2,M)
+		\tkzLabelPoints[](F_1)
+		\tkzDrawCircles[](M,F_2 F_1,T)
+		\tkzDrawSegments[](F_1,J_1 F_1,J_2)
+		\tkzLabelPoints[above left](J_1,M,P)
+		\tkzLabelPoints[below right](Q,J_2)
+		\tkzLabelPoints[above](F_2)
+		\tkzLabelPoints[below left](O)
+		\end{tikzpicture}
+	\end{tkzexample}
+	\textbf{图形编译说明：}使用\texttt{lualatex}引擎,关键宏包\texttt{tkz-euclide},\texttt{tkz-elements}.
+\end{document}
