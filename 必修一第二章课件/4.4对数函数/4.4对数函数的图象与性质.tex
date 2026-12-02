@@ -1,0 +1,572 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{tkz-euclide}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\definecolor{xy_gold}{RGB}{135,103,79}
+\definecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+	\setbeamerfont{block body}{shape=\upshape}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[4.4对数函数]{4.4 对数函数}
+\subtitle{对数函数的图象与性质、反函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.12.3}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+
+
+
+
+\section{对数函数的图象和性质}
+
+\begin{frame}{画函数 \(y=\log_2 x\) 的图象}
+	与研究指数函数一样，先画出图象，再借助图象研究性质. 取 \(x>0\) 的一些值，用描点法画出 \(y=\log_2 x\) 的图象.
+	\vspace{-0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\pause
+		\begin{tikzpicture}[baseline=(current bounding box.north)]
+			\begin{axis}[
+				width=8cm, height=6cm,
+				xmin=0, xmax=17,
+				ymin=-6, ymax=8,
+				xtick={1,2,4,8,16},
+				ytick={-4,-2,0,2,4,6,8},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[color=pink!80!purple, line width=1.5pt, domain=0.05:17, samples=200] {ln(x)/ln(2)};
+			\addplot[color=green!60!black,only marks,mark size=2pt] coordinates {(1/2,{ln(1/2)/ln(2)}) (1,0) (4,{ln(4)/ln(2)}) (8,{ln(8)/ln(2)}) (16,{ln(16)/ln(2)}) };
+			\node[above right, pink!80!purple] at (9, 3.8) {$y=\log_2 x$};
+			\tkzShowPointCoord[xlabel=0.5,ylabel=](0.5,{ln(0.5)/ln(2)})
+			\tkzShowPointCoord[](4,{ln(4)/ln(2)})
+			\tkzShowPointCoord[](8,{ln(8)/ln(2)})			\tkzShowPointCoord(16,{ln(16)/ln(2)})
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{}
+		\column{0.4\textwidth}
+		\vspace{2em}
+		\pause
+		\begin{summarybox-answer}
+			图象在 \(y\) 轴右侧，过点 \((1,0)\)，从左到右上升.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{底数互为倒数的两个对数函数}\vspace{-1em}
+	利用换底公式，\(\log_{\frac12}x=-\log_2 x\).
+	因为点 \((x,y)\) 与点 \((x,-y)\) 关于 \(x\) 轴对称，所以 \(y=\log_{\frac12}x\) 与 \(y=\log_2 x\) 的图象关于 \(x\) 轴对称.
+	\vspace{-0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}[baseline=(current bounding box.north)]
+			\begin{axis}[clip=false,
+				width=8cm, height=6cm,
+				xmin=0, xmax=8,
+				ymin=-3, ymax=3,
+				xtick={1,2,3,4,5,6,7},
+				ytick={-3,-2,-1,0,1,2,3},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[color=pink!80!purple, line width=1.5pt, domain=0.1:7.5, samples=200] {ln(x)/ln(2)};
+			\addplot[color=cyan!70!blue, line width=1.5pt, domain=0.1:7.5, samples=200] {ln(x)/ln(0.5)};
+			\node[above right, pink!80!purple,yshift=1.5em] at (4, 2.1) {$y=\log_2 x$};
+			\node[below right, cyan!70!blue,yshift=1.5em] at (4, -2.1) {$y=\log_{\frac12}x$};
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{}
+		\column{0.4\textwidth}
+		\vspace{2em}\pause
+		\begin{summarybox-answer}
+			底数互为倒数的两个对数函数图象关于 \(x\) 轴对称.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{两类对数函数图象对比}
+	选取底数 \(a\) 的若干个值画图，对数函数 \(y=\log_a x\) 的图象按 \(a\) 分 \(0<a<1\) 和 \(a>1\) 两种类型.
+	\vspace{-0.5em}
+	\begin{columns}
+		\column{0.6\textwidth}
+		\begin{tikzpicture}[baseline=(current bounding box.north)]
+			\begin{axis}[
+				width=9cm, height=6.5cm,
+				xmin=0, xmax=5.5,
+				ymin=-2.5, ymax=2.5,
+				xtick={1,2,3,4,5},
+				ytick={-2,-1,0,1,2},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[color=pink!80!purple, line width=1.2pt, domain=0.05:5, samples=200] {ln(x)/ln(2)};
+			\addplot[color=cyan!70!blue, line width=1.2pt, domain=0.05:5, samples=200] {ln(x)/ln(3)};
+			\addplot[color=xy_green, line width=1.2pt, domain=0.05:5, samples=200] {ln(x)/ln(0.5)};
+			\addplot[color=xy_orange, line width=1.2pt, domain=0.05:5, samples=200] {ln(x)/ln(1/3)};
+			\node[right, pink!80!purple] at (4.2, 2.0) {\footnotesize $a=2$ 递增};
+			\node[right, cyan!80!blue] at (4.2, 0.9) {\footnotesize $a=3$ 递增};
+			\node[right, xy_orange] at (4.2, -1) {\footnotesize $a=\frac13$ 递减};
+			\node[right, xy_green] at (4.2, -1.9) {\footnotesize $a=\frac12$ 递减};
+			\addplot[dashed] coordinates {(0,1) (4,1)};
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{}
+		\column{0.38\textwidth}
+		\vspace{1em}
+		\begin{summarybox-answer}
+			所有图象都过定点 \((1,0)\)，都在 \(y\) 轴右侧.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{对数函数的性质}
+	\begin{columns}[T]
+		\column{0.65\textwidth}\vspace{-2em}
+		\begin{center}
+			\renewcommand{\arraystretch}{1.5}
+			\begin{tabular}[t]{|c|c|c|}
+				\hline
+				& \(a>1\) & \(0<a<1\) \\ \hline
+				\textbf{图象} & 
+				\begin{tikzpicture}[baseline=(current bounding box.center)]
+					\begin{axis}[
+						width=5cm, height=3.5cm,
+						xmin=-1, xmax=5.5,
+						ymin=-2.5, ymax=2.5,
+						xtick=\empty,
+						ytick=\empty,
+						axis lines=middle,
+						axis line style={-stealth},
+						xlabel={$x$}, ylabel={$y$},
+						xlabel style={below},
+						ylabel style={left},
+						tick label style={font=\small},	
+						]
+						\addplot[color=magenta, line width=1.2pt, domain=0.2:5, samples=200] {ln(x)/ln(2)};	
+						\addplot[dashed,magenta] coordinates {(1,-2) (1,2)};	
+						\node[below right] at (axis cs:1,0) {$(1,0)$};	
+						\node[below left] at (axis cs:0,0) {$O$};
+						\node[below,magenta] at (axis cs:3.5,1.5) {\small$y=\log_a x$};			
+					\end{axis}
+				\end{tikzpicture} 
+				& 
+				\begin{tikzpicture}[baseline=(current bounding box.center)]
+					\begin{axis}[
+						width=5cm, height=3.5cm,
+						xmin=-1, xmax=5.5,
+						ymin=-2.5, ymax=2.5,
+						xtick=\empty,
+						ytick=\empty,
+						axis lines=middle,
+						axis line style={-Stealth},
+						xlabel={$x$}, ylabel={$y$},
+						xlabel style={above},
+						ylabel style={left},
+						tick label style={font=\small},	
+						]
+						\addplot[color=cyan, line width=1.2pt, domain=0.2:5, samples=200] {ln(x)/ln(0.5)};	
+						\addplot[dashed,cyan] coordinates {(1,-2) (1,2)};	
+						\node[above right] at (axis cs:1,0) {$(1,0)$};	
+						\node[below left] at (axis cs:0,0) {$O$};
+						\node[below,cyan] at (axis cs:3.9,-0.2) {\small$y=\log_a x$};			
+					\end{axis}
+				\end{tikzpicture} \\ \hline
+				\textbf{定义域} & \multicolumn{2}{c|}{$(0,+\infty)$} \\ \hline
+				\textbf{值域} & \multicolumn{2}{c|}{$\mathbf{R}$} \\ \hline
+				\textbf{过定点} & \multicolumn{2}{c|}{$(1,0)$，即 $x=1$ 时 $y=0$} \\ \hline
+				\textbf{单调性} & 增函数 & 减函数 \\ \hline
+			\end{tabular}
+		\end{center}
+		\column[,T]{0.35\textwidth}
+			\pause
+		\begin{summarybox-answer}
+			当 \(a>1\) 时，
+			
+			\(x>1\Rightarrow y>0\)，
+			
+			\(0<x<1\Rightarrow y<0\)；
+			
+			\vspace{1em}
+			当 \(0<a<1\) 时，
+			
+			\(x>1\Rightarrow y<0\)，
+			
+			\(0<x<1\Rightarrow y>0\).
+		\end{summarybox-answer}
+	\end{columns}
+	
+
+
+\end{frame}
+
+\begin{frame}{例3：比较下列各题中两个值的大小}
+	\begin{exam}
+		比较下列各题中两个值的大小：
+		\begin{enumerate}[(1)]
+			\item \(\log_2 3.4\)，\(\log_2 8.5\)；
+			\item \(\log_{0.3}1.8\)，\(\log_{0.3}2.7\)；
+			\item \(\log_a 5.1\)，\(\log_a 5.9\)（\(a>0\)，且 \(a\neq 1\)）.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 因为底数 \(2>1\)，\(y=\log_2 x\) 是增函数，且 \(3.4<8.5\)，所以
+		\[
+			\log_2 3.4<\log_2 8.5.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3（续）}
+	\begin{solve}
+		(2) 因为底数 \(0.3<1\)，\(y=\log_{0.3}x\) 是减函数，且 \(1.8<2.7\)，所以
+		\[
+			\log_{0.3}1.8>\log_{0.3}2.7.
+		\]
+		(3) 对数函数的单调性取决于底数 \(a\) 是大于 \(1\) 还是小于 \(1\)，需分类讨论：
+		
+		当 \(a>1\) 时，\(y=\log_a x\) 是增函数，\(\log_a 5.1<\log_a 5.9\)；
+		
+		当 \(0<a<1\) 时，\(y=\log_a x\) 是减函数，\(\log_a 5.1>\log_a 5.9\).
+	\end{solve}
+
+\end{frame}
+
+\begin{frame}{例4：溶液酸碱度（pH）的测量}
+	\begin{exam}
+		溶液酸碱度通过 pH 计量，公式为 \(\mathrm{pH}=-\lg[\mathrm{H}^+]\)，其中 \([\mathrm{H}^+]\) 为氢离子浓度（摩尔/升）.
+		\begin{enumerate}[(1)]
+			\item 说明溶液酸碱度与氢离子浓度之间的变化关系；
+			\item 已知纯净水中 \([\mathrm{H}^+]=10^{-7}\)，计算纯净水的 pH.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\mathrm{pH}=-\lg[\mathrm{H}^+]=\lg\dfrac{1}{[\mathrm{H}^+]}\).
+		在 \((0,+\infty)\) 上，随 \([\mathrm{H}^+]\) 增大，\(\dfrac{1}{[\mathrm{H}^+]}\) 减小，{\upshape pH} 减小.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4（续）}
+	\begin{solve}
+		(2) 当 \([\mathrm{H}^+]=10^{-7}\) 时，
+		\[
+			\mathrm{pH}=-\lg 10^{-7}=7.
+		\]
+		所以纯净水的 $\mathrm{pH}$ 是 \(7\).
+	\end{solve}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		氢离子浓度越大，pH 越小，溶液的酸性就越强.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{反函数}
+	由指数函数 \(y=\left(\tfrac12\right)^{\frac{x}{5\,730}}\)，\(x\in[0,+\infty)\)，可得到对数函数
+	\[
+		x=\log_{\frac{1}{\sqrt[\leftroot{-3}\uproot{2}5730]{\frac12}}} y,\quad y\in(0,1].
+	\]
+	这时就说 \(x=\log_{\frac{1}{\sqrt[\leftroot{-3}\uproot{2}5730]{\frac12}}}y\) 是指数函数的\textbf{反函数}（inverse function）.
+	\vspace{0.5em}
+	\begin{summarybox}[反函数]
+		一般地，指数函数 \(y=a^x\)（\(a>0\)，且 \(a\neq 1\)）与对数函数 \(y=\log_a x\)（\(a>0\)，且 \(a\neq 1\)）\textbf{互为反函数}，它们的\textbf{定义域与值域正好互换}.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{反函数图象关于直线 \(y=x\) 对称}
+	\begin{minipage}[t]{0.3\textwidth}
+			在同一直角坐标系中画出 \(y=2^x\) 及其反函数 \\\(y=\log_2 x\)，并作直线 \(y=x\)：
+			
+		
+
+	\end{minipage}
+	\begin{minipage}[t]{0.68\textwidth}
+			\begin{center}
+			\begin{tikzpicture}[scale=0.7,baseline=(current bounding box.north)]
+				\begin{axis}[clip=false,
+					width=8cm, height=8cm,
+					xmin=-3.5, xmax=4.5,
+					ymin=-3.5, ymax=4.5,
+					xtick={-3,-2,-1,0,1,2,3,4},
+					ytick={-3,-2,-1,0,1,2,3,4},
+					axis lines=middle,
+					axis line style={->},
+					xlabel={$x$}, ylabel={$y$},
+					xlabel style={below right},
+					ylabel style={above left},
+					tick label style={font=\small},
+					scale only axis,
+					]
+					\addplot[color=pink!80!purple, line width=1.5pt, domain=-3:2, samples=100] {2^x};
+					\addplot[color=cyan!70!blue, line width=1.5pt, domain=0.1:4.2, samples=200] {ln(x)/ln(2)};
+					\addplot[color=gray, dashed, line width=1pt, domain=-3:4] {x};
+					\node[above right, pink!80!purple] at (1.7, 3.2) {$y=2^x$};
+					\node[right, cyan!70!blue] at (3.2, 2.4) {$y=\log_2 x$};
+					\node[below right, gray] at (3.8, 3.8) {$y=x$};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{minipage}
+	
+\end{frame}
+
+\begin{frame}{互为反函数的两函数图象之间的关系}
+\begin{summarybox-answer}
+	互为反函数的两个函数图象关于直线 \(\alert{\underline{y=x}}\) 对称.
+\end{summarybox-answer}	
+\end{frame}
+
+\begin{frame}{课堂小结}
+	
+	\begin{summarybox}[本节主要知识点]
+		\begin{enumerate}
+			\item 对数函数的图象与性质
+			\item 反函数的概念与简单性质。
+		\end{enumerate}
+	\end{summarybox}
+	
+\end{frame}
+	
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P135 练习 1、2、3
+			\item 教材 P140 习题 4.4：复习巩固 2---7
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\section{课堂练习}
+
+% ========== 4.4.2 练习 第1题 ==========
+\begin{frame}[t]{图象练习1：画 $y=\log_3 x$ 和 $y=\log_{1/3} x$}
+	\textbf{1.} 在同一直角坐标系中画出函数 $y = \log_3 x$ 和 $y = \log_{\frac{1}{3}} x$ 的图象，并说明它们的关系。
+\end{frame}
+
+\begin{frame}[t]{图象练习1 解答与图象}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		因为 $\log_{\frac{1}{3}} x = -\log_3 x$，所以点 $(x, y)$ 与 $(x, -y)$ 关于 $x$ 轴对称。
+		
+		\vspace{0.3em}
+		因此，$y = \log_{\frac{1}{3}} x$ 的图象与 $y = \log_3 x$ 的图象关于 \alert{$x$ 轴对称}。
+	\end{tcolorbox}
+	
+	\begin{center}
+		\begin{tikzpicture}[scale=0.75]
+			\begin{axis}[
+				width=9cm, height=6cm,
+				axis lines=middle,
+				xlabel=$x$, ylabel=$y$,
+				xmin=0, xmax=9, ymin=-3, ymax=3,
+				xtick={1,3,6,9}, ytick={-2,-1,1,2},
+				grid=major, grid style={gray!20},
+				]
+				\addplot[thick,blue,domain=0.05:9,samples=100] {ln(x)/ln(3)};
+				\node[blue,yshift=1em] at (axis cs:5,1.5) {$y=\log_3 x$};
+				\addplot[thick,red,domain=0.05:9,samples=100] {-ln(x)/ln(3)};
+				\node[red,yshift=-1em] at (axis cs:5,-1.5) {$y=\log_{1/3} x$};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+% ========== 图象练习 第2题 ==========
+\begin{frame}[t]{图象练习2：比较大小}
+	\textbf{2.} 比较下列各题中两个值的大小：
+	
+	\vspace{0.5em}
+	\begin{enumerate}[(1)]
+		\item $\lg 0.6$，$\lg 0.8$；
+		\item $\log_{0.5} 6$，$\log_{0.5} 4$；
+		\item $\log_m 5$，$\log_m 7$。
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{图象练习2 解答}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		(1) $y=\lg x$ 在 $(0,+\infty)$ 上是增函数，$0.6<0.8$，所以 $\alert{\lg 0.6 < \lg 0.8}$。
+		
+		(2) 底数 $0.5<1$，$y=\log_{0.5} x$ 是减函数，$6>4$，所以 $\alert{\log_{0.5} 6 < \log_{0.5} 4}$。
+		
+		(3) 需对底数 $m$ 分类讨论：
+		
+		\hspace{2em}当 $m>1$ 时，$y=\log_m x$ 是增函数，$5<7$，所以 $\log_m 5 < \log_m 7$；
+		
+		\hspace{2em}当 $0<m<1$ 时，$y=\log_m x$ 是减函数，$5<7$，所以 $\log_m 5 > \log_m 7$。
+	\end{tcolorbox}
+\end{frame}
+
+% ========== 图象练习 第3题 ==========
+\begin{frame}[t]{图象练习3：GDP增长}
+	\textbf{3.} 某地去年的GDP为 $3000$ 亿元人民币，预计未来 $5$ 年的平均增长率为 $6.8\%$。
+	
+	\vspace{0.5em}
+	(1) 设经过 $x$ 年达到的年GDP为 $y$ 亿元，试写出未来 $5$ 年内，$y$ 关于 $x$ 的函数解析式；
+	
+	(2) 经过几年该地GDP能达到 $3900$ 亿元人民币？
+\end{frame}
+
+\begin{frame}[t]{图象练习3 解答}
+	\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+		(1) $y = 3000(1+6.8\%)^x = 3000\times 1.068^x$，$x\in [0, 5]$。
+		
+		(2) 令 $3000\times 1.068^x = 3900$，则 $1.068^x = 1.3$。
+		\[
+		x = \log_{1.068} 1.3 = \frac{\lg 1.3}{\lg 1.068} \approx \frac{0.1139}{0.0286} \approx 4.0.
+		\]
+		所以大约经过 $\alert{4}$ 年该地GDP能达到 $3900$ 亿元。
+	\end{tcolorbox}
+\end{frame}
+
+
+
+\end{document}
