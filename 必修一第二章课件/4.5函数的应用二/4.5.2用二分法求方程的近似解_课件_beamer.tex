@@ -1,0 +1,509 @@
+%% =====================================================================
+%%  4.5.2 用二分法求方程的近似解 —— 教学课件
+%%  编译：xelatex（需两遍），样式：mybeamertemplate.sty
+%% =====================================================================
+\documentclass[10pt,aspectratio=169,serif]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\IfFontExistsTF{Songti SC}{%
+	\setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+	\setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+}{%
+	\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+	\setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
+}
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+\captionsetup[figure]{name=图,labelsep=period}
+\captionsetup[table]{name=表,labelsep=period}
+
+\setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 常用提示框 ----------
+\newtcolorbox{thinkbox}{colback=xyyg_gold!12,colframe=xyyg_gold,
+  title=\textbf{思考},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{keybox}{colback=xyyg!8,colframe=xyyg,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newcommand{\midpoint}{$x=\dfrac{a+b}{2}$}
+
+\title[4.5.2 用二分法求方程的近似解]{4.5.2\ \ 用二分法求方程的近似解}
+\subtitle{零点存在定理的应用 \& 二分法}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-05}
+
+\begin{document}
+
+% ============================ 封面、目录 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \tableofcontents
+\end{frame}
+
+% ============================ 一、引入 ============================
+\section{引入：怎样“逼近”零点}
+\begin{frame}[t]{回顾与问题}
+我们已知，函数 $f(x)=\ln x+2x-6$ 在区间 $(2,3)$ 内存在一个零点。
+进一步的问题是：\alert{如何求出这个零点呢？}
+
+\vspace{0.4em}
+\begin{thinkbox}
+一个直观的想法是：如果能将零点所在的范围尽量缩小，那么在一定精确度的要求下，
+就可以得到符合要求的零点的近似值。
+\end{thinkbox}
+
+\vspace{0.3em}
+为方便，可以通过\textbf{取区间中点}的方法，逐步缩小零点所在的范围。
+\end{frame}
+
+\begin{frame}[t]{从区间中点出发}
+取区间 $(2,3)$ 的中点 $2.5$，用计算工具算得
+\[
+f(2.5)\approx -0.084 .
+\]
+因为 $f(2.5)f(3)<0$（注意 $f(3)\approx 1.099>0$），
+所以零点在区间 \alert{$(2.5,\,3)$} 内。
+\vspace{0.3em}
+\begin{notebox}
+\textbf{中点的概念}\quad 一般地，称 \midpoint\ 为区间 $(a,b)$ 的中点。
+\end{notebox}
+\begin{notebox}
+\textbf{为什么需要近似解？}\quad 大多数方程都不能像一元二次方程那样用公式求出精确解。
+在实际问题中，往往只需求出满足一定精确度的近似解。
+\end{notebox}
+\end{frame}
+
+% ============================ 二、逐步缩小 ============================
+\section{逐步缩小零点所在区间}
+\begin{frame}[t]{继续二分}
+再取区间 $(2.5,3)$ 的中点 $2.75$，用计算工具算得
+\[
+f(2.75)\approx 0.512 .
+\]
+因为 $f(2.5)f(2.75)<0$，所以零点在区间 \alert{$(2.5,\,2.75)$} 内。
+\vspace{0.5em}
+由于
+\[
+(2,3)\supsetneq (2.5,3)\supsetneq (2.5,2.75),
+\]
+所以零点所在的范围变小了。如果重复上述步骤，零点所在范围会越来越小（见表 4.5-2 和图 4.5-3）。
+\end{frame}
+
+\begin{frame}[t]{表 4.5-2：二分过程}
+\centering
+\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{c|c|c}
+\hline
+\textbf{零点所在区间} & \textbf{中点的值} & \textbf{中点函数近似值}\\ \hline
+$(2,\ 3)$ & $2.5$ & $-0.084$\\
+$(2.5,\ 3)$ & $2.75$ & $0.512$\\
+$(2.5,\ 2.75)$ & $2.625$ & $0.215$\\
+$(2.5,\ 2.625)$ & $2.562\,5$ & $0.066$\\
+$(2.5,\ 2.562\,5)$ & $2.531\,25$ & $-0.009$\\
+$(2.531\,25,\ 2.562\,5)$ & $2.546\,875$ & $0.029$\\
+$(2.531\,25,\ 2.546\,875)$ & $2.539\,062\,5$ & $0.010$\\
+$(2.531\,25,\ 2.539\,062\,5)$ & $2.535\,156\,25$ & $0.001$\\ \hline
+\end{tabular}
+\vspace{0.2em}
+\begin{notebox}
+每二分一次，区间长度减半：$1\to 0.5\to 0.25\to\cdots$，零点被“包围”得越来越紧。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{图 4.5-3：区间的“夹逼”}
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{axis}[
+  axis lines=middle, xlabel=$x$, ylabel=$y$,
+  xmin=1.55,xmax=3.35, ymin=-0.5,ymax=0.55,
+  xtick={2,2.5,2.625,2.75,3}, ytick={-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5},
+  tick label style={font=\tiny}, label style={font=\scriptsize},
+  width=11.6cm,height=6.5cm,
+]
+\addplot[thick,xyyg_blue,domain=1.75:3.1,samples=150]{ln(x)+2*x-6};
+\addplot[only marks,mark=*,mark size=1.2pt,red] coordinates {(2.5,-0.0837) (2.625,0.2151) (2.75,0.5116)};
+\draw[dashed,gray] (axis cs:2.5,-0.5) -- (axis cs:2.5,-0.0837);
+\draw[dashed,gray] (axis cs:2.625,-0.5) -- (axis cs:2.625,0.2151);
+\draw[dashed,gray] (axis cs:2.75,-0.5) -- (axis cs:2.75,0.5116);
+\node[font=\tiny,red,below] at (axis cs:2.5,-0.5) {$2.5$};
+\node[font=\tiny,red,below] at (axis cs:2.625,-0.5) {$2.625$};
+\node[font=\tiny,red,below] at (axis cs:2.75,-0.5) {$2.75$};
+\end{axis}
+\end{tikzpicture}
+\vspace{-0.3em}
+\parbox{\linewidth}{\centering\small 图 4.5-3\quad $y=\ln x+2x-6$ 在区间 $(2,3)$ 内的零点}
+\end{frame}
+
+\begin{frame}[t]{精度判断}
+例如，当精确度为 $0.01$ 时，因为
+\[
+|2.539\,062\,5-2.531\,25|=0.007\,812\,5<0.01,
+\]
+所以区间 $(2.531\,25,\ 2.539\,062\,5)$ 内任意一点都可以作为零点的近似值，
+也可以将 $x=\alert{2.531\,25}$ 作为函数 $f(x)=\ln x+2x-6$ 零点的近似值，
+也即方程 $\ln x+2x-6=0$ 的近似解。
+\begin{notebox}
+为了刻画与准确值的接近程度，这里给出了\alert{精确度} $\varepsilon$。
+由 $|a-b|<\varepsilon$ 可知，区间 $[a,b]$ 中任意一个值都是零点 $x_0$ 满足精确度 $\varepsilon$ 的近似值
+（想一想，为什么）。
+\end{notebox}
+\end{frame}
+
+% ============================ 三、二分法定义 ============================
+\section{二分法及其步骤}
+\begin{frame}[t]{二分法的定义}
+\begin{keybox}
+对于在区间 $[a,b]$ 上\textbf{图象连续不断}且 $f(a)f(b)<0$ 的函数 $y=f(x)$，
+通过\textbf{不断地把它的零点所在区间一分为二}，使所得区间的两个端点逐步逼近零点，
+进而得到零点近似值的方法叫做\alert{二分法}（bisection method）。
+\end{keybox}
+\vspace{0.3em}
+\begin{itemize}
+  \item 前提：函数在 $[a,b]$ 上连续不断，且 $f(a)f(b)<0$（保证零点存在）；
+  \item 手段：每次取中点，把区间“一分为二”，保留含零点的那一半；
+  \item 目的：让区间端点逐步逼近零点，得到满足精确度的近似值。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{给定精确度 $\varepsilon$，用二分法求零点的步骤}
+\begin{enumerate}
+  \item 确定零点 $x_0$ 的初始区间 $[a,b]$，验证 $f(a)f(b)<0$。
+  \item 求区间 $(a,b)$ 的中点 \midpoint。
+  \item 计算 $f(c)$，并进一步确定零点所在的区间：
+    \begin{enumerate}
+      \item[(1)] 若 $f(c)=0$（此时 $x_0=c$），则 $c$ 就是函数的零点；
+      \item[(2)] 若 $f(a)f(c)<0$（此时 $x_0\in(a,c)$），则令 $b=c$；
+      \item[(3)] 若 $f(c)f(b)<0$（此时 $x_0\in(c,b)$），则令 $a=c$。
+    \end{enumerate}
+  \item 判断是否达到精确度 $\varepsilon$：若 $|a-b|<\varepsilon$，则得到零点近似值 $a$（或 $b$）；
+    否则重复步骤 2$\sim$4。
+\end{enumerate}
+\vspace{0.2em}
+由函数零点与相应方程解的关系，我们可用二分法来求方程的近似解。
+\end{frame}
+
+% ============================ 四、例 2 ============================
+\section{例 2：二分法求 $2^x+3x=7$ 的近似解}
+\begin{frame}[t]{例 2：题目与分析}
+\textbf{例 2}\quad 借助信息技术，用二分法求方程 $2^x+3x=7$ 的近似解（精确度为 $0.1$）。
+
+\vspace{0.6em}
+\textbf{分析：}
+\begin{itemize}
+  \item 原方程即 $2^x+3x-7=0$；
+  \item 令 $f(x)=2^x+3x-7$，用信息技术画出函数 $y=f(x)$ 的图象（图 4.5-4）；
+  \item 列出它的对应值表（表 4.5-3），据此确定零点所在的初始区间。
+\end{itemize}
+\vspace{0.3em}
+观察图 4.5-4 或表 4.5-3，可知 $f(1)f(2)<0$，
+说明该函数在区间 $(1,2)$ 内存在零点 $x_0$。
+\end{frame}
+
+\begin{frame}[t]{表 4.5-3 与图 4.5-4}
+\centering
+{\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{c|ccccccccc}
+\hline
+$x$ & $0$&$1$&$2$&$3$&$4$&$5$&$6$&$7$&$8$\\ \hline
+$y$ & $-6$&$-2$&$3$&$10$&$21$&$40$&$75$&$142$&$273$\\ \hline
+\end{tabular}}
+\parbox{\linewidth}{\centering\small 表 4.5-3\quad $y=2^x+3x-7$ 的对应值表}
+\vspace{0.5em}
+
+\begin{tikzpicture}
+\begin{axis}[
+  axis lines=middle, xlabel=$x$, ylabel=$y$,
+  xmin=-8,xmax=12, ymin=-9,ymax=17,
+  xtick={-5,0,5,10}, ytick={-6,-2,2,6,10,14},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  width=9.6cm,height=5.8cm,
+]
+\addplot[thick,xyyg_blue,domain=-2.6:5.35,samples=120]{2^x+3*x-7};
+\addplot[only marks,mark=*,mark size=1.1pt,red] coordinates {(1,-2) (2,3)};
+\draw[dashed,gray] (axis cs:1,0) -- (axis cs:1,-2);
+\draw[dashed,gray] (axis cs:2,0) -- (axis cs:2,3);
+\node[font=\tiny,red,above left] at (axis cs:2,3) {$f(2)=3$};
+\node[font=\tiny,red,below left] at (axis cs:1,-2) {$f(1)=-2$};
+\end{axis}
+\end{tikzpicture}
+\vspace{-0.4em}
+\parbox{\linewidth}{\centering\small 图 4.5-4\quad $y=2^x+3x-7$ 的图象}
+\end{frame}
+
+\begin{frame}[t]{例 2：二分求解过程}
+取区间 $(1,2)$ 的中点 $x_1=1.5$，用信息技术算得
+\[
+f(1.5)\approx 0.33 .
+\]
+因为 $f(1)f(1.5)<0$，所以 $x_0\in(1,\,1.5)$。
+
+\vspace{0.4em}
+再取区间 $(1,1.5)$ 的中点 $x_2=1.25$，用信息技术算得
+\[
+f(1.25)\approx -0.87 .
+\]
+因为 $f(1.25)f(1.5)<0$，所以 $x_0\in(1.25,\,1.5)$。
+\end{frame}
+
+\begin{frame}[t]{例 2：得出近似解}
+同理可得：
+\[
+x_0\in(1.375,\ 1.5),\qquad x_0\in(1.375,\ 1.437\,5).
+\]
+由于
+\[
+|1.375-1.437\,5|=0.062\,5<0.1,
+\]
+所以，原方程的近似解可取为 \alert{1.375}。
+\vspace{0.4em}
+\begin{notebox}
+二分过程一览：
+\[
+(1,2)\to(1,1.5)\to(1.25,1.5)\to(1.375,1.5)\to(1.375,1.4375)
+\]
+每一步区间长度减半，直到 $|a-b|<0.1$ 为止。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{图 4.5-5：二分法程序框图}
+\centering
+\vspace{-0.35em}
+\begin{tikzpicture}[
+  scale=0.78, transform shape,
+  % ---- 图形元素（对照教材图 4.5-5）----
+  term/.style={draw=xyyg_blue,thick,fill=xyyg_blue!6,rounded corners=0.15cm,
+               minimum width=1.30cm,minimum height=0.38cm,font=\scriptsize,inner sep=2pt},
+  proc/.style={draw=xyyg_blue,thick,fill=xyyg_blue!6,
+               minimum width=1.30cm,minimum height=0.38cm,font=\scriptsize,inner sep=2pt},
+  io/.style={draw=xyyg_blue,thick,fill=xyyg_blue!6,trapezium,
+             trapezium left angle=72,trapezium right angle=108,
+             minimum width=1.62cm,minimum height=0.38cm,font=\scriptsize,inner sep=2pt},
+  dec/.style={draw=xyyg_blue,thick,fill=xyyg_blue!6,diamond,aspect=2.0,
+              minimum width=1.72cm,minimum height=0.48cm,font=\scriptsize,inner sep=1pt},
+  arr/.style={-{Stealth[length=1.4mm]},xyyg_blue,thick},
+  lab/.style={font=\scriptsize}
+]
+% ---------- 主链（中轴 x = 0）----------
+\node[term]                          (start) {开始};
+\node[proc,below=2.8mm of start]     (def)   {定义 $f(x)$};
+\node[io,below=2.8mm of def]         (in)    {输入 $\varepsilon,a,b$};
+\node[proc,below=2.8mm of in]        (mid)   {$c=\dfrac{a+b}{2}$};
+\node[dec,below=2.8mm of mid]        (d1)    {$f(a)f(c)<0$};
+\node[proc,below=2.8mm of d1]        (bc)    {$b=c$};
+\node[dec,below=2.8mm of bc]         (d2)    {$|a-b|<\varepsilon$};
+\node[io,below=2.8mm of d2]          (out)   {输出解 $x=a$};
+\node[term,below=2.8mm of out]       (end)   {结束};
+
+% ---------- 右侧分支（x 方向偏移）----------
+\node[proc,right=6mm of bc]          (ac1)   {$a=c$};
+\node[dec,right=6mm of ac1]          (d3)    {$f(c)=0$};
+\node[proc,below=2.8mm of d3]        (ac2)   {$a=c$};
+
+% ---------- 主干箭头 ----------
+\draw[arr] (start) -- (def);
+\draw[arr] (def)   -- (in);
+\draw[arr] (in)    --node[pos=0.95](a){}  (mid);
+\draw[arr] (mid)   -- (d1);
+\draw[arr] (d1)    -- node[lab,right]{是} (bc);
+\draw[arr] (bc)    --node[pos = 0.5](b){} (d2);
+\draw[arr] (d2)    -- node[lab,right]{是} (out);
+\draw[arr] (out)   -- (end);
+
+% ---------- f(a)f(c)<0 的“否”：向右绕出，接 f(c)=0 ----------
+\draw[arr] (d1.east) -| node[lab,above left,pos=0.30]{否} (d3.north);
+
+% ---------- f(c)=0 的“否”：向左到 a=c，再汇入主链 ----------
+\draw[arr] (d3.west) -- node[lab,above]{否} (ac1.east);
+\draw[arr] (ac1.south) |- (b.east);
+
+% ---------- f(c)=0 的“是”：向下到 a=c，再向右下汇入“输出” ----------
+\draw[arr] (d3) -- node[lab,right]{是} (ac2);
+\draw[arr] (ac2.south) |- ([yshift=-1.4mm]out.east);
+
+% ---------- |a-b|<ε 的“否”：自左侧回路回到 c=(a+b)/2 的左上角 ----------
+\draw[arr] (d2.west) --node[lab,above left,pos=0.5]{否} ++(-1.28,0) |-      
+      ([xshift=1.2mm,yshift=1.9mm]a.west);
+\end{tikzpicture}
+\vspace{-0.35em}
+\parbox{\linewidth}{\centering\small 图 4.5-5\quad 二分法求方程近似解的程序框图}
+\end{frame}
+
+\begin{frame}[t]{例 2 小结}
+由例 2 可见，用二分法求方程的近似解，\alert{计算量较大}，而且是\alert{重复相同的步骤}。
+因此，可以通过设计一定的计算程序，借助信息技术完成计算（图 4.5-5 即程序框图）。
+
+\vspace{0.4em}
+\begin{keybox}
+有兴趣的同学，可以在此基础上用有关算法语言编写程序，利用信息技术求方程的近似解。
+\end{keybox}
+\vspace{0.2em}
+\begin{itemize}
+  \item 二分法的思想：\textbf{逐步逼近}（区间套）；
+  \item 二分法适用条件：区间上连续不断且端点函数值异号；
+  \item 二分法的计算特点：重复、可程序化，适合用计算机完成。
+\end{itemize}
+\end{frame}
+
+% ============================ 五、练习与解析 ============================
+\section{练习与解析}
+
+% ---------- 练习 1 ----------
+\begin{frame}[t]{练习 1：二分法求三次函数零点}
+\textbf{1.}\quad 借助信息技术，用二分法求函数
+\[
+f(x)=x^{3}+1.1x^{2}+0.9x-1.4
+\]
+在区间 $(0,1)$ 内零点的近似值（精确度为 $0.1$）。
+\vspace{0.4em}
+\begin{notebox}
+先验证区间端点函数值异号，再依次取中点、判断函数值符号，缩小零点所在区间。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{练习 1 解答}
+\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+\small
+$f(0)=-1.4<0$，$f(1)=1+1.1+0.9-1.4=1.6>0$，故零点 $x_0\in(0,1)$。
+
+\begin{enumerate}
+  \item 取中点 $x_1=0.5$：$f(0.5)=-0.55<0$，$\Rightarrow x_0\in(0.5,\,1)$；
+  \item 取中点 $x_2=0.75$：$f(0.75)\approx 0.316>0$，$\Rightarrow x_0\in(0.5,\,0.75)$；
+  \item 取中点 $x_3=0.625$：$f(0.625)\approx -0.164<0$，$\Rightarrow x_0\in(0.625,\,0.75)$；
+  \item 取中点 $x_4=0.6875$：$f(0.6875)\approx 0.064>0$，$\Rightarrow x_0\in(0.625,\,0.6875)$。
+\end{enumerate}
+
+因为 $|0.6875-0.625|=0.0625<0.1$，满足精确度要求。
+
+\smallskip
+\textbf{所以零点的近似值可取 } $\alert{x_0\approx 0.69}$\textbf{（或取区间端点 $0.625$、$0.6875$ 均可）}。
+\end{tcolorbox}
+\end{frame}
+
+% ---------- 练习 2 ----------
+\begin{frame}[t]{练习 2：二分法求对数方程近似解}
+\textbf{2.}\quad 借助信息技术，用二分法求方程
+\[
+x=3-\lg x
+\]
+在区间 $(2,3)$ 内的近似解（精确度为 $0.1$）。
+\vspace{0.4em}
+\begin{notebox}
+先把方程化为“函数值为 0”的形式：令 $f(x)=x+\lg x-3$，再在 $(2,3)$ 上施以二分法。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{练习 2 解答}
+\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+\small
+原方程即 $f(x)=x+\lg x-3=0$。
+
+\smallskip
+$f(2)=2+\lg 2-3\approx -0.699<0$，
+$f(3)=3+\lg 3-3\approx 0.477>0$，故 $x_0\in(2,3)$。
+
+\begin{enumerate}
+  \item $x_1=2.5$：$f(2.5)\approx -0.102<0$ $\Rightarrow x_0\in(2.5,\,3)$；
+  \item $x_2=2.75$：$f(2.75)\approx 0.189>0$ $\Rightarrow x_0\in(2.5,\,2.75)$；
+  \item $x_3=2.625$：$f(2.625)\approx 0.044>0$ $\Rightarrow x_0\in(2.5,\,2.625)$；
+  \item $x_4=2.5625$：$f(2.5625)\approx -0.029<0$ $\Rightarrow x_0\in(2.5625,\,2.625)$。
+\end{enumerate}
+
+$|2.625-2.5625|=0.0625<0.1$，满足精确度。
+
+\smallskip
+\textbf{原方程的近似解为 } $\alert{x\approx 2.59}$\textbf{（或取 $2.56$、$2.63$）}。
+\end{tcolorbox}
+\end{frame}
+
+% ---------- 补充图示 ----------
+\begin{frame}[t]{两题的函数图象}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.76]
+\begin{axis}[
+  axis lines=middle, xlabel=$x$, ylabel=$y$,
+  xmin=-0.16,xmax=1.12, ymin=-2.0,ymax=2.1,
+  xtick={0,0.5,0.625,0.6875,1}, ytick={-2,-1,0,1,2},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  width=5.7cm,height=4.9cm,
+]
+\addplot[thick,xyyg_blue,domain=-0.12:1.08,samples=120]{x^3+1.1*x^2+0.9*x-1.4};
+\addplot[only marks,mark=*,mark size=1.0pt,red] coordinates {(0.6875,0.0636)};
+\draw[dashed,gray] (axis cs:0.6875,0) -- (axis cs:0.6875,0.0636);
+\draw[dashed,gray] (axis cs:0.625,0) -- (axis cs:0.625,-0.1637);
+\end{axis}
+\end{tikzpicture}\\[-0.2em]
+{\footnotesize 练习 1：$y=x^3+1.1x^2+0.9x-1.4$}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.76]
+\begin{axis}[
+  axis lines=middle, xlabel=$x$, ylabel=$y$,
+  xmin=1.7,xmax=3.3, ymin=-0.8,ymax=0.6,
+  xtick={2,2.5,2.625,3}, ytick={-0.8,-0.4,0,0.4},
+  tick label style={font=\tiny}, label style={font=\tiny},
+  width=5.7cm,height=4.9cm,
+]
+\addplot[thick,dotpink,domain=1.85:3.2,samples=120]{x+log10(x)-3};
+\addplot[only marks,mark=*,mark size=1.0pt,red] coordinates {(2.5625,-0.0288)};
+\draw[dashed,gray] (axis cs:2.5625,0) -- (axis cs:2.5625,-0.0288);
+\draw[dashed,gray] (axis cs:2.625,0) -- (axis cs:2.625,0.0441);
+\end{axis}
+\end{tikzpicture}\\[-0.2em]
+{\footnotesize 练习 2：$y=x+\lg x-3$}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 六、小结 ============================
+\section{课堂小结}
+\begin{frame}[t]{课堂小结}
+\begin{keybox}
+\begin{enumerate}
+  \item \textbf{二分法的定义：}对在 $[a,b]$ 上连续不断且 $f(a)f(b)<0$ 的函数，
+        不断把零点所在区间一分为二，使端点逐步逼近零点，从而得到零点近似值。
+  \item \textbf{操作步骤：}定初始区间 $\to$ 取中点 $c=\dfrac{a+b}{2}$ $\to$
+        算 $f(c)$、判断符号缩小范围 $\to$ 检查 $|a-b|<\varepsilon$，否则重复。
+  \item \textbf{关键思想：}\alert{逐步逼近}；每次区间长度减半，约 $n$ 次后区间长度为 $\dfrac{b-a}{2^n}$。
+  \item \textbf{注意：}二分法只要求“连续不断 $+$ 端点异号”，\textbf{不要求函数单调}；
+        若区间内有多个零点，二分法只能找到其中一个。
+\end{enumerate}
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{作业}
+\begin{itemize}
+  \item 课本 4.5.2 节练习；
+  \item 用二分法（精确度 $0.01$）求方程 $x^3-x-1=0$ 在区间 $(1,2)$ 内的近似解，
+        并记录每一步的区间与中点；
+  \item 尝试编写程序实现二分法求方程近似解（参考图 4.5-5 程序框图）；
+  \item 预习：4.5.3 节（函数模型的应用）。
+\end{itemize}
+\vspace{0.6em}
+\begin{notebox}
+\textbf{复习要点：}零点存在定理是二分法的理论依据；
+精确度 $\varepsilon$ 决定何时停止二分。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[c]
+  \begin{center}
+    {\Huge\calligra Thanks!}
+  \end{center}
+\end{frame}
+
+\end{document}
