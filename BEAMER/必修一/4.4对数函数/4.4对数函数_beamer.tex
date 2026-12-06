@@ -1,0 +1,315 @@
+\documentclass[aspectratio=169,13pt,t,fleqn] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem*{question}{练习}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+	\setbeamerfont{block body}{shape=\upshape}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+	\setbeamerfont{block body}{shape=\upshape}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[4.4对数函数]{4.4 对数函数}
+\subtitle{对数函数的概念、图象与性质、反函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{对数函数的概念}
+
+\begin{frame}{问题引入：碳 14 的衰减}
+	在 4.2.1 的问题 2 中，我们研究了死亡生物体内碳 14 的含量 \(y\) 随死亡时间 \(x\) 衰减的规律.
+
+	\vspace{1em}
+	根据指数与对数的关系，由
+	\[
+		y=\left(\tfrac12\right)^{\frac{x}{5\,730}}\ (x\geqslant 0)
+	\]
+	可以得到
+	\[
+		x=\log_{\frac{1}{\sqrt[\leftroot{-3}\uproot{-2}{\,5\,730}]{\frac12}}} y\quad (0<y\leqslant 1).
+	\]
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		对于任意一个 \(y\in(0,1]\)，在 \([0,+\infty)\) 上都有\textbf{唯一确定}的 \(x\) 与之对应，所以 \(x\) 也是 \(y\) 的函数.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数函数的定义}
+	同样地，由 \(y=a^x\)（\(a>0\)，且 \(a\neq 1\)）可以得到 \(x=\log_a y\).
+
+	\vspace{0.5em}
+	通常用 \(x\) 表示自变量，\(y\) 表示函数，将 \(x=\log_a y\) 中的字母 \(x\) 和 \(y\) 对调，写成 \(y=\log_a x\).
+	\vspace{0.5em}
+	\begin{center}
+		\begin{summarybox}[对数函数的定义]
+			一般地，函数 \(\alert{\boxed{y=\log_a x}}\)（\(a>0\)，且 \(a\neq 1\)）叫做\textbf{对数函数}（logarithmic function），其中 \(x\) 是自变量，定义域是 \(\alert{\boxed{(0,+\infty)}}\).
+		\end{summarybox}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例1：求下列函数的定义域}
+	\begin{exam}
+		求下列函数的定义域：
+		\begin{enumerate}[(1)]
+			\item \(y=\log_3 x^2\)；\qquad
+			\item \(y=\log_a(4-x)\)（\(a>0\)，且 \(a\neq 1\)）.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 因为 \(x^2>0\)，即 \(x\neq 0\)，所以函数 \(y=\log_3 x^2\) 的定义域是
+		\[
+			\{x\mid x\neq 0\}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1（续）}
+	\begin{solve}
+		(2) 因为 \(4-x>0\)，即 \(x<4\)，所以函数 \(y=\log_a(4-x)\) 的定义域是
+		\[
+			\{x\mid x<4\}.
+		\]
+	\end{solve}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{要点：}对数函数 \(y=\log_a g(x)\) 的定义域由真数 \(g(x)>0\) 确定.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：物价增长问题}
+	\begin{exam}
+		假设某地初始物价为 \(1\)，每年以 \(5\%\) 的增长率递增，经过 \(t\) 年后的物价为 \(w\).
+		\begin{enumerate}[(1)]
+			\item 该地的物价经过几年后会翻一番？
+			\item 填写下表，并说明该地物价的变化规律.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 经过 \(t\) 年后物价 \(w=1.05^t\)（\(t\in[0,+\infty)\)）.
+		由对数与指数间的关系，得 \(t=\log_{1.05} w\)，\(w\in[1,+\infty)\).
+		当 \(w=2\) 时，\(t=\log_{1.05}2=\dfrac{\lg 2}{\lg 1.05}\approx 14\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2（续）}
+	\begin{solve}
+		(2) 由 \(t=\log_{1.05} w\)，利用计算工具，可得：
+	\end{solve}
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+			\hline
+			物价 \(w\) & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+			年数 \(t\) & 0 & 14 & 23 & 28 & 33 & 37 & 40 & 43 & 45 & 47 \\ \hline
+		\end{tabular}
+	\end{center}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		该地物价随时间增长而增长，但大约每增加 \(1\) 所需要的年数在\textbf{逐渐缩小}.
+	\end{summarybox-answer}
+\end{frame}
+
+
+
+\section{课堂练习}
+
+\begin{frame}{ 1：求下列函数的定义域：}
+	\begin{question}		
+		\begin{enumerate}[(1)]
+			\item \(y=\ln(1-x)\)；\qquad
+			\item \(y=\dfrac{1}{\lg x}\)；
+			\item \(y=\log_7\dfrac{1}{1-3x}\)；\qquad
+			\item \(y=\log_a|x|\)（\(a>0\)，且 \(a\neq 1\)）.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(1-x>0\Rightarrow x<1\)，定义域 \((-\infty,1)\)；\\
+		(2) \(x>0\) 且 \(\lg x\neq 0\)，即 \(x>0\) 且 \(x\neq 1\)；\\
+		(3) \(1-3x>0\Rightarrow x<\frac13\)；\\
+		(4) \(|x|>0\Rightarrow x\neq 0\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2：比较大小}
+	\begin{question}
+		比较下列各题中两个值的大小：
+		\begin{enumerate}[(1)]
+			\item \(\lg 0.6\)，\(\lg 0.8\)；\qquad
+			\item \(\log_{0.5}6\)，\(\log_{0.5}4\)；\qquad
+			\item \(\log_m 5\)，\(\log_m 7\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\lg x\) 是增函数，\(0.6<0.8\)，故 \(\lg 0.6<\lg 0.8\)；\\
+		(2) \(\log_{0.5}x\) 是减函数，\(6>4\)，故 \(\log_{0.5}6<\log_{0.5}4\)；\\
+		(3) 当 \(m>1\) 时 \(\log_m 5<\log_m 7\)；当 \(0<m<1\) 时 \(\log_m 5>\log_m 7\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3：互为反函数}
+	\begin{question}
+		判断下列各对函数是否互为反函数. 若是，则求出它们的定义域和值域：
+		\begin{enumerate}[(1)]
+			\item \(y=\ln x\)，\(y=e^x\)；
+			\item \(y=-\log_a x\)，\(y=\left(\dfrac1a\right)^x\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{提示：}利用 \(y=a^x\) 与 \(y=\log_a x\) 互为反函数、定义域值域互换的结论判断.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P140 习题 4.4：复习巩固 1，2，4
+			\item 在同一直角坐标系中画出 \(y=\log_3 x\) 和 \(y=\log_{\frac13}x\) 的图象，并说明它们的关系
+			\item 预习：4.4.3 不同函数增长的差异
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

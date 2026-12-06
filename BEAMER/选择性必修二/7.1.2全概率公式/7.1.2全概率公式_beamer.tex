@@ -1,0 +1,283 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.1.2 全概率公式]{7.1.2 全概率公式}
+\subtitle{全概率公式及其应用、贝叶斯公式初步}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题引入}
+
+\begin{frame}{探究：两个袋子摸球}
+	设有两个袋子. 甲袋中有 \(3\) 个红球、\(2\) 个白球；乙袋中有 \(2\) 个红球、\(4\) 个白球.
+	\vspace{0.3em}
+	先从两个袋中任取一袋，再从该袋中任取一球求取到红球的概率.
+	\vspace{0.8em}
+	\begin{summarybox-answer}
+		``取到红球''这一结果，可能来自``取甲袋''，也可能来自``取乙袋''. 我们需要把这两种情况\textbf{分解}开来分别计算，再\textbf{求和}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{分析}
+	设 \(B_1=\)``取甲袋''，\(B_2=\)``取乙袋''，\(A=\)``取到红球''.
+	\vspace{0.3em}
+	易知 \(B_1,B_2\) 两两互斥，且 \(B_1\cup B_2=\Omega\)，构成对样本空间的一个\textbf{划分}.
+	\[
+		P(B_1)=P(B_2)=\tfrac12,\quad P(A\mid B_1)=\tfrac35,\quad P(A\mid B_2)=\tfrac26=\tfrac13.
+	\]
+	\pause
+	\begin{solve}
+		\(A=AB_1\,\cup\,AB_2\)，且 \(AB_1,AB_2\) 互斥，故
+		\[
+			P(A)=P(AB_1)+P(AB_2)=P(B_1)P(A\mid B_1)+P(B_2)P(A\mid B_2).
+		\]
+	\end{solve}
+\end{frame}
+
+\section{全概率公式}
+
+\begin{frame}{全概率公式}
+	\begin{summarybox}[全概率公式]
+		设 \(B_1,B_2,\ldots,B_n\) 是一组两两互斥的事件，且 \(B_1\cup B_2\cup\cdots\cup B_n=\Omega\)，\(P(B_i)>0\) \((i=1,\ldots,n)\). 则对任意事件 \(A\)，有
+		\[
+			P(A)=\sum_{i=1}^{n}P(B_i)\,P(A\mid B_i).
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		思想：把一个复杂事件 \(A\) 分解为若干个简单事件 \(AB_i\) 的和，分别用乘法公式计算后再用互斥事件的加法公式求和.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{解决引入问题}
+	回到两个袋子摸球问题：
+	\begin{solve}
+		\[
+			P(A)=\tfrac12\times\tfrac35+\tfrac12\times\tfrac13=\tfrac{3}{10}+\tfrac{1}{6}=\frac{7}{15}.
+		\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{tikzpicture}[scale=0.9]
+		\draw[->,thick] (0,0) -- (8,0);
+		\node[left] at (0,0) {\(\Omega\)};
+		\draw (2.5,0.1) -- (2.5,0.5); \node[below] at (2.5,0) {\(B_1\)};
+		\draw (5.5,0.1) -- (5.5,0.5); \node[below] at (5.5,0) {\(B_2\)};
+		\node[above] at (1.25,0.3) {\(AB_1\)};
+		\node[above] at (4,0.3) {\(AB_2\)};
+	\end{tikzpicture}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：三台机器生产零件}
+	\begin{exam}
+		某工厂有 \(1\)、\(2\)、\(3\) 三台机器生产同一种零件，产量分别占总产量的 \(25\%\)、\(35\%\)、\(40\%\)，其次品率分别为 \(5\%\)、\(4\%\)、\(2\%\). 从总产量中任取一件求取到次品的概率.
+	\end{exam}
+	\pause
+	设 \(B_i=\)``取到第 \(i\) 台机器生产的零件'' \((i=1,2,3)\)，\(A=\)``取到次品''.
+	\[
+		P(B_1)=0.25,\ P(B_2)=0.35,\ P(B_3)=0.40;
+	\]
+	\[
+		P(A\mid B_1)=0.05,\ P(A\mid B_2)=0.04,\ P(A\mid B_3)=0.02.
+	\]
+\end{frame}
+
+\begin{frame}{例1解答}
+	由全概率公式：
+	\begin{solve}
+		\[
+			\begin{aligned}
+			P(A)&=0.25\times0.05+0.35\times0.04+0.40\times0.02\\
+			&=0.0125+0.014+0.008=0.0345.
+			\end{aligned}
+		\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		任取一件取到次品的概率为 \(3.45\%\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{贝叶斯公式初步}
+	\begin{summarybox}[贝叶斯公式（逆概率）]
+		在例1中，若已知取到一件次品，求它是第 \(1\) 台机器生产的概率：
+		\[
+			P(B_1\mid A)=\frac{P(B_1)P(A\mid B_1)}{P(A)}=\frac{0.25\times0.05}{0.0345}\approx0.3623.
+		\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		一般地：
+		\[
+			P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{\sum_{j=1}^{n}P(B_j)P(A\mid B_j)}.
+		\]
+		它用于``已知结果，反推原因''的概率计算.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		某地区成年人患某种疾病的概率为 \(0.02\). 患病人群中 \(95\%\) 检验呈阳性，未患病人群中 \(3\%\) 检验呈阳性. 若某人检验呈阳性，求他真正患病的概率.
+	\end{question}
+	\pause
+	\begin{solve}
+		设 \(D=\)``患病''，\(+\)``阳性''. \(P(D)=0.02\)，\(P(+\mid D)=0.95\)，\(P(+\mid\overline{D})=0.03\).
+		\[
+			P(+)=0.02\times0.95+0.98\times0.03=0.019+0.0294=0.0484.
+		\]
+		\[
+			P(D\mid +)=\frac{0.02\times0.95}{0.0484}\approx0.393.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 样本空间的划分：\(B_1,\ldots,B_n\) 两两互斥且并为 \(\Omega\)
+		\item 全概率公式：\(P(A)=\sum_i P(B_i)P(A\mid B_i)\)
+		\item 思想：化整为零、分解求和
+		\item 贝叶斯公式初步：由结果反推原因 \(P(B_i\mid A)\)
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P53 练习 1、2
+			\item 习题7.1\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

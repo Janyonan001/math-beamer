@@ -1,0 +1,200 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[3.2.1 双曲线及其标准方程]{3.2.1 双曲线及其标准方程}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{问题情景}
+
+\begin{frame}{问题情景}
+  双曲线也是一类应用广泛的圆锥曲线：发电厂冷却塔的外形、声音的时差定位等都要用到双曲线的性质。本节我们类比椭圆的研究方法来研究双曲线。
+  \begin{question}
+    我们知道，平面内与两个定点 \(F_1,F_2\) 的距离\textbf{之和}等于常数（大于 \(|F_1F_2|\)）的点的轨迹是椭圆。那么，与两个定点的距离\textbf{之差}等于常数的点的轨迹又是什么呢？
+  \end{question}
+\end{frame}
+
+\begin{frame}{问题情景：探究两圆交点的轨迹}
+  在平面内取定点 \(F_1,F_2\)，让动点 \(P\) 运动，分别以 \(F_1,F_2\) 为圆心、\(PA,PB\) 为半径作圆。当 \(P\) 在线段 \(AB\) 外运动，且 \(|AB|<|F_1F_2|<|PA|+|PB|\) 时，观察两圆交点 \(M\)：
+  \begin{summarybox}[发现]
+    点 \(M\) 到两定点距离的\textbf{差的绝对值}是常数 \(|AB|\)（\(|AB|<|F_1F_2|\)）；两圆交点的轨迹是一条\textbf{不同于椭圆}的曲线，它分为\textbf{左、右两支}。
+  \end{summarybox}
+  \vspace{1ex}
+  即：靠近 \(F_1\) 时 \(|MF_2|-|MF_1|=|AB|\)；靠近 \(F_2\) 时 \(|MF_1|-|MF_2|=|AB|\)。
+\end{frame}
+
+\section{双曲线的定义}
+
+\begin{frame}{双曲线的定义}
+\begin{columns}
+\begin{column}{0.60\textwidth}
+  \begin{definition}[双曲线（hyperbola）]
+    平面内与两个定点 \(F_1,F_2\) 的距离的\textbf{差的绝对值}等于非零常数（小于 \(|F_1F_2|\)）的点的轨迹，叫做\textbf{双曲线}。
+  \end{definition}
+  \begin{itemize}
+    \item 两个定点 \(F_1,F_2\) 叫做双曲线的\textbf{焦点}；
+    \item 两焦点间的距离 \(|F_1F_2|\) 叫做双曲线的\textbf{焦距}。
+  \end{itemize}
+  设 \(\big||MF_1|-|MF_2|\big|=2a\)，焦距 \(|F_1F_2|=2c\)，则必须满足
+  \[
+  0<2a<2c \quad\Longleftrightarrow\quad 0<a<c.
+  \]
+\end{column}
+\begin{column}{0.40\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=4.8cm,height=4.6cm,axis lines=middle,
+    xtick=\empty,ytick=\empty,xmin=-5,xmax=5,ymin=-3.6,ymax=3.6]
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({3/cos(x)},{2*tan(x)});
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({-3/cos(x)},{2*tan(x)});
+    \draw[dashed] (axis cs:-3.6,0)--(axis cs:4.5,2.24);
+    \draw[dashed] (axis cs:3.6,0)--(axis cs:4.5,2.24);
+    \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-3.6,0)(3.6,0)};
+    \addplot[only marks,mark=*,mark size=1.3pt,black] coordinates {(4.5,2.24)};
+    \node[below left] at (axis cs:-3.6,0) {$F_1$};
+    \node[below right] at (axis cs:3.6,0) {$F_2$};
+    \node[above right] at (axis cs:4.5,2.24) {$M$};
+  \end{axis}
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{双曲线的标准方程}
+
+\begin{frame}{建立直角坐标系}
+  观察画出的双曲线，它也具有对称性，直线 \(F_1F_2\) 是它的一条对称轴。于是：
+  \begin{itemize}
+    \item 取经过两焦点 \(F_1,F_2\) 的直线为 \(x\) 轴；
+    \item 取线段 \(F_1F_2\) 的垂直平分线为 \(y\) 轴。
+  \end{itemize}
+  设 \(M(x,y)\) 是双曲线上任意一点，焦距 \(|F_1F_2|=2c\ (c>0)\)，则
+  \[
+  F_1(-c,0),\qquad F_2(c,0),\qquad \big||MF_1|-|MF_2|\big|=2a\ (a>0,\ a<c).
+  \]
+  双曲线就是点的集合
+  \[
+  P=\{\,M\mid \big||MF_1|-|MF_2|\big|=2a,\ 0<2a<|F_1F_2|\,\}.
+  \]
+\end{frame}
+
+\begin{frame}{列方程并化简}
+  由两点距离公式：
+  \[
+  |MF_1|=\sqrt{(x+c)^2+y^2},\qquad |MF_2|=\sqrt{(x-c)^2+y^2}.
+  \]
+  由定义 \(\big||MF_1|-|MF_2|\big|=2a\)，得
+  \[
+  \sqrt{(x+c)^2+y^2}-\sqrt{(x-c)^2+y^2}=\pm 2a. \tag{1}
+  \]
+  类比椭圆标准方程的化简过程（移项、两次平方），化简式 (1)，得
+  \[
+  (c^2-a^2)x^2-a^2y^2=a^2(c^2-a^2).
+  \]
+  两边同除以 \(a^2(c^2-a^2)\)，得
+  \[
+  \frac{x^2}{a^2}-\frac{y^2}{c^2-a^2}=1.
+  \]
+\end{frame}
+
+\begin{frame}{得到标准方程}
+  由双曲线定义知 \(2c>2a\)，即 \(c>a\)，所以 \(c^2-a^2>0\)。类比椭圆，令
+  \[
+  b^2=c^2-a^2\quad (b>0),
+  \]
+  代入上式，得
+  \begin{summarybox}[双曲线的标准方程（焦点在 \(x\) 轴上）]
+  \[
+  \boxed{\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\quad (a>0,\ b>0)}
+  \]
+  它表示焦点在 \(x\) 轴上，焦点为 \(F_1(-c,0),F_2(c,0)\) 的双曲线，其中
+  \[
+  c^2=a^2+b^2.
+  \]
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{焦点在 \(y\) 轴上的情形}
+  \begin{question}
+    类比焦点在 \(y\) 轴上的椭圆标准方程，焦点在 \(y\) 轴上的双曲线标准方程是什么？
+  \end{question}
+\begin{columns}
+\begin{column}{0.55\textwidth}
+  若焦点为 \(F_1(0,-c),F_2(0,c)\)，\(a,b\) 意义同上，则方程为
+  \[
+  \boxed{\frac{y^2}{a^2}-\frac{x^2}{b^2}=1\quad (a>0,\ b>0)}
+  \]
+  它也是双曲线的标准方程，同样满足 \(c^2=a^2+b^2\)。
+\end{column}
+\begin{column}{0.45\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=4.4cm,height=4.6cm,axis lines=middle,
+    xtick=\empty,ytick=\empty,xmin=-5,xmax=5,ymin=-4,ymax=4]
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({3*tan(x)},{2/cos(x)});
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({3*tan(x)},{-2/cos(x)});
+    \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0,-3.6)(0,3.6)};
+    \node[left] at (axis cs:0,3.6) {$F_2$};
+    \node[left] at (axis cs:0,-3.6) {$F_1$};
+  \end{axis}
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{典型例题}
+
+\begin{frame}{例 1}
+  \begin{example}
+    已知双曲线的两个焦点分别为 \(F_1(-5,0),F_2(5,0)\)，双曲线上一点 \(P\) 与 \(F_1,F_2\) 的距离差的绝对值等于 \(6\)，求双曲线的标准方程。
+  \end{example}
+  \begin{solve}
+    焦点在 \(x\) 轴上，设标准方程为 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\ (a>0,b>0)\)。
+
+    由 \(2c=10,\ 2a=6\)，得 \(c=5,\ a=3\)，因此
+    \[
+    b^2=c^2-a^2=25-9=16.
+    \]
+    所以双曲线的标准方程为
+    \[
+    \frac{x^2}{9}-\frac{y^2}{16}=1.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 2}
+  \begin{example}
+    已知 \(A,B\) 两地相距 \(800\,\mathrm{m}\)，在 \(A\) 地听到炮弹爆炸声比在 \(B\) 地晚 \(2\,\mathrm{s}\)，声速为 \(340\,\mathrm{m/s}\)，求炮弹爆炸点的轨迹方程。
+  \end{example}
+  \begin{solve}
+    由声速及时间差知 \(A,B\) 两处与爆炸点距离之差为定值，故爆炸点在以 \(A,B\) 为焦点的双曲线上。建系使 \(A,B\) 在 \(x\) 轴、原点为 \(AB\) 中点。
+    \[
+    |PA|-|PB|=340\times 2=680=2a\Rightarrow a=340.
+    \]
+    又 \(|AB|=800=2c\Rightarrow c=400\)，故
+    \[
+    b^2=c^2-a^2=400^2-340^2=44400.
+    \]
+    因 \(|PA|-|PB|=680>0\)，点 \(P\) 在\textbf{右支}上，\(x\ge 340\)。
+    \[
+    \frac{x^2}{115600}-\frac{y^2}{44400}=1\quad (x\ge 340).
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+  \begin{itemize}
+    \item 教材 P121 练习：第 1—4 题；
+    \item 思考：方程 \(\dfrac{x^2}{2+m}-\dfrac{y^2}{m+1}=1\) 何时表示双曲线？
+  \end{itemize}
+\end{frame}
+
+\end{document}

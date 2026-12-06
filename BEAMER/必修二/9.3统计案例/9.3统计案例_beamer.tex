@@ -1,0 +1,204 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+\usepackage{booktabs}
+
+\title[9.3 统计案例]{第九章 统计 \ 9.3 统计案例}
+\subtitle{公司员工肥胖情况调查分析}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{案例背景}
+
+\begin{frame}
+  \frametitle{问题提出}
+  \begin{question}
+    近年来我国肥胖人群规模快速增长，肥胖人群有较大心血管安全隐患。\\
+    某公司欲了解员工身体肥胖情况，请用统计方法进行分析。
+  \end{question}
+  \begin{block}{BMI 身体质量指数}
+    \[\mathrm{BMI}=\dfrac{\text{体重（kg）}}{\text{身高}^2\;(\mathrm{m^2})}.\]
+    中国成人标准：
+    \begin{itemize}
+      \item $\mathrm{BMI}<18.5$：偏瘦；
+      \item $18.5\le \mathrm{BMI}<24$：正常；
+      \item $24\le \mathrm{BMI}<28$：偏胖；
+      \item $\mathrm{BMI}\ge 28$：肥胖。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{抽样方法}
+  \begin{block}{数据来源}
+    从公司员工体检数据中，采用\textbf{比例分配的分层随机抽样}方法抽取：
+    \begin{itemize}
+      \item 男员工 $90$ 名；
+      \item 女员工 $50$ 名。
+    \end{itemize}
+    记录身高、体重，计算每人 BMI。
+  \end{block}
+  \begin{peroration}{为什么分层？}
+    性别是影响 BMI 的重要辅助变量，分层可避免样本中某一性别过多，提高估计精度。
+  \end{peroration}
+\end{frame}
+
+\section{统计分析过程}
+
+\begin{frame}
+  \frametitle{分析任务}
+  \begin{block}{报告要求}
+    \begin{enumerate}
+      \item 选择合适的图表展示数据；
+      \item 比较男、女员工在肥胖状况上的差异；
+      \item 分析公司员工胖瘦程度的整体情况；
+      \item 提出控制体重的建议。
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{第一步：选择图表展示数据}
+  \begin{block}{方法}
+    \begin{itemize}
+      \item 分别整理男、女员工 BMI 的\textbf{频率分布表}；
+      \item 以 BMI 标准区间 $[0,18.5),[18.5,24),[24,28),[28,+\infty)$ 分组；
+      \item 绘制\textbf{复合条形图}，便于男女对比；
+      \item 必要时辅以频率分布直方图。
+    \end{itemize}
+  \end{block}
+  \begin{peroration}{原则}
+    分类变量（肥胖等级）用条形图、扇形图；连续数值（BMI 取值）用直方图。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{第二步：计算数字特征}
+  \begin{block}{应计算的量}
+    \begin{itemize}
+      \item 男、女员工 BMI 的\textbf{平均数} $\bar x,\bar y$；
+      \item 男、女员工 BMI 的\textbf{中位数}；
+      \item 男、女员工 BMI 的\textbf{方差、标准差} $s_x,s_y$；
+      \item 各肥胖等级的\textbf{频率}。
+    \end{itemize}
+  \end{block}
+  \begin{block}{总样本估计}
+    按比例分配分层抽样，总样本平均数
+    \[\bar w=\frac{90}{140}\bar x+\frac{50}{140}\bar y.\]
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{第三步：男女肥胖差异比较}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7.5cm, height=5cm,
+        ybar=0.4cm, bar width=0.3cm,
+        ymin=0, ymax=0.55,
+        xtick={1,2,3,4},
+        xticklabels={偏瘦,正常,偏胖,肥胖},
+        ylabel={比例},
+        ytick={0,0.1,0.2,0.3,0.4,0.5},
+        legend pos=north east,
+        legend style={font=\scriptsize},
+        axis lines=left,
+      ]
+      \addplot[fill=blue!50] coordinates {(1,0.08)(2,0.52)(3,0.30)(4,0.10)};
+      \addplot[fill=pink!60] coordinates {(1,0.15)(2,0.58)(3,0.20)(4,0.07)};
+      \legend{男员工,女员工}
+      \end{axis}
+    \end{tikzpicture}
+    
+    \column{0.42\textwidth}
+    \vspace{-1em}
+    \small
+    \begin{tabular}{c|c|c}
+      \toprule
+      BMI 等级 & 男员工比例 & 女员工比例\\
+      \midrule
+      偏瘦（$<18.5$） & $8\%$ & $15\%$\\
+      正常（$[18.5,24)$） & $52\%$ & $58\%$\\
+      偏胖（$[24,28)$） & $30\%$ & $20\%$\\
+      肥胖（$\ge 28$） & $10\%$ & $7\%$\\
+      \bottomrule
+    \end{tabular}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{peroration}{典型结论}
+    男员工平均 BMI 略高于女员工，男员工偏胖/肥胖比例更高；女员工偏瘦比例略高。\\
+    男员工 BMI 分布离散程度通常更大。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{第四步：公司整体胖瘦情况}
+  \begin{block}{整体判断}
+    \begin{itemize}
+      \item 用总样本平均数 $\bar w$ 估计公司员工平均 BMI；
+      \item 用总样本中位数估计公司员工 BMI 中位数；
+      \item 用 $[\bar w-s,\bar w+s]$ 估计集中区间；
+      \item 统计全公司肥胖率（BMI$\ge 28$ 的比例）。
+    \end{itemize}
+  \end{block}
+  \begin{peroration}{注意}
+    样本估计总体存在抽样误差，结论是\textbf{估计}而非精确值。
+  \end{peroration}
+\end{frame}
+
+\section{统计报告撰写}
+
+\begin{frame}
+  \frametitle{统计报告结构}
+  \begin{block}{标准结构}
+    \begin{enumerate}
+      \item \textbf{标题}；
+      \item \textbf{前言}：调查目的、方法、范围等背景；
+      \item \textbf{主体}：数据分析全过程（图表、数字特征、男女对比、整体估计）；
+      \item \textbf{结尾}：概括结论，提出控制体重建议。
+    \end{enumerate}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{控制体重的建议}
+  \begin{peroration}{建议方向}
+    \begin{itemize}
+      \item 合理膳食：减少高油高糖，增加蔬菜水果；
+      \item 规律运动：公司可组织工间操、健身活动；
+      \item 定期体检：监控 BMI 变化；
+      \item 对偏胖/肥胖员工重点提醒，提供健康咨询。
+    \end{itemize}
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{统计方法回顾}
+  \begin{summarybox}{本章方法链}
+    \begin{enumerate}
+      \item \textbf{获取数据}：分层随机抽样（男/女两层）；
+      \item \textbf{整理数据}：频率分布表、条形图、直方图；
+      \item \textbf{数字特征}：平均数、中位数、方差、标准差、百分位数；
+      \item \textbf{估计总体}：由样本特征推断公司整体情况；
+      \item \textbf{给出建议}：基于统计结论提出对策。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{peroration}{统计案例的意义}
+    \begin{itemize}
+      \item 完整经历一次\"提出问题 $\to$ 抽样 $\to$ 整理 $\to$ 分析 $\to$ 推断 $\to$ 决策\"的过程；
+      \item 体会样本估计总体的或然性；
+      \item 学会用数据说话，避免被平均数误导。
+    \end{itemize}
+  \end{peroration}
+\end{frame}
+
+\end{document}

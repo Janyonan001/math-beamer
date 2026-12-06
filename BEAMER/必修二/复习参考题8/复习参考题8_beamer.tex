@@ -1,0 +1,292 @@
+\input{D:/BEAMER/必修二/preamble_review.tex}
+
+\title[复习参考题8 解答]{第八章 立体几何初步 \ 复习参考题8 解答}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{1.} 从多面体角度考察棱柱、棱锥、棱台，填写下表：
+    \begin{center}
+    \begin{tabular}{c|c|c|c|c}
+      \toprule
+       & 顶点数 $V$ & 棱数 $E$ & 面数 $F$ & $V+F-E$\\
+      \midrule
+      $n$ 棱柱 & & & & \\
+      $n$ 棱锥 & & & & \\
+      $n$ 棱台 & & & & \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    由欧拉公式 $V+F-E=2$：
+    \begin{center}
+    \begin{tabular}{c|c|c|c|c}
+      \toprule
+       & $V$ & $E$ & $F$ & $V+F-E$\\
+      \midrule
+      $n$ 棱柱 & $2n$ & $3n$ & $n+2$ & $2$\\
+      $n$ 棱锥 & $n+1$ & $2n$ & $n+1$ & $2$\\
+      $n$ 棱台 & $2n$ & $3n$ & $n+2$ & $2$\\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    三者均满足欧拉公式 $V+F-E=2$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{2.} 在直四棱柱 $ABCD$-$A_1B_1C_1D_1$ 中，$AB\parallel CD$，$\angle DAB=90^\circ$，$AB=2$，$CD=1$，$AD=3$，$AA_1=4$。
+    (1) 画出该四棱柱的直观图；
+    (2) 将其补成一个长方体，并说出补上的几何体的名称。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) 按斜二测画法：底面 $ABCD$ 中 $\angle DAB=90^\circ$，$AB\parallel CD$ 且 $AB=2,CD=1,AD=3$，为直角梯形；侧棱 $AA_1\perp$ 底面且 $AA_1=4$，竖直画出。\\
+    (2) 延长 $AD$ 至 $D'$ 使 $AD'=AB=2$，补成 $2\times 3\times 4$ 的长方体。补上的部分为一个直三棱柱（底面是直角边为 $1,3$ 的直角三角形，高为 $4$）。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{3.} 填空题：
+    (1) 正方体棱长扩大到原来的 $n$ 倍，表面积扩大到原来的 \underline{\hspace{2em}} 倍，体积扩大到原来的 \underline{\hspace{2em}} 倍；
+    (2) 球的半径扩大到原来的 $n$ 倍，表面积扩大到原来的 \underline{\hspace{2em}} 倍，体积扩大到原来的 \underline{\hspace{2em}} 倍。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) 正方体表面积 $S=6a^2$，体积 $V=a^3$。棱长变为 $na$ 后：表面积 $\to 6(na)^2=n^2\cdot 6a^2$，体积 $\to (na)^3=n^3 a^3$。故依次填 $\mathbf{n^2}$，$\mathbf{n^3}$。\\
+    (2) 球表面积 $S=4\pi R^2$，体积 $V=\dfrac43\pi R^3$。半径变为 $nR$ 后：$\mathbf{n^2}$，$\mathbf{n^3}$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{4.} 一块边长为 $10\,\mathrm{cm}$ 的正方形铁片四角各截去一块阴影（等腰直角三角形），余下的四个全等等腰三角形加工成一个正四棱锥形容器。把容器容积 $V$（单位：$\mathrm{cm^3}$）表示为 $x$（截去直角边长，单位：$\mathrm{cm}$）的函数。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    正四棱锥底面正方形边长为 $10-2x$，斜高为等腰三角形的腰，即 $\sqrt{x^2+(10-2x)^2\!\big/\,4}$ 的邻边关系。\\
+    实际：侧面等腰三角形底边 $=10-2x$，腰长 $=\sqrt{2}x$（截去等腰直角三角形斜边）。\\
+    棱锥高 $h=\sqrt{(\sqrt2 x)^2-\dfrac{1}{2}(10-2x)^2}
+      =\sqrt{2x^2-(5-x)^2}
+      =\sqrt{-x^2+10x-25}=\sqrt{25-(x-5)^2}$。\\
+    \[V=\frac13(10-2x)^2\sqrt{25-(x-5)^2},\quad 0<x<5.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{5.} 三个平面可将空间分成几部分？分情况说明。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    按三个平面的位置关系分类：
+    \begin{itemize}
+      \item 三平面互相平行：分成 $\mathbf{4}$ 部分；
+      \item 两平面平行，第三平面与之相交：分成 $\mathbf{6}$ 部分；
+      \item 三平面交于同一直线（或两两相交交线平行）：分成 $\mathbf{6}$ 部分；
+      \item 三平面两两相交，交线共点（如墙角）：分成 $\mathbf{8}$ 部分；
+      \item 三平面两两相交，三条交线互相平行但不重合（三棱柱侧面状）：分成 $\mathbf{7}$ 部分。
+    \end{itemize}
+    故三个平面可把空间分成 $4,6,7,8$ 部分。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{6.} 已知 $\alpha,\beta,\gamma$ 为三个平面，$\alpha\cap\beta=a$，$\alpha\cap\gamma=b$，$\beta\cap\gamma=c$。
+    (1) 若 $a\cap b=O$，求证：$a,b,c$ 三线共点；
+    (2) 若 $a\parallel b$，则 $a$ 与 $c$、$b$ 与 $c$ 有何关系？为什么？
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) $O\in a\subset\beta$ 且 $O\in b\subset\gamma$，故 $O\in\beta\cap\gamma=c$，即 $O\in c$，所以 $a,b,c$ 共点于 $O$。\\
+    (2) $a\parallel b$。因 $b\subset\gamma$，$a\not\subset\gamma$，故 $a\parallel\gamma$。又 $a\subset\beta$，$\beta\cap\gamma=c$，由线面平行性质 $a\parallel c$。同理 $b\parallel c$。即 $a\parallel b\parallel c$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{7.} 四边形 $A'B'C'D'$ 是四边形 $ABCD$ 在平面 $\alpha$ 上的正投影（$AA'\parallel BB'\parallel CC'\parallel DD'$），求证：$A'B'C'D'$ 是平行四边形。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    由 $AA'\parallel BB'$，知 $AA'$ 与 $BB'$ 确定一平面，该平面与 $\alpha$ 交于 $A'B'$。\\
+    因 $AB\parallel$（若 $ABCD$ 为平行四边形，则 $AB\parallel CD$），且 $AB\parallel$ 投影方向所成平面内关系，由面面平行性质：\\
+    $AB\parallel CD\Rightarrow$ 平面 $AB B'A'\parallel$ 平面 $CD D'C'$，与 $\alpha$ 交线平行：$A'B'\parallel C'D'$。\\
+    同理 $A'D'\parallel B'C'$。故 $A'B'C'D'$ 为平行四边形。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{8.} 正方体形木料上底面有一点 $E$。经过 $E$ 在上底面画一条直线与 $CE$ 垂直，应怎样画？
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    设上底面为 $ABCD$，$C$ 为上底面一顶点，$E\in$ 上底面。\\
+    连接 $CE$，在上底面内过 $E$ 作直线 $l\perp CE$ 即可。\\
+    \textbf{作法}：在上底面内，以 $CE$ 为边，过 $E$ 作 $CE$ 的垂线（直接用直角作图）。\\
+    注：$CE$ 本身即在上底面内（$C,E$ 均在上底面），故只需在平面内作垂线，无需借助其他面。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{9.} 在三棱锥 $P$-$ABC$ 中，$PC\perp$ 底面 $ABC$，$AB\perp BC$，$D,E$ 分别为 $AB,PB$ 中点。求证：
+    (1) $DE\parallel$ 平面 $PAC$；
+    (2) $AB\perp PB$。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) $D,E$ 分别为 $AB,PB$ 中点，在 $\triangle PAB$ 中 $DE$ 为中位线，故 $DE\parallel PA$。又 $PA\subset$ 平面 $PAC$，$DE\not\subset$ 平面 $PAC$，故 $DE\parallel$ 平面 $PAC$。\\
+    (2) $PC\perp$ 底面 $ABC$，故 $PC\perp AB$。又 $AB\perp BC$，$PC\cap BC=C$，故 $AB\perp$ 平面 $PBC$。而 $PB\subset$ 平面 $PBC$，故 $AB\perp PB$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{10.} 边长为 $2$ 的正方形 $ABCD$ 中，$E$ 为 $AB$ 中点，$F$ 为 $BC$ 中点。将 $\triangle AED,\triangle BEF,\triangle DCF$ 分别沿 $DE,EF,DF$ 折起，使 $A,B,C$ 重合于 $A'$。
+    (1) 求证 $A'D\perp EF$；
+    (2) 求三棱锥 $A'$-$EFD$ 的体积。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) 折叠后仍有 $A'D\perp A'E$（原 $AD\perp AE$），$A'D\perp A'F$（原 $CD\perp CF$）。又 $A'E\cap A'F=A'$，故 $A'D\perp$ 平面 $A'EF$。而 $EF\subset$ 平面 $A'EF$，故 $A'D\perp EF$。\\
+    (2) $A'D=AD=2$，$A'E=AE=1$，$A'F=CF=1$，且 $A'E\perp A'F$。
+    \[V=\frac13\cdot S_{\triangle A'EF}\cdot A'D=\frac13\cdot\frac12\cdot1\cdot1\cdot2=\frac13.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{11.} 在四面体 $A$-$BCD$ 中，$M$ 为 $AD$ 中点，$P$ 为 $BM$ 中点，$Q$ 在 $AC$ 上且 $AQ=3QC$。求证：$PQ\parallel$ 平面 $BCD$。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    取 $MD$ 中点 $N$，连接 $PN,QN$。\\
+    在 $\triangle BMD$ 中，$P,N$ 分别为 $BM,MD$ 中点，故 $PN\parallel BD$，从而 $PN\parallel$ 平面 $BCD$。\\
+    在 $\triangle ADC$ 中，$N$ 为 $AD$ 上 $AN:ND=3:1$ 处，$Q$ 在 $AC$ 上 $AQ:QC=3:1$，故 $QN\parallel CD$，从而 $QN\parallel$ 平面 $BCD$。\\
+    $PN\cap QN=N$，故平面 $PQN\parallel$ 平面 $BCD$。又 $PQ\subset$ 平面 $PQN$，故 $PQ\parallel$ 平面 $BCD$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{12.} 在正方体 $ABCD$-$A_1B_1C_1D_1$ 中，求证：
+    (1) $BD_1\perp$ 平面 $ACB_1$；
+    (2) $BD_1$ 与平面 $ACB_1$ 的交点 $H$ 是 $\triangle ACB_1$ 的重心。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) $DD_1\perp$ 底面 $ABCD$，故 $DD_1\perp AC$；又底面正方形中 $AC\perp BD$，$DD_1\cap BD=D$，故 $AC\perp$ 平面 $BDD_1$，从而 $AC\perp BD_1$。同理 $AB_1\perp BD_1$（由 $A_1B\perp AB_1$ 及 $D_1A_1\perp$ 侧面推得）。$AC\cap AB_1=A$，故 $BD_1\perp$ 平面 $ACB_1$。\\
+    (2) 正方体中 $B$ 到平面 $ACB_1$、$D_1$ 到平面 $ACB_1$ 的距离，由对称性知 $H$ 为 $BD_1$ 与正三角形 $ACB_1$ 中心交点，即重心（正三角形重心、垂心、外心合一）。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{13.} 在三棱锥 $P$-$ABC$ 中，$\angle ACB=90^\circ$，$PA\perp$ 底面 $ABC$。
+    (1) 求证：平面 $PAC\perp$ 平面 $PBC$；
+    (2) 若 $AC=BC=PA$，$M$ 为 $PB$ 中点，求 $AM$ 与平面 $PBC$ 所成角的正切值。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) $PA\perp$ 底面 $ABC$，故 $PA\perp BC$。又 $AC\perp BC$，$PA\cap AC=A$，故 $BC\perp$ 平面 $PAC$。$BC\subset$ 平面 $PBC$，故平面 $PBC\perp$ 平面 $PAC$。\\
+    (2) 设 $AC=BC=PA=a$。由 (1)，平面 $PBC\perp$ 平面 $PAC$，交线 $PC$。在平面 $PAC$ 内作 $AO\perp PC$ 于 $O$，则 $AO\perp$ 平面 $PBC$。$\angle AMO$ 即 $AM$ 与平面 $PBC$ 所成角。\\
+    $AO=\dfrac{PA\cdot AC}{PC}=\dfrac{a^2}{a\sqrt2}=\dfrac{a}{\sqrt2}$。$AM=\dfrac12 PB=\dfrac12\sqrt{PA^2+AB^2}=\dfrac12\sqrt{a^2+2a^2}=\dfrac{\sqrt3}{2}a$。
+    \[\sin\theta=\frac{AO}{AM}=\frac{a/\sqrt2}{\sqrt3 a/2}=\frac{\sqrt2}{\sqrt3},\quad \tan\theta=\sqrt2.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{14.} 在四棱锥 $P$-$ABCD$ 中，底面 $ABCD$ 为正方形，侧面 $PAD$ 为正三角形，侧面 $PAD\perp$ 底面 $ABCD$，$M$ 为 $PD$ 中点。
+    (1) 求证：$AM\perp$ 平面 $PCD$；
+    (2) 求侧面 $PBC$ 与底面 $ABCD$ 所成二面角的余弦值。
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) 平面 $PAD\perp$ 底面 $ABCD$，交线 $AD$。$CD\perp AD$，故 $CD\perp$ 平面 $PAD$，从而 $CD\perp AM$。又 $\triangle PAD$ 为正三角形，$M$ 为 $PD$ 中点，故 $AM\perp PD$。$PD\cap CD=D$，故 $AM\perp$ 平面 $PCD$。\\
+    (2) 取 $AD$ 中点 $O$，$BC$ 中点 $N$，则 $PO\perp$ 底面（正三角形高），$ON\parallel AB\perp BC$，$PN\perp BC$。$\angle PNO$ 即所求二面角平面角。设边长 $a$：$PO=\dfrac{\sqrt3}{2}a$，$ON=a$，$PN=\sqrt{PO^2+ON^2}=\dfrac{\sqrt7}{2}a$。$\cos\angle PNO=\dfrac{ON}{PN}=\dfrac{2}{\sqrt7}=\dfrac{2\sqrt7}{7}$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{15.} 从直线 $a,b$ 和平面 $\omega$ 三个空间元素中任取两个，若已知它们与第三个元素有平行或垂直关系，则所取两个元素是否也有平行或垂直关系？写出重要结论。若三个元素为直线 $m$、平面 $\alpha$ 和 $\beta$，又有何结论？
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    \textbf{重要结论}：
+    \begin{itemize}
+      \item $a\parallel\omega,\ b\parallel\omega\Rightarrow$ 推不出 $a\parallel b$（可平行、相交、异面）；
+      \item $a\perp\omega,\ b\perp\omega\Rightarrow a\parallel b$；
+      \item $a\parallel\omega,\ b\perp\omega\Rightarrow a\perp b$；
+      \item $a\perp b,\ a\parallel\omega\Rightarrow$ 推不出 $b$ 与 $\omega$ 关系；
+      \item $m\parallel\alpha,\ m\parallel\beta\Rightarrow$ 推不出 $\alpha\parallel\beta$；
+      \item $m\perp\alpha,\ m\perp\beta\Rightarrow\alpha\parallel\beta$；
+      \item $m\perp\alpha,\ m\parallel\beta\Rightarrow\alpha\perp\beta$。
+    \end{itemize}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{16.} 已知 $m,n$ 为异面直线，$m\perp$ 平面 $\alpha$，$n\perp$ 平面 $\beta$。若直线 $l$ 满足 $l\perp m,\ l\perp n,\ l\not\subset\alpha,\ l\not\subset\beta$，则（\quad）。\\
+    (A) $\alpha\parallel\beta,\ l\parallel\alpha$\\
+    (B) $\alpha$ 与 $\beta$ 相交，且交线平行于 $l$\\
+    (C) $\alpha\perp\beta,\ l\perp\beta$\\
+    (D) $\alpha$ 与 $\beta$ 相交，且交线垂直于 $l$
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    $m,n$ 异面且分别垂直于 $\alpha,\beta$，故 $\alpha$ 与 $\beta$ 必相交（若平行则 $m\parallel n$，与异面矛盾）。\\
+    设 $\alpha\cap\beta=t$。由 $m\perp\alpha$ 知 $m\perp t$；由 $n\perp\beta$ 知 $n\perp t$。又 $l\perp m,\ l\perp n$，且 $m,n$ 异面不平行，故 $l$ 与 $t$ 同垂直于异面直线 $m,n$ 所确定方向，即 $l\parallel t$。\\
+    选 \textbf{B}。
+  \end{solve}
+\end{frame}
+
+\end{document}

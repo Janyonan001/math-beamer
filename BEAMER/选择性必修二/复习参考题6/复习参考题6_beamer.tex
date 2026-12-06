@@ -1,0 +1,464 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+
+\usepackage{array,booktabs}
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题6答案解析]{复习参考题6答案解析}
+\subtitle{计数原理}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		一个商店销售某种型号的电视机，其中本地的产品有 4 种，外地的产品有 7 种. 要买 1 台这种型号的电视机，有多少种不同的选法？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		本地产品有 4 种，外地产品有 7 种，两类产品之间是分类关系（任选其一即可）.\\
+		根据分类加法计数原理：
+		\[
+			N = 4 + 7 = 11
+		\]
+		共有 11 种不同的选法.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		现要从甲、乙、丙、丁 4 名工人中选出 2 名分别安排值周一和周六的班，有多少种不同的安排方法？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		完成这件事需要分两步：
+		\begin{enumerate}
+			\item 选 1 人值周一：有 4 种方法；
+			\item 从剩下 3 人中选 1 人值周六：有 3 种方法.
+		\end{enumerate}
+		根据分步乘法计数原理：
+		\[
+			N = 4 \times 3 = 12
+		\]
+		共有 12 种不同的安排方法.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		计算：
+		\begin{enumerate}[(1)]
+			\item $\mathrm{A}_{6}^{3}$；
+			\item $\mathrm{A}_{8}^{4} - 2\mathrm{A}_{8}^{2}$；
+			\item $\mathrm{C}_{7}^{3}$；
+			\item $\mathrm{C}_{10}^{6}$.
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\begin{enumerate}[(1)]
+			\item $\mathrm{A}_{6}^{3} = 6 \times 5 \times 4 = 120$；
+			\item $\mathrm{A}_{8}^{4} - 2\mathrm{A}_{8}^{2} = 8 \times 7 \times 6 \times 5 - 2 \times 8 \times 7 = 1680 - 112 = 1568$；
+			\item $\mathrm{C}_{7}^{3} = \dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$；
+			\item $\mathrm{C}_{10}^{6} = \mathrm{C}_{10}^{4} = \dfrac{10 \times 9 \times 8 \times 7}{4 \times 3 \times 2 \times 1} = 210$.
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		从 5 名男生和 4 名女生中选出 3 名学生参加数学竞赛，要求选出的 3 人中至少有 1 名女生，有多少种不同的选法？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\textbf{解法一（直接法）：}分三类：
+		\begin{enumerate}
+			\item 1 女 2 男：$\mathrm{C}_{4}^{1} \times \mathrm{C}_{5}^{2} = 4 \times 10 = 40$；
+			\item 2 女 1 男：$\mathrm{C}_{4}^{2} \times \mathrm{C}_{5}^{1} = 6 \times 5 = 30$；
+			\item 3 女 0 男：$\mathrm{C}_{4}^{3} = 4$.
+		\end{enumerate}
+		合计：$40 + 30 + 4 = 74$ 种.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\textbf{解法二（间接法）：}从 9 人中任选 3 人，减去全是男生的情况：
+		\[
+			\mathrm{C}_{9}^{3} - \mathrm{C}_{5}^{3} = 84 - 10 = 74
+		\]
+		共有 74 种不同的选法.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		求 $(1-2x)^5$ 的展开式中：
+		\begin{enumerate}[(1)]
+			\item 二项式系数之和；
+			\item 各项系数之和；
+			\item 各项系数的绝对值之和.
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(1) 二项式系数之和 = $2^5 = 32$.\\[0.3em]
+		(2) 令 $x = 1$，各项系数之和 = $(1-2)^5 = (-1)^5 = -1$.\\[0.3em]
+		(3) 令 $x = -1$，各项系数的绝对值之和 = $(1+2)^5 = 3^5 = 243$.
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		7 人站成一排照相，在下列条件下各有多少种不同的站法？
+		\begin{enumerate}[(1)]
+			\item 甲不站中间；
+			\item 甲、乙必须相邻；
+			\item 甲、乙不相邻.
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(1) 先排甲：甲不站中间，有 6 个位置可选；其余 6 人全排列：
+		\[
+			N = 6 \times \mathrm{A}_{6}^{6} = 6 \times 720 = 4320
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(2) 甲、乙必须相邻，用"捆绑法"：
+		\begin{enumerate}
+			\item 将甲、乙看作一个整体，与其余 5 人共 6 个元素全排列：$\mathrm{A}_{6}^{6} = 720$；
+			\item 甲、乙内部排列：$\mathrm{A}_{2}^{2} = 2$.
+		\end{enumerate}
+		\[
+			N = \mathrm{A}_{6}^{6} \times \mathrm{A}_{2}^{2} = 720 \times 2 = 1440
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(3) 甲、乙不相邻，用"插空法"：
+		\begin{enumerate}
+			\item 先排其余 5 人：$\mathrm{A}_{5}^{5} = 120$；
+			\item 5 人排好后有 6 个空隙（包括两端），从中选 2 个插入甲、乙：$\mathrm{A}_{6}^{2} = 30$.
+		\end{enumerate}
+		\[
+			N = \mathrm{A}_{5}^{5} \times \mathrm{A}_{6}^{2} = 120 \times 30 = 3600
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		用 0, 1, 2, 3, 4, 5 这六个数字，可以组成多少个没有重复数字的：
+		\begin{enumerate}[(1)]
+			\item 六位奇数？
+			\item 能被 5 整除的六位整数？
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(1) 六位奇数：
+		\begin{enumerate}
+			\item 个位必须是奇数（1, 3, 5）：3 种选法；
+			\item 首位不能为 0，也不能与个位相同：4 种选法；
+			\item 中间 4 位从剩下的 4 个数字中选 4 个排列：$\mathrm{A}_{4}^{4} = 24$.
+		\end{enumerate}
+		\[
+			N = 3 \times 4 \times 24 = 288
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(2) 能被 5 整除的六位整数：个位为 0 或 5.
+		\begin{enumerate}
+			\item 个位为 0：其余 5 位全排列，$\mathrm{A}_{5}^{5} = 120$；
+			\item 个位为 5：首位不能为 0 也不能为 5，有 4 种选法；中间 4 位从剩下 4 个数字中选 4 个排列：$\mathrm{A}_{4}^{4} = 24$.
+		\end{enumerate}
+		\[
+			N = 120 + 4 \times 24 = 120 + 96 = 216
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		求 $\left(x^2 + \dfrac{1}{x}\right)^9$ 的展开式中：
+		\begin{enumerate}[(1)]
+			\item 第 6 项；
+			\item 常数项；
+			\item $x^3$ 的系数.
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		通项：$T_{k+1} = \mathrm{C}_{9}^{k}(x^2)^{9-k}\left(\dfrac{1}{x}\right)^k = \mathrm{C}_{9}^{k} x^{18-3k}$.\\[0.3em]
+		(1) 第 6 项：$k = 5$，$T_6 = \mathrm{C}_{9}^{5} x^{18-15} = 126x^3$.\\[0.3em]
+		(2) 常数项：令 $18-3k = 0$，得 $k = 6$，$T_7 = \mathrm{C}_{9}^{6} = 84$.\\[0.3em]
+		(3) $x^3$ 的系数：令 $18-3k = 3$，得 $k = 5$，系数为 $\mathrm{C}_{9}^{5} = 126$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		6 本不同的书，按下列要求各有多少种分法：
+		\begin{enumerate}[(1)]
+			\item 分给甲、乙、丙三人，一人 1 本，一人 2 本，一人 3 本；
+			\item 分为三份，一份 1 本，一份 2 本，一份 3 本.
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(1) 分给甲、乙、丙三人，数量不同且人不同：
+		\[
+			N = \mathrm{C}_{6}^{1} \times \mathrm{C}_{5}^{2} \times \mathrm{C}_{3}^{3} \times \mathrm{A}_{3}^{3} = 6 \times 10 \times 1 \times 6 = 360
+		\]
+		（先选后分，因为三个人不同，要乘以 $\mathrm{A}_{3}^{3}$）
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		(2) 分为三份，数量不同（1本、2本、3本），三份之间没有区别：
+		\[
+			N = \mathrm{C}_{6}^{1} \times \mathrm{C}_{5}^{2} \times \mathrm{C}_{3}^{3} = 6 \times 10 \times 1 = 60
+		\]
+		\textbf{注意：}因为三份的数量各不相同，不存在重复计数的问题，所以不需要除以排列数.
+	\end{solve}
+\end{frame}
+
+\section{拓广探索}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		证明：$\mathrm{C}_{n}^{1} + 2\mathrm{C}_{n}^{2} + 3\mathrm{C}_{n}^{3} + \cdots + n\mathrm{C}_{n}^{n} = n \cdot 2^{n-1}$.
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\textbf{证法一：}利用组合数公式 $k\mathrm{C}_{n}^{k} = n\mathrm{C}_{n-1}^{k-1}$：
+		\[
+			k\mathrm{C}_{n}^{k} = k \cdot \frac{n!}{k!(n-k)!} = n \cdot \frac{(n-1)!}{(k-1)!(n-k)!} = n\mathrm{C}_{n-1}^{k-1}
+		\]
+		所以：
+		\[
+			\sum_{k=1}^{n} k\mathrm{C}_{n}^{k} = n\sum_{k=1}^{n} \mathrm{C}_{n-1}^{k-1} = n(\mathrm{C}_{n-1}^{0} + \mathrm{C}_{n-1}^{1} + \cdots + \mathrm{C}_{n-1}^{n-1}) = n \cdot 2^{n-1}
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\textbf{证法二（导数法）：}由二项式定理：
+		\[
+			(1+x)^n = \mathrm{C}_{n}^{0} + \mathrm{C}_{n}^{1}x + \mathrm{C}_{n}^{2}x^2 + \cdots + \mathrm{C}_{n}^{n}x^n
+		\]
+		两边对 $x$ 求导：
+		\[
+			n(1+x)^{n-1} = \mathrm{C}_{n}^{1} + 2\mathrm{C}_{n}^{2}x + 3\mathrm{C}_{n}^{3}x^2 + \cdots + n\mathrm{C}_{n}^{n}x^{n-1}
+		\]
+		令 $x = 1$：
+		\[
+			n \cdot 2^{n-1} = \mathrm{C}_{n}^{1} + 2\mathrm{C}_{n}^{2} + \cdots + n\mathrm{C}_{n}^{n}
+		\]
+		得证.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		从 1 到 9 这 9 个数字中，每次取出两个不同的数字相加，其和为偶数的不同取法有多少种？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		两个数的和为偶数，则这两个数都是奇数或都是偶数.\\
+		1 到 9 中有 5 个奇数（1, 3, 5, 7, 9），4 个偶数（2, 4, 6, 8）.
+		\begin{enumerate}
+			\item 两个都是奇数：$\mathrm{C}_{5}^{2} = 10$ 种；
+			\item 两个都是偶数：$\mathrm{C}_{4}^{2} = 6$ 种.
+		\end{enumerate}
+		合计：$10 + 6 = 16$ 种.
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		求 $1.01^{10}$ 的近似值（精确到 0.001）.
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\[
+			1.01^{10} = (1+0.01)^{10} = 1 + 10 \times 0.01 + 45 \times 0.01^2 + 120 \times 0.01^3 + \cdots
+		\]
+		计算各项：
+		\begin{itemize}
+			\item 第 1 项：$1$
+			\item 第 2 项：$10 \times 0.01 = 0.1$
+			\item 第 3 项：$45 \times 0.0001 = 0.0045$
+			\item 第 4 项：$120 \times 0.000001 = 0.00012 < 0.001$
+		\end{itemize}
+		所以 $1.01^{10} \approx 1 + 0.1 + 0.0045 \approx 1.105$.
+	\end{solve}
+\end{frame}
+
+\end{document}

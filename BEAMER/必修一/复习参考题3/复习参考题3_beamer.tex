@@ -1,0 +1,505 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+	\usetheme{Madrid}      % 整体主题
+	\usecolortheme{beaver} % 配色主题（棕红系）
+	\usefonttheme{serif}   % 全局衬线字体（正文宋体类）
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+\usepackage{array,booktabs}
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题3答案解析]{复习参考题3答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	}
+
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		求下列函数的定义域：
+		\begin{enumerate}[(1)]
+			\item $y=\sqrt{x-2}\sqrt{x+5}$；
+			\item $y=\dfrac{\sqrt{x-4}}{|x|-5}$。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item 要使根式有意义，需 $\begin{cases}x-2\geq 0,\\ x+5\geq 0,\end{cases}$ 即 $\begin{cases}x\geq 2,\\ x\geq -5,\end{cases}$ 取公共部分得 $x\geq 2$。
+
+			\textbf{定义域为 $[2,+\infty)$。}
+
+			\item 需 $\begin{cases}x-4\geq 0,\\ |x|-5\neq 0,\end{cases}$ 即 $x\geq 4$ 且 $x\neq \pm 5$。结合 $x\geq 4$，舍去 $x=-5$，故 $x\neq 5$。
+
+			\textbf{定义域为 $[4,5)\cup(5,+\infty)$。}
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{Prob}
+		已知函数 $f(x)=\dfrac{1-x}{1+x}$，求：
+		\begin{enumerate}[(1)]
+			\item $f(a)+1\ (a\neq -1)$；
+			\item $f(a+1)\ (a\neq -2)$。
+		\end{enumerate}
+	\end{Prob}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item $f(a)+1=\dfrac{1-a}{1+a}+1=\dfrac{1-a+1+a}{1+a}=\dfrac{2}{1+a}$。
+
+			\item $f(a+1)=\dfrac{1-(a+1)}{1+(a+1)}=\dfrac{-a}{a+2}=-\dfrac{a}{a+2}$。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{Prob}
+		设 $f(x)=\dfrac{1+x^2}{1-x^2}$，求证：
+		\begin{enumerate}[(1)]
+			\item $f(-x)=f(x)$；
+			\item $f\!\left(\dfrac{1}{x}\right)=-f(x)\ (x\neq 0)$。
+		\end{enumerate}
+	\end{Prob}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item $f(-x)=\dfrac{1+(-x)^2}{1-(-x)^2}=\dfrac{1+x^2}{1-x^2}=f(x)$，得证。
+
+			\item $f\!\left(\dfrac{1}{x}\right)=\dfrac{1+\dfrac{1}{x^2}}{1-\dfrac{1}{x^2}}=\dfrac{\dfrac{x^2+1}{x^2}}{\dfrac{x^2-1}{x^2}}=\dfrac{x^2+1}{x^2-1}=-\dfrac{1+x^2}{1-x^2}=-f(x)$，得证。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		已知函数 $f(x)=4x^2-kx-8$ 在 $[5,20]$ 上具有单调性，求实数 $k$ 的取值范围。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		$f(x)=4x^2-kx-8$ 的图象是开口向上的抛物线，对称轴为
+		\[
+		x=\frac{k}{8}.
+		\]
+		要使 $f(x)$ 在区间 $[5,20]$ 上单调，对称轴不能落在区间内部，即
+		\[
+		\frac{k}{8}\leq 5\quad\text{或}\quad \frac{k}{8}\geq 20.
+		\]
+		解得
+		\[
+		k\leq 40\quad\text{或}\quad k\geq 160.
+		\]
+		故 $k$ 的取值范围是 $(-\infty,40]\cup[160,+\infty)$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		已知幂函数 $y=f(x)$ 的图象过点 $\left(2,\dfrac{\sqrt{2}}{2}\right)$，试求出此函数的解析式，并画出图象，判断奇偶性、单调性。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		设 $f(x)=x^{\alpha}$，由 $2^{\alpha}=\dfrac{\sqrt{2}}{2}=2^{-\frac12}$，得 $\alpha=-\dfrac12$，故
+		\[
+		f(x)=x^{-\frac12}=\frac{1}{\sqrt{x}},\quad \text{定义域 }(0,+\infty).
+		\]
+		定义域不关于原点对称，故为\textbf{非奇非偶}函数；在 $(0,+\infty)$ 上\textbf{单调递减}。
+		\hfill
+		\begin{tikzpicture}[scale=0.55]
+			\begin{axis}[width=5.5cm,height=4.2cm,
+				axis lines=middle,
+				xmin=0,xmax=4.5,ymin=0,ymax=3,
+				xtick={1,2,3,4},ytick={1,2},
+				xlabel={$x$},ylabel={$y$},
+				smooth,no markers,domain=0.15:4.5,samples=200]
+				\addplot[blue,thick]{1/sqrt(x)};
+				\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(2,{sqrt(2)/2})};
+			\end{axis}
+		\end{tikzpicture}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		某公司生产某种电子仪器的固定成本为 $20\,000$ 元，每生产一台仪器需增加投入 $100$ 元，已知总收入 $R$（单位：元）关于月产量 $x$（单位：台）满足函数：
+		\[
+		R=\begin{cases}
+			400x-\dfrac12 x^2,& 0\leq x\leq 400,\\
+			80\,000,& x>400.
+		\end{cases}
+		\]
+		\begin{enumerate}[(1)]
+			\item 将利润 $P$（单位：元）表示为月产量 $x$ 的函数；
+			\item 当月产量为何值时，公司所获利润最大？最大利润为多少元？（总收入 $=$ 总成本 $+$ 利润）
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		总成本 $C(x)=20\,000+100x$。
+		\begin{enumerate}[(1)]
+			\item $P=R-C$，即
+			\[
+			P(x)=\begin{cases}
+				300x-\dfrac12 x^2-20\,000,& 0\leq x\leq 400,\\
+				60\,000-100x,& x>400.
+			\end{cases}
+			\]
+			\item 当 $0\leq x\leq 400$ 时，$P=-\dfrac12(x-300)^2+25\,000$，故 $x=300$ 时取最大值 $25\,000$；当 $x>400$ 时，$P=60\,000-100x<20\,000$。比较可知，当月产量为 $300$ 台时利润最大，最大利润为 $25\,000$ 元。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{Prob}
+		已知函数 $f(x)=\begin{cases}x(x+4),& x\geq 0,\\ x(x-4),& x<0,\end{cases}$ 求 $f(1)$，$f(-3)$，$f(a+1)$ 的值。
+	\end{Prob}
+	\begin{solve}
+		$f(1)=1\times(1+4)=5$；
+
+		$f(-3)=(-3)\times(-3-4)=(-3)\times(-7)=21$。
+
+		对 $f(a+1)$ 分段讨论：
+		\[
+		f(a+1)=\begin{cases}
+			(a+1)(a+5)=a^2+6a+5,& a\geq -1,\\[2mm]
+			(a+1)(a-3)=a^2-2a-3,& a<-1.
+		\end{cases}
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		证明：
+		\begin{enumerate}[(1)]
+			\item 若 $f(x)=ax+b$，则 $f\!\left(\dfrac{x_1+x_2}{2}\right)=\dfrac{f(x_1)+f(x_2)}{2}$；
+			\item 若 $g(x)=x^2+ax+b$，则 $g\!\left(\dfrac{x_1+x_2}{2}\right)\leq\dfrac{g(x_1)+g(x_2)}{2}$。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item 左边 $=a\dfrac{x_1+x_2}{2}+b=\dfrac{ax_1+b+ax_2+b}{2}=$ 右边，得证。
+
+			\item $\dfrac{g(x_1)+g(x_2)}{2}-g\!\left(\dfrac{x_1+x_2}{2}\right)$
+			\[
+			=\frac{x_1^2+x_2^2}{2}-\left(\frac{x_1+x_2}{2}\right)^2
+			=\frac{(x_1-x_2)^2}{4}\geq 0.
+			\]
+			故 $g\!\left(\dfrac{x_1+x_2}{2}\right)\leq\dfrac{g(x_1)+g(x_2)}{2}$，当且仅当 $x_1=x_2$ 时取等号。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{Prob}
+		\begin{enumerate}[(1)]
+			\item 已知奇函数 $f(x)$ 在 $[a,b]$ 上单调递减，那么它在 $[-b,-a]$ 上单调递增还是单调递减？
+			\item 已知偶函数 $g(x)$ 在 $[a,b]$ 上单调递减，那么它在 $[-b,-a]$ 上单调递增还是单调递减？
+		\end{enumerate}
+	\end{Prob}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item \textbf{仍单调递减。} 设 $-b\leq x_1<x_2\leq -a$，则 $a\leq -x_2<-x_1\leq b$。由 $f$ 在 $[a,b]$ 递减得 $f(-x_2)>f(-x_1)$；又 $f$ 为奇函数，$-f(x_2)>-f(x_1)$，即 $f(x_1)>f(x_2)$。故 $f$ 在 $[-b,-a]$ 上递减。
+
+			\item \textbf{单调递增。} 设 $-b\leq x_1<x_2\leq -a$，则 $a\leq -x_2<-x_1\leq b$。由 $g$ 在 $[a,b]$ 递减得 $g(-x_2)>g(-x_1)$；又 $g$ 为偶函数，$g(x_2)>g(x_1)$。故 $g$ 在 $[-b,-a]$ 上递增。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		某地区上年度电价为 $0.8$ 元/($\mathrm{kW\cdot h}$)，年用电量为 $a$ $\mathrm{kW\cdot h}$，本年度计划将电价下降到 $0.55$ 元/($\mathrm{kW\cdot h}$) 至 $0.75$ 元/($\mathrm{kW\cdot h}$) 之间，而用户期望电价为 $0.4$ 元/($\mathrm{kW\cdot h}$)。经测算，下调电价后新增用电量和实际电价与用户的期望电价的差成反比（比例系数为 $k$）。该地区的电力成本价为 $0.3$ 元/($\mathrm{kW\cdot h}$)。
+		\begin{enumerate}[(1)]
+			\item 写出本年度电价下调后电力部门的收益 $y$ 关于实际电价 $x$ 的函数解析式；（收益 $=$ 实际电量 $\times$（实际电价 $-$ 成本价））
+			\item 设 $k=0.2a$，当电价最低定为多少时，仍可保证电力部门的收益比上年至少增长 $20\%$？
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item 新增用电量为 $\dfrac{k}{x-0.4}$，实际用电量为 $a+\dfrac{k}{x-0.4}$，故
+			\[
+			y=\left(a+\frac{k}{x-0.4}\right)(x-0.3),\quad 0.55\leq x\leq 0.75.
+			\]
+			\item 上年收益为 $a(0.8-0.3)=0.5a$。要求 $y\geq 0.5a\times(1+20\%)=0.6a$。代入 $k=0.2a$：
+			\[
+			\left(a+\frac{0.2a}{x-0.4}\right)(x-0.3)\geq 0.6a.
+			\]
+			约去 $a$ 并整理：
+			\[
+			\frac{(x-0.2)(x-0.3)}{x-0.4}\geq 0.6
+			\;\Longrightarrow\;
+			x^2-1.1x+0.3\geq 0
+			\;\Longrightarrow\;
+			(x-0.5)(x-0.6)\geq 0.
+			\]
+			结合 $0.55\leq x\leq 0.75>0.5$，得 $x\geq 0.6$。故电价最低定为 $0.6$ 元/($\mathrm{kW\cdot h}$)。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		经济学家在研究供求关系时，一般用纵轴表示产品价格（自变量），而用横轴来表示产品数量（因变量）。下列供求曲线，哪条表示厂商希望的供应曲线，哪条表示客户希望的需求曲线？为什么？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		\begin{axis}[width=4.5cm,height=3.6cm,axis lines=middle,
+			xtick=\empty,ytick=\empty,xmin=0,xmax=4,ymin=0,ymax=4,
+			xlabel={数量},ylabel={单价}]
+			\addplot[red,thick,domain=0.3:3.5,samples=100]{0.4+0.25*x*x};
+		\end{axis}
+	\end{tikzpicture}\quad
+	\begin{tikzpicture}[scale=0.9]
+		\begin{axis}[width=4.5cm,height=3.6cm,axis lines=middle,
+			xtick=\empty,ytick=\empty,xmin=0,xmax=4,ymin=0,ymax=4,
+			xlabel={数量},ylabel={单价}]
+			\addplot[red,thick,domain=0.3:3.5,samples=100]{3.5/x};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		左图（上升曲线）表示\textbf{厂商希望的供应曲线}：价格越高，厂商愿意生产并供应的数量越多；右图（下降曲线）表示\textbf{客户希望的需求曲线}：价格越高，客户愿意购买的数量越少。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		试讨论函数 $y=x-\dfrac{1}{x}$ 的定义域、值域、单调性、奇偶性，并画出函数图象。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{columns}
+		\begin{column}{0.52\textwidth}
+		\begin{solve}\small
+			\textbf{定义域：}$(-\infty,0)\cup(0,+\infty)$。
+
+			\textbf{奇偶性：}$f(-x)=-x+\dfrac{1}{x}=-f(x)$，为\textbf{奇函数}。
+
+			\textbf{单调性：}在 $(0,+\infty)$ 与 $(-\infty,0)$ 上均\textbf{单调递增}。
+
+			\textbf{值域：}$\mathbf{R}$。
+		\end{solve}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+		\begin{tikzpicture}[scale=0.6]
+			\begin{axis}[width=5.2cm,height=6.5cm,axis lines=middle,
+				xmin=-5,xmax=5,ymin=-5,ymax=5,
+				xtick={-4,-2,2,4},ytick={-4,-2,2,4},
+				xlabel={$x$},ylabel={$y$},
+				smooth,no markers,domain=0.2:5,samples=300]
+				\addplot[blue,thick,domain=0.2:5,samples=200]{x-1/x};
+				\addplot[blue,thick,domain=-5:-0.2,samples=200]{x-1/x};
+			\end{axis}
+		\end{tikzpicture}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		如图，$\triangle OAB$ 是边长为 $2$ 的正三角形，记 $\triangle OAB$ 位于直线 $x=t\ (t>0)$ 左侧的图形的面积为 $f(t)$。试求函数 $y=f(t)$ 的解析式，并画出函数 $y=f(t)$ 的图象。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		$O(0,0)$，$A(2,0)$，$B(1,\sqrt3)$，正三角形面积为 $\sqrt3$。
+		\[
+		f(t)=\begin{cases}
+			\dfrac{\sqrt3}{2}\,t^2,& 0<t\leq 1,\\[2mm]
+			\sqrt3-\dfrac{\sqrt3}{2}(2-t)^2,& 1<t\leq 2,\\[2mm]
+			\sqrt3,& t>2.
+		\end{cases}
+		\]
+		\hfill
+		\begin{tikzpicture}[scale=0.55]
+			\begin{axis}[width=5.8cm,height=3.8cm,axis lines=middle,
+				xmin=0,xmax=3.2,ymin=0,ymax=2.2,
+				xtick={1,2,3},ytick={1.732},yticklabels={$\sqrt3$},
+				xlabel={$t$},ylabel={$f(t)$},no markers,samples=100]
+				\addplot[blue,thick,domain=0:1]{sqrt(3)/2*x*x};
+				\addplot[blue,thick,domain=1:2]{sqrt(3)-sqrt(3)/2*(2-x)^2};
+				\addplot[blue,thick,domain=2:3.2]{sqrt(3)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		某商场经营一批进价为 $30$ 元/件的商品，在市场试销中发现，此商品的销售单价 $x$（单位：元）与日销售量 $y$（单位：件）之间有如下表所示的关系。
+		\begin{center}
+		\begin{tabular}{c|cccccc}
+			$x$ & $\cdots$ & 30 & 40 & 45 & 50 & $\cdots$\\
+			$y$ & $\cdots$ & 60 & 30 & 15 & 0 & $\cdots$
+		\end{tabular}
+		\end{center}
+		\begin{enumerate}[(1)]
+			\item 根据表中数据猜想 $y$ 与 $x$ 之间的函数关系，并写出一个函数解析式；
+			\item 设经营此商品的日销售利润为 $P$（单位：元），写出 $P$ 关于 $x$ 的函数解析式，并求销售单价为多少元时，才能获得最大日销售利润。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item 由数据知 $y$ 随 $x$ 均匀变化，猜想为一次函数。斜率 $k=\dfrac{30-60}{40-30}=-3$，过 $(50,0)$，故
+			\[
+			y=-3(x-50)=-3x+150\quad (30\leq x\leq 50).
+			\]
+			代入其余各点均成立。
+
+			\item $P=(x-30)y=(x-30)(-3x+150)=-3(x-30)(x-50)=-3(x-40)^2+300$。
+			当 $x=40$ 时，$P$ 取最大值 $300$ 元。故销售单价定为 $40$ 元/件时，日销售利润最大，最大利润为 $300$ 元。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\end{document}

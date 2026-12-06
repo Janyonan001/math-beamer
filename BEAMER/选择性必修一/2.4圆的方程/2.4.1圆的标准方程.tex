@@ -1,0 +1,204 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+\title[2.4.1 圆的标准方程]{2.4.1 圆的标准方程}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{圆的标准方程}
+
+\begin{frame}{问题引入}
+  \begin{question}
+    多边形和圆是平面几何中的两类基本图形. 建立直线的方程后，我们可以运用它研究多边形这些“直线形”，解决边所在直线的平行或垂直、边与边的交点以及点到线段所在直线的距离等问题. 类似地，为了研究圆的有关性质，解决与圆有关的问题，我们首先需要建立圆的方程.
+  \end{question}
+  \vspace{1ex}
+  \begin{exploration}
+    在平面直角坐标系中，如何确定一个圆呢？
+  \end{exploration}
+\end{frame}
+
+\begin{frame}{圆的标准方程的推导}
+  \begin{wrapfigure}{r}{5.4cm}
+    \centering
+    \vspace{-1.2em}
+    \begin{tikzpicture}[>=stealth', scale=0.95]
+      \draw[->] (-2.2,0) -- (3.6,0) node[below left=2pt] {$x$};
+      \draw[->] (0,-1.6) -- (0,2.8) node[below left=2pt] {$y$};
+      \node[below left] at (0,0) {$O$};
+      \draw[cyan!70!blue, thick] (1.2,0.8) circle (1.4);
+      \fill (1.2,0.8) circle (1.6pt);
+      \node[below left] at (1.2,0.8) {$A(a,b)$};
+      \fill (2.41,1.5) circle (1.6pt);
+      \node[right] at (2.41,1.5) {$M(x,y)$};
+      \draw[magenta, thick] (1.2,0.8) -- (2.41,1.5) node[midway, below right] {$r$};
+    \end{tikzpicture}
+  \end{wrapfigure}
+  圆是平面上到\textbf{定点}的距离等于\textbf{定长}的点的集合. 圆心 $A(a,b)$ 与半径 $r$ 确定，圆就唯一确定. 设 $M(x,y)$ 为圆上任意一点，则
+  \[
+  P=\{M\mid |MA|=r\}\ \Longrightarrow\ \sqrt{(x-a)^2+(y-b)^2}=r.
+  \]
+  两边平方，得
+  \[
+  (x-a)^2+(y-b)^2=r^2.
+  \]
+\end{frame}
+
+\begin{frame}{圆的标准方程}
+  \begin{definition}[圆的标准方程]
+    圆心为 $A(a,b)$，半径为 $r$ 的圆的标准方程是
+    \[
+    \alert{(x-a)^2+(y-b)^2=r^2.}
+    \]
+  \end{definition}
+  \vspace{0.5ex}
+  若圆心在坐标原点 $O(0,0)$，半径为 $r$，则圆的方程为
+  \[
+  x^2+y^2=r^2.
+  \]
+  点 $M(x,y)$ 在圆上 $\Longleftrightarrow$ 其坐标满足该方程.
+\end{frame}
+
+\section{点与圆的位置关系}
+
+\begin{frame}{探究：点与圆的位置关系}
+  \begin{exploration}
+    点 $M_0(x_0,y_0)$ 在圆 $x^2+y^2=r^2$ 内的条件是什么？在圆 $x^2+y^2=r^2$ 外的条件又是什么？
+  \end{exploration}
+  \vspace{1ex}
+  设圆心为 $A(a,b)$，点 $M_0(x_0,y_0)$ 到圆心的距离
+  \[
+  d=|M_0A|=\sqrt{(x_0-a)^2+(y_0-b)^2}.
+  \]
+\end{frame}
+
+\begin{frame}{点与圆的位置关系}
+\begin{columns}[t]
+  \column{0.58\textwidth}
+    \begin{itemize}
+      \item $d<r \iff (x_0-a)^2+(y_0-b)^2<r^2$：点在\alert{圆内}；
+      \item $d=r \iff (x_0-a)^2+(y_0-b)^2=r^2$：点在\alert{圆上}；
+      \item $d>r \iff (x_0-a)^2+(y_0-b)^2>r^2$：点在\alert{圆外}.
+    \end{itemize}
+    \vspace{1ex}
+    即：把点的坐标代入方程左边，与 $r^2$ 比较大小即可判断.
+  \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[>=stealth', scale=1.0]
+      \draw[->] (-2,0) -- (3.4,0) node[below left=2pt] {$x$};
+      \draw[->] (0,-1.4) -- (0,2.8) node[below left=2pt] {$y$};
+      \node[below left] at (0,0) {$O$};
+      \draw[cyan!70!blue, thick] (1,0.5) circle (1.3);
+      \fill (1,0.5) circle (1.6pt);
+      \node[below left] at (1,0.5) {$A$};
+      \fill[orange!80!red] (1.4,0.9) circle (1.8pt);
+      \node[above right] at (1.4,0.9) {$M_1$};
+      \fill[teal] (2.0,1.34) circle (1.8pt);
+      \node[above right] at (2.0,1.34) {$M_2$};
+      \fill[green!50!black] (2.8,2.2) circle (1.8pt);
+      \node[above right] at (2.8,2.2) {$M_3$};
+    \end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例 1}
+  \begin{example}
+    求圆心为 $A(2,-3)$，半径为 $5$ 的圆的标准方程，并判断点 $M_1(5,-7)$，$M_2(-2,-1)$ 是否在这个圆上.
+  \end{example}
+  \begin{solve}
+    圆心为 $A(2,-3)$、半径为 $5$ 的圆的标准方程是
+    \[
+    (x-2)^2+(y+3)^2=25.
+    \]
+    把 $M_1(5,-7)$ 代入左边：$(5-2)^2+(-7+3)^2=9+16=25$，两边相等，故 $M_1$ 在这个圆上；
+
+    把 $M_2(-2,-1)$ 代入左边：$(-2-2)^2+(-1+3)^2=16+4=20\neq 25$，故 $M_2$ 不在这个圆上.
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 2：待定系数法求外接圆}
+  \begin{example}
+    $\triangle ABC$ 的三个顶点分别是 $A(5,1)$，$B(7,-3)$，$C(2,-8)$，求 $\triangle ABC$ 的外接圆的标准方程.
+  \end{example}
+  \begin{solve}
+    设所求方程为 $(x-a)^2+(y-b)^2=r^2$. 因为 $A,B,C$ 三点都在圆上，坐标都满足方程，于是
+    \[
+    \begin{cases}
+    (5-a)^2+(1-b)^2=r^2,\\
+    (7-a)^2+(-3-b)^2=r^2,\\
+    (2-a)^2+(-8-b)^2=r^2.
+    \end{cases}
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 2（续）}
+  \begin{solve}
+    三式两两相减，消去 $a^2,b^2,r^2$，得关于 $a,b$ 的二元一次方程组
+    \[
+    \begin{cases}
+    a-2b=8,\\
+    a+b=-1.
+    \end{cases}
+    \]
+    解得 $\begin{cases}a=2,\\ b=-3.\end{cases}$ 代入 $(5-a)^2+(1-b)^2=r^2$，得 $r^2=25$.
+
+    所以 $\triangle ABC$ 的外接圆的标准方程是
+    \[
+    \alert{(x-2)^2+(y+3)^2=25.}
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 3}
+  \begin{example}
+    已知圆心为 $C$ 的圆经过 $A(1,1)$，$B(2,-2)$ 两点，且圆心 $C$ 在直线 $l:x-y+1=0$ 上，求此圆的标准方程.
+  \end{example}
+  \begin{solve}
+    \textbf{解法 1：} 设 $C(a,b)$. 由 $C$ 在 $l$ 上，得 $a-b+1=0$；由 $|CA|=|CB|$，
+    \[
+    \sqrt{(a-1)^2+(b-1)^2}=\sqrt{(a-2)^2+(b+2)^2},
+    \]
+    化简得 $a-3b-3=0$. 联立解得 $a=-3,\ b=-2$，即 $C(-3,-2)$.
+    \[
+    r=|AC|=\sqrt{(1+3)^2+(1+2)^2}=5.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 3（续）}
+  \begin{solve}
+    \textbf{解法 2（垂径定理）：} 线段 $AB$ 的中点 $D\!\left(\dfrac32,-\dfrac12\right)$，斜率 $k_{AB}=\dfrac{-2-1}{2-1}=-3$，故 $AB$ 的垂直平分线为
+    \[
+    y+\frac12=\frac13\left(x-\frac32\right),\quad\text{即 }x-3y-3=0.
+    \]
+    圆心 $C$ 是垂直平分线与 $l:x-y+1=0$ 的交点，联立解得 $C(-3,-2)$，且 $r=|AC|=5$.
+
+    所以所求圆的标准方程是
+    \[
+    \alert{(x+3)^2+(y+2)^2=25.}
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+  \textbf{教材 P85 练习：}
+  \begin{enumerate}
+    \item 写出下列圆的标准方程：(1) 圆心为 $C(-3,4)$，半径是 $\sqrt5$；(2) 圆心为 $C(-8,3)$，且经过点 $M(-5,-1)$.
+    \item 已知圆的标准方程是 $(x-3)^2+(y+2)^2=16$，判断 $M_1(4.30,-5.72)$，$M_2(5.70,1.08)$，$M_3(3,-6)$ 在圆上、圆外还是圆内.
+    \item 已知 $P_1(4,9)$，$P_2(6,3)$，求以线段 $P_1P_2$ 为直径的圆的标准方程，并判断 $M(6,9)$，$N(3,3)$，$Q(5,3)$ 在圆上、圆内还是圆外.
+    \item 已知 $\triangle AOB$ 的三个顶点为 $A(4,0)$，$O(0,0)$，$B(0,3)$，求 $\triangle AOB$ 的外接圆的标准方程.
+  \end{enumerate}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,346 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[8.2 立体图形的直观图]{第八章 立体几何初步\\8.2 立体图形的直观图}
+\author{必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节导航}
+  \tableofcontents
+\end{frame}
+
+\section{直观图与斜二测画法}
+
+\begin{frame}
+  \frametitle{什么是直观图}
+  \begin{block}{直观图}
+    直观图是观察者站在某一点观察一个空间几何体获得的图形．画立体图形的直观图，实际上是把不完全在同一平面内的点的集合，用同一平面内的点表示．
+  \end{block}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item 直观图往往与立体图形的\textbf{真实形状不完全相同}；
+      \item 在立体几何中，立体图形的直观图通常是在\textbf{平行投影}下得到的平面图形；
+      \item 如果一个矩形垂直于投影面，投影线不垂直于投影面，则矩形的平行投影是一个\textbf{平行四边形}．
+    \end{itemize}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      % 真实矩形
+      \draw[thick] (0,0) rectangle (1.6,1.2);
+      \node at (0.8,-0.3) {真实矩形};
+      % 平行投影后的平行四边形
+      \begin{scope}[shift={(3.2,0)}]
+        \draw[thick] (0,0) -- (1.8,0) -- (2.4,1.0) -- (0.6,1.0) -- cycle;
+        \node at (1.2,-0.3) {平行投影$\to$平行四边形};
+      \end{scope}
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{斜二测画法（水平放置的平面图形）}
+  \begin{block}{斜二测画法三步}
+  \small
+  \begin{enumerate}
+    \item 在已知图形中取互相垂直的 $x$ 轴和 $y$ 轴，交于点 $O$．画直观图时，画成对应的 $x'$ 轴与 $y'$ 轴，交于点 $O'$，且使 $\angle x'O'y'=45^\circ$（或$135^\circ$），它们确定的平面表示水平面；
+    \item 已知图形中平行于 $x$ 轴或 $y$ 轴的线段，在直观图中分别画成平行于 $x'$ 轴或 $y'$ 轴的线段；
+    \item 平行于 $x$ 轴的线段\textbf{长度不变}；平行于 $y$ 轴的线段，长度为原来的\textbf{一半}．
+  \end{enumerate}
+  \end{block}
+  \vfill
+  \centering
+  \begin{tikzpicture}[font=\small,>=Stealth]
+    % 真实正方形
+    \begin{scope}
+      \draw[->] (-0.3,0)--(2.2,0) node[right]{$x$};
+      \draw[->] (0,-0.3)--(0,1.8) node[above]{$y$};
+      \draw[thick] (0,0) -- (1.6,0) -- (1.6,1.2) -- (0,1.2) -- cycle;
+      \node[below right] at (0,0){$O$};
+      \node at (0.8,-0.5){真实正方形};
+    \end{scope}
+    % 斜二测直观图
+    \begin{scope}[shift={(4.5,0)}]
+      \draw[->] (-0.3,0)--(2.2,0) node[right]{$x'$};
+      \draw[->] (0,-0.5)--(0.8,0.8) node[above right]{$y'$};
+      \draw[thick] (0,0) -- (1.6,0) -- (1.6+0.3,0.6) -- (0.3,0.6) -- cycle;
+      \node[below right] at (0,0){$O'$};
+      \node at (0.9,-0.7){直观图$\angle x'O'y'=45^\circ$};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例1：用斜二测画法画水平放置的正六边形}
+  \begin{exam}[label=ex:hex]
+    用斜二测画法画水平放置的正六边形 $ABCDEF$ 的直观图．
+  \end{exam}
+  \begin{solve}
+  \small
+  \textbf{画法：}
+  \begin{enumerate}
+    \item \textbf{建系}：在正六边形中，取 $AD$ 所在直线为 $x$ 轴，$AD$ 的垂直平分线 $MN$ 为 $y$ 轴，交于 $O$；画对应的 $x'$、$y'$ 轴，使 $\angle x'O'y'=45^\circ$．
+    \item \textbf{取点}：在 $x'$ 轴上取 $A'D'=AD$；在 $y'$ 轴上取 $M'N'=\dfrac12 MN$．以 $N'$ 为中点画 $B'C'\parallel x'$ 且等于 $BC$；以 $M'$ 为中点画 $F'E'\parallel x'$ 且等于 $FE$．
+    \item \textbf{成图}：顺次连接 $A'B'C'D'E'F'$，擦去辅助轴，得正六边形直观图．
+  \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例1 图示：三步成图}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Stealth]
+    % (1) 原正六边形 + 坐标系
+    \begin{scope}[shift={(0,0)}]
+      \draw[->] (-1.5,0)--(1.8,0) node[right]{$x$};
+      \draw[->] (0,-1.2)--(0,1.4) node[above]{$y$};
+      % 正六边形：A(-1,0), D(1,0), B(-0.5,-0.87), C(0.5,-0.87), E(0.5,0.87), F(-0.5,0.87)
+      \draw[thick] (-1,0) -- (-0.5,-0.87) -- (0.5,-0.87) -- (1,0) -- (0.5,0.87) -- (-0.5,0.87) -- cycle;
+      \node[left] at (-1,0){$A$}; \node[right] at (1,0){$D$};
+      \node[below left] at (-0.5,-0.87){$B$}; \node[below right] at (0.5,-0.87){$C$};
+      \node[above left] at (-0.5,0.87){$F$}; \node[above right] at (0.5,0.87){$E$};
+      \node at (0,-1.5){(1) 原图形};
+    \end{scope}
+    % (2) 斜二测坐标系下取点
+    \begin{scope}[shift={(3.5,0)}]
+      \draw[->] (-1.5,0)--(1.8,0) node[right]{$x'$};
+      \draw[->] (0,-1.0)--(0.7,0.8) node[above right]{$y'$};
+      % A'(-1,0), D'(1,0); M'(0,0.435), N'(0,-0.435); B'(-0.5,-0.435) C'(0.5,-0.435) E'(0.5,0.435) F'(-0.5,0.435)
+      \draw[thick] (-1,0) -- (-0.5,-0.435) -- (0.5,-0.435) -- (1,0) -- (0.5,0.435) -- (-0.5,0.435) -- cycle;
+      \node[left] at (-1,0){$A'$}; \node[right] at (1,0){$D'$};
+      \node[below] at (-0.5,-0.435){$B'$}; \node[below] at (0.5,-0.435){$C'$};
+      \node[above] at (-0.5,0.435){$F'$}; \node[above] at (0.5,0.435){$E'$};
+      \node at (0,-1.3){(2) 取点画线};
+    \end{scope}
+    % (3) 成图
+    \begin{scope}[shift={(7,0)}]
+      \draw[thick] (-1,0) -- (-0.5,-0.435) -- (0.5,-0.435) -- (1,0) -- (0.5,0.435) -- (-0.5,0.435) -- cycle;
+      \node at (0,-0.8){(3) 直观图};
+    \end{scope}
+  \end{tikzpicture}
+  \vfill
+  \begin{summarybox}[斜二测画法要点]
+    横不变、纵减半、$45^\circ$（或$135^\circ$）、平行关系保持不变．
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{圆的直观图}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item 水平放置的圆，在我们看起来非常像\textbf{椭圆}；
+      \item 因此一般用\textbf{椭圆}作为圆的直观图；
+      \item 实际画图时常用\textbf{椭圆模板}；
+      \item 在立体几何中，也常用\textbf{正等测画法}画水平放置的圆．
+    \end{itemize}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \draw[thick] (0,0) circle (1.1);
+      \node at (0,-1.5){真实的圆};
+      \begin{scope}[shift={(3.2,0)}]
+        \draw[thick] (0,0) ellipse (1.2 and 0.5);
+        \node at (0,-1.0){圆的直观图（椭圆）};
+      \end{scope}
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\section{画几何体的直观图}
+
+\begin{frame}
+  \frametitle{画几何体直观图的三个轴}
+  \begin{block}{$z$ 轴的加入}
+    画几何体的直观图时，比画平面图形多画一个与 $x$ 轴、$y$ 轴都垂直的 $z$ 轴，并且使\textbf{平行于 $z$ 轴的线段的平行性和长度都不变}．
+  \end{block}
+  \begin{center}
+  \begin{tikzpicture}[font=\small,>=Stealth]
+    \draw[->] (-0.5,0)--(2.5,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(1.0,1.0) node[above right]{$y$};
+    \draw[->] (0,-0.3)--(0,2.5) node[above]{$z$};
+    \node[below left] at (0,0){$O$};
+    \node[align=left] at (3.2,0.3){$\angle xOy=45^\circ$\\$\angle xOz=90^\circ$};
+  \end{tikzpicture}
+  \end{center}
+  \begin{summarybox}[斜二测画法画立体图]
+    横（$x$）不变、纵（$y$）减半、竖（$z$）不变；被遮挡的线画成虚线．
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：长方体的直观图（长$3$、宽$2$、高$1.5$ cm）}
+  \begin{exam}[label=ex:box]
+    已知长方体的长、宽、高分别是 $3$ cm、$2$ cm、$1.5$ cm，用斜二测画法画出它的直观图．
+  \end{exam}
+  \begin{solve}\small
+  \textbf{画法：}
+  \begin{enumerate}
+    \item \textbf{画轴}：画 $x$、$y$、$z$ 轴，交于 $O(A)$，使 $\angle xOy=45^\circ$，$\angle xOz=90^\circ$；
+    \item \textbf{画底面}：$x$ 轴上取 $AB=3$ cm；$y$ 轴上取 $AD=1$ cm（宽取一半）；作平行四边形得底面 $ABCD$；
+    \item \textbf{画侧棱}：$z$ 轴上取 $AA'=1.5$ cm；过 $B,C,D$ 作 $z$ 轴平行线，截取 $BB'=CC'=DD'=1.5$ cm；
+    \item \textbf{成图}：顺次连接 $A'B'C'D'$，被遮挡部分画虚线．
+  \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2 图示：长方体直观图}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Stealth]
+    % 坐标轴
+    \draw[->] (-0.3,0)--(3.5,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(1.2,1.2) node[above right]{$y$};
+    \draw[->] (0,-0.3)--(0,3.2) node[above]{$z$};
+    % 长方体（斜二测）
+    % 底面 A(0,0) B(3,0) C(3+0.8,0.6) D(0.8,0.6)
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (3,0);
+    \coordinate (C) at (3.8,0.6);
+    \coordinate (D) at (0.8,0.6);
+    \coordinate (A') at (0,2.2);
+    \coordinate (B') at (3,2.2);
+    \coordinate (C') at (3.8,2.8);
+    \coordinate (D') at (0.8,2.8);
+    \draw[thick] (A) node[below left]{$A$} -- (B) node[below right]{$B$} -- (C) node[right]{$C$};
+    \draw[thick,dashed] (C) -- (D) -- (A);
+    \draw[thick] (A') node[above left]{$A'$} -- (B') node[above right]{$B'$} -- (C') node[right]{$C'$} -- (D') node[above left]{$D'$} -- cycle;
+    \draw[thick] (A)--(A') (B)--(B') (C)--(C');
+    \draw[thick,dashed] (D)--(D');
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：圆柱的直观图（$r=1$ cm，母线长$3$ cm）}
+  \begin{exam}[label=ex:cyl]
+    已知圆柱的底面半径为 $1$ cm，侧面母线长 $3$ cm，画出它的直观图．
+  \end{exam}
+  \begin{solve}\small
+  \begin{enumerate}
+    \item \textbf{画轴}：画 $x$ 轴、$z$ 轴，使 $\angle xOz=90^\circ$；
+    \item \textbf{画下底面}：以 $O$ 为中点，在 $x$ 轴上取 $OA=OB=1$ cm，用椭圆模板画椭圆经过 $A,B$，即为下底面；
+    \item \textbf{画上底面}：在 $Oz$ 上取 $OO'=3$ cm，过 $O'$ 作平行于 $Ox$ 的轴 $O'x'$，类似画出上底面；
+    \item \textbf{成图}：连接 $AA'$、$BB'$（两条母线），整理即得圆柱直观图．
+  \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3 图示：圆柱直观图}
+  \centering
+  \begin{tikzpicture}[font=\small,>=Stealth]
+    \draw[->] (-2,0)--(2.5,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(0,3.8) node[above]{$z$};
+    % 下底椭圆
+    \draw[thick] (-1,0) arc (180:360:1 and 0.35);
+    \draw[thick,dashed] (-1,0) arc (180:0:1 and 0.35);
+    % 上底
+    \draw[thick] (0,3) ellipse (1 and 0.35);
+    % 母线
+    \draw[thick] (-1,0)--(-1,3);
+    \draw[thick] (1,0)--(1,3);
+    \draw[dashed] (0,0)--(0,3);
+    \node[below left] at (0,0){$O$};
+    \node[above left] at (0,3){$O'$};
+    \node[left] at (-1,0){$A$};
+    \node[right] at (1,0){$B$};
+  \end{tikzpicture}
+  \vfill
+  \begin{summarybox}[圆锥与球的直观图]
+    \textbf{圆锥}：先画底面椭圆，再由轴定顶点，最后画两条母线．\quad
+    \textbf{球}：画轮廓圆，再画经过球心的截面椭圆（衬托立体感）．
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{圆锥、球、组合体的直观图}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    % 圆锥
+    \begin{scope}[shift={(0,0)}]
+      \coordinate (S) at (0,2.6);
+      \draw[thick] (-1,0) arc (180:360:1 and 0.35);
+      \draw[thick,dashed] (-1,0) arc (180:0:1 and 0.35);
+      \draw[thick] (S)--(-1,0) (S)--(1,0);
+      \draw[dashed] (S)--(0,0);
+      \node[above] at (S){$S$};
+      \node[below] at (0,0){$O$};
+      \node at (0,-0.7){圆锥};
+    \end{scope}
+    % 球
+    \begin{scope}[shift={(3.5,0)}]
+      \draw[thick] (0,0) circle (1.3);
+      \draw[thick] (0,0) ellipse (1.3 and 0.45);
+      \draw[thick,dashed] (0,0) ellipse (0.45 and 1.3);
+      \fill (0,0) circle (1.2pt);
+      \node[below right] at (0,0){$O$};
+      \node at (0,-1.8){球};
+    \end{scope}
+    % 圆柱+圆锥组合体
+    \begin{scope}[shift={(6.8,0)}]
+      \coordinate (P) at (0,3.2);
+      \draw[thick] (-0.9,0) arc (180:360:0.9 and 0.3);
+      \draw[thick,dashed] (-0.9,0) arc (180:0:0.9 and 0.3);
+      \draw[thick] (-0.9,0)--(-0.9,1.8) (0.9,0)--(0.9,1.8);
+      \draw[thick] (0,1.8) ellipse (0.9 and 0.3);
+      \draw[thick] (P)--(-0.9,1.8) (P)--(0.9,1.8);
+      \draw[dashed] (P)--(0,0);
+      \node[above] at (P){$P$};
+      \node at (0,-0.7){圆柱+圆锥组合体};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂练习}
+  \begin{enumerate}
+    \item 判断正误：
+      \begin{enumerate}
+        \item 三角形的直观图是三角形．（\quad）
+        \item 平行四边形的直观图是平行四边形．（\quad）
+        \item 正方形的直观图是正方形．（\quad）
+        \item 菱形的直观图是菱形．（\quad）
+      \end{enumerate}
+    \item 用斜二测画法画水平放置的边长为 $2$ cm 的正三角形的直观图．
+    \item 用斜二测画法画一个棱长为 $3$ cm 的正方体的直观图．
+    \item 一个简单组合体由下部圆柱和上部半球组成（半球球心为圆柱上底面圆心），画出它的直观图．
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节小结}
+  \begin{summarybox}[8.2 立体图形的直观图]
+  \small
+  \begin{enumerate}
+    \item \textbf{直观图}是平行投影下把空间图形画在平面上的图；
+    \item \textbf{斜二测画法三要点}：
+      \begin{itemize}
+        \item $\angle x'O'y'=45^\circ$（或$135^\circ$），$\angle x'O'z'=90^\circ$；
+        \item 平行于 $x$ 轴、$z$ 轴的线段\textbf{长度不变}；平行于 $y$ 轴的线段\textbf{长度减半}；
+        \item 平行关系\textbf{保持不变}；被遮挡的线画成\textbf{虚线}．
+      \end{itemize}
+    \item 水平放置的圆一般画成\textbf{椭圆}；
+    \item 画组合体时先分析结构，再依次画各简单几何体．
+  \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{block}{习题 8.2}
+  \begin{enumerate}
+    \item 复习课本第$107$--$113$页；
+    \item 课本第$111$页习题$8.2$ 复习巩固：第$1$、$2$、$3$题；
+    \item 综合运用：第$5$、$6$题；
+    \item 思考：一个平面图形的面积为 $S$，用斜二测画法画出的直观图的面积是多少？（提示：$\dfrac{S'}{S}=\dfrac{\sqrt2}{4}$）
+  \end{enumerate}
+  \end{block}
+\end{frame}
+
+\end{document}

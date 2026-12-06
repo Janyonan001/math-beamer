@@ -1,0 +1,387 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[5.2三角函数的概念]{5.2 三角函数的概念}
+\subtitle{单位圆定义 \quad 同角三角函数基本关系}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{三角函数的概念}
+
+\begin{frame}{单位圆上点的坐标}
+	以单位圆的圆心 $O$ 为原点，以射线 $OA$ 为 $x$ 轴的非负半轴建立直角坐标系. 点 $A(1,0)$，点 $P(x,y)$. 射线 $OA$ 绕点 $O$ 按逆时针方向旋转角 $\alpha$，终边为 $OP$.
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth, scale=1.05]
+			\draw[->] (-2.2,0)--(2.4,0) node[below right]{$x$};
+			\draw[->] (0,-2.2)--(0,2.4) node[above]{$y$};
+			\draw (0,0) circle (1.4);
+			\draw[->, thick, xy_orange] (0,0)--({1.4*cos(55)},{1.4*sin(55)}) node[above right]{$P(x,y)$};
+			\draw[->, xy_orange!70] (0.5,0) arc (0:55:0.5);
+			\node at (0.45,0.3) {$\alpha$};
+			\node[below right] at (1.4,0) {$A(1,0)$};
+			\node[below left] at (0,0){$O$};
+		\end{tikzpicture}
+		\column{0.52\textwidth}
+		\begin{summarybox-answer}
+			任意给定一个角 $\alpha\in\mathbf{R}$，它的终边 $OP$ 与单位圆交点 $P$ 的坐标 $(x,y)$ 都\textbf{唯一确定}.
+
+			所以点 $P$ 的横坐标 $x$、纵坐标 $y$ 都是角 $\alpha$ 的函数.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{三角函数的定义}
+	设角 $\alpha$ 的终边 $OP$ 与单位圆交于 $P(x,y)$：
+	\begin{summarybox}[三角函数]
+		\begin{enumerate}[(1)]
+			\item $y=\sin\alpha$ --- \textbf{正弦函数}；
+			\item $x=\cos\alpha$ --- \textbf{余弦函数}；
+			\item $\dfrac{y}{x}=\tan\alpha\ (x\neq0)$ --- \textbf{正切函数}.
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.32\textwidth}
+		正弦 $y=\sin x,\ x\in\mathbf{R}$
+		\column{0.32\textwidth}
+		余弦 $y=\cos x,\ x\in\mathbf{R}$
+		\column{0.32\textwidth}
+		正切 $y=\tan x,\ x\neq\dfrac{\pi}{2}+k\pi$
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例1：求 $\dfrac{5\pi}{3}$ 的三角函数值}
+	\begin{exam}
+		求 $\dfrac{5\pi}{3}$ 的正弦、余弦和正切值.
+	\end{exam}
+	\pause
+	\begin{columns}
+		\column{0.42\textwidth}
+		\begin{tikzpicture}[>=Stealth, scale=1.0]
+			\draw[->] (-2.2,0)--(2.4,0) node[below right]{$x$};
+			\draw[->] (0,-2.2)--(0,2.4) node[above]{$y$};
+			\draw (0,0) circle (1.4);
+			\draw[->, thick, xy_orange] (0,0)--({1.4*cos(-60)},{1.4*sin(-60)}) node[below right]{$B$};
+			\draw[->, xy_orange!70] (0.5,0) arc (0:-60:0.5);
+			\node at (0.55,-0.4) {$\frac{5\pi}{3}$};
+			\node[below right] at (1.4,0) {$A$};
+			\node[below left] at (0,0){$O$};
+		\end{tikzpicture}
+		\column{0.55\textwidth}
+		\begin{solve}
+			$\angle AOB=\dfrac{5\pi}{3}$ 的终边与单位圆交点坐标为 $\left(\dfrac12,-\dfrac{\sqrt3}{2}\right)$.
+			\[
+				\sin\frac{5\pi}{3}=-\frac{\sqrt3}{2},\quad
+				\cos\frac{5\pi}{3}=\frac12,\quad
+				\tan\frac{5\pi}{3}=-\sqrt3.
+			\]
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例2：终边上任意一点 $P(x,y)$}
+	\begin{exam}
+		设 $\alpha$ 终边上任意一点 $P$（不与原点重合）坐标为 $(x,y)$，$P$ 到原点距离为 $r$. 求证：$\sin\alpha=\dfrac{y}{r}$，$\cos\alpha=\dfrac{x}{r}$，$\tan\alpha=\dfrac{y}{x}$.
+	\end{exam}
+	\pause
+	\begin{solve}
+		设终边与单位圆交于 $P_0(x_0,y_0)$. 分别过 $P$、$P_0$ 作 $x$ 轴垂线，由 $\triangle OMP\sim\triangle OM_0P_0$，得
+		\[
+			\frac{|y_0|}{1}=\frac{|y|}{r}.
+		\]
+		又 $y_0$ 与 $y$ 同号，故 $y_0=\dfrac{y}{r}$，即 $\sin\alpha=\dfrac{y}{r}$. 同理 $\cos\alpha=\dfrac{x}{r}$，$\tan\alpha=\dfrac{y}{x}$. 其中 $r=\sqrt{x^2+y^2}$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{三角函数值在各象限的符号}
+	由 $\sin\alpha=y$、$\cos\alpha=x$、$\tan\alpha=\dfrac{y}{x}$ 的符号可得：
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth]
+		\draw[->] (-1.6,0)--(1.6,0) node[below right]{$x$};
+		\draw[->] (0,-1.6)--(0,1.6) node[above]{$y$};
+		\node at (0.95,0.95) {$+,+$};
+		\node at (-0.95,0.95) {$-,+$};
+		\node at (-0.95,-0.95) {$-,+$};
+		\node at (0.95,-0.95) {$+,-$};
+		\node[red] at (0.95,1.25) {$\sin+$};
+		\node[blue] at (-1.25,0.95) {$\cos+$};
+		\node[xy_green] at (-0.95,-1.25) {$\tan+$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{summarybox-answer}
+		\textbf{一全正，二正弦，三正切，四余弦}. 终边相同的角的同一三角函数值相等.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{公式一：终边相同的角}
+	\begin{summarybox}[公式一]
+		\[
+			\sin(\alpha+k\cdot2\pi)=\sin\alpha,
+		\]
+		\[
+			\cos(\alpha+k\cdot2\pi)=\cos\alpha,
+		\]
+		\[
+			\tan(\alpha+k\cdot2\pi)=\tan\alpha,\qquad k\in\mathbf{Z}.
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		三角函数值具有``周而复始''的变化规律：角 $\alpha$ 的终边每绕原点旋转一周，函数值重复出现. 利用公式一，可把求任意角的三角函数值，转化为求 $0\sim2\pi$（或 $0^\circ\sim360^\circ$）角的三角函数值.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例4：确定三角函数值的符号}
+	\begin{exam}
+		确定下列三角函数值的符号：(1) $\cos250^\circ$；\ (2) $\sin\left(-\dfrac{\pi}{4}\right)$；\ (3) $\tan(-672^\circ)$；\ (4) $\tan3\pi$.
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) $250^\circ$ 是第三象限角，故 $\cos250^\circ<0$；
+
+		(2) $-\dfrac{\pi}{4}$ 是第四象限角，故 $\sin\left(-\dfrac{\pi}{4}\right)<0$；
+
+		(3) $\tan(-672^\circ)=\tan(48^\circ-2\times360^\circ)=\tan48^\circ>0$；
+
+		(4) $\tan3\pi=\tan(\pi+2\pi)=\tan\pi$，而 $\pi$ 的终边在 $x$ 轴上，故 $\tan\pi=0$.
+	\end{solve}
+\end{frame}
+
+\section{同角三角函数的基本关系}
+
+\begin{frame}{两个基本关系}
+	设 $P(x,y)$ 是角 $\alpha$ 终边与单位圆的交点，过 $P$ 作 $x$ 轴垂线交 $x$ 轴于 $M$，则 $\triangle OMP$ 是直角三角形且 $OP=1$.
+	\begin{columns}
+		\column{0.42\textwidth}
+		\begin{tikzpicture}[>=Stealth, scale=1.0]
+			\draw[->] (-2.2,0)--(2.4,0) node[below right]{$x$};
+			\draw[->] (0,-2.2)--(0,2.4) node[above]{$y$};
+			\draw (0,0) circle (1.4);
+			\draw[->, thick, xy_orange] (0,0)--({1.4*cos(50)},{1.4*sin(50)}) node[above right]{$P$};
+			\draw[xy_orange!60, thick] ({1.4*cos(50)},0)--({1.4*cos(50)},{1.4*sin(50)});
+			\draw[->, xy_orange!70] (0.5,0) arc (0:50:0.5);
+			\node at (0.4,0.3) {$\alpha$};
+			\node[below] at ({1.4*cos(50)},0) {$M$};
+			\node[below right] at (1.4,0) {$A(1,0)$};
+			\node[below left] at (0,0){$O$};
+		\end{tikzpicture}
+		\column{0.55\textwidth}
+		\begin{summarybox}[同角三角函数基本关系]
+			由 $OM^2+MP^2=1$，即 $x^2+y^2=1$：
+			\[
+				\sin^2\alpha+\cos^2\alpha=1.
+			\]
+			当 $\alpha\neq\dfrac{\pi}{2}+k\pi$ 时：
+			\[
+				\frac{\sin\alpha}{\cos\alpha}=\tan\alpha.
+			\]
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例6：已知 $\sin\alpha=-\dfrac35$ 求 $\cos\alpha$、$\tan\alpha$}
+	\begin{exam}
+		已知 $\sin\alpha=-\dfrac{3}{5}$，求 $\cos\alpha$、$\tan\alpha$ 的值.
+	\end{exam}
+	\pause
+	\begin{solve}
+		$\sin\alpha<0$，$\sin\alpha\neq-1$，故 $\alpha$ 是第三或第四象限角. 由 $\sin^2\alpha+\cos^2\alpha=1$：
+		\[
+			\cos^2\alpha=1-\left(-\frac35\right)^2=\frac{16}{25}.
+		\]
+		若 $\alpha$ 是第三象限角，$\cos\alpha<0$，则 $\cos\alpha=-\dfrac45$，$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac34$.
+
+		若 $\alpha$ 是第四象限角，则 $\cos\alpha=\dfrac45$，$\tan\alpha=-\dfrac34$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例7：证明恒等式}
+	\begin{exam}
+		求证：$\dfrac{\cos x}{1-\sin x}=\dfrac{1+\sin x}{\cos x}$.
+	\end{exam}
+	\pause
+	\begin{solve}
+		由 $\cos x\neq0$，知 $\sin x\neq-1$，即 $1+\sin x\neq0$，于是
+		\[
+			\text{左边}=\frac{\cos x(1+\sin x)}{(1-\sin x)(1+\sin x)}
+			=\frac{\cos x(1+\sin x)}{1-\sin^2x}
+			=\frac{\cos x(1+\sin x)}{\cos^2x}
+			=\frac{1+\sin x}{\cos x}=\text{右边}.
+		\]
+		故原式成立.
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		\begin{enumerate}[(1)]
+			\item 已知 $\cos\alpha=-\dfrac{4}{5}$，且 $\alpha$ 为第三象限角，求 $\sin\alpha$、$\tan\alpha$.
+			\item 已知 $\tan\varphi=-\sqrt3$，求 $\sin\varphi$、$\cos\varphi$.
+			\item 化简：$(1+\tan^2\alpha)\cos^2\alpha$.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		(1) $\sin\alpha=-\dfrac35$，$\tan\alpha=\dfrac34$.
+
+		(3) $(1+\tan^2\alpha)\cos^2\alpha=\cos^2\alpha+\sin^2\alpha=1$.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P185 习题 5.2：复习巩固 2，3，5，6.
+			\item 熟记：各象限三角函数符号规律与 $\sin^2\alpha+\cos^2\alpha=1$.
+			\item 预习：5.3 诱导公式.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

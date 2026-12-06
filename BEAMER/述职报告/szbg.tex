@@ -1,0 +1,1208 @@
+
+\documentclass[10pt, aspectratio=169, t, compress]{beamer}
+
+% ------------------------------ 中文支持 ------------------------------
+% 优先使用系统字体；若系统字体缺失，自动回退到 TeX Live 自带的 Fandol 字库
+\usepackage[UTF8, fontset=fandol]{ctex}
+% macOS（苹方）——若本机无苹方则尝试 Windows 雅黑，二者皆无时回退 Fandol
+\IfFontExistsTF{PingFang SC}{%
+  \IfFontExistsTF{Heiti SC}{%
+    \setCJKmainfont{PingFang SC}[BoldFont=Heiti SC]%
+    \setCJKsansfont{PingFang SC}[BoldFont=Heiti SC]%
+    \setCJKmonofont{PingFang SC}%
+  }{%
+    \setCJKmainfont{PingFang SC}%
+    \setCJKsansfont{PingFang SC}%
+    \setCJKmonofont{PingFang SC}%
+  }%
+}{%
+  \IfFontExistsTF{Microsoft YaHei}{%
+    \setCJKmainfont{Microsoft YaHei}%
+    \setCJKsansfont{Microsoft YaHei}%
+    \setCJKmonofont{Microsoft YaHei}%
+  }{}%
+}
+
+\IfFontExistsTF{Songti SC}{%
+  \setCJKfamilyfont{zhsong}{Songti SC}%
+  \newcommand{\songfam}{\CJKfamily{zhsong}}%
+}{\newcommand{\songfam}{}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ------------------------------ 图形宏包 ------------------------------
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes.geometric, shapes.symbols,
+                arrows.meta, fit, shadows, backgrounds, patterns.meta,
+                scopes, intersections, decorations.pathreplacing}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+
+\tikzset{>=Stealth}
+
+% ------------------------------ 配色（源自原 PPT 主题）------------------------------
+\definecolor{cNavy}{HTML}{0B2C5F}    % 主色：深藏蓝（原主题 #001F5E 提亮）
+\definecolor{cNavyD}{HTML}{061A3C}   % 深色渐变端
+\definecolor{cNavyL}{HTML}{15407A}   % 浅色渐变端
+\definecolor{cBlue}{HTML}{2E74B5}    % 亮蓝
+\definecolor{cBlueL}{HTML}{7FB2DE}
+\definecolor{cBlueXL}{HTML}{DCE8F5}
+\definecolor{cAcc}{HTML}{E07A2F}     % 橙色点缀（原主题 #ED7D31）
+\definecolor{cAccL}{HTML}{F7D2B2}
+\definecolor{cTeal}{HTML}{2E9E9E}
+\definecolor{cGreen}{HTML}{5B9E4A}
+\definecolor{cGray}{HTML}{44546A}    % 图形/装饰用中性色
+\definecolor{cGrayL}{HTML}{8A94A6}
+\definecolor{cInk}{HTML}{232E42}     % 正文墨色（较原 cGray 更深，提升小字辨识度）
+\definecolor{cLine}{HTML}{D8DEE9}
+\definecolor{cSoft}{HTML}{F3F6FA}
+
+% ------------------------------ Beamer 外观 ------------------------------
+\usetheme{default}
+\usecolortheme{default}
+\usefonttheme{default}
+\beamertemplatenavigationsymbolsempty
+\setbeamersize{text margin left=1cm, text margin right=1cm}
+\setbeamercolor{normal text}{fg=cInk}
+\AtBeginDocument{\usebeamercolor{normal text}}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{}
+\hypersetup{pdfauthor={李明远}, pdftitle={2025 年度述职报告}}
+
+% ------------------------------ 版式常量（单位 cm）------------------------------
+% 页面：16 x 9
+% 页眉栏：y = 7.55 .. 9      页脚：y = 0 .. 1.05
+% 正文安全区：x = 1.05 .. 14.95 ，y = 1.15 .. 7.30
+% --------------------------------------------------------------------------------
+
+% 绝对定位画布：以页面左下角为原点，单位为 cm
+\newcommand{\pagecanvas}[1]{%
+  \begin{tikzpicture}[remember picture, overlay, inner sep=0pt, outer sep=0pt]
+    \begin{scope}[shift={(current page.south west)}, x=1cm, y=1cm]
+      #1
+    \end{scope}
+  \end{tikzpicture}}
+
+% 卡片底
+\newcommand{\whitecard}[4]{\fill[white, draw=cLine, line width=0.4pt, rounded corners=0.05cm] (#1,#2) rectangle (#1+#3,#2+#4);}
+\newcommand{\softcard}[4]{\fill[cSoft, rounded corners=0.05cm] (#1,#2) rectangle (#1+#3,#2+#4);}
+\newcommand{\navycard}[4]{\fill[cNavy, rounded corners=0.05cm] (#1,#2) rectangle (#1+#3,#2+#4);}
+
+% 内容页页眉 + 页脚
+\newcommand{\pgchrome}[2]{%
+\pagecanvas{
+  \fill[cNavy] (0,7.55) rectangle (16,9);
+  \fill[cAcc]  (0,7.44) rectangle (16,7.55);
+  \fill[white, opacity=0.045] (16,7.55) -- (11.2,7.55) -- (16,8.95) -- cycle;
+  \fill[white, opacity=0.045] (16,7.55) -- (13.5,7.55) -- (16,7.95) -- cycle;
+  \fill[cAcc] (1.05,8.03) rectangle (1.16,8.53);
+  \node[anchor=west, white, font=\fontsize{16}{19}\selectfont\bfseries] at (1.32,8.28) {#1};
+  \node[anchor=east, white, opacity=0.72, font=\fontsize{7.5}{9}\selectfont] at (14.95,8.28) {#2};
+  \draw[cLine, line width=0.4pt] (1.05,1.05) -- (14.95,1.05);
+  \node[anchor=west, cGrayL, font=\fontsize{7}{8.5}\selectfont] at (1.05,0.72)
+    {2026年度述职报告 · 计算机科学与技术学院 · 李四\quad|\quad\insertsectionhead};
+  \node[anchor=east, cNavy, font=\fontsize{9.5}{11}\selectfont\bfseries] at (14.42,0.72) {\insertframenumber};
+  \node[anchor=west, cGrayL, font=\fontsize{7}{8.5}\selectfont] at (14.52,0.72) {/\ \inserttotalframenumber};
+}}
+
+% 深蓝满版背景
+\newcommand{\darkbg}{%
+\pagecanvas{
+  \shade[top color=cNavyL, bottom color=cNavyD] (0,0) rectangle (16,9);
+  \foreach \x in {0,0.9,...,16}{\draw[white, opacity=0.025, line width=0.3pt] (\x,0) -- (\x,9);}
+  \foreach \y in {0,0.9,...,9}{\draw[white, opacity=0.025, line width=0.3pt] (0,\y) -- (16,\y);}
+  \foreach \r in {2.2,3.1,4.0,4.9}{\draw[white, opacity=0.07, line width=0.5pt] (15.6,8.6) circle (\r);}
+  \foreach \r in {1.4,2.3,3.2}{\draw[white, opacity=0.05, line width=0.5pt] (0.6,0.7) circle (\r);}
+  \fill[cAcc] (0,0) rectangle (0.22,1.5);
+  \fill[cAcc] (15.78,0) rectangle (16,1.5);
+}}
+
+% ------------------------------ TikZ 图标图库 ------------------------------
+% 用法：\pic[ic=cNavy] at (x,y) {cap};   （ic 同时设定绘制色与填充色）
+\tikzset{ic/.style={draw=#1, fill=#1, line width=0.03cm, line cap=round, line join=round}}
+\tikzset{
+  % 学位帽
+  pics/cap/.style={code={
+    \draw[fill] (-0.44,0.06) -- (0,0.30) -- (0.44,0.06) -- (0,-0.20) -- cycle;
+    \draw[fill] (-0.27,-0.20) rectangle (0.27,-0.36);
+    \draw[line width=0.03cm] (0.42,0.04) -- (0.33,-0.12);
+    \draw[fill] (0.33,-0.20) circle (0.065);
+  }},
+  % 书籍
+  pics/book/.style={code={
+    \draw[fill] (-0.38,-0.36) rectangle (0.38,0.26);
+    \draw[line width=0.028cm, draw=none] (0,0) -- (0,0);
+    \draw[line width=0.022cm, fill=none] (-0.38,0.26) -- (-0.38,-0.36);
+    \draw[line width=0.024cm, fill=none] (-0.08,0.08) -- (0.24,0.08)
+                                         (-0.08,-0.06) -- (0.24,-0.06)
+                                         (-0.08,-0.20) -- (0.12,-0.20);
+  }},
+  % 原子（科研）
+  pics/atom/.style={code={
+    \draw[fill=none, line width=0.028cm] (0,0) ellipse (0.44 and 0.17);
+    \draw[fill=none, line width=0.028cm, rotate=60] (0,0) ellipse (0.44 and 0.17);
+    \draw[fill=none, line width=0.028cm, rotate=120] (0,0) ellipse (0.44 and 0.17);
+    \draw[fill] (0,0) circle (0.08);
+  }},
+  % 试验烧瓶
+  pics/flask/.style={code={
+    \draw[fill=none, line width=0.03cm] (-0.15,0.34) -- (-0.15,0.08) -- (-0.34,-0.30)
+          -- (0.34,-0.30) -- (0.15,0.08) -- (0.15,0.34) -- cycle;
+    \draw[line width=0.03cm] (-0.26,0.36) -- (0.26,0.36);
+    \draw[line width=0.022cm] (-0.24,-0.06) -- (0.24,-0.06);
+    \draw[fill] (-0.15,-0.17) circle (0.05) (0.03,-0.21) circle (0.038);
+  }},
+  % 奖杯
+  pics/trophy/.style={code={
+    \draw[fill] (-0.26,0.30) -- (-0.19,-0.04) -- (0.19,-0.04) -- (0.26,0.30) -- cycle;
+    \draw[fill] (-0.09,-0.04) rectangle (0.09,-0.20);
+    \draw[fill] (-0.28,-0.22) rectangle (0.28,-0.36);
+    \draw[fill=none, line width=0.03cm] (-0.26,0.20) .. controls (-0.46,0.18) and (-0.46,-0.04) .. (-0.19,-0.02);
+    \draw[fill=none, line width=0.03cm] (0.26,0.20) .. controls (0.46,0.18) and (0.46,-0.04) .. (0.19,-0.02);
+  }},
+  % 奖章
+  pics/medal/.style={code={
+    \draw[fill] (0,0.06) circle (0.34);
+    \draw[fill] (-0.22,0.34) -- (-0.04,0.16) -- (-0.10,0.42) -- cycle;
+    \draw[fill] (0.22,0.34) -- (0.04,0.16) -- (0.10,0.42) -- cycle;
+    \draw[line width=0.03cm, fill=none] (0,0.06) circle (0.22);
+    \draw[fill] (0,0.06) circle (0.09);
+    \draw[line width=0.03cm] (-0.24,0.36) -- (-0.14,0.44) (0.24,0.36) -- (0.14,0.44);
+  }},
+  % 靶心（目标）
+  pics/target/.style={code={
+    \draw[line width=0.032cm] (0,0) circle (0.40);
+    \draw[line width=0.03cm]  (0,0) circle (0.25);
+    \draw[fill] (0,0) circle (0.10);
+  }},
+  % 团队（三人）
+  pics/team/.style={code={
+    \foreach \p/\s in {-0.33/0.86, 0/1.06, 0.33/0.86}{
+      \draw[fill] (\p,0.28*\s+0.03) circle (0.115*\s);
+      \draw[fill] (\p-0.23*\s,-0.34) -- (\p-0.23*\s,-0.04) arc (180:0:0.23*\s)
+                  -- (\p+0.23*\s,-0.34) -- cycle;
+    }
+  }},
+  % 齿轮
+  pics/gear/.style={code={
+    \foreach \a in {0,45,...,315}{\draw[line width=0.075cm] (\a:0.26) -- (\a:0.42);}
+    \draw[line width=0.08cm] (0,0) circle (0.26);
+  }},
+  % 服务器
+  pics/server/.style={code={
+    \foreach \y in {0.20,-0.08,-0.36}{
+      \draw[fill=none, line width=0.028cm, rounded corners=2pt] (-0.38,\y) rectangle (0.38,\y+0.22);
+      \draw[fill] (-0.26,\y+0.11) circle (0.038);
+      \draw[line width=0.022cm] (-0.14,\y+0.11) -- (0.24,\y+0.11);
+    }
+  }},
+  % 上升趋势图
+  pics/chartup/.style={code={
+    \draw[line width=0.03cm] (-0.42,-0.34) -- (-0.42,0.36);
+    \draw[line width=0.03cm] (-0.42,-0.34) -- (0.42,-0.34);
+    \draw[fill] (-0.28,-0.34) rectangle (-0.10,-0.08);
+    \draw[fill] (-0.02,-0.34) rectangle (0.16,0.04);
+    \draw[line width=0.035cm, fill=none] (-0.19,-0.08) -- (0.07,0.04) -- (0.32,0.28);
+  }},
+  % 文档/论文
+  pics/doc/.style={code={
+    \draw[fill] (-0.28,-0.38) rectangle (0.28,0.38);
+    \draw[line width=0.024cm, draw=none, fill=none] (0,0) circle (0.001);
+    \draw[line width=0.022cm, fill=none] (-0.14,0.18) -- (0.14,0.18)
+                                         (-0.14,0.03) -- (0.14,0.03)
+                                         (-0.14,-0.12) -- (0.06,-0.12);
+  }},
+  % 灯泡（创新）
+  pics/bulb/.style={code={
+    \draw[fill] (0,0.16) circle (0.26);
+    \draw[line width=0.03cm] (-0.11,-0.12) -- (-0.11,-0.28) (0.11,-0.12) -- (0.11,-0.28);
+    \draw[line width=0.03cm] (-0.11,-0.28) arc (180:360:0.11);
+    \draw[line width=0.028cm] (-0.18,-0.36) -- (0.18,-0.36);
+  }},
+  % 芯片（算力）
+  pics/chip/.style={code={
+    \draw[fill=none, line width=0.03cm] (-0.26,-0.26) rectangle (0.26,0.26);
+    \draw[fill] (-0.12,-0.12) rectangle (0.12,0.12);
+    \foreach \a in {-0.13,0,0.13}{
+      \draw[line width=0.026cm] (\a,-0.26) -- (\a,-0.42)
+                                (\a,0.26) -- (\a,0.42)
+                                (-0.26,\a) -- (-0.42,\a)
+                                (0.26,\a) -- (0.42,\a);}
+  }},
+  % 立方体（模块化）
+  pics/cube/.style={code={
+    \draw[line width=0.03cm, fill=none] (0,0.30) -- (-0.34,0.12) -- (-0.34,-0.24)
+          -- (0,-0.42) -- (0.34,-0.24) -- (0.34,0.12) -- cycle;
+    \draw[line width=0.03cm, fill=none] (0,0.30) -- (0,-0.42)
+                                        (-0.34,0.12) -- (0,-0.06)
+                                        (0.34,0.12) -- (0,-0.06);
+  }},
+  % 网络拓扑
+  pics/network/.style={code={
+    \draw[line width=0.026cm] (0,0.30) -- (-0.36,-0.18) -- (0.36,-0.18) -- cycle;
+    \draw[line width=0.026cm] (-0.36,-0.18) -- (0.06,-0.42) -- (0.36,-0.18);
+    \draw[fill] (0,0.30) circle (0.075) (-0.36,-0.18) circle (0.075)
+                (0.36,-0.18) circle (0.075) (0.06,-0.42) circle (0.075);
+  }},
+  % 旗帜（阶段目标）
+  pics/flag/.style={code={
+    \draw[line width=0.035cm] (-0.22,-0.40) -- (-0.22,0.40);
+    \draw[fill] (-0.22,0.36) -- (0.36,0.22) -- (0.36,-0.06) -- (-0.22,0.08) -- cycle;
+  }},
+  % 箭头向上
+  pics/arrowup/.style={code={
+    \draw[line width=0.04cm] (0,-0.38) -- (0,0.26);
+    \draw[fill] (0,0.42) -- (-0.20,0.16) -- (0.20,0.16) -- cycle;
+  }},
+  % 握手/合作（简化）
+  pics/hand/.style={code={
+    \draw[fill] (-0.40,-0.06) -- (-0.16,-0.22) -- (0.06,-0.06) -- (0.10,0.16) -- (-0.10,0.26) -- (-0.36,0.10) -- cycle;
+    \draw[fill] (0.40,0.06) -- (0.16,0.22) -- (-0.06,0.06) -- (-0.10,-0.16) -- (0.10,-0.26) -- (0.36,-0.10) -- cycle;
+  }},
+}
+
+% ------------------------------ 校徽 / LOGO（纯 TikZ）------------------------------
+\newcommand{\emblemcol}{white}
+\tikzset{pics/emblem/.style={code={
+  \draw[\emblemcol, line width=0.035cm, fill=none] (0,0) circle (0.52);
+  \draw[\emblemcol, line width=0.018cm, fill=none] (0,0) circle (0.44);
+  \fill[\emblemcol] (-0.24,-0.10) -- (0,-0.20) -- (0.24,-0.10) -- (0.24,-0.02) -- (0,-0.12)
+                    -- (-0.24,-0.02) -- cycle;
+  \fill[\emblemcol] (-0.24,-0.02) -- (-0.24,0.26) -- (-0.02,0.16) -- (-0.02,-0.12) -- cycle;
+  \fill[\emblemcol] (0.24,-0.02) -- (0.24,0.26) -- (0.02,0.16) -- (0.02,-0.12) -- cycle;
+  \fill[\emblemcol] (0.30,-0.30) rectangle (0.38,-0.20);
+  \fill[\emblemcol] (0.16,-0.30) rectangle (0.24,-0.14);
+  \fill[\emblemcol] (0.02,-0.30) rectangle (0.10,-0.06);
+}}}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+% ---------------------------------------------------------------- 第 1 页 封面
+\begin{frame}[plain]
+\darkbg
+\pagecanvas{
+  % 居中对称装饰圆环（浅色背景）
+  \draw[white, opacity=0.045, line width=0.5pt] (8.0,4.5) circle (3.2);
+  \draw[white, opacity=0.035, line width=0.5pt] (8.0,4.5) circle (2.4);
+
+  % 顶部校徽（居中）
+  \pic[scale=1.0] at (8.0,7.95) {emblem};
+  \draw[white, opacity=0.28, line width=0.4pt] (5.8,7.45) -- (10.2,7.45);
+
+  % 居中主信息（水平 + 垂直居中）
+  \node[white, opacity=0.85, font=\fontsize{9}{11}\selectfont, align=center] at (8.0,6.75) {ANNUAL WORK REPORT};
+  \fill[cAcc] (7.40,6.50) rectangle (8.60,6.56);
+  \node[white, font=\fontsize{26}{30}\selectfont\bfseries, align=center] at (8.0,5.85)
+    {2026\hspace{0.22em}年度述职报告};
+  \node[white, opacity=0.66, font=\fontsize{10}{12}\selectfont, align=center] at (8.0,4.85)
+    {智能感知与计算实验室\quad 年度工作汇报};
+
+  
+  \node[white, font=\fontsize{13}{16}\selectfont, align=center] at (8.0,3.58)
+    { 李四\quad 副教授 · 博士生导师};
+
+ 
+  \node[white, opacity=0.72, font=\fontsize{9}{11}\selectfont, align=center] at (8.0,2.10)
+    { 计算机科学与技术学院\quad|\quad 2027 年 1 月};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 2 页 目录
+\section*{目录}
+\begin{frame}[plain]
+\pgchrome{目\quad 录}{CONTENTS}
+\pagecanvas{
+  \foreach \cx/\no/\zh/\en/\desc in {
+      2.62/01/工作概述/Work Overview/年度定位 · 推进路径 · 标志性成果,
+      6.24/02/教学科研/Teaching and Research/教学投入 · 科研产出 · 履职清单,
+      9.86/03/成果复盘/Achievements Review/经费结构 · 成果清单 · SWOT 分析,
+      13.49/04/未来规划/Future Plan/四象限方略 · 实施路径 · 阶段目标}{
+    \whitecard{\cx-1.62}{2.00}{3.24}{3.87}
+    \fill[cAcc] (\cx-1.62,5.70) rectangle (\cx+1.62,5.87);
+    % 泪滴形编号
+    \fill[cNavy, rounded corners=1pt] (\cx-0.55,4.30) rectangle (\cx+0.55,5.40);
+    \fill[cNavy] (\cx-0.55,5.40) -- (\cx+0.26,5.40) -- (\cx-0.55,5.92) -- cycle;
+    \node[white, font=\fontsize{15}{17}\selectfont\bfseries] at (\cx-0.12,4.85) {\no};
+    \node[anchor=north, cInk, font=\fontsize{11.5}{13}\selectfont\bfseries] at (\cx,4.05) {\zh};
+    \node[anchor=north, cGrayL, font=\fontsize{7.5}{9}\selectfont] at (\cx,3.66) {\en};
+    \node[anchor=north, cBlue, text width=2.90cm, align=center, font=\fontsize{7.3}{9}\selectfont] at (\cx,2.92) {\desc};
+  }
+ % \node[anchor=east, cGrayL, font=\fontsize{7.5}{9}\selectfont] at (14.95,1.90) {共 25 页 · 汇报人：李四};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 3 页 过渡页 01
+\newcommand{\secframe}[3]{%
+\begin{frame}[plain]
+\darkbg
+\pagecanvas{
+  % 居中巨型水印序号
+  \node[font=\fontsize{160}{160}\selectfont\bfseries, white, opacity=0.07] at (8.0,4.50) {#1};
+  % 居中文字组（水平 + 垂直居中）
+  \node[white, font=\fontsize{36}{40}\selectfont\bfseries, align=center] at (8.0,5.28) {#2};
+  \draw[cAcc, opacity=0.95, line width=0.05cm] (6.6,4.58) -- (9.4,4.58);
+  \node[white, opacity=0.78, font=\fontsize{11}{13}\selectfont, align=center] at (8.0,3.98) {#3};
+  \node[cBlueL, font=\fontsize{8.5}{10}\selectfont, align=center] at (8.0,3.33) {PART #1 \quad|\quad 2025 ANNUAL REVIEW};
+}
+\end{frame}}
+
+\secframe{01}{工作概述}{WORK OVERVIEW}
+
+% ---------------------------------------------------------------- 第 4 页 个人简介
+\section{工作概述}
+\begin{frame}[plain]
+\pgchrome{个人简介与业绩总览}{PROFILE AND HIGHLIGHTS}
+\pagecanvas{
+  % ===== 左侧个人卡 =====
+  \whitecard{1.05}{1.15}{3.55}{6.15}
+  \fill[cNavy, rounded corners=0.05cm] (1.05,7.20) rectangle (4.60,7.30);
+  % 头像（TikZ 扁平插画）
+  \begin{scope}[shift={(2.82,5.78)}, scale=1.20]
+    \fill[cBlueXL] (0,0) circle (1.06);
+    \begin{scope}
+      \clip (0,0) circle (1.06);
+      \fill[cNavy, opacity=0.10] (-1.1,-1.1) rectangle (1.1,1.1);
+      % 肩部
+      \fill[cNavy] (-0.92,-1.10) -- (-0.92,-0.40) arc (180:0:0.92) -- (0.92,-1.10) -- cycle;
+      \fill[white] (-0.30,-1.10) -- (-0.30,-0.62) -- (0,-0.30) -- (0.30,-0.62) -- (0.30,-1.10) -- cycle;
+      \fill[cAcc] (0,-0.30) -- (0.16,-0.44) -- (0,-0.86) -- (-0.16,-0.44) -- cycle;
+      % 颈部
+      \fill[white, opacity=0.0] (0,0) circle (0.01);
+      \fill[cGray, opacity=0.0] (0,0) circle (0.01);
+      \fill[white] (-0.20,-0.62) rectangle (0.20,-0.12);
+      % 头部
+      \fill[white] (0,0.12) circle (0.56);
+      % 头发
+      \fill[cNavyD] (0,0.68) circle (0.56);
+      \begin{scope}
+        \clip (0,0.12) circle (0.56);
+        \fill[cNavyD] (-0.60,0.30) -- (0.60,0.30) -- (0.60,0.80) -- (-0.60,0.80) -- cycle;
+        \fill[cNavyD] (-0.60,0.12) .. controls (-0.50,0.46) and (-0.20,0.52) .. (-0.06,0.40)
+                      .. controls (-0.30,0.44) .. (-0.42,0.12) -- cycle;
+      \end{scope}
+      % 五官
+      \fill[cGray] (-0.26,0.10) circle (0.052) (0.26,0.10) circle (0.052);
+      \draw[cGray, line width=0.030cm] (-0.20,0.32) .. controls (-0.24,0.38) .. (-0.30,0.35);
+      \draw[cGray, line width=0.030cm] (0.20,0.32) .. controls (0.24,0.38) .. (0.30,0.35);
+      \draw[cGray, line width=0.028cm, line cap=round] (-0.20,-0.12) .. controls (0,-0.02) .. (0.20,-0.12);
+    \end{scope}
+    \draw[white, line width=0.055cm] (0,0) circle (1.06);
+  \end{scope}
+  \node[anchor=north, cNavy, font=\fontsize{15}{17}\selectfont\bfseries] at (2.82,4.28) {李四};
+  \fill[cSoft] (1.35,3.28) rectangle (4.30,3.60);
+  \node[cNavy, font=\fontsize{8}{10}\selectfont] at (2.82,3.44) {副教授 · 博士生导师};
+  \node[anchor=north, cGrayL, text width=2.90cm, align=center, font=\fontsize{7}{8.5}\selectfont] at (2.82,3.12)
+    {智能感知与计算实验室};
+  \draw[cLine, line width=0.4pt] (1.35,2.72) -- (4.30,2.72);
+  \node[anchor=north west, cInk, text width=2.80cm, align=left, font=\fontsize{6.8}{8.8}\selectfont] at (1.35,2.55)
+    {2016 年获工学博士学位，2019 年入职本校；主要研究方向为多模态感知与边缘智能。};
+
+  % ===== 右侧业绩标签与三张卡片 =====
+  \navycard{5.05}{6.55}{1.75}{0.45}
+  \node[white, font=\fontsize{9.5}{11}\selectfont\bfseries] at (5.92,6.77) {业绩汇报};
+
+  \foreach \y/\ico/\col/\t/\b in {
+      4.65/team/cNavy/教学育人/
+        {承担《机器学习导论》等 3 门课程，教学评价 92.4 分（居学院前 15\%）；指导博士生 6 名、硕士生 11 名，全年按期毕业 7 名。},
+      3.10/atom/cBlue/科研创新/
+        {全年发表与录用论文 14 篇（CCF-A/B 类 9 篇），授权发明专利 5 件，新增各类科研项目 4 项，到位经费 486 万元。},
+      1.55/hand/cAcc/服务贡献/
+        {牵头学院学科评估材料专班，共建校企联合实验室 2 个，承担企业委托课题 2 项，担任 3 个期刊与会议审稿人。}}{
+    \whitecard{5.05}{\y}{9.90}{1.45}
+    \fill[\col] (5.05,\y) rectangle (5.15,\y+1.45);
+    \begin{scope}[xshift=5.60cm, yshift=\y cm]
+      \fill[\col, opacity=0.12] (0,0.22) rectangle (0.82,1.04);
+      \begin{scope}[shift={(0.41,0.63)}, scale=0.82]
+        \pic[ic=\col] {\ico};
+      \end{scope}
+    \end{scope}
+    \node[anchor=north west, cNavy, font=\fontsize{10.5}{12}\selectfont\bfseries] at (6.65,\y+1.28) {\t};
+    \node[anchor=north west, cInk, text width=8.00cm, align=left, font=\fontsize{7.6}{9.8}\selectfont] at (6.65,\y+0.80) {\b};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 5 页 Step 1-4
+\begin{frame}[plain]
+\pgchrome{年度工作推进机制（一）}{WORKING MECHANISM PART ONE}
+\pagecanvas{
+  \foreach \x/\no/\step/\en/\t/\b in {
+      1.05/01/Step 1/ANCHOR/目标锚定/
+        {对照学院年度任务书，将 4 项一级指标拆解为 12 项可量化的二级子目标，逐项明确责任人、交付物与完成时限，形成年度目标清单。},
+      4.64/02/Step 2/DECOMPOSE/任务拆解/
+        {按教学、科研、人才、服务四条主线建立任务台账，实行月度节点管控与红黄绿三色预警，全年更新台账 12 次。},
+      8.23/03/Step 3/SUPERVISE/过程督导/
+        {落实双周例会与季度复盘机制，全年组织团队例会 22 次、专项督导 8 次，发现问题 31 项，闭环整改 30 项。},
+      11.82/04/Step 4/ACCEPT/结果验收/
+        {建立"数据留痕 + 同行评议"双轨验收方式，12 项子目标按期完成 11 项，1 项顺延并已履行备案手续。}}{
+    \whitecard{\x}{2.30}{3.14}{5.00}
+    \fill[cNavy] (\x,7.20) rectangle (\x+3.14,7.30);
+    \node[cNavy, opacity=0.16, font=\fontsize{40}{44}\selectfont\bfseries] at (\x+2.62,6.72) {\no};
+    \fill[cSoft, rounded corners=0.04cm] (\x+0.22,5.70) rectangle (\x+1.02,6.50);
+    \begin{scope}[shift={(\x+0.62,6.10)}, scale=0.78]
+      \pic[ic=cNavy] {target};
+    \end{scope}
+    \node[anchor=north west, cBlue, font=\fontsize{7.5}{9}\selectfont] at (\x+0.22,5.45) {\step\quad·\quad\en};
+    \node[anchor=north west, cNavy, font=\fontsize{12}{14}\selectfont\bfseries] at (\x+0.22,5.00) {\t};
+    \draw[cAcc, line width=0.5pt] (\x+0.22,4.72) -- (\x+0.92,4.72);
+    \node[anchor=north west, cInk, text width=2.72cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (\x+0.22,4.52) {\b};
+  }
+  \node[anchor=west, cGrayL, font=\fontsize{7.5}{9}\selectfont] at (1.05,1.75) {注：上述节点均留存会议纪要与过程材料，可在学院档案系统按季度追溯。};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 6 页 Step 5-8
+\begin{frame}[plain]
+\pgchrome{年度工作推进机制（二）}{WORKING MECHANISM PART TWO}
+\pagecanvas{
+  \foreach \x/\no/\step/\en/\t/\b in {
+      1.05/05/Step 5/RESOURCE/资源统筹/
+        {统筹实验室场地、算力与经费三类资源，推行设备预约共享，共享率同比提升 34\%，重复采购压减 21 万元。},
+      4.64/06/Step 6/JOINT/协同联动/
+        {与 3 家行业龙头企业共建联合课题，推动组建跨学院交叉团队 2 个，联合培养研究生 5 名，互派交流 8 人次。},
+      8.23/07/Step 7/REVIEW/复盘沉淀/
+        {沉淀标准化流程 SOP 9 份、课程案例库 1 套、实验数据集 3 个，形成可在团队内复用的知识资产与技术底座。},
+      11.82/08/Step 8/ASSESS/考核反馈/
+        {建立覆盖成果贡献、协作度与成长性的量化考核矩阵，考核结果与下一年度资源分配、招生指标直接挂钩。}}{
+    \whitecard{\x}{2.30}{3.14}{5.00}
+    \fill[cBlue] (\x,7.20) rectangle (\x+3.14,7.30);
+    \node[cBlue, opacity=0.22, font=\fontsize{40}{44}\selectfont\bfseries] at (\x+2.62,6.72) {\no};
+    \fill[cSoft, rounded corners=0.04cm] (\x+0.22,5.70) rectangle (\x+1.02,6.50);
+    \begin{scope}[shift={(\x+0.62,6.10)}, scale=0.78]
+      \pic[ic=cBlue] {cube};
+    \end{scope}
+    \node[anchor=north west, cBlue, font=\fontsize{7.5}{9}\selectfont] at (\x+0.22,5.45) {\step\quad·\quad\en};
+    \node[anchor=north west, cNavy, font=\fontsize{12}{14}\selectfont\bfseries] at (\x+0.22,5.00) {\t};
+    \draw[cAcc, line width=0.5pt] (\x+0.22,4.72) -- (\x+0.92,4.72);
+    \node[anchor=north west, cInk, text width=2.72cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (\x+0.22,4.52) {\b};
+  }
+  \node[anchor=west, cGrayL, font=\fontsize{7.5}{9}\selectfont] at (1.05,1.75) {注：八步机制构成"目标—执行—检查—改进"完整闭环，2026 年将继续沿用以滚动更新年度计划。};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 7 页 三大标志性成果
+\begin{frame}[plain]
+\pgchrome{年度三大标志性成果}{THREE LANDMARK ACHIEVEMENTS}
+\pagecanvas{
+  \foreach \x/\no/\ico/\col/\t/\b/\kA/\vA/\kB/\vB in {
+      1.05/01/trophy/cAcc/国家级项目突破/
+        {获批国家自然科学基金面上项目 1 项，实现团队在国家级项目连续资助上零的突破，为后续梯队项目申报奠定基础。}/
+        获批国家级/1 项/直接经费/62 万,
+      5.85/02/doc/cNavy/高水平论文产出/
+        {以第一或通讯作者在 T-PAMI、CVPR 等发表高水平论文 9 篇，其中 CCF-A 类 4 篇，质量较上年明显提升。}/
+        CCF-A 类/4 篇/年度他引/128 次,
+      10.65/03/server/cBlue/科研平台获批/
+        {牵头申报的"智能感知与边缘计算"省部级工程研究中心获批立项，到位首期建设经费 150 万元。}/
+        平台级别/省部级/建设经费/150 万}{
+    \whitecard{\x}{1.15}{4.30}{6.15}
+    \fill[\col] (\x,7.24) rectangle (\x+4.30,7.30);
+    % 图标圆底
+    \fill[\col, opacity=0.10] (\x+1.40,5.55) circle (0.95);
+    \begin{scope}[shift={(\x+1.40,5.55)}, scale=1.30]
+      \pic[ic=\col] {\ico};
+    \end{scope}
+    % 编号
+    \node[\col, opacity=0.22, font=\fontsize{26}{30}\selectfont\bfseries] at (\x+3.62,6.78) {\no};
+    \fill[\col, rounded corners=0.03cm] (\x+1.18,4.20) rectangle (\x+1.62,4.48);
+    \node[white, font=\fontsize{8}{10}\selectfont\bfseries] at (\x+1.40,4.34) {\no};
+    \node[anchor=north, cNavy, font=\fontsize{12}{14}\selectfont\bfseries] at (\x+2.15,4.12) {\t};
+    \node[anchor=north west, cInk, text width=3.70cm, align=left, font=\fontsize{7.6}{9.8}\selectfont] at (\x+0.28,3.55) {\b};
+    % 底部数据条
+    \draw[cLine, line width=0.4pt] (\x+0.28,2.22) -- (\x+4.02,2.22);
+    \node[anchor=north west, cGrayL, font=\fontsize{7}{9}\selectfont] at (\x+0.28,2.06) {\kA};
+    \node[anchor=north west, \col, font=\fontsize{11}{13}\selectfont\bfseries] at (\x+0.28,1.80) {\vA};
+    \node[anchor=north west, cGrayL, font=\fontsize{7}{9}\selectfont] at (\x+2.25,2.06) {\kB};
+    \node[anchor=north west, \col, font=\fontsize{11}{13}\selectfont\bfseries] at (\x+2.25,1.80) {\vB};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 8 页 过渡页 02
+\secframe{02}{教学与科研}{TEACHING AND RESEARCH}
+
+% ---------------------------------------------------------------- 第 9 页 科研产出趋势图
+\section{教学与科研}
+\begin{frame}[plain]
+\pgchrome{科研产出趋势分析}{RESEARCH OUTPUT TREND}
+\pagecanvas{
+  % ===== 左侧两张说明卡 =====
+  \whitecard{1.05}{4.40}{6.85}{2.90}
+  \whitecard{1.05}{1.15}{6.85}{2.90}
+  \fill[cNavy] (1.05,7.20) rectangle (3.05,7.30);
+  \fill[cBlue] (1.05,4.95) rectangle (3.05,5.05);
+  \begin{scope}[shift={(1.62,6.62)}, scale=0.85]
+    \pic[ic=cNavy] {chartup};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.35,6.95) {产出概况};
+  \node[anchor=north west, cBlue, font=\fontsize{7}{9}\selectfont] at (2.35,6.55) {OUTPUT OVERVIEW};
+  \draw[cLine, line width=0.4pt] (1.35,6.30) -- (7.60,6.30);
+  \node[anchor=north west, cInk, text width=6.25cm, align=left, font=\fontsize{7.6}{9.8}\selectfont] at (1.35,6.12)
+    {近五年论文与项目数量保持稳步增长。2025 年论文数较上年增长 16.7\%，项目数增长 14.3\%，产出节奏由"以量补质"加快转向"量质双升"。};
+
+  \begin{scope}[shift={(1.62,3.67)}, scale=0.85]
+    \pic[ic=cBlue] {bulb};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.35,4.00) {增长驱动因素};
+  \node[anchor=north west, cBlue, font=\fontsize{7}{9}\selectfont] at (2.35,3.60) {GROWTH DRIVERS};
+  \draw[cLine, line width=0.4pt] (1.35,3.35) -- (7.60,3.35);
+  \node[anchor=north west, cInk, text width=6.25cm, align=left, font=\fontsize{7.6}{9.8}\selectfont] at (1.35,3.17)
+    {团队规模扩大与方向聚焦是主要驱动力；依托新获批平台，试验算力同比提升 2.4 倍，模型迭代周期由 3 周缩短至 11 天。};
+
+  % ===== 右侧折线图 =====
+  \whitecard{8.30}{1.15}{6.65}{6.15}
+  \node[anchor=north west, cNavy, font=\fontsize{10.5}{13}\selectfont\bfseries] at (8.55,7.16) {近五年科研产出趋势};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.5}{8.5}\selectfont] at (8.55,6.80) {RESEARCH OUTPUT 2021 — 2025};
+  % 图例（右上角竖向两行排布，与左侧标题/副标题及下方图表均拉开间距）
+  \draw[cNavy, line width=0.07cm] (13.50,7.00) -- (13.85,7.00);
+  \fill[cNavy] (13.67,7.00) circle (0.07);
+  \node[anchor=west, cInk, font=\fontsize{7}{9}\selectfont] at (13.95,7.00) {论文数};
+  \draw[cAcc, line width=0.07cm] (13.50,6.72) -- (13.85,6.72);
+  \fill[cAcc] (13.67,6.72) circle (0.07);
+  \node[anchor=west, cInk, font=\fontsize{7}{9}\selectfont] at (13.95,6.72) {项目数};
+  % 网格与坐标轴
+  \foreach \vv/\yy in {0/2.30, 4/3.30, 8/4.30, 12/5.30, 16/6.30}{
+    \draw[cLine, line width=0.35pt, dashed] (9.35,\yy) -- (14.55,\yy);
+    \node[anchor=east, cGrayL, font=\fontsize{6.5}{8}\selectfont] at (9.18,\yy) {\vv};
+  }
+  \draw[cGrayL, line width=0.5pt] (9.35,2.30) -- (9.35,6.30);
+  \draw[cGrayL, line width=0.5pt] (9.35,2.30) -- (14.55,2.30);
+  \node[anchor=north east, cGrayL, font=\fontsize{6.5}{8}\selectfont] at (9.18,6.42) {数量};
+  % 面积填充
+  \fill[cBlueXL, opacity=0.55] (9.35,2.30) -- (9.35,3.55) -- (10.65,4.05) -- (11.95,4.55)
+        -- (13.25,5.30) -- (14.55,5.80) -- (14.55,2.30) -- cycle;
+  % 论文数曲线
+  \draw[cNavy, line width=0.075cm] (9.35,3.55) -- (10.65,4.05) -- (11.95,4.55) -- (13.25,5.30) -- (14.55,5.80);
+  \foreach \px/\py in {9.35/3.55, 10.65/4.05, 11.95/4.55, 13.25/5.30, 14.55/5.80}{
+    \fill[white] (\px,\py) circle (0.075);
+    \draw[cNavy, line width=0.045cm] (\px,\py) circle (0.075);
+  }
+  % 项目数曲线
+  \draw[cAcc, line width=0.075cm] (9.35,3.05) -- (10.65,3.30) -- (11.95,3.55) -- (13.25,4.05) -- (14.55,4.30);
+  \foreach \px/\py in {9.35/3.05, 10.65/3.30, 11.95/3.55, 13.25/4.05, 14.55/4.30}{
+    \fill[white] (\px,\py) circle (0.075);
+    \draw[cAcc, line width=0.045cm] (\px,\py) circle (0.075);
+  }
+  % 数据标签
+  \node[anchor=south, cNavy, font=\fontsize{7.5}{9}\selectfont\bfseries] at (14.55,5.92) {14};
+  \node[anchor=south west, cAcc, font=\fontsize{7.5}{9}\selectfont\bfseries] at (14.60,4.34) {8};
+  % x 轴标签
+  \foreach \px/\lb in {9.35/2021, 10.65/2022, 11.95/2023, 13.25/2024, 14.55/2025}{
+    \node[anchor=north, cInk, font=\fontsize{7}{9}\selectfont] at (\px,2.12) {\lb};
+  }
+  \draw[cAcc, line width=0.06cm] (9.35,1.75) -- (10.05,1.75);
+  \node[anchor=west, cInk, font=\fontsize{7}{9}\selectfont] at (10.20,1.75)
+    {论文累计 47 篇 · 累计主持项目 8 项};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 10 页 工作内容回顾
+\begin{frame}[plain]
+\pgchrome{年度工作内容回顾}{ANNUAL WORK REVIEW}
+\pagecanvas{
+  \foreach \cx/\cy/\ico/\col/\zh/\bw in {
+      1.05/4.43/cap/cNavy/本科教学/
+        {主讲 3 门课程共 128 学时，覆盖学生 612 人；完成《机器学习导论》校级一流课程建设验收，新增实验项目 8 个。},
+      5.82/4.43/team/cBlue/研究生培养/
+        {在读研究生 17 名；全年完成开题 6 人、中期 5 人、答辩 7 人，学位论文抽检合格率 100\%。},
+      10.59/4.43/atom/cAcc/科学研究/
+        {新增科研项目 4 项，到位经费 486 万元；发表论文 14 篇，授权发明专利 5 件、登记软著 3 项。},
+      1.05/1.15/server/cTeal/平台建设/
+        {获批省部级工程研究中心 1 个；完成实验室改造 420 平方米，共享机时同比提升 34\%。},
+      5.82/1.15/network/cGreen/学术交流/
+        {主办与承办学术活动 3 场，邀请国内外专家来访 12 人次，团队成员外出参会 21 人次。},
+      10.59/1.15/hand/cAcc/社会服务/
+        {承担企业委托课题 2 项，推动 3 项专利实现许可转化，全年技术服务到款 96 万元。}}{
+    \whitecard{\cx}{\cy}{4.35}{2.86}
+    \fill[\col] (\cx,\cy+2.31) rectangle (\cx+4.35,\cy+2.86);
+    \begin{scope}[shift={(\cx+0.36,\cy+2.58)}, scale=0.30]
+      \pic[ic=white] {\ico};
+    \end{scope}
+    \node[anchor=west, white, font=\fontsize{10}{12}\selectfont\bfseries] at (\cx+1.46,\cy+2.58) {\zh};
+    \node[anchor=north west, cInk, text width=3.85cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (\cx+0.22,\cy+2.02) {\bw};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 11 页 三项核心指标
+\begin{frame}[plain]
+\pgchrome{三项核心指标完成率}{KEY INDICATOR COMPLETION}
+\pagecanvas{
+  \foreach \mx/\pc/\ang/\kk/\cle/\ttl/\ds in {
+      3.225/92/-241.2/30/cNavy/经费执行率/
+        {全年到位经费 486 万元，实际执行 447 万元，执行进度高于学校平均水平 8 个百分点。},
+      7.995/86/-219.6/30/cBlue/成果达标率/
+        {12 项年度可量化指标中，10 项达标、1 项基本达标、1 项顺延，顺延事项已履行备案手续。},
+      12.765/95/-252.0/30/cAcc/培养完成率/
+        {研究生按期毕业率 95\%，学位论文抽检合格率 100\%，2 人获国家奖学金、1 人获会议最佳论文提名。}}{
+    % 底环
+    \draw[cSoft, line width=0.28cm] (\mx,4.95) circle (1.30);
+    % 进度弧
+    \draw[\cle, line width=0.28cm, line cap=round] (\mx,4.95) ++(90:1.30) arc (90:\ang:1.30);
+    % 内圈装饰
+    \draw[\cle, opacity=0.25, line width=0.4pt] (\mx,4.95) circle (1.02);
+    \draw[\cle, opacity=0.18, line width=0.4pt] (\mx,4.95) circle (0.78);
+    % 中心数字
+    \node[\cle, font=\fontsize{20}{22}\selectfont\bfseries] at (\mx,5.08) {\pc\%};
+    \node[\cle, opacity=0.75, font=\fontsize{7}{9}\selectfont] at (\mx,4.62) {COMPLETION};
+    % 底部标题与说明
+    \draw[\cle, line width=0.05cm] (\mx-0.55,3.15) -- (\mx+0.55,3.15);
+    \node[anchor=north, cNavy, font=\fontsize{11}{13}\selectfont\bfseries] at (\mx,2.98) {\ttl};
+    \node[anchor=north, cInk, text width=3.90cm, align=center, font=\fontsize{7.2}{9.4}\selectfont] at (\mx,2.58) {\ds};
+  }
+  \node[anchor=north, cGrayL, font=\fontsize{7.5}{9}\selectfont] at (8.0,6.90) {年度量化考核口径：以学院下达任务书为基准，数据统计截止 2025 年 12 月 31 日};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 12 页 五项岗位职责
+\begin{frame}[plain]
+\pgchrome{五项岗位职责履行情况}{FIVE CORE RESPONSIBILITIES}
+\pagecanvas{
+  \foreach \cx/\ico/\ttl/\bd/\vv/\un/\col in {
+      1.05/cap/本科教学/{承担本科课程 3 门、128 学时；评教由 88.6 分提升至 92.4 分。}/128/学时·年/cNavy,
+      3.90/team/研究生培养/{在读博士 6 名、硕士 11 名；完成开题 6 人、答辩 7 人。}/17/在读研究生/cBlue,
+      6.75/atom/科学研究/{新增项目 4 项、到位经费 486 万元；论文 14 篇、专利 5 件。}/486/万元到位/cAcc,
+      9.60/server/学科建设/{获批省部级工程中心 1 个，共建校企联合实验室 2 个。}/1/省部级平台/cTeal,
+      12.45/hand/社会服务/{承担企业委托课题 2 项，推动 3 项专利许可转化。}/96/万元到款/cGreen}{
+    \whitecard{\cx}{1.15}{2.50}{6.15}
+    \fill[\col] (\cx,7.16) rectangle (\cx+2.50,7.30);
+    \fill[\col, opacity=0.12] (\cx+0.60,6.05) circle (0.68);
+    \begin{scope}[shift={(\cx+0.60,6.05)}, scale=0.95]
+      \pic[ic=\col] {\ico};
+    \end{scope}
+    \node[anchor=north, cNavy, text width=2.25cm, align=center, font=\fontsize{10.5}{12.5}\selectfont\bfseries] at (\cx+1.25,5.10) {\ttl};
+    \draw[cLine, line width=0.4pt] (\cx+0.30,4.30) -- (\cx+2.20,4.30);
+    \node[anchor=north west, cInk, text width=2.15cm, align=left, font=\fontsize{6.8}{9}\selectfont] at (\cx+0.18,4.12) {\bd};
+    \fill[cSoft, rounded corners=0.04cm] (\cx+0.18,1.35) rectangle (\cx+2.32,2.62);
+    \node[\col, font=\fontsize{14}{16}\selectfont\bfseries] at (\cx+1.25,2.28) {\vv};
+    \node[\col, opacity=0.85, font=\fontsize{7}{9}\selectfont] at (\cx+1.25,1.88) {\un};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 13 页 图文双栏
+\begin{frame}[plain]
+\pgchrome{教学与人才培养}{TEACHING AND TALENT DEVELOPMENT}
+\pagecanvas{
+  % ===== 左：本科课堂 =====
+  \whitecard{1.05}{4.45}{6.85}{2.85}
+  \begin{scope}[shift={(4.48,5.88)}, scale=0.92]
+    % 黑板
+    \fill[cNavy, rounded corners=2pt] (-3.05,-0.95) rectangle (1.15,1.05);
+    \draw[white, opacity=0.35, line width=0.02cm, rounded corners=2pt] (-2.95,-0.85) rectangle (1.05,0.95);
+    % 板面内容：柱状 + 折线 + 公式行
+    \fill[cBlueL, opacity=0.9, rounded corners=1pt] (-2.70,-0.60) rectangle (-2.20,0.05);
+    \fill[cBlueL, opacity=0.9, rounded corners=1pt] (-2.05,-0.60) rectangle (-1.55,0.45);
+    \fill[cAccL, opacity=0.95, rounded corners=1pt] (-1.40,-0.60) rectangle (-0.90,0.75);
+    \draw[white, opacity=0.75, line width=0.03cm] (-2.45,0.10) -- (-1.80,0.50) -- (-1.15,0.80);
+    \draw[white, opacity=0.45, line width=0.022cm] (-0.65,0.70) -- (0.45,0.70)
+                                                   (-0.65,0.45) -- (0.30,0.45)
+                                                   (-0.65,0.20) -- (0.55,0.20);
+    \fill[white, opacity=0.6] (-2.70,-0.75) rectangle (-0.40,-0.68);
+    % 讲台
+    \fill[cGray] (1.55,-0.95) -- (2.35,-0.95) -- (2.20,0.35) -- (1.70,0.35) -- cycle;
+    \fill[cGrayL] (1.62,0.35) rectangle (2.28,0.48);
+    % 书本
+    \fill[white] (1.72,0.48) -- (2.18,0.48) -- (2.18,0.70) -- (1.72,0.70) -- cycle;
+    \draw[cAcc, line width=0.03cm] (1.95,0.48) -- (1.95,0.70);
+    % 学位帽
+    \begin{scope}[shift={(2.95,0.55)}, rotate=12, scale=0.55]
+      \fill[white] (-0.90,0.08) -- (0,0.60) -- (0.90,0.08) -- (0,-0.44) -- cycle;
+      \fill[white, opacity=0.65] (-0.55,-0.44) rectangle (0.55,-0.70);
+      \fill[cAcc] (0.86,0.06) -- (0.70,-0.30) -- (0.78,-0.30) -- (0.94,0.06) -- cycle;
+      \fill[cAcc] (0.70,-0.46) circle (0.14);
+    \end{scope}
+    % 学生
+    \foreach \sx in {-2.60,-1.85}{
+      \fill[cGrayL] (\sx,-1.05) circle (0.16);
+      \fill[cGrayL, opacity=0.85] (\sx-0.30,-1.35) -- (\sx-0.30,-1.20) arc (180:0:0.30) -- (\sx+0.30,-1.35) -- cycle;
+    }
+  \end{scope}
+  \whitecard{1.05}{1.15}{6.85}{2.90}
+  \fill[cNavy] (1.05,3.95) rectangle (2.35,4.05);
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (1.32,3.78) {课堂教学与课程建设};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (1.32,3.20) {UNDERGRADUATE TEACHING};
+  \node[anchor=north west, cInk, text width=6.30cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (1.32,3.00)
+    {围绕"厚基础、强实践"主线完成 3 门课程重构，新增综合性实验项目 8 个，建成课程案例库 1 套；学生评教成绩由 88.6 分提升至 92.4 分，课程目标达成度评测优良率 91\%。};
+  \draw[cLine, line width=0.4pt] (1.32,1.70) -- (7.63,1.70);
+  \node[anchor=north west, cBlue, font=\fontsize{7.0}{9.2}\selectfont] at (1.32,1.53)
+    {课程 3 门\quad|\quad 学时 128\quad|\quad 覆盖 612 人\quad|\quad 评教 92.4 分};
+
+  % ===== 右：研究生培养 =====
+  \whitecard{8.30}{4.45}{6.65}{2.85}
+  \begin{scope}[shift={(11.62,5.90)}, scale=0.92]
+    % 上升台阶
+    \fill[cBlueXL] (-3.05,-0.75) rectangle (-1.35,-0.35);
+    \fill[cBlueL]  (-1.35,-0.75) rectangle (0.35,0.05);
+    \fill[cNavy]   (0.35,-0.75) rectangle (2.05,0.55);
+    \foreach \sx/\sy in {-2.20/-0.35, -0.50/0.05, 1.20/0.55}{
+      \fill[white] (\sx,\sy+0.28) circle (0.19);
+      \fill[white, opacity=0.9] (\sx-0.32,\sy+0.05) -- (\sx-0.32,\sy+0.10) arc (180:0:0.32) -- (\sx+0.32,\sy+0.05) -- cycle;
+    }
+    \fill[cGray] (-2.20,-0.35+0.28) circle (0.19);
+    \fill[cGray] (-2.63,-0.12) -- (-2.63,-0.07) arc (180:0:0.32) -- (-1.99,-0.12) -- cycle;
+    % 上升虚线箭头
+    \draw[cAcc, line width=0.045cm, dashed] (-2.85,-0.10) -- (-0.20,1.05) -- (2.30,1.05);
+    \fill[cAcc] (2.52,1.05) -- (2.24,0.88) -- (2.24,1.22) -- cycle;
+    % 学位帽
+    \begin{scope}[shift={(2.75,-0.10)}, rotate=10, scale=0.60]
+      \fill[cAcc] (-0.90,0.08) -- (0,0.60) -- (0.90,0.08) -- (0,-0.44) -- cycle;
+      \fill[cAcc, opacity=0.7] (-0.55,-0.44) rectangle (0.55,-0.70);
+    \end{scope}
+  \end{scope}
+  \whitecard{8.30}{1.15}{6.65}{2.90}
+  \fill[cBlue] (8.30,3.95) rectangle (9.60,4.05);
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (8.57,3.78) {研究生培养共同体};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (8.57,3.20) {GRADUATE SUPERVISION};
+  \node[anchor=north west, cInk, text width=6.10cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (8.57,3.00)
+    {实行"周例会 + 双周学术报告"制度，全年组织组会 22 次、专题研讨 9 次；建立老带新结对机制，2 人获国家奖学金，1 篇论文获国际会议最佳论文提名。};
+  \draw[cLine, line width=0.4pt] (8.57,1.70) -- (14.68,1.70);
+  \node[anchor=north west, cBlue, text width=6.30cm, align=left, font=\fontsize{6.0}{8.0}\selectfont] at (8.57,1.53)
+    {在读 17 名\,\,|\,\,毕业 7 名\,\,|\,\,组会 22 次\,\,|\,\,抽检合格率 100\%};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 14 页 过渡页 03
+\secframe{03}{成果复盘}{ACHIEVEMENTS REVIEW}
+
+% ---------------------------------------------------------------- 第 15 页 经费结构
+\section{成果复盘}
+\begin{frame}[plain]
+\pgchrome{科研经费结构与执行}{FUNDING STRUCTURE AND EXECUTION}
+\pagecanvas{
+  % ===== 左上：经费总体情况 =====
+  \whitecard{1.05}{4.45}{6.85}{2.85}
+  \fill[cNavy] (1.05,7.20) rectangle (2.35,7.30);
+  \begin{scope}[shift={(1.62,6.62)}, scale=0.85]
+    \pic[ic=cNavy] {chartup};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.35,6.95) {经费总体情况};
+  \node[anchor=north west, cBlue, font=\fontsize{7}{9}\selectfont] at (2.35,6.55) {OVERALL FUNDING};
+  \draw[cLine, line width=0.4pt] (1.35,6.30) -- (7.60,6.30);
+  \node[anchor=north west, cInk, text width=6.25cm, align=left, font=\fontsize{7.5}{9.7}\selectfont] at (1.35,6.12)
+    {全年到位科研经费 486 万元，同比增长 23.4\%；实际执行 447 万元，执行率 92\%，高于学校平均水平 8 个百分点，无违规与沉淀资金。};
+
+  % ===== 左下：经费使用结构 =====
+  \whitecard{1.05}{1.15}{6.85}{2.90}
+  \fill[cAcc] (1.05,3.95) rectangle (2.35,4.05);
+  \begin{scope}[shift={(1.62,3.67)}, scale=0.85]
+    \pic[ic=cAcc] {cube};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.35,3.80) {经费使用结构};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (2.35,3.36) {EXPENDITURE STRUCTURE};
+  \draw[cLine, line width=0.4pt] (1.35,3.10) -- (7.60,3.10);
+  \node[anchor=north west, cGrayL, font=\fontsize{7}{9}\selectfont] at (1.35,3.00) {支出占比（按用途分类）};
+  % 100% 堆叠条
+  \fill[cNavy]  (1.35,2.35) rectangle (3.725,2.65);
+  \fill[cBlue]  (3.725,2.35) rectangle (5.6625,2.65);
+  \fill[cBlueL] (5.6625,2.35) rectangle (6.85,2.65);
+  \fill[cAcc]   (6.85,2.35) rectangle (7.35,2.65);
+  \fill[cGrayL] (7.35,2.35) rectangle (7.60,2.65);
+  \foreach \lx/\ly/\lc/\lt in {1.35/2.03/cNavy/设备费 38\%, 3.00/2.03/cBlue/人员费 31\%, 4.65/2.03/cBlueL/材料与测试 19\%}{
+    \fill[\lc] (\lx,\ly-0.05) rectangle (\lx+0.14,\ly+0.09);
+    \node[anchor=west, cInk, font=\fontsize{6.8}{8.6}\selectfont] at (\lx+0.22,\ly) {\lt};
+  }
+  \foreach \lx/\ly/\lc/\lt in {1.35/1.58/cAcc/学术交流 8\%, 3.00/1.58/cGrayL/其他 4\%}{
+    \fill[\lc] (\lx,\ly-0.05) rectangle (\lx+0.14,\ly+0.09);
+    \node[anchor=west, cInk, font=\fontsize{6.8}{8.6}\selectfont] at (\lx+0.22,\ly) {\lt};
+  }
+
+  % ===== 右侧：横向堆叠条形图 =====
+  \whitecard{8.30}{1.15}{6.65}{6.15}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (8.55,7.12) {经费来源结构};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (8.55,6.72) {FUNDING SOURCES\quad 单位：万元};
+  % 图例
+  \fill[cNavy] (8.55,1.51) rectangle (8.83,1.69);
+  \node[anchor=west, cInk, font=\fontsize{7}{9}\selectfont] at (8.92,1.60) {基础预算};
+  \fill[cAcc] (10.30,1.51) rectangle (10.58,1.69);
+  \node[anchor=west, cInk, font=\fontsize{7}{9}\selectfont] at (10.67,1.60) {追加与结转};
+  \draw[cLine, line width=0.4pt] (8.55,2.42) -- (14.70,2.42);
+  \node[cNavy, font=\fontsize{9}{11}\selectfont\bfseries] at (11.62,2.72) {全年到位经费合计 486 万元};
+  % 数据行
+  \foreach \ry/\nm/\wA/\wB/\tot in {
+      6.10/国家纵向经费/2.831/1.069/270,
+      5.35/省部级项目经费/1.040/0.390/99,
+      4.60/校企合作经费/0.520/0.347/60,
+      3.85/校级培育基金/0.173/0.303/33,
+      3.10/学院自筹经费/0.217/0.130/24}{
+    \node[anchor=east, cInk, font=\fontsize{7}{9}\selectfont] at (10.35,\ry) {\nm};
+    \fill[cSoft, rounded corners=1pt] (10.55,\ry-0.18) rectangle (14.45,\ry+0.18);
+    \fill[cNavy, rounded corners=1pt] (10.55,\ry-0.18) rectangle (10.55+\wA,\ry+0.18);
+    \fill[cAcc, rounded corners=1pt] (10.55+\wA,\ry-0.18) rectangle (10.55+\wA+\wB,\ry+0.18);
+    \node[anchor=west, cNavy, font=\fontsize{7.5}{9}\selectfont\bfseries] at (14.52,\ry) {\tot};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 16 页 四类成果
+\begin{frame}[plain]
+\pgchrome{年度成果分类汇总}{ACHIEVEMENTS BY CATEGORY}
+\pagecanvas{
+  \foreach \cx/\cy/\ico/\col/\vv/\ttl/\ds/\pp in {
+      1.05/4.45/doc/cNavy/14 篇/论文著作/
+        {SCI 收录 9 篇，CCF-A/B 类 9 篇，其中第一或通讯作者 11 篇；1 篇入选会议口头报告。}/100\%,
+      8.22/4.45/flag/cBlue/5 件/知识产权/
+        {授权发明专利 5 件、登记软件著作权 3 项；3 项专利完成许可转化，形成实际收益。}/125\%,
+      1.05/1.15/trophy/cAcc/4 项/科研项目/
+        {新增国家自然科学基金面上项目 1 项、省部级项目 2 项、横向课题 1 项，在研项目 7 项。}/100\%,
+      8.22/1.15/medal/cTeal/3 项/荣誉获奖/
+        {获省部级科研奖励 1 项、校级教学成果奖 2 项；指导学生获竞赛奖项 4 项。}/80\%}{
+    \whitecard{\cx}{\cy}{6.72}{2.85}
+    \fill[\col] (\cx,\cy+2.71) rectangle (\cx+6.72,\cy+2.85);
+    \fill[\col, opacity=0.12, rounded corners=0.04cm] (\cx+0.22,\cy+1.55) rectangle (\cx+1.42,\cy+2.55);
+    \begin{scope}[shift={(\cx+0.82,\cy+2.05)}, scale=1.00]
+      \pic[ic=\col] {\ico};
+    \end{scope}
+    \node[anchor=north west, \col, font=\fontsize{15}{17}\selectfont\bfseries] at (\cx+1.62,\cy+2.60) {\vv};
+    \node[anchor=north west, cNavy, font=\fontsize{10.5}{12}\selectfont\bfseries] at (\cx+1.62,\cy+1.98) {\ttl};
+    \node[anchor=north west, cInk, text width=4.85cm, align=left, font=\fontsize{6.8}{8.8}\selectfont] at (\cx+1.62,\cy+1.52) {\ds};
+    \node[anchor=north west, cGrayL, font=\fontsize{6.5}{8}\selectfont] at (\cx+0.22,\cy+0.72) {年度目标完成度};
+    \node[anchor=east, \col, font=\fontsize{7.5}{9}\selectfont\bfseries] at (\cx+6.50,\cy+0.72) {\pp};
+    \fill[cSoft, rounded corners=0.03cm] (\cx+0.22,\cy+0.22) rectangle (\cx+6.50,\cy+0.40);
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 17 页 平台建设
+\begin{frame}[plain]
+\pgchrome{科研平台与条件建设}{RESEARCH PLATFORM DEVELOPMENT}
+\pagecanvas{
+  % ===== 左侧：总体说明 =====
+  \whitecard{1.05}{1.15}{5.50}{6.15}
+  \fill[cNavy] (1.05,7.20) rectangle (2.35,7.30);
+  \begin{scope}[shift={(1.55,6.80)}, scale=0.82]
+    \pic[ic=cNavy] {server};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.45,7.05) {平台建设总体成效};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (2.45,6.50) {PLATFORM CONSTRUCTION};
+  \draw[cLine, line width=0.4pt] (1.35,6.35) -- (6.25,6.35);
+  \node[anchor=north west, cInk, text width=4.85cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (1.35,6.17)
+    {以省部级工程研究中心获批为契机，形成"感知—计算—验证"一体化试验环境，全年共享机时 1.8 万小时。};
+  % 四项关键数据
+  \foreach \mx/\my/\vv/\un in {1.35/3.90/420/平方米, 3.95/3.90/8/算力节点, 1.35/2.55/1.8/万机时, 3.95/2.55/9/服务课题组}{
+    \fill[cSoft, rounded corners=0.04cm] (\mx,\my) rectangle (\mx+2.28,\my+1.05);
+    \node[anchor=north, cNavy, font=\fontsize{13}{15}\selectfont\bfseries] at (\mx+1.14,\my+0.88) {\vv};
+    \node[anchor=north, cInk, font=\fontsize{6.8}{8.6}\selectfont] at (\mx+1.14,\my+0.42) {\un};
+  }
+  \node[anchor=north west, cInk, text width=4.85cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (1.35,2.28)
+    {同步制定《共享机时管理办法》与《设备预约流程》，向本科生开放创新实验 216 人次，平台运行进入制度化阶段。};
+
+  % ===== 右上：平台架构示意图 =====
+  \whitecard{6.95}{4.45}{8.00}{2.85}
+  \begin{scope}[shift={(10.95,5.88)}, scale=0.90]
+    % 三层架构
+    \fill[cSoft, rounded corners=2pt] (-3.55,0.55) rectangle (3.55,1.05);
+    \fill[cAcc, rounded corners=1pt] (-3.55,0.55) rectangle (-3.35,1.05);
+    \node[anchor=west, cNavy, font=\fontsize{6.5}{8}\selectfont\bfseries] at (-3.20,0.80) {应用层 · 场景验证};
+    \fill[cSoft, rounded corners=2pt] (-3.55,-0.10) rectangle (3.55,0.40);
+    \fill[cNavy, rounded corners=1pt] (-3.55,-0.10) rectangle (-3.35,0.40);
+    \node[anchor=west, cNavy, font=\fontsize{6.5}{8}\selectfont\bfseries] at (-3.20,0.15) {计算层 · GPU 集群};
+    \fill[cSoft, rounded corners=2pt] (-3.55,-0.75) rectangle (3.55,-0.25);
+    \fill[cBlue, rounded corners=1pt] (-3.55,-0.75) rectangle (-3.35,-0.25);
+    \node[anchor=west, cNavy, font=\fontsize{6.5}{8}\selectfont\bfseries] at (-3.20,-0.50) {感知层 · 数据采集};
+    % 层内小图标（置于右侧，避开文字）
+    \foreach \ix in {1.70,2.40,3.10}{\begin{scope}[shift={(\ix,0.80)}, scale=0.32]\pic[ic=cAcc]{cube};\end{scope}}
+    \foreach \ix in {1.70,2.40}{\begin{scope}[shift={(\ix,0.15)}, scale=0.32]\pic[ic=cNavy]{chip};\end{scope}}
+    \foreach \ix in {1.70,2.40,3.10}{\begin{scope}[shift={(\ix,-0.50)}, scale=0.32]\pic[ic=cBlue]{server};\end{scope}}
+    % 层间双向箭头
+    \draw[cGrayL, line width=0.028cm, -Stealth] (3.20,0.50) -- (3.20,-0.05);
+    \draw[cGrayL, line width=0.028cm, -Stealth] (2.90,-0.05) -- (2.90,0.50);
+    \draw[cGrayL, line width=0.028cm, -Stealth] (3.20,-0.20) -- (3.20,-0.70);
+    \draw[cGrayL, line width=0.028cm, -Stealth] (2.90,-0.70) -- (2.90,-0.20);
+  \end{scope}
+
+  % ===== 右下：两张说明卡 =====
+  \foreach \cx/\ico/\col/\ttl/\ds in {
+      6.95/chip/cNavy/算力资源/
+        {新增 GPU 节点 8 台，整体算力提升 2.4 倍，作业排队时长下降 46\%，模型迭代周期缩短至 11 天。},
+      11.15/hand/cAcc/开放共享/
+        {制定共享机时管理办法，向本科生开放创新实验 216 人次，为 4 个校外单位提供测试服务。}}{
+    \whitecard{\cx}{1.15}{3.80}{2.90}
+    \fill[\col] (\cx,3.95) rectangle (\cx+1.30,4.05);
+    \fill[\col, opacity=0.12, rounded corners=0.04cm] (\cx+0.30,3.10) rectangle (\cx+1.10,3.90);
+    \begin{scope}[shift={(\cx+0.70,3.50)}, scale=0.68]
+      \pic[ic=\col] {\ico};
+    \end{scope}
+    \node[anchor=north west, cNavy, font=\fontsize{10}{12}\selectfont\bfseries] at (\cx+1.25,3.72) {\ttl};
+    \draw[cLine, line width=0.4pt] (\cx+0.30,2.85) -- (\cx+3.50,2.85);
+    \node[anchor=north west, cInk, text width=3.20cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (\cx+0.30,2.67) {\ds};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 18 页 SWOT 分析
+\begin{frame}[plain]
+\pgchrome{年度工作 SWOT 分析}{SWOT ANALYSIS}
+\pagecanvas{
+  \foreach \cx/\cy/\lt/\col/\ti/\bd in {
+      1.05/4.45/S/cBlue/优势\quad STRENGTHS/
+        {团队结构合理，"算法—系统—应用"链条完整；与 3 家行业龙头企业保持稳定合作，数据与场景资源充足，近三年累计合作经费超过 300 万元。},
+      8.05/4.45/W/cGrayL/劣势\quad WEAKNESSES/
+        {青年教师储备不足，国家级重大项目牵头经验有限；成果转化收益分配机制尚不健全，部分专利维持成本偏高。},
+      1.05/1.15/O/cGreen/机遇\quad OPPORTUNITY/
+        {新工科与人工智能交叉学科建设投入持续加大；省部级平台获批带来稳定的经费与人才支持，行业智能化改造需求旺盛。},
+      8.05/1.15/T/cAcc/挑战\quad THREAT/
+        {同类方向竞争激烈，高水平论文发表周期拉长；企业合作需求变化快，横向项目持续性存在一定不确定性。}}{
+    \whitecard{\cx}{\cy}{6.90}{2.85}
+    % 圆形标识
+    \fill[\col, opacity=0.14] (\cx+1.05,\cy+1.45) circle (1.12);
+    \fill[\col] (\cx+1.05,\cy+1.45) circle (0.92);
+    \node[white, font=\fontsize{24}{28}\selectfont\bfseries] at (\cx+1.05,\cy+1.55) {\lt};
+    \node[white, opacity=0.85, font=\fontsize{7}{9}\selectfont] at (\cx+1.05,\cy+1.10) {SWOT};
+    % 文字区
+    \node[anchor=north west, cNavy, font=\fontsize{10.5}{12}\selectfont\bfseries] at (\cx+2.78,\cy+2.30) {\ti};
+    \draw[\col, line width=0.05cm] (\cx+2.78,\cy+2.10) -- (\cx+3.48,\cy+2.10);
+    \node[anchor=north west, cInk, text width=3.85cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (\cx+2.78,\cy+1.92) {\bd};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 19 页 成果转化
+\begin{frame}[plain]
+\pgchrome{成果转化与社会服务}{TECHNOLOGY TRANSFER}
+\pagecanvas{
+  % ===== 左上：转化链条示意图 =====
+  \whitecard{1.05}{4.45}{5.50}{2.85}
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (1.32,7.02) {TRANSFER CHAIN\quad 技术转移路径};
+  \begin{scope}[shift={(3.80,5.75)}, scale=0.78]
+    % 四个环节
+    \foreach \nx/\ni/\nc in {-2.70/gear/cNavy, -0.90/doc/cBlue, 0.90/cube/cAcc, 2.70/chartup/cGreen}{
+      \fill[\nc, opacity=0.13, rounded corners=2pt] (\nx-0.75,-0.55) rectangle (\nx+0.75,0.55);
+      \begin{scope}[shift={(\nx,0)}, scale=0.62]\pic[ic=\nc]{\ni};\end{scope}
+    }
+    \foreach \ax in {-1.80,0,1.80}{
+      \draw[cGrayL, line width=0.03cm, -Stealth] (\ax-0.48,0) -- (\ax+0.48,0);
+    }
+    \node[cInk, font=\fontsize{6.3}{8}\selectfont] at (-2.70,-0.85) {技术攻关};
+    \node[cInk, font=\fontsize{6.3}{8}\selectfont] at (-0.90,-0.85) {专利布局};
+    \node[cInk, font=\fontsize{6.3}{8}\selectfont] at (0.90,-0.85) {中试验证};
+    \node[cInk, font=\fontsize{6.3}{8}\selectfont] at (2.70,-0.85) {产业应用};
+    \draw[cAcc, line width=0.045cm, dashed] (-2.70,-1.15) -- (2.70,-1.15);
+    \node[cGrayL, font=\fontsize{6.3}{8}\selectfont] at (0,-1.42) {平均转化周期由 18 个月缩短至 9 个月};
+  \end{scope}
+
+  % ===== 左下：转化概况 =====
+  \whitecard{1.05}{1.15}{5.50}{2.90}
+  \fill[cAcc] (1.05,3.95) rectangle (2.35,4.05);
+  \begin{scope}[shift={(1.62,3.67)}, scale=0.85]
+    \pic[ic=cAcc] {hand};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (2.35,3.80) {转化概况};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (2.35,3.36) {TRANSFER OVERVIEW};
+  \draw[cLine, line width=0.4pt] (1.35,3.10) -- (6.25,3.10);
+  \node[anchor=north west, cInk, text width=4.85cm, align=left, font=\fontsize{7.2}{9.2}\selectfont] at (1.35,2.92)
+    {全年 3 项专利实现许可转化，技术服务到款 96 万元、同比增长 41\%；与 2 家企业签订三年期合作协议，共建联合实验室 2 个。};
+  \foreach \mx/\vv/\un in {1.35/96/万元到款, 2.72/3/项许可转化, 4.09/2/个联合实验室}{
+    \fill[cSoft, rounded corners=0.04cm] (\mx,1.22) rectangle (\mx+1.26,2.04);
+    \node[anchor=north, cAcc, font=\fontsize{12}{14}\selectfont\bfseries] at (\mx+0.63,1.89) {\vv};
+    \node[anchor=north, cInk, font=\fontsize{6.3}{8}\selectfont] at (\mx+0.63,1.50) {\un};
+  }
+
+  % ===== 右侧两张卡 =====
+  \whitecard{6.95}{4.45}{8.00}{2.85}
+  \fill[cNavy] (6.95,7.20) rectangle (8.25,7.30);
+  \begin{scope}[shift={(7.52,6.62)}, scale=0.85]
+    \pic[ic=cNavy] {gear};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (8.25,6.95) {技术转移路径};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (8.25,6.55) {TRANSFER PATHWAY};
+  \draw[cLine, line width=0.4pt] (7.25,6.30) -- (14.65,6.30);
+  \node[anchor=north west, cInk, text width=7.40cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (7.25,6.12)
+    {建立"需求分析—原型验证—中试—许可"四段式转化流程，明确各阶段交付物与责任分工；同步引入第三方评估机构参与定价，避免定价争议与决策迟滞。全年完成 4 项成果的转化可行性评估，其中 3 项进入正式许可程序，平均转化周期由 18 个月缩短至 9 个月。};
+
+  \whitecard{6.95}{1.15}{8.00}{2.90}
+  \fill[cGreen] (6.95,3.95) rectangle (8.25,4.05);
+  \begin{scope}[shift={(7.52,3.67)}, scale=0.85]
+    \pic[ic=cGreen] {chartup};
+  \end{scope}
+  \node[anchor=north west, cNavy, font=\fontsize{11.5}{13}\selectfont\bfseries] at (8.25,3.80) {典型案例};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (8.25,3.40) {CASE STUDY};
+  \draw[cLine, line width=0.4pt] (7.25,3.15) -- (14.65,3.15);
+  \node[anchor=north west, cInk, text width=7.40cm, align=left, font=\fontsize{7.4}{9.6}\selectfont] at (7.25,2.97)
+    {多模态质检系统在合作企业产线完成部署并稳定运行 7 个月：漏检率由 2.1\% 降至 0.6\%，单线年节约质检成本约 180 万元；相关技术已形成专利 2 件，并反哺本科实验教学案例 1 个。};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 20 页 过渡页 04
+\secframe{04}{未来规划}{FUTURE PLAN}
+
+% ---------------------------------------------------------------- 第 21 页 发展方略四象限
+\section{未来规划}
+\begin{frame}[plain]
+\pgchrome{未来发展方略四象限}{FOUR QUADRANTS OF STRATEGY}
+\pagecanvas{
+  % 中心轨道
+  \draw[cLine, line width=0.5pt, dashed] (8.00,4.28) circle (2.10);
+  \foreach \cx/\cy/\bx/\by/\no/\col/\tg/\ttl/\ds in {
+      1.05/4.45/6.45/5.85/01/cNavy/教学/教学为本/
+        {推进核心课程全部进入校级一流课程行列，新增实验项目 12 个，教学评价稳定在 92 分以上。},
+      10.80/4.45/9.55/5.85/02/cBlue/科研/科研攀峰/
+        {聚焦多模态感知与边缘智能，力争国家级重点项目突破，年度高水平论文不少于 12 篇。},
+      1.05/1.15/6.45/2.70/03/cAcc/团队/团队共进/
+        {引育青年教师 2 名，形成稳定的方向负责人梯队，研究生规模控制在 20 人以内。},
+      10.80/1.15/9.55/2.70/04/cGreen/服务/服务赋能/
+        {深化校企合作，推动 5 项以上成果实现转化应用，年度技术服务到款稳定在 100 万元以上。}}{
+    \whitecard{\cx}{\cy}{4.15}{2.85}
+    \fill[\col] (\cx,\cy+2.71) rectangle (\cx+4.15,\cy+2.85);
+    \node[anchor=north west, cNavy, font=\fontsize{11}{13}\selectfont\bfseries] at (\cx+0.25,\cy+2.52) {\ttl};
+    \draw[\col, line width=0.05cm] (\cx+0.25,\cy+2.05) -- (\cx+0.95,\cy+2.05);
+    \node[anchor=north west, cInk, text width=3.65cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (\cx+0.25,\cy+1.87) {\ds};
+    % 圆形徽章
+    \fill[\col, opacity=0.16] (\bx,\by) circle (1.20);
+    \fill[\col] (\bx,\by) circle (1.10);
+    \draw[white, opacity=0.45, line width=0.5pt] (\bx,\by) circle (0.94);
+    \node[white, font=\fontsize{22}{25}\selectfont\bfseries] at (\bx,\by+0.24) {\no};
+    \node[white, font=\fontsize{8}{10}\selectfont] at (\bx,\by-0.34) {\tg};
+  }
+  % 中心枢纽
+  \fill[cNavy] (8.00,4.28) circle (0.82);
+  \begin{scope}[shift={(8.00,4.66)}, scale=0.42]
+    \pic[ic=white] {target};
+  \end{scope}
+  \node[white, font=\fontsize{7.5}{9}\selectfont] at (8.00,4.06) {发展方略};
+  \node[white, opacity=0.7, font=\fontsize{5.5}{7}\selectfont] at (8.00,3.74) {2026—2030};
+  \node[anchor=north, cGrayL, font=\fontsize{6.8}{8.6}\selectfont] at (8.00,1.45) {四个象限相互支撑：教学夯基础 · 科研提高度 · 团队保持续 · 服务成闭环};
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 22 页 两栏重点方向
+\begin{frame}[plain]
+\pgchrome{未来三年重点建设方向}{KEY DEVELOPMENT DIRECTIONS}
+\pagecanvas{
+  \foreach \cx/\ico/\col/\ttl/\en/\pg/\bA/\bB/\bC/\bD/\goal in {
+      1.05/network/cNavy/方向一 · 学科交叉与平台升级/DIRECTION ONE/
+        {依托新获批的省部级工程研究中心，进一步整合"感知—计算—验证"技术链条，联合校内 3 个学院组建交叉团队，围绕智能制造与智慧医疗两大场景形成合力。}/
+        明确三大主攻方向与考核口径/建立跨学院联合 PI 负责制/每年投入不少于 80 万元更新设备/设立开放课题 6 项吸引外部合作/
+        三年目标：建成省内领先的智能感知试验验证基地,
+      8.05/team/cBlue/方向二 · 人才梯队与培养质量/DIRECTION TWO/
+        {以"引育并举"完善团队梯队，三年引进与培养青年教师 2 至 3 名；同步控制研究生规模在 20 人以内，提升人均指导强度与学位论文质量。}/
+        实施青年教师一对一结对培养/完善研究生分流与退出机制/设立研究生学术交流专项经费/建立校友导师库拓展联合培养/
+        三年目标：形成稳定的方向负责人梯队与培养体系}{
+    \whitecard{\cx}{1.15}{6.90}{6.15}
+    \fill[\col] (\cx,7.16) rectangle (\cx+6.90,7.30);
+    \fill[\col, opacity=0.12, rounded corners=0.04cm] (\cx+0.25,5.05) rectangle (\cx+1.25,6.05);
+    \begin{scope}[shift={(\cx+0.75,5.55)}, scale=1.00]
+      \pic[ic=\col] {\ico};
+    \end{scope}
+    \node[anchor=north west, cNavy, font=\fontsize{10.5}{13}\selectfont\bfseries] at (\cx+1.45,6.05) {\ttl};
+    \node[anchor=north west, cGrayL, font=\fontsize{7}{9}\selectfont] at (\cx+1.45,5.60) {\en};
+    \draw[cLine, line width=0.4pt] (\cx+0.25,5.08) -- (\cx+6.65,5.08);
+    \node[anchor=north west, cInk, text width=6.40cm, align=left, font=\fontsize{7.2}{9.2}\selectfont] at (\cx+0.25,4.90) {\pg};
+    \foreach \by/\bt in {3.78/\bA, 3.22/\bB, 2.66/\bC, 2.10/\bD}{
+      \fill[\col] (\cx+0.32,\by-0.05) rectangle (\cx+0.44,\by+0.07);
+      \node[anchor=west, cInk, font=\fontsize{7.2}{9.4}\selectfont] at (\cx+0.55,\by) {\bt};
+    }
+    \fill[\col, opacity=0.10, rounded corners=0.04cm] (\cx+0.25,1.35) rectangle (\cx+6.65,1.80);
+    \fill[\col] (\cx+0.25,1.35) rectangle (\cx+0.33,1.80);
+    \node[anchor=west, \col, font=\fontsize{7.6}{9.6}\selectfont\bfseries] at (\cx+0.48,1.575) {\goal};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 23 页 四步实施路径
+\begin{frame}[plain]
+\pgchrome{实施路径与时间安排}{IMPLEMENTATION ROADMAP}
+\pagecanvas{
+  % 时间轴
+  \draw[cLine, line width=0.6pt, dashed] (2.60,6.35) -- (13.70,6.35);
+  \foreach \cx/\no/\col/\qt/\ttl/\ds in {
+      3.35/01/cNavy/2026 Q1/明标定向/
+        {完成年度目标核定与任务书签订，逐项明确责任人、交付物与考核口径，形成可追溯的目标清单。},
+      6.55/02/cBlue/2026 Q2—Q3/重点攻坚/
+        {推进平台一期建设与国家级重点项目申报，组织中期检查与资源调度，确保节点按期达成。},
+      9.75/03/cAcc/2026 Q4/提质增效/
+        {集中凝练年度成果，冲刺高水平论文与奖励申报，同步完成年度验收与经费结算。},
+      12.95/04/cGreen/2027 Q1/复盘迭代/
+        {开展全面复盘评估，形成问题清单并滚动更新下一年度规划与资源分配方案。}}{
+    \fill[white] (\cx,6.35) circle (0.60);
+    \draw[\col, line width=0.06cm] (\cx,6.35) circle (0.60);
+    \node[\col, font=\fontsize{14}{16}\selectfont\bfseries] at (\cx,6.36) {\no};
+    % 卡片
+    \whitecard{\cx-1.55}{1.15}{3.10}{4.45}
+    \fill[\col] (\cx-1.55,5.46) rectangle (\cx+1.55,5.60);
+    \node[anchor=north west, \col, font=\fontsize{7.5}{9}\selectfont\bfseries] at (\cx-1.35,5.32) {\qt};
+    \node[anchor=north west, cNavy, font=\fontsize{11}{13}\selectfont\bfseries] at (\cx-1.35,4.98) {\ttl};
+    \draw[cLine, line width=0.4pt] (\cx-1.35,4.66) -- (\cx+1.35,4.66);
+    \node[anchor=north west, cInk, text width=2.70cm, align=left, font=\fontsize{7}{9.2}\selectfont] at (\cx-1.35,4.48) {\ds};
+    \fill[\col, opacity=0.12, rounded corners=0.04cm] (\cx-1.35,1.35) rectangle (\cx+1.35,1.98);
+    \node[\col, font=\fontsize{7}{9}\selectfont\bfseries] at (\cx,1.75) {STEP \no};
+    \node[\col, opacity=0.8, font=\fontsize{6.5}{8}\selectfont] at (\cx,1.50) {责任人：课题组长};
+  }
+  \draw[cGrayL, line width=0.03cm, -Stealth] (3.95,6.35) -- (5.95,6.35);
+  \draw[cGrayL, line width=0.03cm, -Stealth] (7.15,6.35) -- (9.15,6.35);
+  \draw[cGrayL, line width=0.03cm, -Stealth] (10.35,6.35) -- (12.35,6.35);
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 24 页 三阶段目标
+\begin{frame}[plain]
+\pgchrome{三阶段发展目标}{THREE-STAGE DEVELOPMENT GOALS}
+\pagecanvas{
+  % ===== 左侧阶段循环图 =====
+  \whitecard{1.05}{1.15}{5.50}{6.15}
+  \node[anchor=north west, cNavy, font=\fontsize{11}{13}\selectfont\bfseries] at (1.35,7.12) {三阶段推进路线};
+  \node[anchor=north west, cGrayL, font=\fontsize{6.8}{8.5}\selectfont] at (1.35,6.74) {THREE-STAGE ROADMAP};
+  \draw[cLine, line width=0.4pt] (1.35,6.48) -- (6.25,6.48);
+  % 循环弧线
+  \draw[cLine, line width=0.05cm, -Stealth] (3.35,3.95) ++(90:1.90) arc (90:210:1.90);
+  \draw[cLine, line width=0.05cm, -Stealth] (3.35,3.95) ++(210:1.90) arc (210:330:1.90);
+  \draw[cLine, line width=0.05cm, -Stealth] (3.35,3.95) ++(330:1.90) arc (330:450:1.90);
+  % 三个节点
+  \foreach \nx/\ny/\no/\col/\tg in {3.35/5.85/01/cNavy/近期, 1.705/3.00/02/cBlue/中期, 4.995/3.00/03/cAcc/远期}{
+    \fill[\col] (\nx,\ny) circle (0.55);
+    \draw[white, opacity=0.45, line width=0.5pt] (\nx,\ny) circle (0.46);
+    \node[white, font=\fontsize{13}{15}\selectfont\bfseries] at (\nx,\ny+0.14) {\no};
+    \node[white, font=\fontsize{6.8}{8.4}\selectfont] at (\nx,\ny-0.24) {\tg};
+  }
+  % 中心
+  \fill[cSoft] (3.35,3.95) circle (0.80);
+  \draw[cNavy, line width=0.5pt] (3.35,3.95) circle (0.80);
+  \begin{scope}[shift={(3.35,4.17)}, scale=0.45]
+    \pic[ic=cNavy] {target};
+  \end{scope}
+  \node[cNavy, font=\fontsize{7}{9}\selectfont\bfseries] at (3.35,3.70) {2026 — 2030};
+  \node[anchor=north west, cGrayL, text width=4.70cm, font=\fontsize{6.5}{8}\selectfont] at (1.40,1.62) {滚动评估：每年度复盘一次，动态调整下一阶段目标};
+
+  % ===== 右侧三张阶段卡 =====
+  \foreach \cy/\no/\col/\pd/\ttl/\ds/\kA/\kB in {
+      5.35/01/cNavy/近期\quad 2026/筑基固本/
+        {完成平台一期建设，引进青年教师 1 名，研究生规模 18 人，年度经费稳定在 400 万元以上。}/经费 400 万/研究生 18 人,
+      3.25/02/cBlue/中期\quad 2027—2028/重点突破/
+        {力争获批国家级重点项目 1 项，发表 CCF-A 类论文 12 篇，转化成果 5 项以上。}/国家级项目 1 项/CCF-A 论文 12 篇,
+      1.15/03/cAcc/远期\quad 2029—2030/形成影响/
+        {建成省内领先的智能感知创新基地，形成 2 个具有行业影响力的技术品牌。}/创新基地 1 个/技术品牌 2 个}{
+    \whitecard{6.40}{\cy}{8.55}{1.95}
+    \fill[\col] (6.40,\cy+1.81) rectangle (14.95,\cy+1.95);
+    \fill[\col, rounded corners=0.04cm] (6.65,\cy+0.40) rectangle (7.75,\cy+1.55);
+    \node[white, font=\fontsize{17}{19}\selectfont\bfseries] at (7.20,\cy+1.05) {\no};
+    \node[anchor=north west, \col, font=\fontsize{7.5}{9}\selectfont] at (7.98,\cy+1.78) {\pd};
+    \node[anchor=north west, cNavy, font=\fontsize{11}{13}\selectfont\bfseries] at (7.98,\cy+1.45) {\ttl};
+    \node[anchor=north west, cInk, text width=3.85cm, align=left, font=\fontsize{7.2}{9.4}\selectfont] at (7.98,\cy+0.98) {\ds};
+    \fill[\col, opacity=0.10, rounded corners=0.03cm] (12.05,\cy+0.40) rectangle (14.58,\cy+1.55);
+    \node[\col, font=\fontsize{7.2}{9}\selectfont\bfseries] at (13.315,\cy+1.20) {\kA};
+    \node[\col, font=\fontsize{7.2}{9}\selectfont\bfseries] at (13.315,\cy+0.72) {\kB};
+  }
+}
+\end{frame}
+
+% ---------------------------------------------------------------- 第 25 页 致谢
+\begin{frame}[plain]
+\darkbg
+\pagecanvas{
+  \pic[scale=1.0] at (8.0,7.25) {emblem};
+  \draw[white, opacity=0.28, line width=0.4pt] (6.4,6.82) -- (9.6,6.82);
+  \node[white, font=\fontsize{32}{36}\selectfont\bfseries] at (8.0,5.85) {谢谢大家的观看};
+  \node[white, opacity=0.6, font=\fontsize{9}{11}\selectfont] at (8.0,5.15) {THANK YOU FOR YOUR ATTENTION};
+  \fill[cAcc] (7.4,4.72) rectangle (8.6,4.78);
+   
+  \node[white, opacity=0.45, font=\fontsize{7.5}{9}\selectfont] at (8.0,3.75) {敬请各位领导、老师批评指正};
+  \draw[white, opacity=0.22, line width=0.4pt] (5.2,3.05) -- (10.8,3.05);
+  \fill[cAcc] (7.55,2.78) rectangle (8.45,2.84);
+  \node[white, font=\fontsize{9.5}{12}\selectfont] at (8.0,2.48) {汇报人：李四\quad 副教授 · 博士生导师};
+  \node[white, opacity=0.72, font=\fontsize{9}{11}\selectfont] at (8.0,2.06) {学院：计算机科学与技术学院};
+  \node[anchor=north, white, opacity=0.35, font=\fontsize{7}{9}\selectfont] at (8.0,1.55) {智能感知与计算实验室\quad|\quad 2026 年度述职报告};
+}
+\end{frame}
+
+\end{document}

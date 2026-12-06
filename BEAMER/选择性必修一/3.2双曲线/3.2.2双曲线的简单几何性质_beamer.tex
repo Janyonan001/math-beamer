@@ -1,0 +1,237 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[3.2.2 双曲线的简单几何性质]{3.2.2 双曲线的简单几何性质}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{问题情景}
+
+\begin{frame}{问题情景}
+  \begin{question}
+    类比对椭圆几何性质的研究，你认为应该研究双曲线
+    \[
+    \frac{x^2}{a^2}-\frac{y^2}{b^2}=1\quad (a>0,\ b>0)
+    \]
+    的哪些几何性质？又应如何研究这些性质？
+  \end{question}
+  \vspace{1ex}
+  下面我们从\textbf{范围、对称性、顶点、渐近线、离心率}五个方面来研究。
+\end{frame}
+
+\section{范围与对称性}
+
+\begin{frame}{1. 范围}
+  由方程 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 得
+  \[
+  \frac{x^2}{a^2}=1+\frac{y^2}{b^2}\ge 1,
+  \]
+  于是 \(x^2\ge a^2\)，即
+  \[
+  \boxed{x\le -a\ \text{或}\ x\ge a;\qquad y\in\mathbf R.}
+  \]
+  这说明双曲线位于直线 \(x=-a\) 及其左侧、直线 \(x=a\) 及其右侧的区域。
+\end{frame}
+
+\begin{frame}{2. 对称性}
+  类比椭圆对称性的研究方法：
+  \begin{itemize}
+    \item 把 \(x\) 换成 \(-x\)（或 \(y\) 换成 \(-y\)），方程不变，故双曲线关于\(x\)轴、\(y\)轴对称；
+    \item 把 \(x,y\) 同时换成 \(-x,-y\)，方程不变，故双曲线关于\textbf{原点}对称。
+  \end{itemize}
+  \begin{summarybox}[结论]
+    双曲线关于 \(x\) 轴、\(y\) 轴和原点都对称：坐标轴是它的\textbf{对称轴}，原点是它的\textbf{对称中心}，双曲线的对称中心叫做双曲线的\textbf{中心}。
+  \end{summarybox}
+\end{frame}
+
+\section{顶点、实轴与虚轴}
+
+\begin{frame}{3. 顶点、实轴与虚轴}
+\begin{columns}
+\begin{column}{0.58\textwidth}
+  \begin{itemize}
+    \item 令 \(y=0\)，得 \(x=\pm a\)，双曲线与 \(x\) 轴交于 \(A_1(-a,0),A_2(a,0)\)，它们叫做双曲线的\textbf{顶点}。
+    \item 令 \(x=0\)，得 \(y^2=-b^2\)，无实数解，双曲线与 \(y\) 轴\textbf{没有}公共点。
+    \item 仍把 \(B_1(0,-b),B_2(0,b)\) 画在 \(y\) 轴上。
+  \end{itemize}
+  \begin{summarybox}[实轴与虚轴]
+    线段 \(A_1A_2\) 叫\textbf{实轴}，长 \(2a\)，\(a\) 叫\textbf{实半轴长}；
+
+    线段 \(B_1B_2\) 叫\textbf{虚轴}，长 \(2b\)，\(b\) 叫\textbf{虚半轴长}。
+  \end{summarybox}
+\end{column}
+\begin{column}{0.42\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=4.8cm,height=4.6cm,axis lines=middle,
+    xtick=\empty,ytick=\empty,xmin=-5,xmax=5,ymin=-3.6,ymax=3.6]
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({3/cos(x)},{2*tan(x)});
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({-3/cos(x)},{2*tan(x)});
+    \draw[dashed,gray] (axis cs:-3,-2) rectangle (axis cs:3,2);
+    \addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-3,0)(3,0)(0,-2)(0,2)(-3.6,0)(3.6,0)};
+    \node[below left] at (axis cs:-3,0) {$A_1$};
+    \node[below right] at (axis cs:3,0) {$A_2$};
+    \node[left] at (axis cs:0,-2) {$B_1$};
+    \node[left] at (axis cs:0,2) {$B_2$};
+    \node[below left] at (axis cs:-3.6,0) {$F_1$};
+    \node[below right] at (axis cs:3.6,0) {$F_2$};
+  \end{axis}
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{渐近线}
+
+\begin{frame}{4. 渐近线（重点）}
+  过 \(A_1,A_2\) 作 \(y\) 轴的平行线 \(x=\pm a\)，过 \(B_1,B_2\) 作 \(x\) 轴的平行线 \(y=\pm b\)，四条直线围成一个矩形。矩形两条对角线所在直线的方程是
+  \[
+  \frac{x}{a}\pm\frac{y}{b}=0,\quad\text{即}\quad y=\pm\frac{b}{a}x.
+  \]
+  \begin{summarybox}[渐近线]
+    双曲线 \(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\) 的两分支向外延伸时，与直线 \(y=\pm\dfrac{b}{a}x\) 逐渐\textbf{接近}，但永远\textbf{不相交}。这两条直线叫做双曲线的\textbf{渐近线}。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{渐近线示意（以 \(\dfrac{x^2}{9}-\dfrac{y^2}{4}=1\) 为例）}
+\begin{columns}
+\begin{column}{0.55\textwidth}
+  \begin{itemize}
+    \item \(a=3,\ b=2\)，矩形由 \(x=\pm3,\ y=\pm2\) 围成；
+    \item 对角线即渐近线 \(y=\pm\dfrac{2}{3}x\)（红色虚线）；
+    \item 双曲线向外延伸时无限贴近渐近线，却永不相交。
+  \end{itemize}
+  \begin{exploration}
+    若 \(a=b\)，方程变为 \(x^2-y^2=a^2\)，渐近线为 \(y=\pm x\)，互相垂直——实轴、虚轴等长的双曲线叫做\textbf{等轴双曲线}。
+  \end{exploration}
+\end{column}
+\begin{column}{0.45\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=5.0cm,height=5.0cm,axis lines=middle,
+    xtick=\empty,ytick=\empty,xmin=-6,xmax=6,ymin=-4.2,ymax=4.2]
+    \addplot[dashed,red,thick,domain=-6:6] {2/3*x};
+    \addplot[dashed,red,thick,domain=-6:6] {-2/3*x};
+    \addplot[xy_blue,very thick,domain=-60:60,samples=80] ({3/cos(x)},{2*tan(x)});
+    \addplot[xy_blue,very thick,domain=-60:60,samples=80] ({-3/cos(x)},{2*tan(x)});
+    \draw[dashed,gray] (axis cs:-3,-2) rectangle (axis cs:3,2);
+    \addplot[only marks,mark=*,mark size=1.1pt] coordinates {(-3,0)(3,0)};
+    \node[below left] at (axis cs:-3,0) {$A_1$};
+    \node[below right] at (axis cs:3,0) {$A_2$};
+  \end{axis}
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{离心率}
+
+\begin{frame}{5. 离心率}
+  与椭圆类似，双曲线的焦距与实轴长的比 \(\dfrac{c}{a}\)，叫做双曲线的\textbf{离心率}：
+  \[
+  \boxed{e=\frac{c}{a}.}
+  \]
+  因为 \(c>a>0\)，所以
+  \[
+  e=\frac{c}{a}>1.
+  \]
+  \begin{summarybox}[几何意义]
+    离心率 \(e\) 刻画双曲线的\textbf{“张口”大小}：\(e\) 越大（\(b/a\) 越大），渐近线 \(y=\pm\frac{b}{a}x\) 越陡，双曲线开口越\textbf{开阔}。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{离心率与“张口”的关系}
+\begin{columns}
+\begin{column}{0.52\textwidth}
+  同为 \(a=3\)：
+  \[
+  e=\frac{c}{a}=\sqrt{1+\frac{b^2}{a^2}}.
+  \]
+  \begin{itemize}
+    \item 蓝：\(b=1.5\)，\(e=\sqrt{1+0.25}\approx1.12\)，张口窄；
+    \item 绿：\(b=3\)，\(e=\sqrt{1+1}\approx1.41\)，张口宽。
+  \end{itemize}
+  \(e\) 越大，\(\frac{b}{a}\) 越大，渐近线越陡，开口越开阔。
+\end{column}
+\begin{column}{0.48\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=5.0cm,height=4.6cm,axis lines=middle,
+    xtick=\empty,ytick=\empty,xmin=-6,xmax=6,ymin=-4,ymax=4]
+    \addplot[dashed,gray,domain=-6:6] {0.5*x};
+    \addplot[dashed,gray,domain=-6:6] {-0.5*x};
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({3/cos(x)},{1.5*tan(x)});
+    \addplot[xy_blue,very thick,domain=-60:60,samples=60] ({-3/cos(x)},{1.5*tan(x)});
+    \addplot[xy_green,very thick,domain=-60:60,samples=60] ({3/cos(x)},{3*tan(x)});
+    \addplot[xy_green,very thick,domain=-60:60,samples=60] ({-3/cos(x)},{3*tan(x)});
+  \end{axis}
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{典型例题}
+
+\begin{frame}{例 3}
+  \begin{example}
+    求双曲线 \(9y^2-16x^2=144\) 的实半轴长、虚半轴长、焦点坐标、离心率和渐近线方程。
+  \end{example}
+  \begin{solve}
+    化为标准方程：\(\dfrac{y^2}{4^2}-\dfrac{x^2}{3^2}=1\)，焦点在 \(y\) 轴上。
+
+    \(a=4,\ b=3\)，\(c=\sqrt{a^2+b^2}=\sqrt{4^2+3^2}=5\)。
+
+    实半轴长 \(4\)，虚半轴长 \(3\)；焦点 \((0,-5),(0,5)\)；
+    离心率 \(e=\dfrac{c}{a}=\dfrac{5}{4}\)；渐近线 \(y=\pm\dfrac{4}{3}x\)。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 5}
+  \begin{example}
+    动点 \(M(x,y)\) 与定点 \(F(4,0)\) 的距离和它到定直线 \(l:x=\dfrac{9}{4}\) 的距离之比是常数 \(\dfrac{4}{3}\)，求动点 \(M\) 的轨迹。
+  \end{example}
+  \begin{solve}
+    设 \(d\) 是 \(M\) 到 \(l\) 的距离，则 \(\dfrac{|MF|}{d}=\dfrac{4}{3}\)，即
+    \[
+    \frac{\sqrt{(x-4)^2+y^2}}{\left|x-\frac{9}{4}\right|}=\frac{4}{3}.
+    \]
+    两边平方并化简，得 \(7x^2-9y^2=63\)，即
+    \[
+    \frac{x^2}{9}-\frac{y^2}{7}=1.
+    \]
+    所以点 \(M\) 的轨迹是焦点在 \(x\) 轴上、实轴长为 \(6\)、虚轴长为 \(2\sqrt7\) 的双曲线。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 6}
+  \begin{example}
+    过双曲线 \(\dfrac{x^2}{3}-\dfrac{y^2}{6}=1\) 的右焦点 \(F_2\)，倾斜角为 \(30^\circ\) 的直线交双曲线于 \(A,B\) 两点，求 \(|AB|\)。
+  \end{example}
+  \begin{solve}
+    \(a^2=3,b^2=6,c^2=9\)，故 \(F_2(3,0)\)。直线为 \(y=\dfrac{\sqrt3}{3}(x-3)\)，与双曲线联立消去 \(y\)，得
+    \[
+    5x^2+6x-27=0 \Rightarrow x_1=-3,\ x_2=\frac{9}{5}.
+    \]
+    代回直线方程得 \(A(-3,-2\sqrt3),\ B\!\left(\dfrac{9}{5},-\dfrac{2\sqrt3}{5}\right)\)。于是
+    \[
+    |AB|=\sqrt{\left(-3-\frac95\right)^2+\left(-2\sqrt3+\frac{2\sqrt3}{5}\right)^2}=\frac{16\sqrt3}{5}.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+  \begin{itemize}
+    \item 教材 P124 练习：第 1—4 题；
+    \item 教材 P127 练习：第 1—3 题；
+    \item 整理：双曲线与椭圆的定义、标准方程、几何性质对照表。
+  \end{itemize}
+\end{frame}
+
+\end{document}

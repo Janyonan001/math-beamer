@@ -1,0 +1,218 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+\title[2.4.2 圆的一般方程]{2.4.2 圆的一般方程}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{圆的一般方程}
+
+\begin{frame}{思考：标准方程的另一种形式}
+  \begin{exploration}
+    方程 $(x-1)^2+(y+2)^2=4$ 表示以 $(1,-2)$ 为圆心、$2$ 为半径的圆，可以变形为
+    \[
+    x^2+y^2-2x+4y+1=0.
+    \]
+    一般地，圆的标准方程 $(x-a)^2+(y-b)^2=r^2$ 可以变形为
+    \[
+    x^2+y^2+Dx+Ey+F=0
+    \]
+    的形式. 反过来，形如它的方程一定能通过恒等变形化为圆的标准方程吗？
+  \end{exploration}
+\end{frame}
+
+\begin{frame}{反例：它不一定是圆的方程}
+  \begin{question}
+    例如，对方程 $x^2+y^2-2x-4y+6=0$ 进行配方，得
+    \[
+    (x-1)^2+(y-2)^2=-1.
+    \]
+    因为任意一点的坐标 $(x,y)$ 都不满足这个方程，所以它不表示任何图形.
+
+    这表明：形如 $x^2+y^2+Dx+Ey+F=0$ 的方程不一定是圆的方程.
+  \end{question}
+\end{frame}
+
+\begin{frame}{探究：$D,E,F$ 满足什么条件？}
+  \begin{exploration}
+    方程 $x^2+y^2+Dx+Ey+F=0$ 中的 $D,E,F$ 满足什么条件时，这个方程表示圆？
+  \end{exploration}
+  \vspace{1ex}
+  将方程左边配方，并把常数项移到右边，得
+  \[
+  \left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2+E^2-4F}{4}.
+  \]
+\end{frame}
+
+\begin{frame}{结论：圆的一般方程}
+  \begin{definition}[圆的一般方程]
+    对方程 $x^2+y^2+Dx+Ey+F=0$：
+    \begin{itemize}
+      \item $D^2+E^2-4F\alert{>}0$：表示以 $\left(-\dfrac D2,-\dfrac E2\right)$ 为圆心、$\dfrac12\sqrt{D^2+E^2-4F}$ 为半径的\textbf{圆}；
+      \item $D^2+E^2-4F=0$：只表示一个\textbf{点} $\left(-\dfrac D2,-\dfrac E2\right)$；
+      \item $D^2+E^2-4F<0$：\textbf{不表示任何图形}.
+    \end{itemize}
+    当 $D^2+E^2-4F>0$ 时，方程 $x^2+y^2+Dx+Ey+F=0$ 叫做\alert{圆的一般方程}.
+  \end{definition}
+\end{frame}
+
+\begin{frame}{标准方程与一般方程的特点}
+\begin{columns}
+  \column{0.50\textwidth}
+    \textbf{标准方程}
+    \[
+    (x-a)^2+(y-b)^2=r^2
+    \]
+    \begin{itemize}
+      \item 明确给出圆心 $(a,b)$ 与半径 $r$；
+      \item 便于直接读出圆的几何要素.
+    \end{itemize}
+  \column{0.50\textwidth}
+    \textbf{一般方程}
+    \[
+    x^2+y^2+Dx+Ey+F=0
+    \]
+    \begin{itemize}
+      \item $x^2,y^2$ 系数相等且不含 $xy$ 项；
+      \item 是关于 $x,y$ 的二元二次方程；
+      \item 便于代入点的坐标列方程组.
+    \end{itemize}
+\end{columns}
+\end{frame}
+
+\section{配方法化标准方程}
+
+\begin{frame}{由一般方程求圆心与半径}
+  \begin{wrapfigure}{r}{5.2cm}
+    \centering
+    \vspace{-1.2em}
+    \begin{tikzpicture}[>=stealth', scale=0.95]
+      \draw[->] (-2.2,0) -- (3.4,0) node[below left=2pt] {$x$};
+      \draw[->] (0,-1.8) -- (0,2.6) node[below left=2pt] {$y$};
+      \node[below left] at (0,0) {$O$};
+      \draw[cyan!70!blue, thick] (1,0.8) circle (1.1);
+      \fill (1,0.8) circle (1.6pt);
+      \node[below right] at (1,0.8) {$C\!\left(-\frac D2,-\frac E2\right)$};
+      \fill (1.78,1.58) circle (1.5pt);
+      \draw[magenta, thick] (1,0.8) -- (1.78,1.58) node[midway, above right] {$r$};
+    \end{tikzpicture}
+  \end{wrapfigure}
+  对 $x^2+y^2+Dx+Ey+F=0$ 配方：
+  \[
+  \left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2+E^2-4F}{4}.
+  \]
+  于是圆心为 $\displaystyle C\!\left(-\frac D2,-\frac E2\right)$，半径为 $\displaystyle r=\frac12\sqrt{D^2+E^2-4F}$.
+
+  当 $D^2+E^2-4F>0$ 时表示圆；$=0$ 时只表示一个点；$<0$ 时不表示任何图形.
+\end{frame}
+
+\section{例题与待定系数法}
+
+\begin{frame}{例 4}
+  \begin{example}
+    求过三点 $O(0,0)$，$M_1(1,1)$，$M_2(4,2)$ 的圆的方程，并求这个圆的圆心坐标和半径.
+  \end{example}
+  \begin{solve}
+    设圆的方程为 $x^2+y^2+Dx+Ey+F=0$. 把三点坐标依次代入，得关于 $D,E,F$ 的三元一次方程组
+    \[
+    \begin{cases}
+    F=0,\\
+    D+E+F+2=0,\\
+    4D+2E+F+20=0.
+    \end{cases}
+    \]
+    解得 $D=-8,\ E=6,\ F=0$.
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 4（续）}
+  \begin{solve}
+    所以所求圆的方程是
+    \[
+    \alert{x^2+y^2-8x+6y=0.}
+    \]
+    圆心坐标为 $\left(-\dfrac D2,-\dfrac E2\right)=(4,-3)$，半径
+    \[
+    r=\frac12\sqrt{D^2+E^2-4F}=\frac12\sqrt{64+36}=5.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{求圆方程的待定系数法}
+  \begin{summarybox}[待定系数法的步骤]
+    \begin{enumerate}
+      \item 根据题意，选择\textbf{标准方程}或\textbf{一般方程}；
+      \item 根据条件列出关于 $a,b,r$ 或 $D,E,F$ 的方程组；
+      \item 解出 $a,b,r$ 或 $D,E,F$，得到标准方程或一般方程.
+    \end{enumerate}
+  \end{summarybox}
+  \vspace{1ex}
+  \begin{summarybox-answer}
+    几何要素（圆心、半径）明确时常用标准方程；仅给出若干点坐标时，用一般方程列三元一次方程组往往更简便.
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例 5：求动点的轨迹方程}
+  \begin{example}
+    已知线段 $AB$ 的端点 $B$ 的坐标是 $(4,3)$，端点 $A$ 在圆 $(x+1)^2+y^2=4$ 上运动，求线段 $AB$ 的中点 $M$ 的轨迹方程.
+  \end{example}
+  \begin{solve}
+    设 $M(x,y)$，$A(x_0,y_0)$. 因为 $M$ 是 $AB$ 的中点，
+    \[
+    x=\frac{x_0+4}{2},\quad y=\frac{y_0+3}{2},
+    \]
+    即 $x_0=2x-4,\ y_0=2y-3$. 又 $A$ 在已知圆上，故 $(x_0+1)^2+y_0^2=4$.
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例 5（续）}
+  \begin{solve}
+    把 $x_0=2x-4,\ y_0=2y-3$ 代入 $(x_0+1)^2+y_0^2=4$，得
+    \[
+    (2x-4+1)^2+(2y-3)^2=4,
+    \]
+    整理，得
+    \[
+    \alert{\left(x-\frac32\right)^2+\left(y-\frac32\right)^2=1.}
+    \]
+    它表示以 $\left(\dfrac32,\dfrac32\right)$ 为圆心、半径为 $1$ 的圆.
+  \end{solve}
+  \vfill
+  \begin{center}
+    \begin{tikzpicture}[>=stealth', scale=0.55]
+      \draw[->] (-3.2,0) -- (3.6,0) node[below left=2pt] {$x$};
+      \draw[->] (0,-2.2) -- (0,3.4) node[below left=2pt] {$y$};
+      \node[below left] at (0,0) {$O$};
+      \draw[cyan!70!blue, thick] (-1,0) circle (2);
+      \fill (-1,0) circle (1.5pt);
+      \node[below left] at (-1,0) {原圆心};
+      \draw[magenta, dashed, thick] (1.5,1.5) circle (1);
+      \fill (1.5,1.5) circle (1.5pt);
+      \node[above right] at (1.5,1.5) {$M$};
+      \fill[red] (2.8,2.5) circle (1.8pt);
+      \node[above right] at (2.8,2.5) {$B$};
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{布置作业}
+  \textbf{教材 P88 练习：}
+  \begin{enumerate}
+    \item 求下列各圆的圆心坐标和半径：(1) $x^2+y^2-6x=0$；(2) $x^2+y^2+2by=0$；(3) $x^2+y^2-2ax-2\sqrt3\,ay+3a^2=0$.
+    \item 判断下列方程分别表示什么图形，并说明理由：(1) $x^2+y^2=0$；(2) $x^2+y^2-2x+4y-6=0$；(3) $x^2+y^2+2ax-b^2=0$.
+    \item 求等腰梯形 $ABCD$ 的外接圆的方程，并求这个圆的圆心坐标和半径.
+  \end{enumerate}
+  \vspace{1ex}
+  \textbf{习题 2.4 复习巩固：} 第 1，2，3，4 题.
+\end{frame}
+
+\end{document}

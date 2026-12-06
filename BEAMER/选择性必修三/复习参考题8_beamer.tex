@@ -1,0 +1,374 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+\usepackage{array,booktabs}
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usepackage{multirow}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题 8 答案解析]{复习参考题 8 答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+% ============ 第1题 ============
+\begin{frame}{复习参考题 8\quad 第 1 题}
+	\vspace{-1em}
+	\begin{Prob}
+	变量 $x$ 与 $y$ 的成对样本数据的散点图中，点从左下向右上分布（$x\in[0,3]$，$y\in[0,8]$），据此可以推断变量 $x$ 与 $y$ 之间（\quad）。
+	\begin{enumerate}[(A)]
+		\item 很可能存在负相关
+		\item 一定存在正相关
+		\item 很可能存在正相关
+		\item 一定不存在负相关
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\textbf{答案：C}。
+
+	散点图呈从左下到右上的趋势，说明 $y$ 随 $x$ 增大而增大，因此\textbf{很可能存在正相关}。统计推断只能作 ``很可能'' 的判断，不能说 ``一定''，故 B 不选。
+	\end{solve}
+\end{frame}
+
+% ============ 第2题 ============
+\begin{frame}{复习参考题 8\quad 第 2 题}
+	\vspace{-1em}
+	\begin{Prob}
+	由一元线性回归模型 $Y=bx+a+e$，$E(e)=0$，$D(e)=\sigma^2$ 得到经验回归方程 $\hat{y}=\hat{b}x+\hat{a}$，对应的残差图中残差点大致均匀地分布在以残差 $0$ 为中心的水平带状区域内，且宽度基本不变。则模型误差（\quad）。
+	\begin{enumerate}[(A)]
+		\item 满足一元线性回归模型的所有假设
+		\item 不满足 $E(e)=0$ 的假设
+		\item 不满足 $D(e)=\sigma^2$ 的假设
+		\item 不满足 $E(e)=0$ 和 $D(e)=\sigma^2$ 的假设
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\textbf{答案：A}。
+
+	残差以 $0$ 为中心对称分布，说明 $E(e)=0$；带状区域宽度不变，说明方差齐性 $D(e)=\sigma^2$。因此模型满足全部基本假设。
+	\end{solve}
+\end{frame}
+
+% ============ 第3题 ============
+\begin{frame}{复习参考题 8\quad 第 3 题}
+	\vspace{-1em}
+	\begin{Prob}
+	根据分类变量 $x$ 与 $y$ 的成对样本数据，计算得到 $\chi^2=2.974$。依据 $\alpha=0.05$ 的独立性检验，结论为（\quad）。
+	\begin{enumerate}[(A)]
+		\item 变量 $x$ 与 $y$ 不独立
+		\item 变量 $x$ 与 $y$ 不独立，这个结论犯错误的概率不超过 $0.05$
+		\item 变量 $x$ 与 $y$ 独立
+		\item 变量 $x$ 与 $y$ 独立，这个结论犯错误的概率不超过 $0.05$
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\textbf{答案：C}。
+
+	$\alpha=0.05$ 对应的临界值 $x_{0.05}=3.841$。由于 $\chi^2=2.974<3.841$，没有充分证据推断 $H_0$ 不成立，故\textbf{可以认为 $x$ 与 $y$ 独立}。注意：接受 $H_0$ 时不能给出犯错误概率的上界（那是拒绝 $H_0$ 时才有的结论），故不选 D。
+	\end{solve}
+\end{frame}
+
+% ============ 第4题 ============
+\begin{frame}{复习参考题 8\quad 第 4 题}
+	\vspace{-1em}
+	\begin{Prob}
+	8.3 节例 4 中推断吸烟与患肺癌是有关联的，能用一元线性回归模型建立它们之间的关系吗？为什么？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\textbf{不能}。
+
+	一元线性回归模型要求自变量和因变量都是\textbf{数值变量}，并通过 $\hat{y}=\hat{b}x+\hat{a}$ 刻画一个变量对另一个变量的数值影响。而 ``是否吸烟'' 和 ``是否患肺癌'' 都是\textbf{分类变量}，其取值仅作编号，没有大小和运算意义，不能作回归分析。研究两个分类变量之间的关联应使用 $\chi^2$ 独立性检验。
+	\end{solve}
+\end{frame}
+
+% ============ 第5题 ============
+\begin{frame}{复习参考题 8\quad 第 5 题}
+	\vspace{-1em}
+	\begin{Prob}
+	根据 8.1.2 节例 3 中的数据，建立臂展关于身高的经验回归模型，画出残差图，描述残差图的特点。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	以身高为自变量 $x$、臂展为因变量 $y$，用最小二乘法计算：
+	\[
+		\hat{b}=\frac{\sum_{i=1}^n(x_i-\bar{x})(y_i-\bar{y})}{\sum_{i=1}^n(x_i-\bar{x})^2},\qquad
+		\hat{a}=\bar{y}-\hat{b}\bar{x},
+	\]
+	得到经验回归方程 $\hat{y}=\hat{b}x+\hat{a}$。
+
+	\textbf{残差图特点}：以身高为横轴、残差 $e_i=y_i-\hat{y}_i$ 为纵轴作残差图。残差点大致均匀地落在以残差 $0$ 为中心的水平带状区域内，宽度较窄，说明线性回归模型对数据拟合较好，一元线性回归模型适用。
+	\end{solve}
+\end{frame}
+
+% ============ 第6题 ============
+\begin{frame}{复习参考题 8\quad 第 6 题}
+	\vspace{-1em}
+	\begin{Prob}
+	下表是 1896--2016 年男子三级跳远奥运会冠军成绩（单位：m）。请分析这组数据，能用一元线性回归模型刻画这组数据吗？
+
+	\small
+	\begin{center}
+	\begin{tabular}{llllll}
+	1896\ 13.71 & 1924\ 15.53 & 1952\ 16.22 & 1976\ 17.29 & 2000\ 17.71 \\
+	1900\ 14.47 & 1928\ 15.21 & 1956\ 16.35 & 1980\ 17.35 & 2004\ 17.79 \\
+	1904\ 14.35 & 1932\ 15.72 & 1960\ 16.81 & 1984\ 17.25 & 2008\ 17.67 \\
+	1908\ 14.92 & 1936\ 16.00 & 1964\ 16.85 & 1988\ 17.61 & 2012\ 17.81 \\
+	1912\ 14.64 & 1948\ 15.40 & 1968\ 17.39 & 1992\ 18.17 & 2016\ 17.86 \\
+	1920\ 14.50 & & 1972\ 17.35 & 1996\ 18.09 & \\
+	\end{tabular}
+	\end{center}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{复习参考题 8\quad 第 6 题解答}
+	\begin{solve}
+	\small
+	以年份为 $x$、成绩为 $y$ 作散点图：早期成绩随年份快速上升，后期（约 1970 年后）成绩增长明显变缓并趋于\textbf{平稳甚至略有下降}，呈``先快后慢''的非线性趋势。
+
+	\textbf{结论}：\textbf{不宜用一元线性回归模型刻画整组数据}。
+	\begin{itemize}
+		\item 散点图不是直线趋势，而是带拐点的曲线趋势；
+		\item 若强行拟合直线，残差图会呈现明显的曲线规律（先正后负再正），不满足模型假设；
+		\item 可考虑分段回归、非线性模型（如对数增长、渐近模型），或分时间段建立线性模型。
+	\end{itemize}
+	\end{solve}
+\end{frame}
+
+% ============ 第7题 ============
+\begin{frame}{复习参考题 8\quad 第 7 题}
+	\vspace{-1em}
+	\begin{Prob}\small
+	某实验室测得行驶里程与某品牌轮胎凹槽深度数据如下。请建立轮胎凹槽深度 $y$ 与行驶里程 $x$ 的关系，并解释模型含义。
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{c|ccccccccc}
+	$x$/万 km & 0.00 & 0.64 & 1.29 & 1.93 & 2.57 & 3.22 & 3.86 & 4.51 & 5.15 \\
+	\hline
+	$y$/mm & 10.02 & 8.37 & 7.39 & 6.48 & 5.82 & 5.20 & 4.55 & 4.16 & 3.82 \\
+	\end{tabular}
+	\end{center}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{复习参考题 8\quad 第 7 题解答}
+	\begin{solve}\small
+	散点图显示 $y$ 随 $x$ 增大而近似线性减小，可用一元线性回归模型刻画。
+
+	由最小二乘公式计算得（过程略）：
+	\[
+		\bar{x}\approx 2.57,\quad \bar{y}\approx 6.20,
+	\]
+	\[
+		\hat{b}\approx -1.18,\qquad \hat{a}=\bar{y}-\hat{b}\bar{x}\approx 9.23.
+	\]
+	故经验回归方程为
+	\[
+		\hat{y}=9.23-1.18x.
+	\]
+
+	\textbf{含义}：行驶里程每增加 $1$ 万 km，轮胎凹槽深度平均减少约 $1.18$ mm；$x=0$ 时 $\hat{y}\approx9.23$ mm，即新轮胎的初始凹槽深度估计值。该模型可用于根据行驶里程预测轮胎磨损程度。
+	\end{solve}
+\end{frame}
+
+% ============ 第8题 ============
+\begin{frame}{复习参考题 8\quad 第 8 题}
+	\vspace{-1em}
+	\begin{Prob}
+	为考察某种药物预防疾病的效果，进行动物试验，得到如下列联表（单位：只）。依据 $\alpha=0.05$ 的独立性检验，能否认为药物有效？如何解释结论？
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{药物} & \multicolumn{2}{c|}{疾病} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 未患病 & 患病 & \\
+		\hline
+		未服用 & 75 & 66 & 141 \\
+		\hline
+		服用 & 112 & 47 & 159 \\
+		\hline
+		合计 & 187 & 113 & 300 \\
+		\hline
+	\end{tabular}
+	\end{center}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{复习参考题 8\quad 第 8 题解答}
+	\begin{solve}
+	$H_0$：药物与患病独立，即药物无效。
+
+	由 $a=75,b=66,c=112,d=47,n=300$：
+	\[
+		\chi^2=\frac{300(75\times 47-66\times 112)^2}{141\times 159\times 187\times 113}
+		=\frac{300\times(-3867)^2}{141\times 159\times 187\times 113}\approx 9.47.
+	\]
+	因为 $9.47>3.841=x_{0.05}$，\textbf{拒绝 $H_0$}，即有 $95\%$ 以上把握认为\textbf{药物有效}。
+
+	\textbf{解释}：服用药物组的患病频率 $\dfrac{47}{159}\approx0.296$，明显低于未服用组的 $\dfrac{66}{141}\approx0.468$，说明该药物对预防疾病有一定效果。
+	\end{solve}
+\end{frame}
+
+% ============ 第9题 ============
+\begin{frame}{复习参考题 8\quad 第 9 题}
+	\vspace{-1em}
+	\begin{Prob}\small
+	气象部门得到 2017 年 31 个城市 1 月和 7 月平均高温数据（单位：$^\circ$C），例如：北京 $3$/32，哈尔滨 $-11$/30，广州 $21$/33，海口 $22$/32，拉萨 $8$/23，等等。
+	\begin{enumerate}[(1)]
+		\item 画出并观察各城市 1 月与 7 月平均高温的散点图，你认为 1 月与 7 月平均高温有线性趋势吗？描述散点图特点。
+		\item 结合地理知识并用统计方法分析数据，解释这两个月平均高温的关系。
+	\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{复习参考题 8\quad 第 9 题解答}
+	\begin{solve}\small
+	(1) 以 1 月平均高温为横轴 $x$、7 月平均高温为纵轴 $y$ 作散点图。可以发现：我国大部分城市夏季普遍高温，7 月平均高温集中在 $27^\circ$C$\sim36^\circ$C 之间，差异不大；而 1 月平均高温南北差异巨大（哈尔滨 $-11^\circ$C，海口 $22^\circ$C）。散点图近似呈\textbf{水平带状}，没有明显的从左下到右上或左上到右下的直线趋势，即线性相关程度很弱。
+
+	(2) 用样本相关系数 $r$ 衡量，$|r|$ 很小，说明 1 月与 7 月平均高温之间线性关系不显著。这与我国气候特点一致：夏季全国普遍高温（受太阳辐射和季风影响），冬季南北温差大（纬度差异起主导作用），因此两地（两月）气温之间不能用简单的一元线性回归模型刻画。
+	\end{solve}
+\end{frame}
+
+\end{document}

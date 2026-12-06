@@ -1,0 +1,295 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.3.1 离散型随机变量的均值]{7.3.1 离散型随机变量的均值（数学期望）}
+\subtitle{数学期望的定义、意义与性质}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题引入}
+
+\begin{frame}{探究：平均能得到几点？}
+	某商场举办摸奖游戏：掷一枚均匀骰子，掷出几点就获得几元奖金.
+	\vspace{0.3em}
+	问：参加一次游戏，平均能获得多少元奖金？
+	\vspace{0.8em}
+	\begin{summarybox-answer}
+		各点数概率相等，都是 \(\frac16\). 若重复很多次，平均奖金近似为
+		\[
+			\frac{1+2+3+4+5+6}{6}=3.5\ \text{元}.
+		\]
+		这``平均水平''如何用数学语言描述？
+	\end{summarybox-answer}
+\end{frame}
+
+\section{数学期望的定义}
+
+\begin{frame}{均值（数学期望）的定义}
+	\begin{summarybox}[数学期望]
+		一般地，设离散型随机变量 \(X\) 的分布列为
+		\[
+			P(X=x_i)=p_i,\quad i=1,2,\ldots,n.
+		\]
+		称
+		\[
+			E(X)=x_1p_1+x_2p_2+\cdots+x_np_n=\sum_{i=1}^{n}x_i p_i
+		\]
+		为随机变量 \(X\) 的\textbf{均值}或\textbf{数学期望}（mean / mathematical expectation）.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{理解数学期望}
+	\begin{summarybox-answer}
+		\(E(X)\) 刻画的是随机变量 \(X\) 取值的\textbf{平均水平}（中心位置）.
+	\end{summarybox-answer}
+	\vspace{0.5em}
+	回到掷骰子问题：
+	\begin{solve}
+		\[
+			E(X)=1\cdot\tfrac16+2\cdot\tfrac16+3\cdot\tfrac16+4\cdot\tfrac16+5\cdot\tfrac16+6\cdot\tfrac16=3.5.
+		\]
+	\end{solve}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		注意：\(E(X)=3.5\) 并不是说某次一定得 \(3.5\) 元，而是大量重复试验下的\textbf{平均结果}.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{数学期望的性质}
+
+\begin{frame}{数学期望的性质}
+	\begin{summarybox}[性质]
+		设 \(X\) 为随机变量，\(a,b\) 为常数，则
+		\[
+			E(aX+b)=aE(X)+b.
+		\]
+		特别地：
+		\begin{itemize}
+			\item \(E(aX)=aE(X)\)（期望的齐次性）；
+			\item \(E(X+b)=E(X)+b\)（平移不改变相对位置）；
+			\item 若 \(X\equiv C\)（常数），则 \(E(C)=C\).
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：求随机变量的期望}
+	\begin{exam}
+		随机变量 \(X\) 的分布列为
+		\begin{center}
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{c|ccc}
+				\(X\) & \(-1\) & \(0\) & \(1\) \\ \hline
+				\(P\) & \(0.2\) & \(0.3\) & \(0.5\)
+			\end{tabular}
+		\end{center}
+		求 \(E(X)\) 和 \(E(2X+1)\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		\[
+			E(X)=(-1)\times0.2+0\times0.3+1\times0.5=0.3.
+		\]
+		\[
+			E(2X+1)=2E(X)+1=2\times0.3+1=1.6.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：抽奖决策问题}
+	\begin{exam}
+		某人经营一项生意，成功时可获利 \(8\) 万元，概率为 \(0.6\)；失败时亏损 \(2\) 万元，概率为 \(0.4\). 用 \(X\) 表示收益（万元）. 求 \(E(X)\)，并说明他是否应投资.
+	\end{exam}
+	\pause
+	\begin{solve}
+		\(X\) 的分布列为：
+		\begin{center}
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{c|cc}
+				\(X\) & \(8\) & \(-2\) \\ \hline
+				\(P\) & \(0.6\) & \(0.4\)
+			\end{tabular}
+		\end{center}
+		\[
+			E(X)=8\times0.6+(-2)\times0.4=4.8-0.8=4\ \text{万元}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2分析}
+	\begin{summarybox-answer}
+		\(E(X)=4\) 万元 \(>0\)，从期望角度看，这项生意长期平均是\textbf{盈利}的.
+	\end{summarybox-answer}
+	\vspace{0.5em}
+	\begin{summarybox}[注意]
+		\(E(X)>0\) 只说明\textbf{平均}有利，不代表每一次都能赚钱. 是否投资还需结合风险（波动程度，即方差）综合判断.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		抛掷两枚均匀硬币，\(X\) 为出现正面的次数，已知
+		\(P(X=0)=\frac14,\ P(X=1)=\frac12,\ P(X=2)=\frac14\). 求 \(E(X)\).
+	\end{question}
+	\pause
+	\begin{solve}
+		\[
+			E(X)=0\times\tfrac14+1\times\tfrac12+2\times\tfrac14=1.
+		\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		平均每掷两枚硬币出现 \(1\) 次正面.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 数学期望定义：\(\displaystyle E(X)=\sum_i x_i p_i\)
+		\item 意义：随机变量取值的平均水平
+		\item 性质：\(E(aX+b)=aE(X)+b\)，\(E(C)=C\)
+		\item 应用：决策与平均收益的估计
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P66 练习 1、2、3
+			\item 习题7.3\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

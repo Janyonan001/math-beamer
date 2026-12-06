@@ -1,0 +1,969 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[6.2 平面向量的运算]{6.2 平面向量的运算}
+\subtitle{向量的加法、减法、数乘与数量积}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{向量的加法}
+
+\begin{frame}
+	\frametitle{情境引入：位移的合成}
+	某质点从点 \(A\) 经过点 \(B\) 到点 \(C\)，这个质点的位移如何表示？
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2,1);
+			\coordinate (C) at (4,0);
+			\draw[->, thick, blue] (A) -- (B) node[midway, above] {$\overrightarrow{AB}$};
+			\draw[->, thick, red] (B) -- (C) node[midway, above] {$\overrightarrow{BC}$};
+			\draw[->, thick, green!60!black] (A) -- (C) node[midway, below] {$\overrightarrow{AC}$};
+			\node[below left] at (A) {$A$};
+			\node[above] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		两次位移 \(\overrightarrow{AB},\overrightarrow{BC}\) 的结果，与从 \(A\) 直接到 \(C\) 的位移 \(\overrightarrow{AC}\) 结果相同。即 \(\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}\)。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量加法的三角形法则}
+	已知非零向量 \(\vec{a},\vec{b}\)，在平面内取任意一点 \(A\)，作 \(\overrightarrow{AB}=\vec{a}\)，\(\overrightarrow{BC}=\vec{b}\)，则向量 \(\overrightarrow{AC}\) 叫做 \(\vec{a}\) 与 \(\vec{b}\) 的和。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2,0);
+			\coordinate (C) at (3.5,1.5);
+			\draw[->, thick, blue] (A) -- (B) node[midway, below] {$\vec{a}=\overrightarrow{AB}$};
+			\draw[->, thick, red] (B) -- (C) node[midway, right] {$\vec{b}=\overrightarrow{BC}$};
+			\draw[->, thick, green!60!black] (A) -- (C) node[midway, above left] {$\vec{a}+\vec{b}=\overrightarrow{AC}$};
+			\node[below left] at (A) {$A$};
+			\node[below] at (B) {$B$};
+			\node[above right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[三角形法则]
+		求两个向量和的运算，叫做向量的加法。这种求向量和的方法，称为\textbf{向量加法的三角形法则}。
+
+		口诀：\textbf{首尾相接，首指向尾}。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量加法的平行四边形法则}
+	以同一点 \(O\) 为起点的两个已知向量 \(\vec{a},\vec{b}\)，以 \(OA,OB\) 为邻边作 \(\square OACB\)，则以 \(O\) 为起点的向量 \(\overrightarrow{OC}\) 就是 \(\vec{a}\) 与 \(\vec{b}\) 的和。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (3,0);
+			\coordinate (B) at (1,2);
+			\coordinate (C) at (4,2);
+			\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (O) -- (B) node[midway, left] {$\vec{b}$};
+			\draw[->, thick, green!60!black] (O) -- (C) node[midway, above right] {$\vec{a}+\vec{b}$};
+			\draw[dashed, gray] (A) -- (C);
+			\draw[dashed, gray] (B) -- (C);
+			\node[below left] at (O) {$O$};
+			\node[below right] at (A) {$A$};
+			\node[above left] at (B) {$B$};
+			\node[above right] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[平行四边形法则]
+		这种作两个向量和的方法叫做\textbf{向量加法的平行四边形法则}。力的合成可以看作向量加法平行四边形法则的物理模型。
+
+		对于零向量与任意向量 \(\vec{a}\)，规定 \(\vec{a}+\vec{0}=\vec{0}+\vec{a}=\vec{a}\)。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例1：求作向量 \(\vec{a}+\vec{b}\)}
+	\begin{exam}
+		已知向量 \(\vec{a},\vec{b}\)，求作向量 \(\vec{a}+\vec{b}\)。
+	\end{exam}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				% 三角形法则
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (1.5,0);
+				\coordinate (B) at (2.5,1.2);
+				\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (A) -- (B) node[midway, right] {$\vec{b}$};
+				\draw[->, thick, green!60!black] (O) -- (B) node[midway, above left] {$\vec{a}+\vec{b}$};
+				\node[below left] at (O) {$O$};
+			\end{tikzpicture}
+
+			\small 作法1：三角形法则
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				% 平行四边形法则
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (1.5,0);
+				\coordinate (B) at (1,1.2);
+				\coordinate (C) at (2.5,1.2);
+				\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (O) -- (B) node[midway, left] {$\vec{b}$};
+				\draw[->, thick, green!60!black] (O) -- (C) node[midway, above right] {$\vec{a}+\vec{b}$};
+				\draw[dashed, gray] (A) -- (C);
+				\draw[dashed, gray] (B) -- (C);
+				\node[below left] at (O) {$O$};
+			\end{tikzpicture}
+
+			\small 作法2：平行四边形法则
+		\end{center}
+	\end{columns}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		两种法则本质一致，三角形法则更通用（适用于任意向量），平行四边形法则适用于同一起点的向量。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量加法的运算律}
+	\begin{summarybox}[交换律]
+		\(\vec{a}+\vec{b}=\vec{b}+\vec{a}\)
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2,0);
+			\coordinate (D) at (0.8,1.5);
+			\coordinate (C) at (2.8,1.5);
+			\draw[->, thick, blue] (A) -- (B) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (A) -- (D) node[midway, left] {$\vec{b}$};
+			\draw[->, thick, green!60!black] (A) -- (C) node[midway, above right] {$\vec{a}+\vec{b}$};
+			\draw[dashed, gray] (B) -- (C);
+			\draw[dashed, gray] (D) -- (C);
+			\node[below left] at (A) {$A$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[结合律]
+		\((\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c})\)
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量加法的三角不等式}
+	\begin{summarybox}[三角不等式]
+		一般地，我们有：
+
+		\[|\vec{a}+\vec{b}|\leq |\vec{a}|+|\vec{b}|\]
+
+		当且仅当 \(\vec{a},\vec{b}\) 方向\textbf{相同}时等号成立。
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\draw[->, thick, blue] (0,0) -- (1.5,0) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (1.5,0) -- (3,0) node[midway, below] {$\vec{b}$};
+				\draw[->, thick, green!60!black] (0,0.5) -- (3,0.5) node[midway, above] {$\vec{a}+\vec{b}$};
+			\end{tikzpicture}
+
+			\small 同向：\(|\vec{a}+\vec{b}|=|\vec{a}|+|\vec{b}|\)
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\draw[->, thick, blue] (0,0) -- (1.5,0) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (1.5,0) -- (0.5,1) node[midway, right] {$\vec{b}$};
+				\draw[->, thick, green!60!black] (0,0) -- (0.5,1) node[midway, left] {$\vec{a}+\vec{b}$};
+			\end{tikzpicture}
+
+			\small 不同向：\(|\vec{a}+\vec{b}|<|\vec{a}|+|\vec{b}|\)
+		\end{center}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2：轮船航行问题}
+	\begin{exam}
+		一艘船从长江南岸 \(A\) 地出发，垂直于对岸航行，航行速度的大小为 \(15\,\text{km/h}\)，同时江水的速度为向东 \(6\,\text{km/h}\)。
+
+		（1）用向量表示江水速度、船速以及船实际航行的速度；
+
+		（2）求船实际航行的速度的大小与方向。
+	\end{exam}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2解答}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (2.5,0);
+				\coordinate (D) at (0,2);
+				\coordinate (C) at (2.5,2);
+				\draw[->, thick, blue] (A) -- (B) node[midway, below] {$\overrightarrow{AB}$江水速度};
+				\draw[->, thick, red] (A) -- (D) node[midway, left] {$\overrightarrow{AD}$船速};
+				\draw[->, thick, green!60!black] (A) -- (C) node[midway, above right] {$\overrightarrow{AC}$实际速度};
+				\draw[dashed, gray] (B) -- (C);
+				\draw[dashed, gray] (D) -- (C);
+				\node[below left] at (A) {$A$};
+			\end{tikzpicture}
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{solve}
+			（1）\(\overrightarrow{AD}\) 表示船速，\(\overrightarrow{AB}\) 表示江水速度，\(\overrightarrow{AC}\) 表示船实际航行的速度。
+
+			（2）在 \(Rt\triangle ABC\) 中，\(|\overrightarrow{AB}|=6\)，\(|\overrightarrow{BC}|=15\)：
+
+			\[|\overrightarrow{AC}|=\sqrt{6^2+15^2}=\sqrt{261}\approx16.2\,\text{km/h}\]
+
+			\(\tan\angle CAB=\dfrac{15}{6}=\dfrac{5}{2}\)，所以 \(\angle CAB\approx68^\circ\)。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\section{向量的减法}
+
+\begin{frame}
+	\frametitle{相反向量}
+	\begin{summarybox}[相反向量]
+		与向量 \(\vec{a}\) 长度相等、方向相反的向量，叫做 \(\vec{a}\) 的\textbf{相反向量}，记作 \(-\vec{a}\)。
+
+		\[-\!(-\vec{a})=\vec{a}\]
+
+		零向量的相反向量仍是零向量。
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,0) -- (2,0) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (2,-1) -- (0,-1) node[midway, below] {$-\vec{a}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\(\vec{a}+(-\vec{a})=(-\vec{a})+\vec{a}=\vec{0}\)
+
+		若 \(\vec{a},\vec{b}\) 互为相反向量，则 \(\vec{a}=-\vec{b}\)，\(\vec{b}=-\vec{a}\)，\(\vec{a}+\vec{b}=\vec{0}\)。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量减法的定义}
+	\begin{summarybox}[向量减法]
+		向量 \(\vec{a}\) 加上 \(\vec{b}\) 的相反向量，叫做 \(\vec{a}\) 与 \(\vec{b}\) 的差：
+
+		\[\vec{a}-\vec{b}=\vec{a}+(-\vec{b})\]
+
+		求两个向量差的运算叫做向量的减法。
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		向量的减法可以转化为向量的加法来进行：\textbf{减去一个向量相当于加上这个向量的相反向量}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量减法的几何意义}
+	设 \(\overrightarrow{OA}=\vec{a}\)，\(\overrightarrow{OB}=\vec{b}\)，则 \(\overrightarrow{BA}=\vec{a}-\vec{b}\)。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (3,1.5);
+			\coordinate (B) at (1.5,2.5);
+			\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}=\overrightarrow{OA}$};
+			\draw[->, thick, red] (O) -- (B) node[midway, left] {$\vec{b}=\overrightarrow{OB}$};
+			\draw[->, thick, green!60!black] (B) -- (A) node[midway, above right] {$\vec{a}-\vec{b}=\overrightarrow{BA}$};
+			\node[below left] at (O) {$O$};
+			\node[below right] at (A) {$A$};
+			\node[above left] at (B) {$B$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[减法的几何意义]
+		\(\vec{a}-\vec{b}\) 可以表示为\textbf{从向量 \(\vec{b}\) 的终点指向向量 \(\vec{a}\) 的终点}的向量。
+
+		口诀：\textbf{共起点，连终点，方向指向被减数}。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例3：求作 \(\vec{a}-\vec{b}\)，\(\vec{c}-\vec{d}\)}
+	\begin{exam}
+		已知向量 \(\vec{a},\vec{b},\vec{c},\vec{d}\)，求作向量 \(\vec{a}-\vec{b}\)，\(\vec{c}-\vec{d}\)。
+	\end{exam}
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (2.5,1);
+			\coordinate (B) at (1,2);
+			\coordinate (C) at (3,-0.5);
+			\coordinate (D) at (1.5,-1.5);
+			\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (O) -- (B) node[midway, left] {$\vec{b}$};
+			\draw[->, thick, green!60!black] (B) -- (A) node[midway, above right] {$\vec{a}-\vec{b}$};
+			\draw[->, thick, orange] (O) -- (C) node[midway, below] {$\vec{c}$};
+			\draw[->, thick, purple] (O) -- (D) node[midway, left] {$\vec{d}$};
+			\draw[->, thick, cyan!70!blue] (D) -- (C) node[midway, above right] {$\vec{c}-\vec{d}$};
+			\node[below left] at (O) {$O$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{solve}
+		在平面内任取一点 \(O\)，作 \(\overrightarrow{OA}=\vec{a}\)，\(\overrightarrow{OB}=\vec{b}\)，\(\overrightarrow{OC}=\vec{c}\)，\(\overrightarrow{OD}=\vec{d}\)。则 \(\overrightarrow{BA}=\vec{a}-\vec{b}\)，\(\overrightarrow{DC}=\vec{c}-\vec{d}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例4：平行四边形中的向量表示}
+	\begin{exam}
+		在 \(\square ABCD\) 中，\(\overrightarrow{AB}=\vec{a}\)，\(\overrightarrow{AD}=\vec{b}\)，试用 \(\vec{a},\vec{b}\) 表示向量 \(\overrightarrow{AC}\)，\(\overrightarrow{DB}\)。
+	\end{exam}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (2.5,0);
+				\coordinate (D) at (0.8,1.8);
+				\coordinate (C) at (3.3,1.8);
+				\draw[->, thick, blue] (A) -- (B) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (A) -- (D) node[midway, left] {$\vec{b}$};
+				\draw[->, thick, green!60!black] (A) -- (C) node[midway, above right] {$\overrightarrow{AC}$};
+				\draw[->, thick, orange] (D) -- (B) node[midway, above right] {$\overrightarrow{DB}$};
+				\draw[dashed, gray] (B) -- (C);
+				\draw[dashed, gray] (D) -- (C);
+				\node[below left] at (A) {$A$};
+				\node[below right] at (B) {$B$};
+				\node[above left] at (D) {$D$};
+				\node[above right] at (C) {$C$};
+			\end{tikzpicture}
+		\end{center}
+
+		\column{0.48\textwidth}
+		\pause
+		\begin{solve}
+			由向量加法的平行四边形法则：
+
+			\(\overrightarrow{AC}=\vec{a}+\vec{b}\)。
+
+			由向量的减法：
+
+			\(\overrightarrow{DB}=\overrightarrow{AB}-\overrightarrow{AD}=\vec{a}-\vec{b}\)。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\section{向量的数乘}
+
+\begin{frame}
+	\frametitle{数乘向量的定义}
+	已知非零向量 \(\vec{a}\)，作出 \(\vec{a}+\vec{a}+\vec{a}\) 和 \((-\vec{a})+(-\vec{a})+(-\vec{a})\)。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,0) -- (1,0) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, blue] (1,0) -- (2,0) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, blue] (2,0) -- (3,0) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, green!60!black] (0,0.5) -- (3,0.5) node[midway, above] {$3\vec{a}$};
+
+			\draw[->, thick, red] (0,-1) -- (-0.8,-1) node[midway, below] {$-\vec{a}$};
+			\draw[->, thick, red] (-0.8,-1) -- (-1.6,-1) node[midway, below] {$-\vec{a}$};
+			\draw[->, thick, red] (-1.6,-1) -- (-2.4,-1) node[midway, below] {$-\vec{a}$};
+			\draw[->, thick, orange] (0,-1.5) -- (-2.4,-1.5) node[midway, above] {$-3\vec{a}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[数乘向量]
+		实数 \(\lambda\) 与向量 \(\vec{a}\) 的积是一个向量，记作 \(\lambda\vec{a}\)，规定：
+
+		（1）\(|\lambda\vec{a}|=|\lambda|\,|\vec{a}|\)；
+
+		（2）当 \(\lambda>0\) 时，\(\lambda\vec{a}\) 与 \(\vec{a}\) 方向相同；当 \(\lambda<0\) 时，\(\lambda\vec{a}\) 与 \(\vec{a}\) 方向相反。
+
+		当 \(\lambda=0\) 时，\(\lambda\vec{a}=\vec{0}\)。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{数乘向量的运算律}
+	设 \(\lambda,\mu\) 为实数，则：
+
+	\vspace{1em}
+	\begin{summarybox}[运算律]
+		\begin{enumerate}
+			\item \(\lambda(\mu\vec{a})=(\lambda\mu)\vec{a}\) \hfill（结合律）
+			\item \((\lambda+\mu)\vec{a}=\lambda\vec{a}+\mu\vec{a}\) \hfill（第一分配律）
+			\item \(\lambda(\vec{a}+\vec{b})=\lambda\vec{a}+\lambda\vec{b}\) \hfill（第二分配律）
+		\end{enumerate}
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		特别地：\((-\lambda)\vec{a}=-(\lambda\vec{a})=\lambda(-\vec{a})\)，\(\lambda(\vec{a}-\vec{b})=\lambda\vec{a}-\lambda\vec{b}\)。
+
+		向量的加、减、数乘运算统称为\textbf{向量的线性运算}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例5：计算}
+	\begin{exam}
+		计算：
+
+		（1）\((-3)\times4\vec{a}\)；
+
+		（2）\(3(\vec{a}+\vec{b})-2(\vec{a}-\vec{b})-\vec{a}\)；
+
+		（3）\((2\vec{a}+3\vec{b}-\vec{c})-(3\vec{a}-2\vec{b}+\vec{c})\)。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		（1）原式 \(=(-3\times4)\vec{a}=-12\vec{a}\)；
+
+		（2）原式 \(=3\vec{a}+3\vec{b}-2\vec{a}+2\vec{b}-\vec{a}=5\vec{b}\)；
+
+		（3）原式 \(=2\vec{a}+3\vec{b}-\vec{c}-3\vec{a}+2\vec{b}-\vec{c}=-\vec{a}+5\vec{b}-2\vec{c}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例6：平行四边形对角线}
+	\begin{exam}
+		\(\square ABCD\) 的两条对角线相交于点 \(M\)，且 \(\overrightarrow{AB}=\vec{a}\)，\(\overrightarrow{AD}=\vec{b}\)，用 \(\vec{a},\vec{b}\) 表示 \(\overrightarrow{MA},\overrightarrow{MB},\overrightarrow{MC},\overrightarrow{MD}\)。
+	\end{exam}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\coordinate (A) at (0,0);
+				\coordinate (B) at (2.5,0);
+				\coordinate (D) at (0.8,1.8);
+				\coordinate (C) at (3.3,1.8);
+				\coordinate (M) at (1.65,0.9);
+				\draw[->, thick, blue] (A) -- (B) node[midway, below] {$\vec{a}$};
+				\draw[->, thick, red] (A) -- (D) node[midway, left] {$\vec{b}$};
+				\draw (A) -- (C);
+				\draw (B) -- (D);
+				\node[below left] at (A) {$A$};
+				\node[below right] at (B) {$B$};
+				\node[above left] at (D) {$D$};
+				\node[above right] at (C) {$C$};
+				\node[above] at (M) {$M$};
+			\end{tikzpicture}
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{solve}
+			\(\overrightarrow{AC}=\vec{a}+\vec{b}\)，\(\overrightarrow{DB}=\vec{a}-\vec{b}\)。
+
+			\(\overrightarrow{MA}=-\dfrac{1}{2}\overrightarrow{AC}=-\dfrac{1}{2}(\vec{a}+\vec{b})\)；
+
+			\(\overrightarrow{MB}=\dfrac{1}{2}\overrightarrow{DB}=\dfrac{1}{2}(\vec{a}-\vec{b})\)；
+
+			\(\overrightarrow{MC}=\dfrac{1}{2}\overrightarrow{AC}=\dfrac{1}{2}(\vec{a}+\vec{b})\)；
+
+			\(\overrightarrow{MD}=-\dfrac{1}{2}\overrightarrow{DB}=-\dfrac{1}{2}(\vec{a}-\vec{b})\)。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{共线向量定理}
+	\begin{summarybox}[共线向量定理]
+		向量 \(\vec{a}\)（\(\vec{a}\neq\vec{0}\)）与 \(\vec{b}\) 共线的充要条件是：存在唯一一个实数 \(\lambda\)，使
+
+		\[\vec{b}=\lambda\vec{a}\]
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{理解要点：}
+
+		\begin{itemize}
+			\item 条件中 \(\vec{a}\neq\vec{0}\) 不可少；
+			\item \(\lambda\) 唯一确定；
+			\item 位于同一直线上的向量可以由这条直线上的一个非零向量表示。
+		\end{itemize}
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例7：判断三点共线}
+	\begin{exam}
+		已知任意两个非零向量 \(\vec{a},\vec{b}\)，试作 \(\overrightarrow{OA}=\vec{a}+\vec{b}\)，\(\overrightarrow{OB}=\vec{a}+2\vec{b}\)，\(\overrightarrow{OC}=\vec{a}+3\vec{b}\)。猜想 \(A,B,C\) 三点之间的位置关系，并证明。
+	\end{exam}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例7解答}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\coordinate (O) at (0,0);
+				\coordinate (A) at (2,1);
+				\coordinate (B) at (3,2.5);
+				\coordinate (C) at (4,4);
+				\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\overrightarrow{OA}$};
+				\draw[->, thick, red] (O) -- (B) node[midway, left] {$\overrightarrow{OB}$};
+				\draw[->, thick, green!60!black] (O) -- (C) node[midway, right] {$\overrightarrow{OC}$};
+				\draw[thick, gray, dashed] (A) -- (C);
+				\node[below left] at (O) {$O$};
+				\node[below] at (A) {$A$};
+				\node[left] at (B) {$B$};
+				\node[above right] at (C) {$C$};
+			\end{tikzpicture}
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{solve}
+			猜想：\(A,B,C\) 三点共线。
+
+			证明：
+
+			\(\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=\vec{b}\)；
+
+			\(\overrightarrow{AC}=\overrightarrow{OC}-\overrightarrow{OA}=2\vec{b}\)。
+
+			所以 \(\overrightarrow{AC}=2\overrightarrow{AB}\)，即 \(\overrightarrow{AC}\) 与 \(\overrightarrow{AB}\) 共线。
+
+			因此 \(A,B,C\) 三点共线。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例8：求参数值}
+	\begin{exam}
+		已知 \(\vec{a},\vec{b}\) 是两个不共线的向量，向量 \(\vec{b}-t\vec{a}\)，\(\dfrac{1}{2}\vec{a}-\dfrac{3}{2}\vec{b}\) 共线，求实数 \(t\) 的值。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		由题意，存在实数 \(\lambda\)，使
+
+		\[\vec{b}-t\vec{a}=\lambda\left(\frac{1}{2}\vec{a}-\frac{3}{2}\vec{b}\right)\]
+
+		即 \(\left(t+\dfrac{\lambda}{2}\right)\vec{a}=\left(\dfrac{3\lambda}{2}+1\right)\vec{b}\)。
+
+		因为 \(\vec{a},\vec{b}\) 不共线，所以
+
+		\[t+\frac{\lambda}{2}=0,\qquad \frac{3\lambda}{2}+1=0\]
+
+		解得 \(\lambda=-\dfrac{2}{3}\)，\(t=\dfrac{1}{3}\)。
+	\end{solve}
+\end{frame}
+
+\section{向量的数量积}
+
+\begin{frame}
+	\frametitle{情境引入：力做功}
+	在物理课中，功的计算公式：
+
+	\[W=|\vec{F}|\,|\vec{s}|\cos\theta\]
+
+	其中 \(\theta\) 是力 \(\vec{F}\) 与位移 \(\vec{s}\) 的夹角。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,0) -- (3,0) node[midway, below] {$\vec{s}$};
+			\draw[->, thick, red] (0,0) -- (2,1.5) node[midway, above left] {$\vec{F}$};
+			\draw[->, thick, gray, dashed] (0,0) -- (2,0);
+			\draw[<->, thick] (0.8,0) arc[start angle=0, end angle=37, radius=0.8];
+			\node[right] at (0.9,0.25) {$\theta$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		功是一个标量，由力和位移两个向量确定。这给我们启示：能否把"功"看作两个向量"相乘"的结果？
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量的夹角}
+	已知两个非零向量 \(\vec{a},\vec{b}\)，\(O\) 是平面上任意一点，作 \(\overrightarrow{OA}=\vec{a}\)，\(\overrightarrow{OB}=\vec{b}\)，则 \(\angle AOB=\theta\)（\(0\leq\theta\leq\pi\)）叫做向量 \(\vec{a}\) 与 \(\vec{b}\) 的夹角。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (A) at (3,0);
+			\coordinate (B) at (1.5,2);
+			\draw[->, thick, blue] (O) -- (A) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (O) -- (B) node[midway, left] {$\vec{b}$};
+			\draw[<->, thick] (0.8,0) arc[start angle=0, end angle=53, radius=0.8];
+			\node[right] at (0.95,0.3) {$\theta$};
+			\node[below left] at (O) {$O$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[夹角]
+		当 \(\theta=0\) 时，\(\vec{a}\) 与 \(\vec{b}\) 同向；当 \(\theta=\pi\) 时，\(\vec{a}\) 与 \(\vec{b}\) 反向。
+
+		如果 \(\vec{a}\) 与 \(\vec{b}\) 的夹角是 \(\dfrac{\pi}{2}\)，则说 \(\vec{a}\) 与 \(\vec{b}\) 垂直，记作 \(\vec{a}\perp\vec{b}\)。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{数量积的定义}
+	\begin{summarybox}[数量积（内积）]
+		已知两个非零向量 \(\vec{a}\) 与 \(\vec{b}\)，它们的夹角为 \(\theta\)，我们把数量
+
+		\[|\vec{a}|\,|\vec{b}|\cos\theta\]
+
+		叫做向量 \(\vec{a}\) 与 \(\vec{b}\) 的\textbf{数量积}（或\textbf{内积}），记作 \(\vec{a}\cdot\vec{b}\)，即
+
+		\[\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\theta\]
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		规定：零向量与任一向量的数量积为 \(0\)。
+
+		\textbf{注意：}向量线性运算的结果是向量，而两个向量的数量积是一个\textbf{数量}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例9：求数量积}
+	\begin{exam}
+		已知 \(|\vec{a}|=5\)，\(|\vec{b}|=4\)，\(\vec{a}\) 与 \(\vec{b}\) 的夹角 \(\theta=\dfrac{2\pi}{3}\)，求 \(\vec{a}\cdot\vec{b}\)。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\[\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\theta\]
+
+		\[=5\times4\times\cos\frac{2\pi}{3}\]
+
+		\[=5\times4\times\left(-\frac{1}{2}\right)=-10\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例10：求夹角}
+	\begin{exam}
+		设 \(|\vec{a}|=12\)，\(|\vec{b}|=9\)，\(\vec{a}\cdot\vec{b}=-54\sqrt{2}\)，求 \(\vec{a}\) 与 \(\vec{b}\) 的夹角 \(\theta\)。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		由 \(\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\theta\)，得
+
+		\[\cos\theta=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}=\frac{-54\sqrt{2}}{12\times9}=-\frac{\sqrt{2}}{2}\]
+
+		因为 \(\theta\in[0,\pi]\)，所以 \(\theta=\dfrac{3\pi}{4}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{投影向量}
+	设 \(\vec{a},\vec{b}\) 是两个非零向量，\(\overrightarrow{AB}=\vec{a}\)，\(\overrightarrow{CD}=\vec{b}\)。过 \(A,B\) 分别作 \(CD\) 所在直线的垂线，垂足为 \(A_1,B_1\)，得到 \(\overrightarrow{A_1B_1}\)，称为向量 \(\vec{a}\) 在向量 \(\vec{b}\) 上的\textbf{投影向量}。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (O) at (0,0);
+			\coordinate (M) at (2.5,1.5);
+			\coordinate (N) at (4,0);
+			\coordinate (M1) at (1.8,0);
+			\draw[->, thick, red] (O) -- (N) node[midway, below] {$\vec{b}$};
+			\draw[->, thick, blue] (O) -- (M) node[midway, above left] {$\vec{a}$};
+			\draw[dashed, gray] (M) -- (M1);
+			\draw[->, thick, green!60!black] (O) -- (M1) node[midway, below] {投影向量};
+			\draw[<->, thick] (0.6,0) arc[start angle=0, end angle=31, radius=0.6];
+			\node[right] at (0.7,0.2) {$\theta$};
+			\node[below left] at (O) {$O$};
+			\node[above right] at (M) {$M$};
+			\node[below] at (M1) {$M_1$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[投影向量公式]
+		设与 \(\vec{b}\) 方向相同的单位向量为 \(\vec{e}\)，则 \(\vec{a}\) 在 \(\vec{b}\) 上的投影向量为：
+
+		\[|\vec{a}|\cos\theta\cdot\vec{e}\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{数量积的重要性质}
+	设 \(\vec{a},\vec{b}\) 是非零向量，它们的夹角是 \(\theta\)，\(\vec{e}\) 是与 \(\vec{b}\) 方向相同的单位向量：
+
+	\vspace{0.5em}
+	\begin{summarybox}[数量积的性质]
+		\begin{enumerate}
+			\item \(\vec{a}\cdot\vec{e}=\vec{e}\cdot\vec{a}=|\vec{a}|\cos\theta\)；
+			\item \(\vec{a}\perp\vec{b}\iff\vec{a}\cdot\vec{b}=0\)；
+			\item 同向时 \(\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\)；反向时 \(\vec{a}\cdot\vec{b}=-|\vec{a}||\vec{b}|\)；特别地，\(\vec{a}\cdot\vec{a}=|\vec{a}|^2\)；
+			\item \(|\vec{a}\cdot\vec{b}|\leq|\vec{a}||\vec{b}|\)。
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{数量积的运算律}
+	对于向量 \(\vec{a},\vec{b},\vec{c}\) 和实数 \(\lambda\)：
+
+	\vspace{0.5em}
+	\begin{summarybox}[运算律]
+		\begin{enumerate}
+			\item \(\vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a}\) \hfill（交换律）
+			\item \((\lambda\vec{a})\cdot\vec{b}=\lambda(\vec{a}\cdot\vec{b})=\vec{a}\cdot(\lambda\vec{b})\)
+			\item \((\vec{a}+\vec{b})\cdot\vec{c}=\vec{a}\cdot\vec{c}+\vec{b}\cdot\vec{c}\) \hfill（分配律）
+		\end{enumerate}
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{注意：} \((\vec{a}\cdot\vec{b})\vec{c}\neq\vec{a}(\vec{b}\cdot\vec{c})\)，因为左边与 \(\vec{c}\) 共线，右边与 \(\vec{a}\) 共线，一般不相等。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例11：公式验证}
+	\begin{exam}
+		对任意向量 \(\vec{a},\vec{b}\)，验证：
+
+		（1）\((\vec{a}+\vec{b})^2=\vec{a}^2+2\vec{a}\cdot\vec{b}+\vec{b}^2\)；
+
+		（2）\((\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})=\vec{a}^2-\vec{b}^2\)。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		（1）\((\vec{a}+\vec{b})^2=(\vec{a}+\vec{b})\cdot(\vec{a}+\vec{b})=\vec{a}^2+2\vec{a}\cdot\vec{b}+\vec{b}^2\)；
+
+		（2）\((\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})=\vec{a}^2-\vec{b}^2\)。
+
+		上述结论成立。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例12：数量积计算}
+	\begin{exam}
+		已知 \(|\vec{a}|=6\)，\(|\vec{b}|=4\)，\(\vec{a}\) 与 \(\vec{b}\) 的夹角为 \(60^\circ\)，求 \((\vec{a}+2\vec{b})\cdot(\vec{a}-3\vec{b})\)。
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\[(\vec{a}+2\vec{b})\cdot(\vec{a}-3\vec{b})\]
+
+		\[=\vec{a}^2-\vec{a}\cdot\vec{b}-6\vec{b}^2\]
+
+		\[=|\vec{a}|^2-|\vec{a}||\vec{b}|\cos60^\circ-6|\vec{b}|^2\]
+
+		\[=6^2-6\times4\times\frac{1}{2}-6\times4^2=36-12-96=-72\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例13：垂直条件}
+	\begin{exam}
+		已知 \(|\vec{a}|=3\)，\(|\vec{b}|=4\)，且 \(\vec{a}\) 与 \(\vec{b}\) 不共线。当 \(k\) 为何值时，向量 \(\vec{a}+k\vec{b}\) 与 \(\vec{a}-k\vec{b}\) 互相垂直？
+	\end{exam}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\(\vec{a}+k\vec{b}\) 与 \(\vec{a}-k\vec{b}\) 垂直的充要条件是：
+
+		\[(\vec{a}+k\vec{b})\cdot(\vec{a}-k\vec{b})=0\]
+
+		即 \(\vec{a}^2-k^2\vec{b}^2=0\)。
+
+		因为 \(|\vec{a}|^2=9\)，\(|\vec{b}|^2=16\)，所以 \(9-16k^2=0\)，解得 \(k=\pm\dfrac{3}{4}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节知识梳理}
+	\begin{summarybox}[知识结构]
+		\begin{columns}
+			\column{0.48\textwidth}
+			\begin{itemize}
+				\item \textbf{加法}：三角形法则、平行四边形法则
+				\item \textbf{减法}：减去一个向量 = 加上其相反向量
+				\item \textbf{数乘}：\(\lambda\vec{a}\)，长度与方向的规定
+				\item \textbf{线性运算}：加、减、数乘的综合
+			\end{itemize}
+
+			\column{0.48\textwidth}
+			\begin{itemize}
+				\item \textbf{数量积}：\(\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta\)
+				\item \textbf{夹角}：\(0\leq\theta\leq\pi\)
+				\item \textbf{垂直}：\(\vec{a}\perp\vec{b}\iff\vec{a}\cdot\vec{b}=0\)
+				\item \textbf{投影向量}：\(|\vec{a}|\cos\theta\cdot\vec{e}\)
+			\end{itemize}
+		\end{columns}
+	\end{summarybox}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+	\frametitle{练习1：向量加法}
+	\begin{question}
+		当向量 \(\vec{a},\vec{b}\) 满足什么条件时，\(|\vec{a}+\vec{b}|=|\vec{a}-\vec{b}|\)？
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		将等式两边平方：
+
+		\[|\vec{a}+\vec{b}|^2=|\vec{a}-\vec{b}|^2\]
+
+		\(\vec{a}^2+2\vec{a}\cdot\vec{b}+\vec{b}^2=\vec{a}^2-2\vec{a}\cdot\vec{b}+\vec{b}^2\)
+
+		化简得 \(\vec{a}\cdot\vec{b}=0\)，即 \(\vec{a}\perp\vec{b}\)。
+
+		\textbf{结论：}当 \(\vec{a}\) 与 \(\vec{b}\) 垂直时，\(|\vec{a}+\vec{b}|=|\vec{a}-\vec{b}|\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习2：化简}
+	\begin{question}
+		化简：
+
+		（1）\(5(2\vec{a}-2\vec{b})+4(2\vec{b}-3\vec{a})\)；
+
+		（2）\(6(\vec{a}-3\vec{b}+\vec{c})-4(-\vec{a}+\vec{b}-\vec{c})\)。
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		（1）原式 \(=10\vec{a}-10\vec{b}+8\vec{b}-12\vec{a}=-2\vec{a}-2\vec{b}\)；
+
+		（2）原式 \(=6\vec{a}-18\vec{b}+6\vec{c}+4\vec{a}-4\vec{b}+4\vec{c}=10\vec{a}-22\vec{b}+10\vec{c}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习3：数量积}
+	\begin{question}
+		已知 \(|\vec{p}|=8\)，\(|\vec{q}|=6\)，\(\vec{p}\) 和 \(\vec{q}\) 的夹角是 \(60^\circ\)，求 \(\vec{p}\cdot\vec{q}\)。
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\[\vec{p}\cdot\vec{q}=|\vec{p}||\vec{q}|\cos60^\circ=8\times6\times\frac{1}{2}=24\]
+	\end{solve}
+
+	\vspace{1em}
+	\begin{question}
+		已知 \(\triangle ABC\) 中，\(\overrightarrow{AB}=\vec{a}\)，\(\overrightarrow{AC}=\vec{b}\)，当 \(\vec{a}\cdot\vec{b}<0\) 或 \(\vec{a}\cdot\vec{b}=0\) 时，试判断 \(\triangle ABC\) 的形状。
+	\end{question}
+
+	\vspace{0.5em}
+	\pause
+	\begin{solve}
+		\(\vec{a}\cdot\vec{b}<0\) 时，\(\angle A\) 为钝角，\(\triangle ABC\) 是钝角三角形；
+
+		\(\vec{a}\cdot\vec{b}=0\) 时，\(\angle A=90^\circ\)，\(\triangle ABC\) 是直角三角形。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习4：投影向量}
+	\begin{question}
+		已知 \(|\vec{a}|=6\)，\(\vec{e}\) 为单位向量，当向量 \(\vec{a},\vec{e}\) 的夹角 \(\theta\) 分别等于 \(45^\circ\)，\(90^\circ\)，\(135^\circ\) 时，求向量 \(\vec{a}\) 在向量 \(\vec{e}\) 上的投影向量。
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		投影向量 \(=|\vec{a}|\cos\theta\cdot\vec{e}\)：
+
+		\(\theta=45^\circ\) 时：\(6\times\dfrac{\sqrt{2}}{2}\vec{e}=3\sqrt{2}\,\vec{e}\)；
+
+		\(\theta=90^\circ\) 时：\(6\times0\cdot\vec{e}=\vec{0}\)；
+
+		\(\theta=135^\circ\) 时：\(6\times\left(-\dfrac{\sqrt{2}}{2}\right)\vec{e}=-3\sqrt{2}\,\vec{e}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P22 习题 6.2：1，2，4，5，8，11
+			\item 整理向量加法、减法、数乘、数量积的运算法则
+			\item 预习：6.3 平面向量基本定理及坐标表示
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

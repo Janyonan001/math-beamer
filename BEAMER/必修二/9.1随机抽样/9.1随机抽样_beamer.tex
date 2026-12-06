@@ -1,0 +1,283 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[9.1 随机抽样]{第九章 统计 \ 9.1 随机抽样}
+\subtitle{简单随机抽样 \ 分层随机抽样}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{全面调查与抽样调查}
+
+\begin{frame}
+  \frametitle{问题引入}
+  \begin{question}
+    2020 年我国进行了第七次人口普查，对全国人口逐户逐人进行一次性调查登记。\\
+    这种调查方式有什么特点？能否经常使用？
+  \end{question}
+  \begin{block}{基本概念}
+    \begin{itemize}
+      \item \textbf{总体}：调查对象的全体；\textbf{个体}：组成总体的每一个调查对象。
+      \item \textbf{全面调查（普查）}：对每一个调查对象都进行调查。
+      \item \textbf{抽样调查}：从总体中抽取一部分个体进行调查，以此估计总体。
+      \item \textbf{样本}：从总体中抽取的那部分个体；\textbf{样本量}：样本中个体数。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{抽样调查的特点}
+  \begin{peroration}{结论}
+    \begin{itemize}
+      \item 抽样调查花费少、效率高，适合总体规模大、经费时间受限的情形；
+      \item 当检测具有\textbf{毁损性}时（灯泡寿命、种子发芽率、袋装牛奶细菌数），只能用抽样调查；
+      \item 抽样调查的核心问题：\textbf{样本的代表性}。
+    \end{itemize}
+  \end{peroration}
+  \begin{question}
+    检测一批灯泡的寿命，能否用普查？为什么？
+  \end{question}
+\end{frame}
+
+\section{简单随机抽样}
+
+\begin{frame}
+  \frametitle{简单随机抽样的定义}
+  \begin{block}{定义}
+    设总体含有 $N$ 个个体，从中逐个抽取 $n$（$1\le n<N$）个个体作为样本：
+    \begin{itemize}
+      \item 若抽取\textbf{有放回}，且每次抽取时总体内各个个体被抽到的概率相等，称\textbf{放回简单随机抽样}；
+      \item 若抽取\textbf{不放回}，且每次抽取时总体内未入样的各个个体被抽到的概率相等，称\textbf{不放回简单随机抽样}。
+    \end{itemize}
+    两者统称\textbf{简单随机抽样}，所得样本称\textbf{简单随机样本}。
+  \end{block}
+  \begin{peroration}{说明}
+    除非特殊声明，本章所称简单随机抽样指\textbf{不放回简单随机抽样}，其效率更高。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{抽签法}
+  \begin{block}{抽签法步骤}
+    设高一有 $712$ 名学生，要了解平均身高：
+    \begin{enumerate}
+      \item 给 $712$ 名学生编号：$1,2,\dots,712$；
+      \item 把编号写在无差别的号签上，放入不透明盒子，充分搅拌；
+      \item 不放回地逐个抽取号签，直到抽足所需人数。
+    \end{enumerate}
+  \end{block}
+  \begin{peroration}{优缺点}
+    优点：简单易行；\\
+    缺点：总体很大时编号、搅拌麻烦，故一般适用于\textbf{总体中个体数不多}的情形。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{随机数法}
+  \begin{block}{随机数法步骤}
+    \begin{enumerate}
+      \item 给总体中所有个体编号（如 $1\sim 712$）；
+      \item 用随机数工具产生 $1\sim 712$ 范围内的整数随机数；
+      \item 把产生的随机数作为抽中编号，对应个体入样；重复至抽足人数。
+      \item 若出现重复编号，剔除重复并重新产生，直至不同编号数等于所需样本量。
+    \end{enumerate}
+  \end{block}
+  \begin{block}{产生随机数的途径}
+    \begin{itemize}
+      \item 随机试验：$10$ 个写有 $0\sim 9$ 的小球，有放回摸 $3$ 次组成三位数；
+      \item 计算器：$RandInt\#(1,712)$；
+      \item 电子表格：$=RANDBETWEEN(1,712)$；
+      \item R 软件：$sample(1:712,50,replace=F)$。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{样本量的选择}
+  \begin{exploration}{思考}
+    用简单随机抽样抽取样本，样本量是否越大越好？
+  \end{exploration}
+  \begin{peroration}{结论}
+    \begin{itemize}
+      \item 样本量越大，样本平均数越接近总体平均数，估计效果越好；
+      \item 但样本量增大会导致人力、费用、时间成本增加；
+      \item 当样本量等于总体量时，即为全面调查；
+      \item 应根据实际问题需要选择合适样本量，\textbf{并非越大越好}。
+    \end{itemize}
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{总体均值与样本均值}
+  \begin{block}{定义}
+    总体 $N$ 个个体变量值 $Y_1,Y_2,\dots,Y_N$，则
+    \[\bar Y=\frac{Y_1+Y_2+\cdots+Y_N}{N}=\frac1N\sum_{i=1}^N Y_i\quad\text{称\textbf{总体均值}.}\]
+    若取值 $Y_i$ 出现频数 $f_i$，则
+    \[\bar Y=\frac1N\sum_{i=1}^k f_i Y_i\quad\text{（加权平均）}.\]
+    样本 $n$ 个观测值 $y_1,\dots,y_n$，则
+    \[\bar y=\frac1n\sum_{i=1}^n y_i\quad\text{称\textbf{样本均值}.}\]
+    用样本均值 $\bar y$ 估计总体均值 $\bar Y$。
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{样本均值的随机性}
+  \begin{block}{实例}
+    高一全体学生平均身高 $165.0\,\mathrm{cm}$。分别抽取样本量 $50$ 和 $100$ 的样本各 $10$ 次，计算样本平均数：
+    \begin{center}\small
+    \begin{tabular}{c|cccccccccc}
+      \toprule
+      序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+      \midrule
+      $n=50$ & 165.2 & 162.8 & 164.4 & 164.4 & 165.6 & 164.8 & 165.3 & 164.7 & 165.7 & 165.0\\
+      $n=100$ & 164.4 & 165.0 & 164.7 & 164.9 & 164.6 & 164.9 & 165.1 & 165.2 & 165.1 & 165.2\\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{peroration}{结论}
+    样本均值具有随机性，围绕总体均值波动；样本量越大，波动幅度越小。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{用样本比例估计总体比例}
+  \begin{block}{问题}
+    全校 $2174$ 名学生中，视力不低于 $5.0$ 的比例是多少？
+  \end{block}
+  \begin{block}{处理方法}
+    记 $Y_i=\begin{cases}1,&\text{视力$\ge 5.0$}\\0,&\text{视力$<5.0$}\end{cases}$，则总体中视力不低于 $5.0$ 的比例
+    \[P=\frac{Y_1+\cdots+Y_{2174}}{2174}=\bar Y.\]
+    样本中相应比例 $p=\bar y$。\\
+    抽取容量 $50$ 的样本，算得 $\bar y=0.54$，故估计总体中视力不低于 $5.0$ 的比例约为 $0.54$。
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{简单随机抽样的局限性}
+  \begin{peroration}{局限}
+    \begin{itemize}
+      \item 总体很大时，编号等准备工作费事；
+      \item 抽中个体分散，寻找和调查困难；
+      \item 未利用辅助信息，估计效率不高；
+      \item 可能出现\"极端\"样本，使估计偏差较大。
+    \end{itemize}
+  \end{peroration}
+  \begin{question}
+    能否利用总体中的额外信息改进抽样方法？
+  \end{question}
+\end{frame}
+
+\section{分层随机抽样}
+
+\begin{frame}
+  \frametitle{分层随机抽样的引入}
+  \begin{block}{问题}
+    高一 $712$ 名学生中，男生 $326$ 名，女生 $386$ 名。性别是影响身高的主要因素，能否利用这一信息改进抽样？
+  \end{block}
+  \begin{peroration}{思路}
+    按性别把总体分成男生、女生两个\textbf{层}，每层分别进行简单随机抽样，再合并样本。\\
+    这样能避免样本中男生或女生过多的\"极端\"情况。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{比例分配}
+  \begin{block}{样本量分配}
+    为使样本结构与总体分布相近，按各层人数比例分配：
+    \[n_{\text{男}}=\frac{326}{712}\times 50\approx 23,\qquad
+      n_{\text{女}}=\frac{386}{712}\times 50\approx 27.\]
+    这种每层样本量与层大小成比例的分配方式称\textbf{比例分配}。
+  \end{block}
+  \begin{block}{估计总体均值}
+    男生样本均值 $170.6$，女生样本均值 $160.6$：
+    \[\hat{\bar Y}=\frac{170.6\times 326+160.6\times 386}{712}\approx 165.2\,\mathrm{cm}.\]
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{分层随机抽样的定义}
+  \begin{block}{定义}
+    按一个或多个变量把总体划分成若干个子总体，每个个体属于且仅属于一个子总体，在每个子总体中独立进行简单随机抽样，再把所有子总体中抽取的样本合在一起作为总样本。\\
+    每个子总体称为\textbf{层}（stratum）。
+  \end{block}
+  \begin{peroration}{优点}
+    \begin{itemize}
+      \item 避免极端样本，提高估计精度；
+      \item 组织实施方便；
+      \item 除总体估计外，还能得到每层的估计。
+    \end{itemize}
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{分层抽样的均值公式}
+  \begin{block}{两层情形}
+    第 1 层总体 $M$ 个，样本 $m$ 个，样本均值 $\bar x$；第 2 层总体 $N$ 个，样本 $n$ 个，样本均值 $\bar y$。\\
+    总体均值：
+    \[\bar W=\frac{\sum X_i+\sum Y_i}{M+N},\]
+    用 $\dfrac{M}{M+N}\bar x+\dfrac{N}{M+N}\bar y$ 估计。
+  \end{block}
+  \begin{peroration}{比例分配时}
+    若 $\dfrac{m}{M}=\dfrac{n}{N}=\dfrac{m+n}{M+N}$，则
+    \[\frac{M}{M+N}\bar x+\frac{N}{M+N}\bar y=\frac{m}{m+n}\bar x+\frac{n}{m+n}\bar y=\bar w,\]
+    即\textbf{直接用总样本平均数估计总体平均数}。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{分层 vs 简单随机抽样}
+  \begin{block}{对比}
+    \begin{center}\small
+    \begin{tabular}{c|c|c}
+      \toprule
+       & 简单随机抽样 & 分层随机抽样\\
+      \midrule
+      代表性 & 可能出现极端样本 & 层内差异小，波动更均匀\\
+      组织实施 & 个体分散、难找 & 按层组织，方便\\
+      额外信息 & 不利用 & 可得到层估计\\
+      适用场合 & 总体同质性强 & 层间差异明显、层内差异小\\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+  \end{block}
+  \begin{peroration}{结论}
+    分层变量选择合适（层间差异明显、层内差异不大）时，分层抽样效果一般优于简单随机抽样。
+  \end{peroration}
+\end{frame}
+
+\section{获取数据的途径}
+
+\begin{frame}
+  \frametitle{获取数据的四种途径}
+  \begin{block}{四种基本途径}
+    \begin{enumerate}
+      \item \textbf{通过调查获取数据}：普查、抽样调查（简单随机、分层、系统、整群等）；
+      \item \textbf{通过试验获取数据}：新药效果、新品种产量，需严格控制试验环境；
+      \item \textbf{通过观察获取数据}：地震、降水、大气污染等自然现象，长久持续观察；
+      \item \textbf{通过查询获得数据}：统计年鉴、国家统计局网站、学术论文等\textbf{二手数据}。
+    \end{enumerate}
+  \end{block}
+  \begin{peroration}{注意}
+    网络获取的数据质量参差不齐，需根据背景知识\"清洗\"数据，去伪存真。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}{本节要点}
+    \begin{enumerate}
+      \item 总体、个体、样本、样本量、普查、抽样调查；
+      \item 简单随机抽样：\textbf{抽签法}、\textbf{随机数法}；
+      \item 样本均值 $\bar y=\frac1n\sum y_i$ 估计总体均值；
+      \item 分层随机抽样：按层独立抽样，\textbf{比例分配}时 $\bar w=\frac{m}{m+n}\bar x+\frac{n}{m+n}\bar y$；
+      \item 获取数据四条途径：调查、试验、观察、查询。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

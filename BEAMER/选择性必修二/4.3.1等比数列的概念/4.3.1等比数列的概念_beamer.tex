@@ -1,0 +1,366 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[4.3.1 等比数列的概念]{4.3.1 等比数列的概念}
+\subtitle{等比数列的定义、通项公式与等比中项}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{等比数列的定义}
+
+\begin{frame}{情境引入}
+	观察下面的数列：
+	\begin{enumerate}
+		\item 细胞分裂：1，2，4，8，16，\ldots
+		\item ``一尺之棰，日取其半''：$1,\dfrac{1}{2},\dfrac{1}{4},\dfrac{1}{8},\ldots$
+		\item 银行复利：$10000, 10000\times 1.02, 10000\times 1.02^2, \ldots$
+		\item \(1, -2, 4, -8, 16, \ldots\)
+	\end{enumerate}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		共同特点：从第2项起，每一项与它的前一项的\textbf{比}都等于同一个常数.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{等比数列的定义}
+	\begin{summarybox}[等比数列]
+		如果一个数列从\textbf{第2项}起，每一项与它的前一项的\textbf{比}等于\textbf{同一个常数}，那么这个数列就叫做\textbf{等比数列}（geometric progression）.
+		\\[0.5em]
+		这个常数叫做等比数列的\textbf{公比}，通常用字母 \(q\)（\(q \neq 0\)）表示.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		数学表达：
+		\[
+			\frac{a_n}{a_{n-1}} = q \quad (n \geqslant 2,\ n \in \mathbf{N}^*,\ q \neq 0)
+		\]
+		注意：等比数列的各项均不为0，公比 \(q \neq 0\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{公比 \(q\) 与数列图象}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\begin{summarybox}[绝对值大于1]
+			数列\textbf{递增}或\textbf{递减}的速度越来越快.\\
+			如：\(1, 2, 4, 8, \ldots\)（\(q=2\)）
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[绝对值小于1]
+			数列各项\textbf{趋近于0}.\\
+			如：\(1, \frac{1}{2}, \frac{1}{4}, \ldots\)（\(q=\frac{1}{2}\)）
+		\end{summarybox}
+	\end{columns}
+	\vspace{0.5em}
+	\begin{summarybox}[公比为1]
+		常数列（如 \(5, 5, 5, \ldots\)）是公比为1的等比数列.
+	\end{summarybox}
+\end{frame}
+
+\section{等比数列的通项公式}
+
+\begin{frame}{推导通项公式}
+	由等比数列的定义：
+	\[
+		\frac{a_2}{a_1} = q,\quad \frac{a_3}{a_2} = q,\quad \frac{a_4}{a_3} = q,\quad \ldots
+	\]
+	\pause
+	累乘得：
+	\[
+		\frac{a_n}{a_1} = q^{n-1}
+	\]
+	\pause
+	\begin{summarybox}[通项公式]
+		\[
+			\boxed{a_n = a_1 \cdot q^{n-1}}
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{推广形式}：
+		\[
+			a_n = a_m \cdot q^{n-m}
+		\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{等比数列的图象}
+	以数列 \(a_n = 2^{n-1}\)（\(a_1=1,\ q=2\)）为例：
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=7,
+				ymin=0, ymax=70,
+				xtick={1,2,3,4,5,6},
+				ytick={10,20,30,40,50,60},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$a_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=3pt, color=magenta!70!purple] coordinates {
+				(1,1) (2,2) (3,4) (4,8) (5,16) (6,32)
+			};
+			\addplot[dashed, color=cyan!70!blue, domain=1:6] {2^(x-1)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{等比数列 \(a_n = (\frac{1}{2})^{n-1}\) 的图象}
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=10,
+				ymin=0, ymax=1.2,
+				xtick={1,2,3,4,5,6,7,8,9,10},
+				ytick={0.2,0.4,0.6,0.8,1.0},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$a_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2.5pt, color=cyan!70!blue] coordinates {
+				(1,1) (2,0.5) (3,0.25) (4,0.125) (5,0.0625) (6,0.03125)
+			};
+			\addplot[dashed, color=magenta!70!purple, domain=1:8] {(1/2)^(x-1)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\section{等比中项}
+
+\begin{frame}{等比中项}
+	\begin{summarybox}[等比中项]
+		如果在 \(a\) 与 \(b\) 中间插入一个数 \(G\)，使 \(a\)，\(G\)，\(b\) 成等比数列，那么 \(G\) 叫做 \(a\) 与 \(b\) 的\textbf{等比中项}.
+		\\[0.5em]
+		\[
+			G^2 = ab \quad\Longleftrightarrow\quad G = \pm\sqrt{ab}
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		在等比数列中，相邻三项 \(a_{n-1},\ a_n,\ a_{n+1}\) 满足：
+		\[
+			a_n^2 = a_{n-1} \cdot a_{n+1}.
+		\]
+		注意：同号的两个数才有等比中项，且有两个（互为相反数）.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：求指定项}
+	\begin{exam}
+		(1) 已知等比数列 \(\{a_n\}\) 中，\(a_1 = 3,\ q = -2\)，求 \(a_5\).
+		\\
+		(2) 已知 \(a_2 = 10,\ a_4 = 100\)，求 \(a_1\) 和 \(q\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(a_5 = 3\times(-2)^4 = 3\times 16 = 48\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) 由 \(a_4 = a_2 q^2\)，得 \(100 = 10 q^2\)，\(q^2 = 10\)，\(q = \pm\sqrt{10}\).
+		\\
+		当 \(q = \sqrt{10}\) 时，\(a_1 = \frac{10}{\sqrt{10}} = \sqrt{10}\)；
+		\\
+		当 \(q = -\sqrt{10}\) 时，\(a_1 = -\sqrt{10}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：实际应用——存款复利}
+	\begin{exam}
+		某人存入银行10万元，年利率为2\%，按复利计算（每年的利息计入下一年的本金），求5年后的本利和.
+	\end{exam}
+	\pause
+	\begin{solve}
+		每年的本利和构成等比数列：
+		\\
+		\(a_1 = 10\times 1.02\) 万，公比 \(q = 1.02\).
+		\\[0.3em]
+		5年后：
+		\[
+			a_5 = 10\times 1.02^5 \approx 11.04\ \text{万元}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		在等比数列 \(\{a_n\}\) 中：
+		\begin{enumerate}
+			\item 已知 \(a_1 = 5,\ q = 2\)，求 \(a_6\)；
+			\item 已知 \(a_3 = 12,\ q = 2\)，求 \(a_1\)；
+			\item 已知 \(a_2 = 2,\ a_4 = 8\)，求 \(a_1\) 和 \(q\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(a_6 = 5\times 2^5 = 160\).
+		\\
+		(2) \(a_1 = \frac{12}{2^2} = 3\).
+		\\
+		(3) \(q^2 = \frac{a_4}{a_2} = 4\)，\(q = \pm 2\)，\(a_1 = \pm 1\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{enumerate}
+		\item \textbf{定义}：\(\frac{a_n}{a_{n-1}} = q\)（常数，\(q\neq 0\)）
+		\item \textbf{通项公式}：\(a_n = a_1 q^{n-1}\)
+		\item \textbf{推广形式}：\(a_n = a_m q^{n-m}\)
+		\item \textbf{等比中项}：\(G = \pm\sqrt{ab}\)（\(ab>0\)）
+		\item 等比数列各项不为0，公比 \(q\neq 0\)
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P24 练习 1、2、3
+			\item 习题4.3\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

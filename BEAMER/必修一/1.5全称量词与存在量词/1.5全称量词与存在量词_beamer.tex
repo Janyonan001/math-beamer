@@ -1,0 +1,397 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[1.5全称量词与存在量词]{1.5 全称量词与存在量词}
+\subtitle{全称量词命题、存在量词命题及其否定}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{全称量词与存在量词}
+
+\begin{frame}{思考：是命题吗？}
+	\begin{exploration}
+		下列语句是命题吗？比较 (1) 和 (3)，(2) 和 (4)，它们之间有什么关系？
+		\begin{enumerate}[(1)]
+			\item \(x>3\)；
+			\item \(2x+1\) 是整数；
+			\item 对所有的 \(x\in\mathbf{R}\)，\(x>3\)；
+			\item 对任意一个 \(x\in\mathbf{Z}\)，\(2x+1\) 是整数.
+		\end{enumerate}
+	\end{exploration}
+	\pause
+	\begin{solve}
+		语句 (1)(2) 含变量 \(x\)，无法判断真假，\textbf{不是命题}；\\
+		语句 (3)(4) 用短语“所有的”“任意一个”对 \(x\) 进行限定后可以判断真假，\textbf{是命题}.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{全称量词}
+	\begin{peroration}
+		短语“\textbf{所有的}”“\textbf{任意一个}”在逻辑中通常叫做\textbf{全称量词}（universal quantifier），并用符号“\(\forall\)”表示. 含有全称量词的命题，叫做\textbf{全称量词命题}.
+	\end{peroration}
+	\vspace{0.3em}
+	通常，将含有变量 \(x\) 的语句用 \(p(x),q(x),r(x),\cdots\) 表示，变量 \(x\) 的取值范围用 \(M\) 表示. 全称量词命题“对 \(M\) 中任意一个 \(x\)，\(p(x)\) 成立”，可用符号简记为
+	\[
+		\forall\, x\in M,\ p(x).
+	\]
+	\vspace{0.2em}
+	\begin{summarybox-answer}
+		常见全称量词还有“一切”“每一个”“任给”等.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例1：判断全称量词命题的真假}
+	\begin{exam}
+		判断下列全称量词命题的真假：
+		\begin{enumerate}[(1)]
+			\item 所有的素数都是奇数；
+			\item \(\forall x\in\mathbf{R}\)，\(|x|+1\geqslant1\)；
+			\item 对任意一个无理数 \(x\)，\(x^2\) 也是无理数.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(2\) 是素数，但 \(2\) 不是奇数. 所以该命题是\textbf{假命题}.\\
+		(2) \(\forall x\in\mathbf{R}\)，总有 \(|x|\geqslant0\)，因而 \(|x|+1\geqslant1\). 所以该命题是\textbf{真命题}.\\
+		(3) \(\sqrt2\) 是无理数，但 \((\sqrt2)^2=2\) 是有理数. 所以该命题是\textbf{假命题}.
+	\end{solve}
+	\vspace{0.2em}
+	\begin{summarybox-answer}
+		要判定 \(\forall x\in M,\ p(x)\) 为真，需证明对每个 \(x\in M\) 都成立；若找到一个 \(x_0\in M\) 使 \(p(x_0)\) 不成立（举反例），则为假.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{存在量词}
+	\begin{exploration}
+		(1) \(2x+1=3\)；\quad (2) \(x\) 能被 \(2\) 和 \(3\) 整除；\\
+		(3) 存在一个 \(x\in\mathbf{R}\)，使 \(2x+1=3\)；\quad (4) 至少有一个 \(x\in\mathbf{Z}\)，\(x\) 能被 \(2\) 和 \(3\) 整除.
+	\end{exploration}
+	\vspace{0.3em}
+	\begin{peroration}
+		短语“\textbf{存在一个}”“\textbf{至少有一个}”在逻辑中通常叫做\textbf{存在量词}（existential quantifier），并用符号“\(\exists\)”表示. 含有存在量词的命题，叫做\textbf{存在量词命题}.
+	\end{peroration}
+	\vspace{0.2em}
+	存在量词命题“存在 \(M\) 中的元素 \(x\)，\(p(x)\) 成立”，可简记为
+	\[
+		\exists\, x\in M,\ p(x).
+	\]
+	\begin{summarybox-answer}
+		常见存在量词还有“有些”“有一个”“对某些”“有的”等.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：判断存在量词命题的真假}
+	\begin{exam}
+		判断下列存在量词命题的真假：
+		\begin{enumerate}[(1)]
+			\item 有一个实数 \(x\)，使 \(x^2+2x+3=0\)；
+			\item 平面内存在两条相交直线垂直于同一条直线；
+			\item 有些平行四边形是菱形.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\Delta=2^2-4\times3=-8<0\)，方程无实根. 该命题是\textbf{假命题}.\\
+		(2) 垂直于同一条直线的两条直线互相平行，不可能相交. 该命题是\textbf{假命题}.\\
+		(3) 正方形既是平行四边形又是菱形. 该命题是\textbf{真命题}.
+	\end{solve}
+	\vspace{0.2em}
+	\begin{summarybox-answer}
+		要判定 \(\exists x\in M,\ p(x)\) 为真，只需在 \(M\) 中找到一个元素 \(x\) 使 \(p(x)\) 成立即可；若这样的 \(x\) 不存在，则为假.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{全称量词命题与存在量词命题的否定}
+
+\begin{frame}{命题的否定}
+	对一个命题进行否定，就可以得到一个新命题，称为原命题的\textbf{否定}.
+	\begin{summarybox-answer}
+		一个命题和它的否定不能同时为真命题，也不能同时为假命题，只能\textbf{一真一假}.
+	\end{summarybox-answer}
+	\vspace{0.4em}
+	\pause
+	\textbf{探究：}写出下列命题的否定，并观察形式变化：
+	\begin{enumerate}[(1)]
+		\item 所有的矩形都是平行四边形；
+		\item 每一个素数都是奇数；
+		\item \(\forall x\in\mathbf{R}\)，\(x+|x|\geqslant0\).
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{全称量词命题的否定}
+	\begin{solve}
+		(1) 的否定：\underline{存在一个矩形不是平行四边形}；\\
+		(2) 的否定：\underline{存在一个素数不是奇数}；\\
+		(3) 的否定：\(\exists x\in\mathbf{R}\)，\(x+|x|<0\).
+	\end{solve}
+	\vspace{0.4em}
+	\begin{peroration}
+		全称量词命题：\(\forall x\in M,\ p(x)\)，\\
+		它的否定：\(\exists x\in M,\ \neg p(x)\).
+	\end{peroration}
+	\vspace{0.2em}
+	\begin{summarybox-answer}
+		\textbf{全称量词命题的否定是存在量词命题}. 把“所有的”变成“并非所有的”，即存在一个不满足条件.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例3：写全称量词命题的否定}
+	\begin{exam}
+		写出下列全称量词命题的否定：
+		\begin{enumerate}[(1)]
+			\item 所有能被 \(3\) 整除的整数都是奇数；
+			\item 每一个四边形的四个顶点在同一个圆上；
+			\item 对任意 \(x\in\mathbf{Z}\)，\(x^2\) 的个位数字不等于 \(3\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 存在一个能被 \(3\) 整除的整数不是奇数.\\
+		(2) 存在一个四边形，它的四个顶点不在同一个圆上.\\
+		(3) \(\exists x\in\mathbf{Z}\)，\(x^2\) 的个位数字等于 \(3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{存在量词命题的否定}
+	\textbf{探究：}写出下列命题的否定：
+	\begin{enumerate}[(1)]
+		\item 存在一个实数的绝对值是正数；
+		\item 有些平行四边形是菱形；
+		\item \(\exists x\in\mathbf{R}\)，\(x^2-2x+3=0\).
+	\end{enumerate}
+	\pause
+	\begin{peroration}
+		存在量词命题：\(\exists x\in M,\ p(x)\)，\\
+		它的否定：\(\forall x\in M,\ \neg p(x)\).
+	\end{peroration}
+	\vspace{0.2em}
+	\begin{summarybox-answer}
+		\textbf{存在量词命题的否定是全称量词命题}. 把“存在一个”变成“不存在一个”，即对所有 \(x\) 都不满足条件.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例4：写存在量词命题的否定}
+	\begin{exam}
+		写出下列存在量词命题的否定：
+		\begin{enumerate}[(1)]
+			\item \(\exists x\in\mathbf{R}\)，\(x+2\leqslant0\)；
+			\item 有的三角形是等边三角形；
+			\item 有一个偶数是素数.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\forall x\in\mathbf{R}\)，\(x+2>0\).\\
+		(2) 所有的三角形都不是等边三角形.\\
+		(3) 任意一个偶数都不是素数.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例5：写否定并判断真假}
+	\begin{exam}
+		写出下列命题的否定，并判断真假：
+		\begin{enumerate}[(1)]
+			\item 任意两个等边三角形都相似；
+			\item \(\exists x\in\mathbf{R}\)，\(x^2-x+1=0\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 否定：存在两个等边三角形，它们不相似. 因为任意两个等边三角形三边成比例，都相似. 故此否定为\textbf{假命题}.\\
+		(2) 否定：\(\forall x\in\mathbf{R}\)，\(x^2-x+1\neq0\). 因为
+		\[
+			x^2-x+1=\Big(x-\tfrac12\Big)^2+\tfrac34>0,
+		\]
+		所以此否定为\textbf{真命题}.
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习1：判断全称量词命题真假}
+	\begin{question}
+		判断下列全称量词命题的真假：
+		\begin{enumerate}[(1)]
+			\item 每个四边形的内角和都是 \(360^\circ\)；
+			\item 任何实数都有算术平方根；
+			\item \(\forall x\in\{y\mid y\text{ 是无理数}\}\)，\(x^3\) 是无理数.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) 真命题.\\
+		(2) 假命题（负数没有算术平方根）.\\
+		(3) 假命题（取无理数 \(x=\sqrt[3]{2}\)，则 \(x^3=2\) 是有理数）.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习2：写命题的否定}
+	\begin{question}
+		写出下列命题的否定：
+		\begin{enumerate}[(1)]
+			\item \(\forall n\in\mathbf{Z}\)，\(n\in\mathbf{Q}\)；
+			\item 任意奇数的平方还是奇数；
+			\item 每个平行四边形都是中心对称图形.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\exists n\in\mathbf{Z}\)，\(n\notin\mathbf{Q}\).\\
+		(2) 存在一个奇数，它的平方不是奇数.\\
+		(3) 存在一个平行四边形不是中心对称图形.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P31 习题 1.5：复习巩固 1，2，3；
+			\item 写出下列命题的否定：“有些梯形是等腰梯形”“存在一个实数，它的绝对值不是正数”；
+			\item 复习本章：集合与常用逻辑用语.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

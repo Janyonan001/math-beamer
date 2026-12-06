@@ -1,0 +1,283 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\title[5.4 优化问题]{5.4 优化问题}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节内容}
+  \tableofcontents
+\end{frame}
+
+\section{优化问题概述}
+
+\begin{frame}
+  \frametitle{什么是优化问题}
+  \begin{summarybox}[优化问题]
+    在实际问题中，经常遇到\textbf{利润最大}、\textbf{用料最省}、\textbf{效率最高}、\textbf{距离最短}等问题，这些问题都可以归结为求函数的\textbf{最大值}或\textbf{最小值}问题，统称为\textbf{优化问题}。
+  \end{summarybox}
+  \pause
+  \begin{peroration}[用导数解决优化问题的步骤]
+    \begin{enumerate}
+      \item 建立目标函数：根据实际问题设变量，列出函数关系式 $y=f(x)$；
+      \item 求导数 $f'(x)$，解方程 $f'(x)=0$；
+      \item 判断极值，结合实际意义确定最值；
+      \item 作答。
+    \end{enumerate}
+  \end{peroration}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}
+  \frametitle{例1：用料最省问题}
+  \begin{instance}[例1]
+    用边长为 $60\ \mathrm{cm}$ 的正方形铁皮做一个无盖水箱，先在四角分别截去一个小正方形，然后把四边翻转 $90^\circ$ 焊接而成。问水箱底边的长取多少时，水箱容积最大？最大容积是多少？
+  \end{instance}
+  \begin{solve}
+    设截去的小正方形边长为 $x$，则水箱底边长为 $60-2x$，高为 $x$，容积
+    \[
+      V(x)=(60-2x)^2\cdot x=4x(30-x)^2,\quad 0<x<30.
+    \]
+    \[
+      V'(x)=4(30-x)^2+4x\cdot 2(30-x)(-1)=4(30-x)(30-3x).
+    \]
+    令 $V'(x)=0$，在 $(0,30)$ 内解得 $x=10$。
+    \pause
+    当 $0<x<10$ 时 $V'(x)>0$；当 $10<x<30$ 时 $V'(x)<0$。
+    所以 $x=10$ 时 $V$ 取最大值：
+    \[
+      V_{\max}=4\times 10\times 20^2=16000\ \mathrm{cm^3}.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：利润最大问题}
+  \begin{instance}[例2]
+    某商品每件成本 $9$ 元，售价为 $30$ 元时，每星期卖出 $432$ 件。如果降低价格，销售量可以增加，且每星期多卖出的商品件数与商品单价的降低值 $x$（单位：元，$0\le x\le 30$）的平方成正比。已知商品单价降低 $2$ 元时，一星期多卖出 $24$ 件。如何定价才能使一个星期的商品销售利润最大？
+  \end{instance}
+  \begin{solve}
+    设多卖出的件数为 $k x^2$。由 $24=k\cdot 2^2$ 得 $k=6$。
+    售价为 $30-x$，每件利润为 $(30-x-9)=21-x$，销量为 $432+6x^2$。
+    \[
+      f(x)=(21-x)(432+6x^2)=-6x^3+126x^2-432x+9072.
+    \]
+    \[
+      f'(x)=-18x^2+252x-432=-18(x-2)(x-12).
+    \]
+    令 $f'(x)=0$，得 $x=2$ 或 $x=12$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2 解答}
+  \begin{solve}
+    \begin{center}
+    \begin{tabular}{@{}lcccc@{}}
+      \toprule
+      $x$ & $[0,2)$ & $2$ & $(2,12)$ & $12$ & $(12,30]$ \\
+      \midrule
+      $f'(x)$ & $-$ & $0$ & $+$ & $0$ & $-$ \\
+      $f(x)$  & $\searrow$ & 极小值 & $\nearrow$ & 极大值 & $\searrow$ \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    比较端点和极值：
+    $f(0)=9072$，$f(12)=11664$，$f(30)=0$。
+    \pause
+    所以当 $x=12$，即售价为 $30-12=18$ 元时，利润最大，最大利润为 $11664$ 元。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：面积最大问题}
+  \begin{instance}[例3]
+    用总长为 $14.8\ \mathrm{m}$ 的钢条制作一个长方体容器的框架，如果所制容器底面一边的长比另一边长 $0.5\ \mathrm{m}$，那么高为多少时容器的容积最大？最大容积是多少？
+  \end{instance}
+  \begin{solve}
+    设底面短边长为 $x$，则另一边长 $x+0.5$，高为 $h$。
+    \[
+      4[x+(x+0.5)+h]=14.8\implies h=3.2-2x.
+    \]
+    容积 $V=x(x+0.5)(3.2-2x)=-2x^3+2.2x^2+1.6x$，$0<x<1.6$。
+    \[
+      V'(x)=-6x^2+4.4x+1.6=-2(3x+0.4)(x-1).
+    \]
+    令 $V'(x)=0$，在 $(0,1.6)$ 内得 $x=1$。
+    \pause
+    此时 $h=3.2-2=1.2\ \mathrm{m}$，$V=1\times 1.5\times 1.2=1.8\ \mathrm{m^3}$。
+  \end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+  \frametitle{练习}
+  \begin{enumerate}
+    \item 求函数 $f(x)=x(1-x)^2$ 在区间 $[0,1]$ 上的最大值。
+    \item 做一个容积为 $256\ \mathrm{L}$ 的方底无盖水箱，它的高为多少时最省材料？
+  \end{enumerate}
+  \vfill
+  \begin{summarybox-answer}
+    参考答案：1.\ 最大值 $f(1/3)=4/27$。\
+    2.\ 高为 $4\ \mathrm{dm}$ 时最省材料。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}[本节要点]
+    \begin{enumerate}
+      \item 优化问题的关键是建立目标函数。
+      \item 解题步骤：\textbf{建模 $\to$ 求导 $\to$ 求极值 $\to$ 作答}。
+      \item 注意实际问题中变量的取值范围（定义域）。
+      \item 如果函数在区间内只有一个极值点，那么这个极值点就是最值点。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 课本 $P_{33}$ 练习第 1、2 题。
+    \item 习题 5.4 第 1、2、3 题。
+    \item 复习第五章内容，准备复习参考题。
+  \end{enumerate}
+\end{frame}
+
+\end{document}

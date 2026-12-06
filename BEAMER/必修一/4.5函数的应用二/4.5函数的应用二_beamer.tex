@@ -1,0 +1,502 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[4.5函数的应用（二）]{4.5 函数的应用（二）}
+\subtitle{函数零点、二分法与函数模型的应用}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{函数的零点与方程的解}
+
+\begin{frame}{零点的定义}
+	对于一般函数 \(y=f(x)\)，我们把使 \(f(x)=0\) 的实数 \(x\) 叫做函数 \(y=f(x)\) 的\textbf{零点}（zero）.
+	\vspace{0.5em}
+	\begin{summarybox}[等价关系]
+	\begin{center}
+	方程 \(f(x)=0\) 有实数解\\
+	\(\Updownarrow\)\\
+	函数 \(y=f(x)\) 有零点\\
+	\(\Updownarrow\)\\
+	函数 \(y=f(x)\) 的图象与 \(x\) 轴有公共点.
+	\end{center}
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	求方程 \(f(x)=0\) 的实数解，就是确定函数 \(y=f(x)\) 的零点；反之，可借助函数图象与性质找出零点，从而得到方程的解.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{函数零点存在定理}
+	\begin{summarybox}[函数零点存在定理]
+	如果函数 \(y=f(x)\) 在区间 \([a,b]\) 上的图象是一条\textbf{连续不断}的曲线，并且有
+	\[
+	f(a)\,f(b)<0,
+	\]
+	那么，函数 \(y=f(x)\) 在区间 \((a,b)\) 内\textbf{至少有一个零点}，即存在 \(c\in(a,b)\)，使得 \(f(c)=0\).
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7.2cm, height=4.6cm,
+				xmin=-2.5, xmax=4.5, ymin=-4, ymax=6,
+				xtick={-1,2,3,4}, ytick={-3,5},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[domain=-1.6:4.05, samples=100, thick, xy_blue]
+				{x^2-2*x-3};
+			\addplot[only marks, mark=*, mark size=2pt, red] coordinates {(2,-3)(4,5)(3,0)(-1,0)};
+			\draw[dashed, gray] (axis cs:2,-3) -- (axis cs:2,0);
+			\draw[dashed, gray] (axis cs:4,5) -- (axis cs:4,0);
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-1：\(f(x)=x^2-2x-3\)}
+		\column{0.42\textwidth}
+		\small
+		在区间 \([2,4]\) 上，\(f(2)=-3<0\)，\(f(4)=5>0\)，\(f(2)f(4)<0\)，曲线连续不断地“穿过” \(x\) 轴，故 \((2,4)\) 内有零点 \(x=3\).
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例1：方程 \(\ln x+2x-6=0\) 实数解的个数}
+	\begin{exam}
+	求方程 \(\ln x+2x-6=0\) 的实数解的个数.
+	\end{exam}
+	\pause
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7cm, height=5.2cm,
+				xmin=0.3, xmax=9, ymin=-6, ymax=15,
+				xtick={1,2,3,5,7,9}, ytick={-4,0,6,10,14},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[domain=0.4:9, samples=150, thick, magenta!70!purple]
+				{ln(x)+2*x-6};
+			\addplot[only marks, mark=*, mark size=2pt, red] coordinates {(2,-1.3069)(3,1.0986)};
+			\draw[dashed, gray] (axis cs:2,-1.3069) -- (axis cs:2,0);
+			\draw[dashed, gray] (axis cs:3,1.0986) -- (axis cs:3,0);
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-2}
+		\column{0.43\textwidth}
+		\begin{solve}
+		设 \(f(x)=\ln x+2x-6\). 计算得
+		\[
+		f(2)\approx-1.31<0,\quad f(3)\approx1.10>0,
+		\]
+		所以 \(f(2)f(3)<0\). 由零点存在定理，\(f(x)\) 在 \((2,3)\) 内至少有一个零点.\\
+		又 \(f(x)\) 在 \((0,+\infty)\) 上\textbf{单调递增}，故只有一个零点.
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\section{用二分法求方程的近似解}
+
+\begin{frame}{二分法的思想}
+	已知 \(f(x)=\ln x+2x-6\) 在 \((2,3)\) 内有一个零点，如何求出它？
+	\vspace{0.3em}
+	\begin{summarybox}[思路]
+	若能将零点所在的范围尽量缩小，那么在一定精确度要求下，就可得到零点的近似值。通过取区间\textbf{中点}的方法，逐步缩小零点所在范围。
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7.5cm, height=4.6cm,
+				xmin=2.3, xmax=3.1, ymin=-0.3, ymax=0.6,
+				xtick={2.5,2.625,2.75,3}, ytick={0},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[domain=2.3:3.05, samples=100, thick, xy_blue]
+				{ln(x)+2*x-6};
+			\draw[dashed, red] (axis cs:2.5,-0.3) -- (axis cs:2.5,0);
+			\draw[dashed, red] (axis cs:2.625,-0.3) -- (axis cs:2.625,0);
+			\draw[dashed, red] (axis cs:2.75,-0.3) -- (axis cs:2.75,0);
+			\node[red, font=\tiny] at (axis cs:2.5,-0.18) {$2.5$};
+			\node[red, font=\tiny] at (axis cs:2.625,-0.18) {$2.625$};
+			\node[red, font=\tiny] at (axis cs:2.75,-0.18) {$2.75$};
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-3：区间逐步收缩}
+		\column{0.43\textwidth}
+		\small
+		取中点 \(2.5\)，\(f(2.5)\approx-0.084<0\)，零点在 \((2.5,3)\)；\\
+		再取中点 \(2.75\)，\(f(2.75)\approx0.512>0\)，零点在 \((2.5,2.75)\)；\\
+		如此反复，区间长度越来越小.
+	\end{columns}
+\end{frame}
+
+\begin{frame}{二分法及其一般步骤}
+	\begin{summarybox}[二分法]
+	对于在区间 \([a,b]\) 上图象连续不断且 \(f(a)f(b)<0\) 的函数 \(y=f(x)\)，通过不断地把它的零点所在区间\textbf{一分为二}，使所得区间的两个端点逐步逼近零点，进而得到零点近似值的方法叫做\textbf{二分法}（bisection method）.
+	\end{summarybox}
+	\vspace{0.2em}
+	\begin{enumerate}
+		\item 确定初始区间 \([a,b]\)，验证 \(f(a)f(b)<0\)，给定精确度 \(\varepsilon\)；
+		\item 求区间 \((a,b)\) 的中点 \(c=\dfrac{a+b}{2}\)；
+		\item 计算 \(f(c)\)：若 \(f(c)=0\)，则 \(c\) 就是零点；否则按 \(f(a)f(c)<0\) 或 \(f(c)f(b)<0\) 缩小区间；
+		\item 判断是否达到精确度：若 \(|a-b|<\varepsilon\)，则得到近似值；否则重复步骤 2$\sim$4.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{例2：用二分法求方程 \(2^x+3x=7\) 的近似解}
+	\begin{exam}
+	借助信息技术，用二分法求方程 \(2^x+3x=7\) 的近似解（精确度为 \(0.1\)）.
+	\end{exam}
+	\begin{solve}
+	原方程即 \(f(x)=2^x+3x-7=0\). 由 \(f(1)=-2<0\)，\(f(2)=3>0\)，故零点 \(x_0\in(1,2)\).
+	\end{solve}
+	\pause
+	\begin{itemize}
+		\item 取中点 \(x_1=1.5\)，\(f(1.5)\approx0.33>0\)，故 \(x_0\in(1,1.5)\)；
+		\item 取中点 \(x_2=1.25\)，\(f(1.25)\approx-0.87<0\)，故 \(x_0\in(1.25,1.5)\)；
+		\item 同理 \(x_0\in(1.375,1.5)\)，\(x_0\in(1.375,1.4375)\).
+	\end{itemize}
+	因为 \(|1.375-1.4375|=0.0625<0.1\)，所以原方程的近似解可取为 \(1.375\).
+\end{frame}
+
+\section{函数模型的应用}
+
+\begin{frame}{例3：马尔萨斯人口增长模型}
+	\begin{exam}
+	英国经济学家马尔萨斯提出自然状态下的人口增长模型 \(y=y_0e^{rt}\). 我国 1950 年末人口为 \(55\,196\) 万，1959 年末为 \(67\,207\) 万.（1）建立 1950$\sim$1959 年人口增长模型；（2）预测大约何时人口达到 13 亿？
+	\end{exam}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7cm, height=5cm,
+				xmin=0, xmax=40, ymin=0.9, ymax=2.4,
+				xtick={0,10,20,30,40}, ytick={1,1.5,2},
+				axis lines=middle, axis line style={->},
+				xlabel={$t$/年}, ylabel={$y/y_0$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[domain=0:40, samples=100, thick, xy_orange]
+				{exp(0.021876*x)};
+			\draw[dashed, gray] (axis cs:39.15,1) -- (axis cs:39.15,2.355);
+			\draw[dashed, gray] (axis cs:0,2.355) -- (axis cs:39.15,2.355);
+			\node[font=\tiny] at (axis cs:30,2.15) {$y=e^{0.021876t}$};
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-6：指数增长}
+		\column{0.43\textwidth}
+		\begin{solve}
+		\(y_0=55196\)，由 \(67207=55196e^{9r}\)，得 \(r\approx0.021876\)，故
+		\[
+		y=55196e^{0.021876t},\ t\in[0,9].
+		\]
+		令 \(y=130000\)，得 \(t\approx39.15\)，即约 1990 年人口达 13 亿.
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例4：碳14衰减模型}
+	\begin{exam}
+	2010 年考古检测某水坝草裹泥样本，碳14残余量约为初始量的 \(55.2\%\). 碳14半衰期为 5730 年，推断此水坝大概是何时建成的？
+	\end{exam}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7cm, height=5cm,
+				xmin=0, xmax=2, ymin=0, ymax=1.1,
+				xtick={0,1,2}, xticklabels={$0$,$5730$,$11460$},
+				ytick={0,0.5,1},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$/年}, ylabel={$y/k$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[domain=0:2, samples=100, thick, xy_green]
+				{0.5^x};
+			\draw[dashed, gray] (axis cs:0.72,0) -- (axis cs:0.72,0.552);
+			\draw[dashed, gray] (axis cs:0,0.552) -- (axis cs:0.72,0.552);
+			\node[font=\tiny] at (axis cs:1.2,0.75) {$y=\left(\sqrt[5730]{\tfrac12}\right)^x$};
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图：指数衰减}
+		\column{0.43\textwidth}
+		\begin{solve}
+		设 \(y=k(1-p)^x\). 由半衰期得 \(1-p=\sqrt[5730]{\tfrac12}\)，故
+		\[
+		y=k\left(\sqrt[5730]{\tfrac12}\right)^x.
+		\]
+		由 \(\left(\sqrt[5730]{\tfrac12}\right)^x=0.552\)，得 \(x\approx4912\). 2010 年前 4912 年约为公元前 2903 年.
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例5：三种投资方案的增长比较}
+	\begin{exam}
+	方案一：每天回报 40 元；方案二：第一天 10 元，以后每天多回报 10 元；方案三：第一天 0.4 元，以后每天翻一番. 应如何选择？
+	\end{exam}
+	\begin{columns}
+		\column{0.58\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7.5cm, height=5cm,
+				xmin=0, xmax=12, ymin=0, ymax=140,
+				xtick={0,2,4,6,8,10,12}, ytick={20,40,60,80,100,120,140},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$/天}, ylabel={$y$/元},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small}, legend pos=north west,
+				legend style={font=\tiny},
+			]
+			\addplot[domain=1:12, thick, dashed, xy_blue] {40};
+			\addlegendentry{$y=40$}
+			\addplot[domain=1:12, thick, xy_green] {10*x};
+			\addlegendentry{$y=10x$}
+			\addplot[domain=1:12, thick, dotted, magenta!80!purple] {0.4*2^(x-1)};
+			\addlegendentry{$y=0.4\cdot2^{x-1}$}
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-7}
+		\column{0.4\textwidth}
+		\begin{solve}
+		方案一是常数函数；方案二是线性增长；方案三是“指数爆炸”. 第 9 天起方案三回报远超其余两者，第 30 天已超 2 亿元.
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例6：选择奖励模型}
+	\begin{exam}
+	奖金总数不超过 5 万元，且奖金不超过利润的 \(25\%\). 三个模型 \(y=0.25x\)，\(y=\log_7 x+1\)，\(y=1.002^x\)（\(x\in[10,1000]\)），哪个符合要求？
+	\end{exam}
+	\begin{columns}
+		\column{0.58\textwidth}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7.5cm, height=5cm,
+				xmin=0, xmax=1050, ymin=0, ymax=8,
+				xtick={0,200,400,600,800,1000}, ytick={1,3,5,7},
+				axis lines=middle, axis line style={->},
+				xlabel={$x$}, ylabel={$y$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small}, legend pos=north west,
+				legend style={font=\tiny},
+			]
+			\addplot[domain=0:1050, thick, xy_orange] {0.25*x};
+			\addlegendentry{$y=0.25x$}
+			\addplot[domain=1:1050, thick, xy_green] {ln(x)/ln(7)+1};
+			\addlegendentry{$y=\log_7 x+1$}
+			\addplot[domain=0:1050, thick, xy_blue] {1.002^x};
+			\addlegendentry{$y=1.002^x$}
+			\draw[dashed, gray] (axis cs:0,5) -- (axis cs:1050,5);
+			\end{axis}
+		\end{tikzpicture}
+		\captionof{figure}{图 4.5-8}
+		\column{0.4\textwidth}
+		\begin{solve}
+		\(y=0.25x\) 在 \(x>20\) 时 \(y>5\)，不合要求；\(y=1.002^x\) 在 \((805,806)\) 内超过 5，不合要求；\(y=\log_7 x+1\) 在 \(x=1000\) 时 \(y\approx4.55<5\)，且可验证 \(y\le0.25x\).\\
+		\textbf{故选择 \(y=\log_7 x+1\).}
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{归纳：用函数建立模型解决实际问题的基本过程}
+	\begin{summarybox}[数学建模过程]
+	实际问题 \(\xrightarrow{\text{化归}}\) 函数模型 \(\xrightarrow{\text{推理、运算}}\) 函数模型的解 \(\xrightarrow{\text{解释说明}}\) 实际问题的解.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{itemize}
+		\item 分析实际问题属于哪种增长方式：“对数增长”“直线上升”还是“指数爆炸”；
+		\item 根据增长情况选择函数类型，将实际问题化归为数学问题；
+		\item 通过运算、推理求解函数模型，并用得到的模型解释变化规律.
+	\end{itemize}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+	不同函数模型刻画不同增长方式：一次函数直线上升、对数函数增长缓慢、指数函数指数爆炸.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+	已知函数 \(y=f(x)\) 是一条连续不断的曲线，且有如下对应值表：
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+	\hline
+	\(x\) & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+	\(y\) & 136.136 & 15.552 & \(-3.92\) & 10.88 & \(-52.488\) & \(-232.064\) \\ \hline
+	\end{tabular}
+	\end{center}
+	函数 \(y=f(x)\) 在哪几个区间内一定有零点？为什么？
+	\end{question}
+	\pause
+	\begin{solve}
+	由 \(f(2)f(3)<0\)、\(f(3)f(4)<0\)、\(f(4)f(5)<0\)，且曲线连续不断，故在区间 \((2,3)\)、\((3,4)\)、\((4,5)\) 内各至少有一个零点.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 习题 4.5 复习巩固：第 2、3、4、5 题（零点存在性判断与二分法求近似解）.
+		\item 习题 4.5 综合运用：第 8、10 题（函数模型的实际应用）.
+		\item 思考：指数函数、对数函数、一次函数的增长速度有何差异？各举一个生活实例.
+	\end{enumerate}
+	\end{summarybox}
+	\vspace{1em}
+	\begin{center}
+	\Large 谢谢！
+	\end{center}
+\end{frame}
+
+\end{document}

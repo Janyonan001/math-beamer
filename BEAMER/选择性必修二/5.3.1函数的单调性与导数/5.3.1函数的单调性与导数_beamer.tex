@@ -1,0 +1,310 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\title[5.3.1 函数的单调性与导数]{5.3.1 函数的单调性与导数}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节内容}
+  \tableofcontents
+\end{frame}
+
+\section{导数符号与单调性}
+
+\begin{frame}
+  \frametitle{观察：切线斜率与函数升降}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.65]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-3,xmax=3,ymin=-2,ymax=6,
+      xtick={\empty},ytick={\empty},
+      width=10cm,height=5.5cm]
+      \addplot[blue,thick,domain=-2.5:2.5,samples=100]
+        {x^3-3*x};
+      \addplot[red,thick] coordinates {(-2,4) (-1,4)};
+      \addplot[red,thick] coordinates {(0,-2) (1,-2)};
+      \fill[red] (-1,2) circle (2pt);
+      \fill[red] (1,-2) circle (2pt);
+      \node[red,above left] at (-1,2) {$A$};
+      \node[red,below right] at (1,-2) {$B$};
+      \draw[<->] (-2.5,5) -- (-1.5,5);
+      \node at (-2,5.3) {$f'(x)>0$ 上升};
+      \draw[<->] (0.5,5) -- (1.5,5);
+      \node at (1,5.3) {$f'(x)<0$ 下降};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{导数符号与单调性关系}
+  \begin{summarybox}[函数单调性与导数的关系]
+    设函数 $y=f(x)$ 在区间 $(a,b)$ 内可导：
+    \begin{enumerate}
+      \item 如果在区间 $(a,b)$ 内，$f'(x)>0$，那么函数 $y=f(x)$ 在这个区间内\textbf{单调递增}；
+      \item 如果在区间 $(a,b)$ 内，$f'(x)<0$，那么函数 $y=f(x)$ 在这个区间内\textbf{单调递减}；
+      \item 如果在区间 $(a,b)$ 内，恒有 $f'(x)=0$，那么函数 $y=f(x)$ 在这个区间内是\textbf{常数函数}。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{求单调区间的步骤}
+  \begin{peroration}[用导数求函数单调区间的步骤]
+    \begin{enumerate}
+      \item 确定函数 $f(x)$ 的定义域；
+      \item 求导数 $f'(x)$；
+      \item 解不等式 $f'(x)>0$，得单调\textbf{递增}区间；
+      \item 解不等式 $f'(x)<0$，得单调\textbf{递减}区间。
+    \end{enumerate}
+  \end{peroration}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}
+  \frametitle{例1：求单调区间}
+  \begin{instance}[例1]
+    求函数 $f(x)=x^3-3x$ 的单调区间。
+  \end{instance}
+  \begin{solve}
+    函数定义域为 $\mathbb{R}$。
+    \[
+      f'(x)=3x^2-3=3(x+1)(x-1).
+    \]
+    令 $f'(x)>0$，即 $(x+1)(x-1)>0$，解得 $x<-1$ 或 $x>1$。\\
+    令 $f'(x)<0$，即 $(x+1)(x-1)<0$，解得 $-1<x<1$。
+    \pause
+    所以，$f(x)$ 的单调递增区间为 $(-\infty,-1)$ 和 $(1,+\infty)$；单调递减区间为 $(-1,1)$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例1 的图象}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-2.5,xmax=2.5,ymin=-3,ymax=3,
+      xtick={-1,1},xticklabels={$-1$,$1$},ytick={\empty},
+      width=10cm,height=6cm]
+      \addplot[blue,thick,domain=-2.3:2.3,samples=100]
+        {x^3-3*x};
+      \fill[red] (-1,2) circle (2pt);
+      \fill[red] (1,-2) circle (2pt);
+      \node[red,above left] at (-1,2) {极大值};
+      \node[red,below right] at (1,-2) {极小值};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：含参数的单调性}
+  \begin{instance}[例2]
+    求函数 $f(x)=x^2-2x+3$ 的单调区间。
+  \end{instance}
+  \begin{solve}
+    函数定义域为 $\mathbb{R}$。
+    \[
+      f'(x)=2x-2.
+    \]
+    令 $f'(x)>0$，即 $2x-2>0$，解得 $x>1$。\\
+    令 $f'(x)<0$，即 $2x-2<0$，解得 $x<1$。
+    \pause
+    所以，$f(x)$ 的单调递增区间为 $(1,+\infty)$；单调递减区间为 $(-\infty,1)$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：利用单调性比较大小}
+  \begin{instance}[例3]
+    利用导数证明：当 $x>1$ 时，$e^x>ex$。
+  \end{instance}
+  \begin{solve}
+    设 $f(x)=e^x-ex$，则 $f'(x)=e^x-e$。
+    当 $x>1$ 时，$e^x>e$，所以 $f'(x)=e^x-e>0$。
+    因此 $f(x)$ 在 $(1,+\infty)$ 上单调递增。
+    又 $f(1)=e-e=0$，所以当 $x>1$ 时，$f(x)>f(1)=0$，即
+    \[
+      e^x-ex>0 \implies e^x>ex.
+    \]
+  \end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+  \frametitle{练习}
+  \begin{enumerate}
+    \item 求 $f(x)=x^2-4x+3$ 的单调区间。
+    \item 求 $f(x)=x^3-12x$ 的单调区间。
+    \item 求 $f(x)=x+\dfrac{1}{x}$ 的单调区间。
+  \end{enumerate}
+  \vfill
+  \begin{summarybox-answer}
+    参考答案：1.\ 增 $(2,+\infty)$，减 $(-\infty,2)$。\
+    2.\ 增 $(-\infty,-2)$、$(2,+\infty)$，减 $(-2,2)$。\
+    3.\ 增 $(-\infty,-1)$、$(1,+\infty)$，减 $(-1,0)$、$(0,1)$。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}[本节要点]
+    \begin{enumerate}
+      \item $f'(x)>0 \iff f(x)$ 单调递增；
+      \item $f'(x)<0 \iff f(x)$ 单调递减；
+      \item 求单调区间的步骤：求定义域 $\to$ 求导数 $\to$ 解不等式；
+      \item 注意：导数为零的点不影响区间划分，但要注意定义域。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 课本 $P_{26}$ 练习第 1、2、3 题。
+    \item 习题 5.3 第 1、2、3 题。
+    \item 预习：函数的极值与导数。
+  \end{enumerate}
+\end{frame}
+
+\end{document}

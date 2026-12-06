@@ -1,0 +1,348 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[4.1.1 数列的概念]{4.1.1 数列的概念}
+\subtitle{数列的定义、通项公式与数列的图象}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{数列的定义}
+
+\begin{frame}{情境引入}
+	我们来看下面几个例子：
+	\begin{enumerate}
+		\item 剧场座位：20，22，24，26，28，\ldots
+		\item 细胞分裂次数：1，2，4，8，16，\ldots
+		\item ``一尺之棰，日取其半''：$1,\dfrac{1}{2},\dfrac{1}{4},\dfrac{1}{8},\dfrac{1}{16},\ldots$
+		\item $(-1)$ 的1次幂，2次幂，3次幂，\ldots：$-1$，$1$，$-1$，$1$，$-1$，\ldots
+	\end{enumerate}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		这些例子的共同特点：都是按照一定次序排列的一列数.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{数列的定义}
+	\begin{summarybox}[数列]
+		按照\textbf{一定顺序}排列的一列数称为\textbf{数列}（sequence of number）.
+	\end{summarybox}
+	\vspace{0.5em}
+	数列中的每一个数叫做这个数列的\textbf{项}.
+	\\
+	排在第1位的数称为第1项（首项），排在第2位的数称为第2项，\ldots，排在第$n$位的数称为第$n$项.
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		数列的一般形式：
+		\[
+			a_1,\, a_2,\, a_3,\, \ldots,\, a_n,\, \ldots
+		\]
+		简记为 \(\{a_n\}\)，其中 \(a_n\) 是数列的第\(n\)项.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{数列与函数的关系}
+	\begin{summarybox}[数列是特殊的函数]
+		从函数观点看，数列可以看作是定义域为\textbf{正整数集的子集} \(\mathbf{N}^*\)（或它的有限子集 \(\{1,2,\ldots,n\}\)）的函数 \(a_n = f(n)\).
+	\end{summarybox}
+	\vspace{0.5em}
+	当自变量按照从小到大的顺序依次取值时，所对应的一列函数值.
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		数列的\textbf{通项公式}：如果数列 \(\{a_n\}\) 的第\(n\)项与序号\(n\)之间的关系可以用一个式子来表示，那么这个公式叫做这个数列的通项公式.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{数列的分类}
+
+\begin{frame}{数列的分类}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\begin{summarybox}[按项数分]
+			\textbf{有穷数列}：项数有限的数列.\\
+			\textbf{无穷数列}：项数无限的数列.
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[按单调性分]
+			\textbf{递增数列}：\(a_{n+1} > a_n\)\\
+			\textbf{递减数列}：\(a_{n+1} < a_n\)\\
+			\textbf{常数列}：\(a_{n+1} = a_n\)\\
+			\textbf{摆动数列}：各项大小交替变化
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		思考：前面四个例子分别属于什么类型的数列？
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：根据通项公式写前几项}
+	\begin{exam}
+		根据下面数列 \(\{a_n\}\) 的通项公式，写出前5项：
+		\begin{enumerate}[(1)]
+			\item \(a_n = \dfrac{n^2 + n}{2}\)；
+			\item \(a_n = (-1)^n \cdot n\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(a_1 = 1,\ a_2 = 3,\ a_3 = 6,\ a_4 = 10,\ a_5 = 15\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(a_1 = -1,\ a_2 = 2,\ a_3 = -3,\ a_4 = 4,\ a_5 = -5\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：根据前几项写通项公式}
+	\begin{exam}
+		写出下面数列的一个通项公式，使它的前4项分别是下列各数：
+		\begin{enumerate}[(1)]
+			\item \(1,\ 3,\ 5,\ 7\)；
+			\item \(\dfrac{1}{1\cdot 2},\ \dfrac{1}{2\cdot 3},\ \dfrac{1}{3\cdot 4},\ \dfrac{1}{4\cdot 5}\)；
+			\item \(-\dfrac{1}{2},\ \dfrac{1}{4},\ -\dfrac{1}{8},\ \dfrac{1}{16}\).
+		\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例2解答}
+	\begin{solve}
+		(1) 这4项是连续奇数，故 \(a_n = 2n - 1\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(2) 分母是两个相邻正整数之积，故 \(a_n = \dfrac{1}{n(n+1)}\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(3) 符号正负交替，绝对值是 \(\frac{1}{2^n}\)，故 \(a_n = (-1)^n \cdot \dfrac{1}{2^n}\).
+	\end{solve}
+\end{frame}
+
+\section{数列的图象}
+
+\begin{frame}{数列的图象}
+	\begin{summarybox-answer}
+		数列 \(a_n = f(n)\) 的图象是一些\textbf{孤立的点}，这些点的坐标是 \((n,\, f(n))\)，横坐标为正整数.
+	\end{summarybox-answer}
+	\vspace{0.5em}
+	以数列 \(a_n = 2n - 1\) 为例：
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=7,
+				ymin=0, ymax=14,
+				xtick={1,2,3,4,5,6},
+				ytick={2,4,6,8,10,12},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$a_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=3pt, color=magenta!70!purple] coordinates {
+				(1,1) (2,3) (3,5) (4,7) (5,9) (6,11)
+			};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{数列 \(a_n = \frac{1}{n}\) 的图象}
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=10,
+				ymin=0, ymax=1.2,
+				xtick={1,2,3,4,5,6,7,8,9,10},
+				ytick={0.2,0.4,0.6,0.8,1.0},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$a_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2.5pt, color=cyan!70!blue] coordinates {
+				(1,1) (2,0.5) (3,0.333) (4,0.25) (5,0.2) (6,0.167) (7,0.143) (8,0.125) (9,0.111) (10,0.1)
+			};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\begin{summarybox-answer}
+		递减数列，各项趋近于0.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		根据通项公式写出前5项：
+		\begin{enumerate}[(1)]
+			\item \(a_n = \dfrac{n}{n+1}\)
+			\item \(a_n = (-1)^{n+1} \cdot \dfrac{n+1}{n}\)
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\frac{1}{2},\frac{2}{3},\frac{3}{4},\frac{4}{5},\frac{5}{6}\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(2,-\frac{3}{2},\frac{4}{3},-\frac{5}{4},\frac{6}{5}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 数列的定义：按一定顺序排列的一列数
+		\item 数列是特殊的函数（定义域为正整数集的子集）
+		\item 通项公式：\(a_n = f(n)\)
+		\item 数列的分类：有穷/无穷，递增/递减/摆动/常数列
+		\item 数列的图象：孤立的点
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P5 练习 1、2、3
+			\item 习题4.1\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

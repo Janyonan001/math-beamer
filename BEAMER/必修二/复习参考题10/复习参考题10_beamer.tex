@@ -1,0 +1,206 @@
+\input{D:/BEAMER/必修二/preamble_review.tex}
+
+\title[复习参考题10 解答]{第十章 概率 \ 复习参考题10 解答}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    1. 盒中有蓝、红、绿球各 1 个，从中随机取 1 球，观察颜色后放回，再随机取 1 球。
+    \begin{enumerate}[(1)]
+      \item 用适当符号表示试验结果，写出样本空间；
+      \item 用集合表示“第一次取出红球”的事件；
+      \item 用集合表示“两次取出球颜色相同”的事件。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small 记蓝、红、绿为 \(B,R,G\)，\((x,y)\) 表示第一次、第二次的结果。\\
+    (1) \(\Omega=\{(B,B),(B,R),(B,G),(R,B),(R,R),(R,G),(G,B),(G,R),(G,G)\}\)，共 \(3\times3=9\) 个样本点。\\
+    (2) “第一次红球” \(=\{(R,B),(R,R),(R,G)\}\)。\\
+    (3) “两次同色” \(=\{(B,B),(R,R),(G,G)\}\)。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    2. 如图是古典概型的样本空间 \(\Omega\) 与事件 \(A,B\)，其中 \(n(\Omega)=24,\ n(A)=12,\ n(B)=8,\ n(A\cup B)=16\)。
+    \begin{enumerate}[(1)]
+      \item 求 \(n(AB),\ P(AB),\ P(A\cup B),\ P(\bar A\bar B)\)；
+      \item \(A\) 与 \(B\) 互斥吗？相互独立吗？
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small (1) 由容斥原理 \(n(AB)=n(A)+n(B)-n(A\cup B)=12+8-16=4\)。\\
+    \(P(AB)=\dfrac{4}{24}=\dfrac16\)；\(\quad P(A\cup B)=\dfrac{16}{24}=\dfrac23\)。\\
+    由德摩根律 \(\bar A\bar B=\overline{A\cup B}\)，故 \(P(\bar A\bar B)=1-P(A\cup B)=1-\dfrac23=\dfrac13\)。\\
+    (2) 因 \(n(AB)=4\ne0\)，故 \(A\) 与 \(B\)\textbf{不互斥}。\\
+    又 \(P(A)P(B)=\dfrac{12}{24}\cdot\dfrac{8}{24}=\dfrac12\cdot\dfrac13=\dfrac16=P(AB)\)，故 \(A\) 与 \(B\)\textbf{相互独立}。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    3. 某减肥药试验：500 名志愿者服用后，体重减轻 276 人，体重不变 144 人，体重增加 80 人。估计另一名服用者：
+    \begin{enumerate}[(1)]
+      \item 体重减轻的概率；
+      \item 体重不变的概率；
+      \item 体重增加的概率。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small 用频率估计概率：\\
+    (1) \(P(\text{减轻})=\dfrac{276}{500}=0.552\)；\\
+    (2) \(P(\text{不变})=\dfrac{144}{500}=0.288\)；\\
+    (3) \(P(\text{增加})=\dfrac{80}{500}=0.160\)。\\
+    （验证：\(0.552+0.288+0.160=1\)。）
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    4. 某中学 130 名教职工，年龄与学历统计如下：
+    \begin{center}\small
+    \begin{tabular}{|c|c c|c|}
+      \hline
+       & 本科 & 研究生 & 合计 \\ \hline
+      35 岁以下 & 50 & 35 & 85 \\
+      35--50 岁 & 20 & 13 & 33 \\
+      50 岁以上 & 10 & 2 & 12 \\ \hline
+    \end{tabular}
+    \end{center}
+    从中随机抽 1 人，求：
+    \begin{enumerate}[(1)]
+      \item 学历为本科；
+      \item 年龄在 35 岁及以上；
+      \item 35 岁以下且学历为研究生。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small
+    (1) 本科共 \(50+20+10=80\) 人，\(P=\dfrac{80}{130}=\dfrac{8}{13}\)；\\
+    (2) 35 岁及以上共 \(33+12=45\) 人，\(P=\dfrac{45}{130}=\dfrac{9}{26}\)；\\
+    (3) 35 岁以下且研究生共 \(35\) 人，\(P=\dfrac{35}{130}=\dfrac{7}{26}\)。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    5. 袋中有 4 个红球、6 个绿球，不放回依次取 2 球。
+    \begin{enumerate}[(1)]
+      \item 求第二次取到红球的概率；
+      \item 求两次取到球颜色相同的概率；
+      \item 若改为 4 红 \(n\) 绿，已知两次都取到红球的概率为 \(\dfrac16\)，求 \(n\)。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small 样本空间共 \(10\times9=90\) 个等可能结果。\\
+    (1) 由对称性（或直接数），第二次红球共 \(4\times9=36\) 种，\(P=\dfrac{36}{90}=\dfrac25\)。\\
+    (2) 同色 = 都红 + 都绿：\(4\times3+6\times5=12+30=42\)，\(P=\dfrac{42}{90}=\dfrac{7}{15}\)。\\
+    (3) \(\dfrac{4\times3}{(4+n)(3+n)}=\dfrac16\)，即 \((4+n)(3+n)=72\)。令 \(m=3+n\)，则 \(m(m+1)=72\)，解得 \(m=8\)，故 \(n=5\)。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    6. 有 2 人从 7 层大楼底层进入电梯，每人从第 2 层开始在每一层离开是等可能的。
+    \begin{enumerate}[(1)]
+      \item 求两人在不同层离开的概率；
+      \item 求两人在同一层离开的概率。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small 每人可在第 \(2,3,4,5,6,7\) 层离开，共 6 种选择。样本空间 \(n(\Omega)=6\times6=36\)。\\
+    (2) 同一层离开：\((2,2),(3,3),\ldots,(7,7)\)，共 6 种，
+    \[ P(\text{同层})=\frac{6}{36}=\frac16. \]
+    (1) 不同层离开是其对立事件：
+    \[ P(\text{不同层})=1-\frac16=\frac56. \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    7. 柜子里有 3 双不同的鞋，记 \(a_1,a_2,b_1,b_2,c_1,c_2\)，从中随机取 2 只。
+    \begin{enumerate}[(1)]
+      \item 写出样本空间；
+      \item 求下列事件概率并说明关系：
+        ① \(A=\)“取出的鞋不成双”；
+        ② \(B=\)“取出的鞋都是左脚”；
+        ③ \(C=\)“取出的鞋都是同一只脚”；
+        ④ \(D=\)“取出的鞋一左一右但不是一双”。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small (1) 样本空间共 \(\mathrm{C}_6^2=15\) 个结果：所有两两组合。\\
+    (2) 成双的只有 \(\{a_1a_2,b_1b_2,c_1c_2\}\) 共 3 对；左脚鞋 \(a_1,b_1,c_1\) 共 3 只。\\
+    ① \(P(A)=\dfrac{15-3}{15}=\dfrac{12}{15}=\dfrac45\)；\\
+    ② \(P(B)=\dfrac{\mathrm{C}_3^2}{15}=\dfrac{3}{15}=\dfrac15\)；\\
+    ③ \(P(C)=\dfrac{2\mathrm{C}_3^2}{15}=\dfrac{6}{15}=\dfrac25\)（同左或同右）；\\
+    ④ 一左一右共 \(3\times3=9\) 种，其中成双 3 种，故 \(P(D)=\dfrac{9-3}{15}=\dfrac{6}{15}=\dfrac25\)。\\
+    \textbf{关系：} \(B\subset C\)；\(C\) 与 \(D\) 互斥；\(A\) 是“成双”的对立事件。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    8. 面试有 3 道难度相当的题，李明答对每题概率都是 \(0.6\)，各题是否答对相互独立。最多抽 3 次，一旦答对即通过，否则抽到第 3 次。记答对为 \(Y\)，答错为 \(N\)。
+    \begin{enumerate}[(1)]
+      \item 写树状图并写出样本空间；
+      \item 求李明第二次答题通过面试的概率；
+      \item 求李明最终通过面试的概率。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    \small (1) 树状：第一次 \(Y\)（通过）或 \(N\)；若 \(N\)，第二次 \(Y\)（通过）或 \(N\)；若再 \(N\)，第三次 \(Y\) 或 \(N\)。\\
+    样本空间 \(\Omega=\{Y,\ NY,\ NNY,\ NNN\}\)。\\
+    (2) 第二次通过 = 第一次错、第二次对：
+    \[ P=P(N)\cdot P(Y)=0.4\times0.6=0.24. \]
+    (3) 最终通过的对立事件是“三次都错”：
+    \[ P(\text{通过})=1-P(NNN)=1-0.4^3=1-0.064=0.936. \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    9. 有两个盒子：1 号盒有 95 红球、5 白球；2 号盒有 95 白球、5 红球。现从两盒中任取一盒，再从中摸出一球。如果摸到的是红球，你认为选的是哪个盒子？做出推断并说明理由。能否做出完全正确的判断？
+  \end{Prob}
+  \begin{solve}
+    \small 设事件 \(R=\)“摸到红球”。\\
+    \(P(R\mid 1\text{号盒})=0.95\)，\(P(R\mid 2\text{号盒})=0.05\)。\\
+    若摸到红球，它来自 1 号盒的可能性远大于来自 2 号盒（比例为 \(0.95:0.05=19:1\)），因此\textbf{推断选的是 1 号盒}。\\
+    但这只是\textbf{概率推断}，不是必然结论：仍有 \(5\%\) 的可能是从 2 号盒摸到那 5 个红球之一。故\textbf{不能做出完全正确的判断}，这正是概率推断与逻辑证明的区别。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{本章复习要点}
+  \begin{center}
+  \small
+  \begin{tabular}{|l|l|}
+    \hline
+    \textbf{知识点} & \textbf{核心公式/方法} \\
+    \hline
+    样本空间与事件 & 事件 = \(\Omega\) 的子集；必然事件 \(\Omega\)，不可能事件 \(\varnothing\) \\
+    \hline
+    事件关系 & \(\subseteq,\ \cup,\ \cap\)；互斥 \(AB=\varnothing\)；对立 \(A\cup B=\Omega,AB=\varnothing\) \\
+    \hline
+    古典概型 & \(P(A)=\dfrac{n(A)}{n(\Omega)}\)（有限性 + 等可能性） \\
+    \hline
+    概率性质 & \(0\le P(A)\le1\)；互斥加法；\(P(\bar A)=1-P(A)\)；\(P(A\cup B)=P(A)+P(B)-P(AB)\) \\
+    \hline
+    独立事件 & \(A,B\) 独立 \(\iff P(AB)=P(A)P(B)\)；对立事件也独立 \\
+    \hline
+    频率与概率 & 频率 \(f_n(A)\) 随机波动，\(n\) 大时稳定于 \(P(A)\)，用频率估计概率 \\
+    \hline
+    随机模拟 & 蒙特卡洛方法，用计算机产生随机数模拟试验 \\
+    \hline
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\end{document}

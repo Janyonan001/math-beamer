@@ -1,0 +1,382 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[8.3 简单几何体的表面积与体积]{第八章 立体几何初步\\8.3 简单几何体的表面积与体积}
+\author{必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节导航}
+  \tableofcontents
+\end{frame}
+
+\section{棱柱、棱锥、棱台的表面积与体积}
+
+\begin{frame}
+  \frametitle{表面积的意义}
+  \begin{block}{表面积与体积}
+    \textbf{表面积}是几何体表面的面积，它表示几何体表面的大小；\textbf{体积}是几何体所占空间的大小．
+  \end{block}
+  \begin{block}{多面体的表面积}
+    多面体的表面积就是\textbf{围成多面体各个面的面积的和}．棱柱、棱锥、棱台的表面积就是围成它们的各个面的面积的和．
+  \end{block}
+  \vfill
+  \centering
+  \begin{tikzpicture}[font=\small]
+    % 正四面体
+    \coordinate (P) at (1.2,2.2);
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.0,0);
+    \coordinate (C) at (1.0,-0.8);
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[thick] (P)--(A) (P)--(B) (P)--(C);
+    \node[above] at (P){$P$};
+    \node[below left] at (A){$A$};
+    \node[below right] at (B){$B$};
+    \node[below] at (C){$C$};
+    \node at (1.0,-1.4){正四面体 $P$-$ABC$：表面积$=4\times S_{\triangle}$};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例1：正四面体的表面积}
+  \begin{exam}[label=ex:tetra]
+    如图，四面体 $P$-$ABC$ 的各棱长均为 $a$，求它的表面积．
+  \end{exam}
+  \begin{solve}
+    因为四面体 $P$-$ABC$ 的四个面是\textbf{全等的等边三角形}，所以它的表面积等于其中任何一个面面积的 $4$ 倍．\\[2pt]
+    $\because \triangle PBC$ 是正三角形，边长为 $a$，
+    \[
+      S_{\triangle PBC}=\dfrac{\sqrt3}{4}a^2.
+    \]
+    $\therefore S_{P-ABC}=4\times\dfrac{\sqrt3}{4}a^2=\sqrt3\,a^2.$
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{柱、锥、台的体积公式}
+  \begin{block}{棱柱的体积}
+    如果棱柱的底面积是 $S$，高是 $h$，那么
+    \[
+      \boxed{V_{\text{棱柱}}=Sh.}
+    \]
+  \end{block}
+  \begin{block}{棱锥的体积}
+    等底面积、等高的棱柱与棱锥，棱柱体积是棱锥的 $3$ 倍：
+    \[
+      \boxed{V_{\text{棱锥}}=\dfrac13 Sh.}
+    \]
+  \end{block}
+  \begin{block}{棱台的体积}
+    棱台由棱锥截成，$S',S$ 分别为上、下底面面积：
+    \[
+      \boxed{V_{\text{棱台}}=\dfrac13 h\bigl(S'+\sqrt{S'S}+S\bigr).}
+    \]
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{柱、锥、台体积公式之间的关系}
+  \centering
+  \begin{tikzpicture}[font=\small,every node/.style={align=center}]
+    % 三个公式框
+    \draw[thick,rounded corners] (0,0) rectangle (2.6,1.4);
+    \node at (1.3,0.7) {台体\\$V=\frac13 h(S'+\sqrt{S'S}+S)$};
+    % 箭头：S'=S -> 柱体
+    \draw[->,thick] (2.8,1.1) -- (4.2,1.1);
+    \node[above,font=\scriptsize] at (3.5,1.1){$S'=S$};
+    \draw[thick,rounded corners] (4.4,0.4) rectangle (7.0,1.4);
+    \node at (5.7,0.9) {柱体\\$V=Sh$};
+    % 箭头：S'=0 -> 锥体
+    \draw[->,thick] (2.8,0.3) -- (4.2,0.3);
+    \node[below,font=\scriptsize] at (3.5,0.3){$S'=0$};
+    \draw[thick,rounded corners] (4.4,-0.6) rectangle (7.0,0.4);
+    \node at (5.7,-0.1) {锥体\\$V=\frac13 Sh$};
+  \end{tikzpicture}
+  \vfill
+  \begin{summarybox}[统一视角]
+    台体是最一般的形式：当上底面缩成与下底面一样大时$\to$柱体；当上底面缩成一个点时$\to$锥体．
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：漏斗的容积}
+  \begin{exam}[label=ex:funnel]
+    一个漏斗的上面部分是一个长方体，下面部分是一个四棱锥，两部分的高都是 $0.5$ m，公共面 $ABCD$ 是边长为 $1$ m 的正方形．求漏斗的容积（精确到 $0.01$ m$^3$）．
+  \end{exam}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}\small
+      漏斗由两个多面体组成，容积即两部分体积之和：
+      \[
+        V_{\text{长方体}}=1\times1\times0.5=0.5\ (\text{m}^3),
+      \]
+      \[
+        V_{\text{四棱锥}}=\dfrac13\times1\times1\times0.5=\dfrac16\ (\text{m}^3).
+      \]
+      所以
+      \[
+        V=\dfrac12+\dfrac16=\dfrac23\approx0.67\ (\text{m}^3).
+      \]
+    \end{solve}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      % 上面长方体（斜二测）
+      \draw[thick] (0,0) rectangle (1.6,0.9);
+      \draw[thick] (0,0)--(0.4,-0.4) (1.6,0)--(2.0,-0.4) (1.6,0.9)--(2.0,0.5) (0,0.9)--(0.4,0.5);
+      \draw[thick] (0.4,-0.4)--(2.0,-0.4)--(2.0,0.5)--(0.4,0.5)--cycle;
+      % 下面四棱锥
+      \draw[thick] (1.2,-1.6) -- (0,0) (1.2,-1.6) -- (1.6,0);
+      \draw[thick,dashed] (1.2,-1.6)--(0.4,-0.4) (1.2,-1.6)--(2.0,-0.4);
+      \node[below] at (1.2,-1.6){$P$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\section{圆柱、圆锥、圆台的表面积与体积}
+
+\begin{frame}
+  \frametitle{圆柱、圆锥、圆台的展开图}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    % 圆柱展开
+    \begin{scope}[shift={(0,0)}]
+      \draw[thick] (0,0) rectangle (2.0,1.0);
+      \draw[thick] (0,0) arc (180:360:0.5 and 0.18);
+      \draw[thick,dashed] (0,0) arc (180:0:0.5 and 0.18);
+      \draw[thick] (2.0,0) arc (180:360:0.5 and 0.18);
+      \draw[thick,dashed] (2.0,0) arc (180:0:0.5 and 0.18);
+      \node at (1.0,-0.5){圆柱展开图};
+    \end{scope}
+    % 圆锥展开
+    \begin{scope}[shift={(3.5,0)}]
+      \filldraw[fill=gray!10,thick] (0,0) -- (1.5,1.3) arc (30:150:1.5) -- cycle;
+      \node at (0,-0.3){扇形（侧面）+ 底圆};
+    \end{scope}
+    % 圆台展开
+    \begin{scope}[shift={(6.5,0)}]
+      \filldraw[fill=gray!10,thick] (-1.2,-0.4) arc (210:330:1.5) -- (0.6,0.2) arc (330:210:0.7) -- cycle;
+      \node at (0,-0.6){扇环（侧面）+ 两底圆};
+    \end{scope}
+  \end{tikzpicture}
+  \vfill
+  \begin{block}{表面积公式}
+  \small
+  \[
+    S_{\text{圆柱}}=2\pi r(r+l),\qquad
+    S_{\text{圆锥}}=\pi r(r+l),\qquad
+    S_{\text{圆台}}=\pi(r'^2+r^2+r'l+rl).
+  \]
+  $r',r$ 分别为上、下底面半径，$l$ 为母线长．
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{圆柱、圆锥、圆台的体积}
+  \begin{block}{旋转体体积}
+  \small
+  \[
+    V_{\text{圆柱}}=\pi r^2 h,\qquad
+    V_{\text{圆锥}}=\dfrac13\pi r^2 h,\qquad
+    V_{\text{圆台}}=\dfrac13\pi h\bigl(r'^2+r'r+r^2\bigr).
+  \]
+  \end{block}
+  \begin{block}{统一为柱、锥、台}
+  \small
+  \[
+    V_{\text{柱体}}=Sh,\qquad
+    V_{\text{锥体}}=\dfrac13 Sh,\qquad
+    V_{\text{台体}}=\dfrac13 h\bigl(S'+\sqrt{S'S}+S\bigr).
+  \]
+  当 $S'=S$ 时台体变为柱体；当 $S'=0$ 时台体变为锥体．
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{球的表面积}
+  \begin{block}{球的表面积}
+    设球的半径为 $R$，则球的表面积
+    \[
+      \boxed{S_{\text{球}}=4\pi R^2.}
+    \]
+  \end{block}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item 球的表面积只与半径 $R$ 有关；
+      \item $S_{\text{球}}$ 是半径 $R$ 的函数；
+      \item 半径为 $R$ 的球，其大圆（过球心的截面圆）面积为 $\pi R^2$，球的表面积恰好是它的 $4$ 倍．
+    \end{itemize}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \draw[thick] (0,0) circle (1.4);
+      \draw[thick] (0,0) ellipse (1.4 and 0.5);
+      \draw[thick,dashed] (0,0) ellipse (0.5 and 1.4);
+      \fill (0,0) circle (1.5pt);
+      \node[below right] at (0,0){$O$};
+      \draw[->,gray] (0.2,0.2)--(1.2,1.0);
+      \node[gray,right] at (0.2,0.2){$R$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：浮标涂防水漆}
+  \begin{exam}[label=ex:buoy]
+    某种浮标由两个半球和一个圆柱黏合而成，半球的直径是 $0.3$ m，圆柱高 $0.6$ m．如果在浮标表面涂一层防水漆，每平方米需要 $0.5$ kg 涂料，那么给 $1000$ 个这样的浮标涂防水漆需要多少涂料？（$\pi$ 取 $3.14$）
+  \end{exam}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}\small
+      一个浮标的表面积 = 圆柱侧面积 + 整球面积（两个半球合成一个整球）：
+      \[
+        S=2\pi\times0.15\times0.6+4\pi\times0.15^2=0.8478\ (\text{m}^2).
+      \]
+      所需涂料：
+      \[
+        0.8478\times0.5\times1000=423.9\ (\text{kg}).
+      \]
+    \end{solve}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      % 圆柱
+      \draw[thick] (-0.8,0) -- (-0.8,1.2);
+      \draw[thick] (0.8,0) -- (0.8,1.2);
+      \draw[thick] (0,1.2) ellipse (0.8 and 0.25);
+      \draw[thick] (0,0) ellipse (0.8 and 0.25);
+      % 上下半球
+      \draw[thick] (0,1.2) arc (0:180:0.8 and 0.5);
+      \draw[thick] (0,0) arc (180:360:0.8 and 0.5);
+      \node at (0,-1.0){浮标：圆柱 + 两半球};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{球的体积（分割法推导）}
+  \begin{block}{分割思想}
+    把球 $O$ 的表面分成 $n$ 个小网格，连接球心 $O$ 和每个小网格的顶点，整个球体被分割成 $n$ 个“小锥体”．当 $n$ 越大、网格越小时，每个“小锥体”越近似于棱锥，其高越近似于球半径 $R$．
+  \end{block}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item 一个“小锥体”体积 $\approx \dfrac13 S_{ABCD}\cdot R$；
+      \item 所有“小锥体”底面积之和 = 球的表面积 $4\pi R^2$；
+      \item 所以
+      \[
+        V_{\text{球}}=\dfrac13 S_{\text{球}}\cdot R=\dfrac13\cdot4\pi R^2\cdot R=\dfrac43\pi R^3.
+      \]
+    \end{itemize}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \draw[thick] (0,0) circle (1.3);
+      \draw[thick] (0,0) ellipse (1.3 and 0.45);
+      \fill (0,0) circle (1.5pt);
+      \node[below right] at (0,0){$O$};
+      \draw[->,gray] (0,0)--(1.0,0.9);
+      \node[gray,right] at (0.5,0.5){$R$};
+      \node at (0,-1.7){$V_{\text{球}}=\dfrac43\pi R^3$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例4：球与它的外切圆柱}
+  \begin{exam}[label=ex:spherecyl]
+    圆柱的底面直径和高都等于球的直径，求球与圆柱的体积之比．
+  \end{exam}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}
+      设球的半径为 $R$，则圆柱的底面半径为 $R$，高为 $2R$．
+      \[
+        V_{\text{球}}=\dfrac43\pi R^3,\qquad
+        V_{\text{圆柱}}=\pi R^2\cdot 2R=2\pi R^3.
+      \]
+      \[
+        \therefore\ V_{\text{球}}:V_{\text{圆柱}}=\dfrac43\pi R^3:2\pi R^3=\dfrac23.
+      \]
+    \end{solve}
+    \column{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      % 圆柱
+      \draw[thick] (-1.2,-1.6) arc (180:360:1.2 and 0.4);
+      \draw[thick,dashed] (-1.2,-1.6) arc (180:0:1.2 and 0.4);
+      \draw[thick] (-1.2,-1.6)--(-1.2,1.6) (1.2,-1.6)--(1.2,1.6);
+      \draw[thick] (0,1.6) ellipse (1.2 and 0.4);
+      % 内接球
+      \draw[thick] (0,0) circle (1.2);
+      \draw[thick] (0,0) ellipse (1.2 and 0.4);
+      \node[below right] at (0,0){$O$};
+      \draw[->,gray] (0,0)--(1.0,0.7);
+      \node[gray,right] at (0.5,0.4){$R$};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{公式总览}
+  \centering
+  \small
+  \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{几何体} & \textbf{表面积} & \textbf{体积} \\
+    \hline
+    柱体（棱柱、圆柱） & $S=S_{\text{侧}}+2S_{\text{底}}$ & $V=Sh$ \\
+    锥体（棱锥、圆锥） & $S=S_{\text{侧}}+S_{\text{底}}$ & $V=\dfrac13 Sh$ \\
+    台体（棱台、圆台） & $S=S_{\text{侧}}+S_{\text{上}}+S_{\text{下}}$ & $V=\dfrac13 h(S'+\sqrt{S'S}+S)$ \\
+    圆柱 & $S=2\pi r(r+l)$ & $V=\pi r^2 h$ \\
+    圆锥 & $S=\pi r(r+l)$ & $V=\dfrac13\pi r^2 h$ \\
+    圆台 & $S=\pi(r'^2+r^2+r'l+rl)$ & $V=\dfrac13\pi h(r'^2+r'r+r^2)$ \\
+    \textbf{球} & $\mathbf{S=4\pi R^2}$ & $\mathbf{V=\dfrac43\pi R^3}$ \\
+    \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂练习}
+  \begin{enumerate}
+    \item 已知圆锥的表面积为 $a$ m$^2$，且它的侧面展开图是一个半圆，求这个圆锥的底面直径．
+    \item 当一个球的半径满足什么条件时，其体积和表面积的数值相等？
+    \item 将一个棱长为 $6$ cm 的正方体铁块磨制成一个球体零件，求可能制作的最大零件的体积．
+    \item 一个正方体的顶点都在球面上，它的棱长是 $a$ cm，求球的体积．
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节小结}
+  \begin{summarybox}[8.3 简单几何体的表面积与体积]
+  \small
+  \begin{enumerate}
+    \item 多面体表面积 = 各面面积之和；旋转体表面积可借助\textbf{展开图}求．
+    \item \textbf{柱体} $V=Sh$；\quad \textbf{锥体} $V=\dfrac13 Sh$；\quad \textbf{台体} $V=\dfrac13 h(S'+\sqrt{S'S}+S)$．
+    \item 圆柱 $S=2\pi r(r+l)$，$V=\pi r^2h$；圆锥 $S=\pi r(r+l)$，$V=\dfrac13\pi r^2h$；圆台 $S=\pi(r'^2+r^2+r'l+rl)$，$V=\dfrac13\pi h(r'^2+r'r+r^2)$．
+    \item \textbf{球}：$\mathbf{S=4\pi R^2}$，$\mathbf{V=\dfrac43\pi R^3}$．
+    \item 组合体的表面积与体积 = 各简单几何体相应量的和（注意粘合面的扣除）．
+  \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{block}{习题 8.3}
+  \begin{enumerate}
+    \item 复习课本第$114$--$120$页；
+    \item 课本习题$8.3$ 复习巩固：第$1$、$2$、$5$题；
+    \item 综合运用：第$4$、$6$题；
+    \item 思考：一个正方体的外接球与内切球的体积之比是多少？
+  \end{enumerate}
+  \end{block}
+\end{frame}
+
+\end{document}

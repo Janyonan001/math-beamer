@@ -1,0 +1,404 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+%
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+\usepackage{array,booktabs}
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题6 答案解析]{复习参考题6 答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}{第1题：填空题}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 乘积 $(a_1+a_2+\cdots+a_n)(b_1+b_2+\cdots+b_n)$ 展开后，共有 \underline{\hspace{1.5em}} 项；
+		\item 学生可从本年级开设的 $7$ 门选修课中任意选择 $3$ 门，并从 $6$ 种课外活动小组中选择 $2$ 种，不同的选法种数是 \underline{\hspace{1.5em}}；
+		\item 安排 $6$ 名歌手演出顺序时，要求某歌手不是第一个出场，也不是最后一个出场，不同排法的种数是 \underline{\hspace{1.5em}}；
+		\item $5$ 个人分 $4$ 张无座足球票，每人至多分 $1$ 张，而且票必须分完，那么不同分法的种数是 \underline{\hspace{1.5em}}；
+		\item $5$ 名同学去听同时举行的 $3$ 个课外知识讲座，每名同学可自由选择听其中的 $1$ 个讲座，不同选择的种数是 \underline{\hspace{1.5em}}；
+		\item 正十二边形的对角线的条数是 \underline{\hspace{1.5em}}；
+		\item $(1+x)^{2n}$ 的展开式中，系数最大的项是第 \underline{\hspace{1.5em}} 项。
+	\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第1题：解答}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 由分步乘法计数原理，共有 $n\times n=\underline{\,n^2\,}$ 项。
+		\item $\mathrm{C}_7^3\times \mathrm{C}_6^2=35\times 15=\underline{\,525\,}$。
+		\item 某歌手先选位置（中间 $4$ 个位置），其余 $5$ 人全排列：$4\times 5!=\underline{\,480\,}$。
+		\item 即从 $5$ 人中选 $4$ 人得票：$\mathrm{C}_5^4=\underline{\,5\,}$。
+		\item 每人有 $3$ 种选择：$3^5=\underline{\,243\,}$。
+		\item $\mathrm{C}_{12}^2-12=66-12=\underline{\,54\,}$。
+		\item $(1+x)^{2n}$ 共 $2n+1$ 项，中间项系数最大，为第 $\underline{\,n+1\,}$ 项。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第2题：集合的子集}
+	\begin{Prob}
+	一个集合有 $5$ 个元素。
+	\begin{enumerate}[(1)]
+		\item 这个集合的含有 $3$ 个元素的子集有多少个？
+		\item 这个集合的子集共有多少个？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\begin{enumerate}[(1)]
+		\item 含 $3$ 个元素的子集个数为 $\mathrm{C}_5^3=10$。
+		\item 子集总数为 $\mathrm{C}_5^0+\mathrm{C}_5^1+\cdots+\mathrm{C}_5^5=2^5=32$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第3题：填空题}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 已知 $\mathrm{C}_{n+1}^{n-1}+1=21$，那么 $n=$ \underline{\hspace{1.5em}}；
+		\item 某班一天上午有 $4$ 节课，下午有 $2$ 节课，现要安排语文、数学、政治、英语、体育、艺术 $6$ 堂课的课程表，要求数学课排在上午，体育课排在下午，不同排法种数是 \underline{\hspace{1.5em}}；
+		\item 某人设计的电脑开机密码由 $2$ 个英文字母后接 $4$ 个数字组成，且 $2$ 个英文字母不相同，该密码可能的个数是 \underline{\hspace{1.5em}}；
+		\item 以正方体的顶点为顶点的三棱锥的个数是 \underline{\hspace{1.5em}}；
+		\item 在 $(1-2x)^n$ 的展开式中，各项系数的和是 \underline{\hspace{1.5em}}。
+	\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第3题：解答}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $\mathrm{C}_{n+1}^{n-1}=\mathrm{C}_{n+1}^2=\dfrac{n(n+1)}{2}$，由 $\dfrac{n(n+1)}{2}+1=21$ 得 $n(n+1)=40$，故 $n=\underline{\,5\,}$。
+		\item 数学选上午位置 $\mathrm{C}_4^1$，体育选下午位置 $\mathrm{C}_2^1$，其余 $4$ 节全排列：$\mathrm{C}_4^1\mathrm{C}_2^1\cdot 4!=4\times2\times24=\underline{\,192\,}$。
+		\item 两个不同字母有序排列：$\mathrm{A}_{26}^2\cdot 10^4=26\times25\times10^4=\underline{\,6\,500\,000\,}$。
+		\item $8$ 个顶点任取 $4$ 个共 $\mathrm{C}_8^4=70$ 组，其中共面的有 $6$ 个面和 $6$ 组对棱确定的对角面，共 $12$ 组，故三棱锥个数为 $70-12=\underline{\,58\,}$。
+		\item 令 $x=1$，各项系数和为 $(1-2)^n=\underline{\,(-1)^n\,}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第4题：交点与交线}
+	\begin{Prob}
+	\begin{enumerate}[(1)]
+		\item 平面内有 $n$ 条直线，其中没有两条平行，也没有三条交于一点，共有多少个交点？
+		\item 空间有 $n$ 个平面，其中没有两个互相平行，也没有三个交于一条直线，共有多少条交线？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\begin{enumerate}[(1)]
+		\item 每两条直线确定一个交点，交点数为 $\mathrm{C}_n^2=\dfrac{n(n-1)}{2}$。
+		\item 每两个平面确定一条交线，交线数为 $\mathrm{C}_n^2=\dfrac{n(n-1)}{2}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}{第5题：二项式展开}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 求 $(1-2x)^5(1+3x)^4$ 的展开式中按 $x$ 的升幂排列的第 $3$ 项；
+		\item 求 $\left(9x+\dfrac{1}{3\sqrt{x}}\right)^{18}$ 的展开式的常数项；
+		\item 已知 $(1+\sqrt{x})^n$ 的展开式中第 $9$ 项、第 $10$ 项、第 $11$ 项的二项式系数成等差数列，求 $n$；
+		\item 求 $(1+x+x^2)(1-x)^{10}$ 的展开式中 $x^4$ 的系数；
+		\item 求 $(x^2+x+y)^5$ 的展开式中 $x^5y^2$ 的系数。
+	\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第5题：解答（1）（2）}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 按升幂排列第 $3$ 项即 $x^2$ 项。
+		$(1-2x)^5=1-10x+40x^2-\cdots$，$(1+3x)^4=1+12x+54x^2+\cdots$，
+		$x^2$ 系数 $=1\times54+(-10)\times12+40\times1=-26$，故第 $3$ 项为 $-26x^2$。
+		\item 通项
+		\[
+			T_{k+1}=\mathrm{C}_{18}^k(9x)^{18-k}\left(\frac{1}{3\sqrt{x}}\right)^k
+			=\mathrm{C}_{18}^k 9^{18-k}3^{-k}x^{18-\frac{3k}{2}}.
+		\]
+		令 $18-\dfrac{3k}{2}=0$，得 $k=12$。常数项为
+		\[
+			\mathrm{C}_{18}^{12}9^6\left(\frac{1}{3}\right)^{12}
+			=\mathrm{C}_{18}^6\cdot\frac{3^{12}}{3^{12}}=\mathrm{C}_{18}^6=18564.
+		\]
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第5题：解答（3）}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+	\setcounter{enumi}{2}
+	\item 第 $9$、$10$、$11$ 项的二项式系数分别为 $\mathrm{C}_n^8,\ \mathrm{C}_n^9,\ \mathrm{C}_n^{10}$，由它们成等差数列：
+	\[
+		2\mathrm{C}_n^9=\mathrm{C}_n^8+\mathrm{C}_n^{10}.
+	\]
+	两边除以 $\mathrm{C}_n^9$，利用 $\dfrac{\mathrm{C}_n^8}{\mathrm{C}_n^9}=\dfrac{9}{n-8}$，$\dfrac{\mathrm{C}_n^{10}}{\mathrm{C}_n^9}=\dfrac{n-9}{10}$，得
+	\[
+		2=\frac{9}{n-8}+\frac{n-9}{10}.
+	\]
+	整理得 $n^2-37n+322=0$，即 $(n-14)(n-23)=0$，故 $n=14$ 或 $n=23$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第5题：解答（4）（5）}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\setcounter{enumi}{3}
+		\item $(1-x)^{10}=1-10x+45x^2-120x^3+210x^4-\cdots$。
+		乘以 $(1+x+x^2)$ 后，$x^4$ 的系数为
+		\[
+			\mathrm{C}_{10}^4-\mathrm{C}_{10}^3+\mathrm{C}_{10}^2=210-120+45=135.
+		\]
+		\item 要得到 $y^2$，先从 $5$ 个因式中选 $2$ 个取 $y$：$\mathrm{C}_5^2$。余下 $3$ 个因式凑 $x^5$，设其中 $k$ 个取 $x^2$，则 $2k+(3-k)=5$，得 $k=2$，即再选 $\mathrm{C}_3^2$。
+		故 $x^5y^2$ 的系数为 $\mathrm{C}_5^2\mathrm{C}_3^2=10\times3=30$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第6题：整除证明}
+	\begin{Prob}
+	用二项式定理证明 $55^{55}+9$ 能被 $8$ 整除。（提示：$55^{55}+9=(56-1)^{55}+9$。）
+	\end{Prob}
+	\vspace{-1em}
+	\begin{prooft}
+	\[
+	\begin{aligned}
+		55^{55}+9&=(56-1)^{55}+9\\
+		&=\bigl[56^{55}-\mathrm{C}_{55}^1 56^{54}+\cdots+\mathrm{C}_{55}^{54}56-1\bigr]+9\\
+		&=56M+8=8(7M+1),
+	\end{aligned}
+	\]
+	其中 $M$ 为整数。故 $55^{55}+9$ 能被 $8$ 整除。
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{第7题：平行四边形与平行六面体}
+	\begin{Prob}
+	\begin{enumerate}[(1)]
+		\item 平面内有两组平行线，一组有 $m$ 条，另一组有 $n$ 条，这两组平行线相交，可以构成多少个平行四边形？
+		\item 空间有三组平行平面，第一组有 $m$ 个，第二组有 $n$ 个，第三组有 $l$ 个，不同两组的平面都相交，且交线不都平行，可以构成多少个平行六面体？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\begin{enumerate}[(1)]
+		\item 从两组中各选 $2$ 条即确定一个平行四边形：$\mathrm{C}_m^2\cdot\mathrm{C}_n^2$。
+		\item 从三组中各选 $2$ 个平面即确定一个平行六面体：$\mathrm{C}_m^2\cdot\mathrm{C}_n^2\cdot\mathrm{C}_l^2$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第8题：工序安排}
+	\begin{Prob}\small
+	某种产品的加工需要经过 $5$ 道工序。
+	\begin{enumerate}[(1)]
+		\item 如果其中某道工序不能放在最后，那么有多少种加工顺序？
+		\item 如果其中某 $2$ 道工序既不能放在最前，也不能放在最后，那么有多少种加工顺序？
+		\item 如果其中某 $2$ 道工序必须相邻，那么有多少种加工顺序？
+		\item 如果其中某 $2$ 道工序不能相邻，那么有多少种加工顺序？
+	\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第8题：解答}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 该工序先选位置（前 $4$ 个位置），其余 $4$ 道全排列：$4\times4!=96$。
+		\item 这 $2$ 道工序只能排在中间 $3$ 个位置中的 $2$ 个：$\mathrm{A}_3^2$，其余 $3$ 道全排列：$\mathrm{A}_3^2\cdot 3!=6\times6=36$。
+		\item 捆绑法：$2!\cdot 4!=48$。
+		\item 排除相邻：$5!-2!\cdot4!=120-48=72$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\section{拓广探索}
+
+\begin{frame}{第9题：组合数求和}
+	\begin{Prob}
+	在 $(1+x)^3+(1+x)^4+\cdots+(1+x)^{n+2}$ 的展开式中，含 $x^2$ 项的系数是多少？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	含 $x^2$ 项的系数为各二项式展开中 $x^2$ 系数之和：
+	\[
+		\mathrm{C}_3^2+\mathrm{C}_4^2+\cdots+\mathrm{C}_{n+2}^2.
+	\]
+	由组合数性质 $\mathrm{C}_k^2+\mathrm{C}_k^3=\mathrm{C}_{k+1}^3$（累加法），得
+	\[
+		\mathrm{C}_3^2+\mathrm{C}_4^2+\cdots+\mathrm{C}_{n+2}^2=\mathrm{C}_{n+3}^3.
+	\]
+	故含 $x^2$ 项的系数为 $\mathrm{C}_{n+3}^3=\dfrac{(n+3)(n+2)(n+1)}{6}$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第10题：组合恒等式的实际背景}
+	\begin{Prob}
+	你能构造一个实际背景，对等式 $\mathrm{C}_n^k\cdot\mathrm{C}_{n-k}^{m-k}=\mathrm{C}_n^m\cdot\mathrm{C}_m^k$ 的意义作出解释吗？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	构造背景：从 $n$ 个同学中选出 $m$ 名志愿者，再从这 $m$ 人中确定 $k$ 名组长。
+	\begin{itemize}
+		\item \textbf{右边}：先从 $n$ 人中选 $m$ 名志愿者，再从这 $m$ 人中选 $k$ 名组长，即 $\mathrm{C}_n^m\cdot\mathrm{C}_m^k$；
+		\item \textbf{左边}：先从 $n$ 人中选 $k$ 名组长，再从其余 $n-k$ 人中选 $m-k$ 名普通志愿者，即 $\mathrm{C}_n^k\cdot\mathrm{C}_{n-k}^{m-k}$。
+	\end{itemize}
+	两种选法结果相同，故等式成立。
+	\end{solve}
+\end{frame}
+
+\end{document}

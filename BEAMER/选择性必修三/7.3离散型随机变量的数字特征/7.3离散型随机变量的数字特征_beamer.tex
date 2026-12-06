@@ -1,0 +1,674 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period,}
+
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}
+\setbeamercolor{prooft body}{fg=red, bg=red!5}
+\setbeamerfont{prooft head}{series=\bfseries}
+\setbeamerfont{question body}{shape=\upshape}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[7.3 离散型随机变量的数字特征]{7.3 离散型随机变量的数字特征}
+\subtitle{均值（数学期望）与方差、标准差}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{离散型随机变量的均值}
+
+\begin{frame}{为什么研究数字特征？}
+	离散型随机变量的\textbf{分布列}全面地刻画了这个随机变量的取值规律.
+
+	\vspace{0.5em}
+	但在解决有些实际问题时，直接使用分布列并不方便：
+	\begin{itemize}
+		\item 比较不同班级某次考试成绩，通常比较\textbf{平均成绩}；
+		\item 比较两名射箭运动员的水平，一般比较\textbf{平均环数}及\textbf{稳定性}.
+	\end{itemize}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		类似于研究一组数据的均值和方差，我们也研究离散型随机变量的\textbf{均值}和\textbf{方差}，它们统称为随机变量的\textbf{数字特征}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{问题 1：比较甲、乙两名射箭运动员}
+	\begin{question}
+	甲、乙两名射箭运动员射中目标箭靶的环数的分布列如下表. 如何比较他们射箭水平的高低？
+	\end{question}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		环数 \(X\) & 7 & 8 & 9 & 10 \\ \hline
+		甲射中的概率 & 0.1 & 0.2 & 0.3 & 0.4 \\ \hline
+		乙射中的概率 & 0.15 & 0.25 & 0.4 & 0.2 \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\pause
+	\begin{summarybox-answer}
+		类似两组数据的比较，首先比较击中的\textbf{平均环数}；如果平均环数相等，再看\textbf{稳定性}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{从频率稳定于概率谈起}
+	假设甲射箭 \(n\) 次，射中 7、8、9、10 环的频率分别为 \(\frac{n_1}{n},\frac{n_2}{n},\frac{n_3}{n},\frac{n_4}{n}\)，则平均环数为
+	\[
+	\bar x=7\cdot\frac{n_1}{n}+8\cdot\frac{n_2}{n}+9\cdot\frac{n_3}{n}+10\cdot\frac{n_4}{n}.
+	\]
+
+	当 \(n\) 足够大时，频率稳定于概率，所以 \(\bar x\) 稳定于
+	\[
+	7\times0.1+8\times0.2+9\times0.3+10\times0.4=9.
+	\]
+
+	同理，乙的平均环数为
+	\[
+	7\times0.15+8\times0.25+9\times0.4+10\times0.2=8.65.
+	\]
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		从平均值的角度比较，\textbf{甲的射箭水平比乙高}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{均值（数学期望）的定义}
+	\begin{peroration}[均值 / 数学期望]
+		若离散型随机变量 \(X\) 的分布列为
+		\[
+		\begin{array}{c|cccc}
+		X & x_1 & x_2 & \dots & x_n \\ \hline
+		P & p_1 & p_2 & \dots & p_n
+		\end{array}
+		\]
+		则称
+		\[
+		E(X)=x_1p_1+x_2p_2+\dots+x_np_n=\sum_{i=1}^{n}x_ip_i
+		\]
+		为随机变量 \(X\) 的\textbf{均值}（mean）或\textbf{数学期望}（mathematical expectation），简称\textbf{期望}.
+	\end{peroration}
+
+	均值是随机变量可能取值关于取值概率的\textbf{加权平均数}，它综合了随机变量的取值和取值的概率，反映了随机变量取值的\textbf{平均水平}.
+\end{frame}
+
+\begin{frame}{例 1：罚球得分的均值}
+	\setcounter{exam}{0}
+	\begin{exam}
+	在篮球比赛中，罚球命中 1 次得 1 分，不中得 0 分. 如果某运动员罚球命中的概率为 0.8，那么他罚球 1 次的得分 \(X\) 的均值是多少？
+	\end{exam}
+
+	\pause
+	\begin{solve}
+		\(X\) 服从两点分布，\(P(X=1)=0.8,\ P(X=0)=0.2\)，所以
+		\[
+		E(X)=0\times0.2+1\times0.8=0.8.
+		\]
+		即该运动员罚球 1 次的得分 \(X\) 的均值是 \(0.8\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{两点分布的期望}
+	\begin{peroration}[两点分布的期望]
+		一般地，如果随机变量 \(X\) 服从两点分布，\(P(X=1)=p\)，那么
+		\[
+		E(X)=0\times(1-p)+1\times p=p.
+		\]
+	\end{peroration}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		例 1 中 \(E(X)=0.8\) 的实际含义：从长远看，该运动员每次罚球平均可得 0.8 分.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例 2：掷骰子点数的均值}
+	\setcounter{exam}{1}
+	\begin{exam}
+	抛掷一枚质地均匀的骰子，设出现的点数为 \(X\)，求 \(X\) 的均值.
+	\end{exam}
+
+	\pause
+	\begin{solve}
+		\(X\) 的分布列为
+		\[
+		P(X=k)=\frac16,\quad k=1,2,\dots,6.
+		\]
+		因此
+		\[
+		E(X)=\frac16(1+2+3+4+5+6)=3.5.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{随机模拟：样本均值围绕 \(E(X)\) 波动}
+	\begin{center}
+	\begin{tikzpicture}[baseline=2.8cm]
+		\begin{axis}[
+			width=9.5cm, height=5cm,
+			xmin=0, xmax=8,
+			ymin=3.0, ymax=4.0,
+			xtick={1,2,3,4,5,6,7},
+			ytick={3.0,3.2,3.4,3.5,3.6,3.8,4.0},
+			axis lines=middle,
+			xlabel={\footnotesize 试验序号}, ylabel={\small 样本均值},
+			tick label style={font=\scriptsize},
+			legend pos=north east,
+			legend style={font=\scriptsize},
+		]
+		\addplot[only marks, mark=*, color=blue!70!black] coordinates {
+			(1,3.48)(2,3.55)(3,3.42)(4,3.60)(5,3.45)(6,3.52)
+		};
+		\addplot[only marks, mark=square*, color=red!70!black] coordinates {
+			(1,3.51)(2,3.49)(3,3.53)(4,3.47)(5,3.50)(6,3.52)
+		};
+		\addplot[red, dashed, line width=1pt] coordinates {(0,3.5)(8,3.5)};
+		\legend{\(n=60\), \(n=300\), \(E(X)=3.5\)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{summarybox-answer}
+		随机变量的均值是\textbf{确定的数}；样本均值具有\textbf{随机性}，它围绕 \(E(X)\) 波动，且随着试验次数增加，波动幅度越来越小.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{期望的性质}
+	\begin{exploration}
+		如果 \(X\) 是离散型随机变量，\(X\) 加一个常数或乘一个常数后，其均值会怎样变化？
+	\end{exploration}
+
+	\vspace{0.3em}
+	设 \(P(X=x_i)=p_i\)，则
+	\[
+	\begin{aligned}
+	E(X+b)&=(x_1+b)p_1+\dots+(x_n+b)p_n\\
+	      &=(x_1p_1+\dots+x_np_n)+b(p_1+\dots+p_n)=E(X)+b.
+	\end{aligned}
+	\]
+	类似可证 \(E(aX)=aE(X)\).
+
+	\vspace{0.3em}
+	\begin{peroration}[期望的线性性质]
+		\[
+		E(aX+b)=aE(X)+b.
+		\]
+	\end{peroration}
+\end{frame}
+
+\begin{frame}{例 3：猜歌名游戏}
+	\setcounter{exam}{2}
+	\begin{exam}
+	某嘉宾参加猜歌名节目，猜对每首歌曲相互独立. 猜对三首歌曲 \(A,B,C\) 的概率及猜对时获得的公益基金如下表. 规则：按 \(A,B,C\) 顺序猜，只有猜对当前歌曲才有资格猜下一首. 求嘉宾获得公益基金总额 \(X\) 的分布列及均值.
+	\end{exam}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		歌曲 & \(A\) & \(B\) & \(C\) \\ \hline
+		猜对的概率 & 0.8 & 0.6 & 0.4 \\ \hline
+		获得公益基金额/元 & 1000 & 2000 & 3000 \\ \hline
+	\end{tabular}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例 3 解答}
+	\begin{solve}
+		用 \(A,B,C\) 表示猜对三首歌曲的事件，它们相互独立. \(X\) 的可能取值为 \(0,1000,3000,6000\)：
+		\[
+		\begin{aligned}
+		P(X=0)&=P(\bar A)=0.2,\\
+		P(X=1000)&=P(A\bar B)=0.8\times0.4=0.32,\\
+		P(X=3000)&=P(AB\bar C)=0.8\times0.6\times0.6=0.288,\\
+		P(X=6000)&=P(ABC)=0.8\times0.6\times0.4=0.192.
+		\end{aligned}
+		\]
+	\end{solve}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		\(X\) & 0 & 1000 & 3000 & 6000 \\ \hline
+		\(P\) & 0.2 & 0.32 & 0.288 & 0.192 \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\[
+	E(X)=0\times0.2+1000\times0.32+3000\times0.288+6000\times0.192=2336\text{ 元}.
+	\]
+\end{frame}
+
+\begin{frame}{例 4：防洪决策}
+	\setcounter{exam}{3}
+	\begin{exam}
+	某地区近期有小洪水的概率为 0.25，有大洪水的概率为 0.01. 工地上有一台大型设备，遇大洪水损失 60000 元，遇小洪水损失 10000 元. 有 3 种方案：
+	\begin{itemize}
+		\item 方案 1：运走设备，搬运费 3800 元；
+		\item 方案 2：建保护围墙，建设费 2000 元，但围墙只能防小洪水；
+		\item 方案 3：不采取措施.
+	\end{itemize}
+	工地领导该如何决策？
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例 4 解答}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		天气状况 & 大洪水 & 小洪水 & 没有洪水 \\ \hline
+		概率 & 0.01 & 0.25 & 0.74 \\ \hline
+		方案 1 总损失/元 & 3800 & 3800 & 3800 \\ \hline
+		方案 2 总损失/元 & 62000 & 2000 & 2000 \\ \hline
+		方案 3 总损失/元 & 60000 & 10000 & 0 \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\begin{solve}
+		设三种方案的总损失为 \(X_1,X_2,X_3\)，则
+		\[
+		\begin{aligned}
+		E(X_1)&=3800,\\
+		E(X_2)&=62000\times0.01+2000\times0.99=2600,\\
+		E(X_3)&=60000\times0.01+10000\times0.25+0\times0.74=3100.
+		\end{aligned}
+		\]
+	\end{solve}
+
+	\textbf{结论}：从期望损失最小的角度，应采取\textbf{方案 2}.
+\end{frame}
+
+\section{离散型随机变量的方差}
+
+\begin{frame}{问题 2：均值相同时如何比较？}
+	\begin{question}
+	从两名同学中挑出一名代表班级参加射击比赛. 甲、乙两名同学击中目标靶的环数 \(X\) 和 \(Y\) 的分布列如下. 如何评价这两名同学的射击水平？
+	\end{question}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		\(X\)（甲） & 6 & 7 & 8 & 9 & 10 \\ \hline
+		\(P\) & 0.09 & 0.24 & 0.32 & 0.28 & 0.07 \\ \hline
+		\(Y\)（乙） & 6 & 7 & 8 & 9 & 10 \\ \hline
+		\(P\) & 0.07 & 0.22 & 0.38 & 0.30 & 0.03 \\ \hline
+	\end{tabular}
+	\end{center}
+
+	计算可得 \(E(X)=8,\ E(Y)=8\). 均值相同，无法区分.
+\end{frame}
+
+\begin{frame}{概率分布图：直观感受稳定性}
+	\begin{center}
+	\begin{tikzpicture}[baseline=2.8cm]
+		\begin{axis}[
+			width=8.5cm, height=4.8cm,
+			ybar, bar width=10pt,
+			xmin=5.5, xmax=10.5,
+			ymin=0, ymax=0.45,
+			xtick={6,7,8,9,10},
+			ytick={0,0.1,0.2,0.3,0.4},
+			ymajorgrids=true, grid style=dashed,
+			axis lines=middle,
+			xlabel={环数}, ylabel={\(P\)},
+			tick label style={font=\small},
+			legend pos=north east,
+			legend style={font=\scriptsize},
+		]
+		\addplot[fill=blue!60, draw=blue!60] coordinates {(6,0.09)(7,0.24)(8,0.32)(9,0.28)(10,0.07)};
+		\addplot[fill=red!60, draw=red!60] coordinates {(6,0.07)(7,0.22)(8,0.38)(9,0.30)(10,0.03)};
+		\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(8,0.42)};
+		\node[black] at (8,0.43) {\(E(X)=E(Y)=8\)};
+		\legend{甲 \(X\), 乙 \(Y\)}
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{summarybox-answer}
+		乙同学的成绩更集中于 8 环，即乙同学的射击成绩更\textbf{稳定}. 但需要一个\textbf{定量}的指标来刻画.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{方差的定义}
+	\begin{peroration}[方差]
+		设离散型随机变量 \(X\) 的分布列为 \(P(X=x_i)=p_i\)，我们称
+		\[
+		\begin{aligned}
+		D(X)&=(x_1-E(X))^2p_1+(x_2-E(X))^2p_2+\dots+(x_n-E(X))^2p_n\\
+		    &=\sum_{i=1}^{n}(x_i-E(X))^2p_i
+		\end{aligned}
+		\]
+		为随机变量 \(X\) 的\textbf{方差}（variance），有时记为 \(\mathrm{Var}(X)\)，并称 \(\sqrt{D(X)}\) 为 \(X\) 的\textbf{标准差}，记为 \(\sigma(X)\).
+	\end{peroration}
+
+	方差（标准差）度量随机变量取值与其均值的\textbf{偏离程度}，反映取值的\textbf{离散程度}. 方差越小，取值越集中；方差越大，取值越分散.
+\end{frame}
+
+\begin{frame}{用方差比较甲、乙}
+	\begin{solve}
+		\[
+		D(X)=\sum_{i=6}^{10}(i-8)^2P(X=i)=1.16,\quad \sqrt{D(X)}\approx1.077;
+		\]
+		\[
+		D(Y)=\sum_{i=6}^{10}(i-8)^2P(Y=i)=0.92,\quad \sqrt{D(Y)}\approx0.959.
+		\]
+	\end{solve}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		因为 \(D(Y)<D(X)\)，所以随机变量 \(Y\) 的取值相对更集中，即\textbf{乙同学的射击成绩更稳定}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{方差的简化计算公式}
+	\[
+	\begin{aligned}
+	D(X)&=\sum_{i=1}^{n}(x_i-E(X))^2p_i\\
+	    &=\sum_{i=1}^{n}\bigl(x_i^2-2E(X)x_i+(E(X))^2\bigr)p_i\\
+	    &=\sum_{i=1}^{n}x_i^2p_i-2E(X)\sum_{i=1}^{n}x_ip_i+(E(X))^2\sum_{i=1}^{n}p_i\\
+	    &=\sum_{i=1}^{n}x_i^2p_i-(E(X))^2.
+	\end{aligned}
+	\]
+
+	\begin{peroration}[方差简化公式]
+		\[
+		D(X)=E(X^2)-[E(X)]^2.
+		\]
+	\end{peroration}
+\end{frame}
+
+\begin{frame}{方差的性质}
+	\begin{exploration}
+		离散型随机变量 \(X\) 加上一个常数 \(b\)，方差会怎样变化？乘以一个常数 \(a\) 呢？它们和期望的性质有什么不同？
+	\end{exploration}
+
+	\vspace{0.3em}
+	\(X\) 加常数 \(b\)，均值也加 \(b\)，偏差不变，故
+	\[
+	D(X+b)=D(X).
+	\]
+	\(X\) 乘常数 \(a\)，偏差变为原来的 \(|a|\) 倍，平方后变为 \(a^2\) 倍，故
+	\[
+	D(aX)=a^2D(X).
+	\]
+
+	\begin{peroration}[方差的性质]
+		\[
+		D(aX+b)=a^2D(X).
+		\]
+	\end{peroration}
+\end{frame}
+
+\begin{frame}{例 5：掷骰子点数的方差}
+	\setcounter{exam}{4}
+	\begin{exam}
+	抛掷一枚质地均匀的骰子，求掷出的点数 \(X\) 的方差.
+	\end{exam}
+
+	\pause
+	\begin{solve}
+		\(P(X=k)=\frac16,\ k=1,\dots,6\)，且 \(E(X)=\frac72\).
+		\[
+		\sum_{k=1}^{6}k^2\cdot\frac16=\frac16(1+4+9+16+25+36)=\frac{91}{6}.
+		\]
+		所以
+		\[
+		D(X)=\frac{91}{6}-\left(\frac72\right)^2=\frac{35}{12}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 6：投资股票的期望与风险}
+	\setcounter{exam}{5}
+	\begin{exam}
+	投资 \(A,B\) 两种股票，每股收益的分布列如下.
+	\begin{center}
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		股票 \(A\) 收益 \(X\)/元 & \(-1\) & 0 & 2 \\ \hline
+		概率 & 0.1 & 0.3 & 0.6 \\ \hline
+		股票 \(B\) 收益 \(Y\)/元 & 0 & 1 & 2 \\ \hline
+		概率 & 0.3 & 0.4 & 0.3 \\ \hline
+	\end{tabular}
+	\end{center}
+	(1) 投资哪种股票的期望收益大？\quad (2) 投资哪种股票的风险较高？
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例 6 解答}
+	\begin{solve}
+		(1) 期望收益：
+		\[
+		E(X)=(-1)\times0.1+0\times0.3+2\times0.6=1.1,
+		\]
+		\[
+		E(Y)=0\times0.3+1\times0.4+2\times0.3=1.
+		\]
+		因为 \(E(X)>E(Y)\)，所以投资股票 \(A\) 的期望收益较大.
+
+		(2) 方差：
+		\[
+		D(X)=(-1)^2\times0.1+0^2\times0.3+2^2\times0.6-1.1^2=1.29,
+		\]
+		\[
+		D(Y)=0^2\times0.3+1^2\times0.4+2^2\times0.3-1^2=0.6.
+		\]
+	\end{solve}
+
+	因为 \(E(X)\) 与 \(E(Y)\) 相差不大，且 \(D(X)>D(Y)\)，所以\textbf{投资股票 \(A\) 比股票 \(B\) 的风险高}.
+\end{frame}
+
+\begin{frame}{方差的实际意义}
+	\begin{summarybox}[方差的解释]
+		方差刻画随机变量取值与其均值的偏离程度，在不同背景中有不同解释：
+		\begin{itemize}
+			\item 测试成绩的方差 \(\Rightarrow\) 技能的\textbf{稳定性}；
+			\item 加工误差的方差 \(\Rightarrow\) 加工的\textbf{精度}；
+			\item 风险投资收益的方差 \(\Rightarrow\) 投资\textbf{风险}的高低.
+		\end{itemize}
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		在实际中，可以选择适当的比例投资两种股票，使期望收益最大或风险最小.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习}
+	\begin{enumerate}
+		\item 已知随机变量 \(X\) 的分布列为
+		\[
+		\begin{array}{c|ccccc}
+		X & 1 & 2 & 3 & 4 & 5 \\ \hline
+		P & 0.1 & 0.3 & 0.4 & 0.1 & 0.1
+		\end{array}
+		\]
+		求 \(E(X)\) 和 \(E(3X+2)\).
+		\item 抛掷一枚硬币，正面向上得 1 分，反面向上得 \(-1\) 分，求得分 \(X\) 的均值.
+		\item 已知 \(X\) 的分布列为 \(P(X=1)=0.2,\ P(X=2)=0.3,\ P(X=3)=0.4,\ P(X=4)=0.1\)，求 \(D(X)\) 和 \(\sigma(2X+7)\).
+		\item 若 \(P(X=c)=1\)（\(c\) 为常数），求 \(D(X)\).
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{练习解答要点}
+	\begin{summarybox-answer}
+		\textbf{练习 1}：\(E(X)=1\times0.1+2\times0.3+3\times0.4+4\times0.1+5\times0.1=2.8\)；\\
+		\(E(3X+2)=3E(X)+2=10.4\).
+	\end{summarybox-answer}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\textbf{练习 2}：\(E(X)=1\times\frac12+(-1)\times\frac12=0\).
+	\end{summarybox-answer}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\textbf{练习 3}：\(E(X)=2.4\)，\(E(X^2)=6.6\)，\(D(X)=6.6-2.4^2=0.84\)；\\
+		\(D(2X+7)=4D(X)=3.36\)，\(\sigma(2X+7)=\sqrt{3.36}\approx1.833\).
+	\end{summarybox-answer}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\textbf{练习 4}：\(E(X)=c\)，所有取值与均值偏差为 0，故 \(D(X)=0\)（退化分布）.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的内容：
+	\begin{enumerate}[(1)]
+		\item \textbf{均值（数学期望）}：\(E(X)=\sum x_ip_i\)，反映取值的平均水平；
+		\item \textbf{期望的性质}：\(E(aX+b)=aE(X)+b\)；
+		\item \textbf{方差与标准差}：\(D(X)=\sum(x_i-E(X))^2p_i\)，反映取值的离散程度；
+		\item \textbf{方差简化公式}：\(D(X)=E(X^2)-[E(X)]^2\)；
+		\item \textbf{方差的性质}：\(D(aX+b)=a^2D(X)\).
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P66 练习 1、2、3
+			\item 教材 P70 练习 1、2、3
+			\item 习题 7.3\quad 1、2、3、4、5（复习巩固）
+			\item 习题 7.3\quad 6、7、8（综合应用）
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

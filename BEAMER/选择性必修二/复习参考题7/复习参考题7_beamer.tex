@@ -1,0 +1,255 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+
+\usepackage{array,booktabs}
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title[复习参考题 7]{复习参考题 7}
+\subtitle{随机变量及其分布}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{条件概率与全概率公式}
+
+\begin{frame}{第 1 题}
+	\begin{Prob}
+		掷两枚均匀骰子，已知两枚点数之和为 \(7\)，求其中一枚点数为 \(2\) 的概率.
+	\end{Prob}
+	\vspace{0.3em}
+	\begin{solve}
+		设 \(A=\)``点数和为 \(7\)''，\(B=\)``有一枚为 \(2\)''.
+		\[
+			A=\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\},\ |A|=6.
+		\]
+		其中含 \(2\) 的为 \((2,5),(5,2)\)，共 \(2\) 个.
+		\[
+			P(B\mid A)=\frac{2}{6}=\frac13.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第 2 题}
+	\begin{Prob}
+		两台机器生产同一种零件，甲产量占 \(60\%\)、次品率 \(3\%\)，乙产量占 \(40\%\)、次品率 \(2\%\). 任取一件求取到次品的概率；若取到次品，求它来自甲的概率.
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第 2 题解答}
+	\begin{solve}
+		设 \(B_1,B_2\) 分别为``来自甲、乙''，\(A=\)``次品''.
+		\[
+			P(A)=0.6\times0.03+0.4\times0.02=0.018+0.008=0.026.
+		\]
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		\[
+			P(B_1\mid A)=\frac{0.6\times0.03}{0.026}=\frac{0.018}{0.026}=\frac{9}{13}\approx0.692.
+		\]
+	\end{solve}
+\end{frame}
+
+\section{随机变量及其分布列}
+
+\begin{frame}{第 3 题}
+	\begin{Prob}
+		随机变量 \(X\) 的分布列为
+		\begin{center}
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{c|cccc}
+				\(X\) & \(-2\) & \(0\) & \(1\) & \(3\) \\ \hline
+				\(P\) & \(0.2\) & \(a\) & \(0.3\) & \(0.4\)
+			\end{tabular}
+		\end{center}
+		求 \(a\)，并求 \(E(X)\) 与 \(D(X)\).
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第 3 题解答}
+	\begin{solve}
+		由 \(0.2+a+0.3+0.4=1\)，得 \(a=0.1\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		\[
+			E(X)=(-2)\times0.2+0\times0.1+1\times0.3+3\times0.4=1.1.
+		\]
+		\[
+			D(X)=(-3.1)^2\times0.2+(-1.1)^2\times0.1+(-0.1)^2\times0.3+(1.9)^2\times0.4=3.49.
+		\]
+	\end{solve}
+\end{frame}
+
+\section{二项分布与超几何分布}
+
+\begin{frame}{第 4 题}
+	\begin{Prob}
+		某射手每次命中概率为 \(0.7\)，独立射击 \(3\) 次. 求命中次数 \(X\) 的分布列，并求至少命中 \(2\) 次的概率.
+	\end{Prob}
+	\vspace{0.3em}
+	\begin{solve}
+		\(X\sim B(3,0.7)\)，\(P(X=k)=\mathrm{C}_{3}^{k}(0.7)^k(0.3)^{3-k}\).
+		\[
+			P(X\ge2)=P(X=2)+P(X=3)=3\times0.49\times0.3+0.343=0.441+0.343=0.784.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第 5 题}
+	\begin{Prob}
+		袋中有 \(5\) 个红球、\(3\) 个白球，共 \(8\) 个球. 从中不放回任取 \(3\) 个，求取到红球数 \(X\) 的分布列，并求 \(P(X\ge2)\).
+	\end{Prob}
+\end{frame}
+
+\begin{frame}{第 5 题解答}
+	\begin{solve}
+		\(X\) 服从超几何分布，\(P(X=k)=\dfrac{\mathrm{C}_{5}^{k}\mathrm{C}_{3}^{3-k}}{\mathrm{C}_{8}^{3}}\)，\(\mathrm{C}_{8}^{3}=56\).
+		\[
+			P(X=1)=\frac{\mathrm{C}_{5}^{1}\mathrm{C}_{3}^{2}}{56}=\frac{15}{56},\quad
+			P(X=2)=\frac{\mathrm{C}_{5}^{2}\mathrm{C}_{3}^{1}}{56}=\frac{30}{56},\quad
+			P(X=3)=\frac{\mathrm{C}_{5}^{3}}{56}=\frac{10}{56}.
+		\]
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		\[
+			P(X\ge2)=P(X=2)+P(X=3)=\frac{30}{56}+\frac{10}{56}=\frac{40}{56}=\frac{5}{7}.
+		\]
+	\end{solve}
+\end{frame}
+
+\section{正态分布}
+
+\begin{frame}{第 6 题}
+	\begin{Prob}
+		某地区高三学生数学成绩 \(X\sim N(90,15^2)\). 利用 \(3\sigma\) 原则估计成绩落在 \((75,105]\) 内的人数比例，以及成绩大于 \(105\) 的人数比例.
+	\end{Prob}
+	\vspace{0.3em}
+	\begin{solve}
+		\(\mu=90,\ \sigma=15\). \((75,105]=(\mu-\sigma,\mu+\sigma)\).
+		\[
+			P(75<X\le105)\approx0.6827.
+		\]
+		\[
+			P(X>105)=\tfrac12(1-0.6827)=0.15865.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{本章知识结构}
+	本章核心内容：
+	\begin{enumerate}
+		\item 条件概率 \(P(B\mid A)=\dfrac{P(AB)}{P(A)}\)，乘法公式、全概率公式
+		\item 离散型随机变量及其分布列（性质 \(p_i\ge0,\sum p_i=1\)）
+		\item 数字特征：\(E(X)=\sum x_i p_i\)，\(D(X)=\sum[x_i-E(X)]^2p_i\)
+		\item 常见分布：两点分布、二项分布 \(B(n,p)\)、超几何分布
+		\item 正态分布 \(N(\mu,\sigma^2)\) 与 \(3\sigma\) 原则
+	\end{enumerate}
+\end{frame}
+
+\end{document}
+

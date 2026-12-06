@@ -1,0 +1,433 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[5.1任意角和弧度制]{5.1 任意角和弧度制}
+\subtitle{任意角的概念 \quad 弧度制}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{任意角}
+
+\begin{frame}{角的推广：从旋转说起}
+	圆周运动是常见的周期性现象. 如图，射线的端点是圆心 $O$，它从起始位置 $OA$ 绕端点 $O$ 旋转到终止位置 $OP$，形成角 $\alpha$，射线 $OA$、$OP$ 分别是角 $\alpha$ 的\textbf{始边}和\textbf{终边}.
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth, scale=1.0]
+			\draw[->, thick] (0,0) -- (3.2,0) node[below right] {$x$};
+			\draw (0,0) circle (1.6);
+			\draw[->, thick, xy_blue] (0,0) -- (2.6,0) node[right] {$A$};
+			\draw[->, thick, xy_orange] (0,0) -- ({2.6*cos(50)},{2.6*sin(50)}) node[above right] {$P$};
+			\draw[->, xy_orange!70, thick] (0.55,0) arc (0:50:0.55) node[midway, right] {$\alpha$};
+			\node[below left] at (0,0) {$O$};
+		\end{tikzpicture}
+		\column{0.52\textwidth}
+		\vspace{-1em}
+		\begin{summarybox-answer}
+			初中所学的角限于 $0^\circ\sim 360^\circ$. 但现实中如体操``前空翻转体 $540^\circ$''、齿轮反向旋转等，角超出此范围且方向不同.
+
+			\textbf{要准确刻画旋转，不仅要知道旋转的度数，还要知道旋转的方向.}
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{正角、负角与零角}
+	我们规定：
+	\begin{summarybox}[任意角]
+		\begin{itemize}
+			\item \textbf{正角}：按\textbf{逆时针}方向旋转形成的角；
+			\item \textbf{负角}：按\textbf{顺时针}方向旋转形成的角；
+			\item \textbf{零角}：一条射线没有作任何旋转（$\alpha=0^\circ$）.
+		\end{itemize}
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->] (0,0)--(2.6,0) node[right]{$A$};
+			\draw (0,0) circle (0.9);
+			\draw[->, xy_orange, thick] (0,0)--(2.0,1.4) node[above right]{$B$};
+			\draw[->, xy_orange!70] (0.5,0) arc (0:35:0.5);
+			\node at (1.3,0.9) {$750^\circ$};
+			\node[below left] at (0,0){$O$};
+		\end{tikzpicture}
+		\column{0.48\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->] (0,0)--(2.6,0) node[right]{$A$};
+			\draw (0,0) circle (0.9);
+			\draw[->, xy_blue, thick] (0,0)--(-0.3,1.7) node[above]{$B_2$};
+			\draw[->, xy_green, thick] (0,0)--(-1.5,-0.9) node[below left]{$B_1$};
+			\node at (-0.9,1.3) {$\alpha=210^\circ$};
+			\node at (-1.2,-0.4) {$\beta=-150^\circ$};
+			\node[below left] at (0,0){$O$};
+		\end{tikzpicture}
+	\end{columns}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		钟表的时针、分针在旋转时所形成的角总是\textbf{负角}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{象限角}
+	为方便，使角的\textbf{顶点与原点重合}，\textbf{始边与 $x$ 轴的非负半轴重合}，则角的终边在第几象限，就说这个角是\textbf{第几象限角}.
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->] (-2.3,0)--(2.3,0) node[below right]{$x$};
+			\draw[->] (0,-2.3)--(0,2.3) node[above]{$y$};
+			\node at (1.3,1.3) {第一象限};
+			\node at (-1.3,1.3) {第二象限};
+			\node at (-1.3,-1.3) {第三象限};
+			\node at (1.3,-1.3) {第四象限};
+			\draw[->, xy_orange, thick] (0,0)--(1.5,0.86);
+			\draw[->, xy_orange!70] (0.5,0) arc (0:30:0.5);
+			\node at (0.7,0.35) {$30^\circ$};
+		\end{tikzpicture}
+		\column{0.48\textwidth}
+		\vspace{1em}
+		\begin{summarybox-answer}
+			图中 $30^\circ$ 是第一象限角，$-120^\circ$ 是第三象限角.
+
+			若角的终边在坐标轴上，则认为这个角\textbf{不属于任何一个象限}.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{终边相同的角}
+	$-32^\circ$ 角的终边是 $OB$，那么 $328^\circ$、$-392^\circ$、$\cdots$ 角的终边也都是 $OB$，它们都可表示成 $-32^\circ$ 与整数个周角的和.
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->] (-2,0)--(2,0) node[below right]{$x$};
+			\draw[->] (0,-2)--(0,2) node[above]{$y$};
+			\draw (0,0) circle (0.55);
+			\draw[->, xy_orange, thick] (0,0)--(1.7,-0.6) node[below right]{$B$};
+			\draw[->, xy_orange!60] (0.5,0) arc (0:-20:0.5);
+			\node at (0.7,-0.35) {$-32^\circ$};
+			\node at (-0.4,0.7) {$328^\circ$};
+			\node at (0.9,0.5) {$-392^\circ$};
+		\end{tikzpicture}
+		\column{0.5\textwidth}
+		\begin{summarybox}[终边相同的角]
+			所有与角 $\alpha$ 终边相同的角，连同 $\alpha$ 在内，构成集合
+			\[
+				S=\{\beta\mid \beta=\alpha+k\cdot360^\circ,\ k\in\mathbf{Z}\}.
+			\]
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\section{例题：终边相同的角}
+
+\begin{frame}{例1：判定象限角}
+	\begin{exam}
+		在 $0^\circ\sim 360^\circ$ 范围内，找出与 $-950^\circ12'$ 角终边相同的角，并判定它是第几象限角.
+	\end{exam}
+	\pause
+	\begin{solve}
+		先把 $-950^\circ12'$ 写成 $0^\circ\sim360^\circ$ 角加上整数个周角：
+		\[
+			-950^\circ12' = 129^\circ48' - 3\times360^\circ.
+		\]
+		所以在 $0^\circ\sim360^\circ$ 范围内，与 $-950^\circ12'$ 终边相同的角是 $\mathbf{129^\circ48'}$，它是\textbf{第二象限角}.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：终边在 $y$ 轴上的角的集合}
+	\begin{exam}
+		写出终边在 $y$ 轴上的角的集合.
+	\end{exam}
+	\pause
+	\begin{solve}
+		在 $0^\circ\sim360^\circ$ 范围内，终边在 $y$ 轴上的角有两个：$90^\circ$、$270^\circ$.
+		\[
+			S_1=\{\beta\mid \beta=90^\circ+k\cdot360^\circ,\ k\in\mathbf{Z}\},
+		\]
+		\[
+			S_2=\{\beta\mid \beta=270^\circ+k\cdot360^\circ,\ k\in\mathbf{Z}\}.
+		\]
+		合并得终边在 $y$ 轴上的角的集合：
+		\[
+			S=S_1\cup S_2=\{\beta\mid \beta=90^\circ+n\cdot180^\circ,\ n\in\mathbf{Z}\}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3：终边在直线 $y=x$ 上的角}
+	\begin{exam}
+		写出终边在直线 $y=x$ 上的角的集合 $S$. $S$ 中满足 $-360^\circ\le\beta<720^\circ$ 的元素 $\beta$ 有哪些？
+	\end{exam}
+	\pause
+	\begin{solve}
+		直线 $y=x$ 与 $x$ 轴夹角为 $45^\circ$. 在 $0^\circ\sim360^\circ$ 内有 $45^\circ$、$225^\circ$ 两个角：
+		\[
+			S=\{\beta\mid \beta=45^\circ+n\cdot180^\circ,\ n\in\mathbf{Z}\}.
+		\]
+		取 $n=-2,-1,0,1,2,3$，得
+		\[
+			\beta=-315^\circ,\,-135^\circ,\,45^\circ,\,225^\circ,\,405^\circ,\,585^\circ.
+		\]
+	\end{solve}
+\end{frame}
+
+\section{弧度制}
+
+\begin{frame}{1 弧度的角}
+	长度等于半径长的圆弧所对的圆心角叫做 \textbf{1 弧度}（radian）的角，记作 $1\,\mathrm{rad}$. 半径为 $1$ 的圆叫\textbf{单位圆}.
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->] (-0.3,0)--(2.6,0) node[below right]{$A$};
+			\draw (0,0) circle (1.3);
+			\draw[->, xy_orange, thick] (0,0)--({1.3*cos(57)},{1.3*sin(57)}) node[above right]{$B$};
+			\draw[xy_orange!60, thick] (1.3,0) arc (0:57:1.3);
+			\draw[->, xy_orange!70] (0.5,0) arc (0:57:0.5);
+			\node at (0.45,0.28) {$1\,\mathrm{rad}$};
+			\node[below left] at (0,0){$O$};
+			\node at (1.5,-0.25) {$l=1$};
+		\end{tikzpicture}
+		\column{0.52\textwidth}
+		\begin{summarybox}[弧度数公式]
+			在半径为 $r$ 的圆中，弧长为 $l$ 的弧所对圆心角为 $\alpha\,\mathrm{rad}$，则
+			\[
+				|\alpha|=\frac{l}{r}.
+			\]
+			正角弧度数为正，负角为负，零角为 $0$.
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{角度与弧度的换算}
+	周角的弧度数是 $2\pi$，角度数是 $360^\circ$，因此：
+	\begin{summarybox}[换算关系]
+		\[
+			360^\circ=2\pi\,\mathrm{rad},\qquad 180^\circ=\pi\,\mathrm{rad},
+		\]
+		\[
+			1^\circ=\frac{\pi}{180}\,\mathrm{rad}\approx0.01745\,\mathrm{rad},
+		\]
+		\[
+			1\,\mathrm{rad}=\left(\frac{180}{\pi}\right)^\circ\approx57.30^\circ=57^\circ18'.
+		\]
+	\end{summarybox}
+	\vspace{0.3em}
+	特殊角对应：
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|c|c|c|c|}
+		\hline
+		度 & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ & $360^\circ$ \\ \hline
+		弧度 & $0$ & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $\frac{\pi}{3}$ & $\frac{\pi}{2}$ & $\pi$ & $2\pi$ \\ \hline
+	\end{tabular}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例4、例5：角度弧度互化}
+	\begin{exam}
+		(1) 把 $67^\circ30'$ 化成弧度（精确值）；\quad (2) 将 $3.14\,\mathrm{rad}$ 换算成角度.
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 因为 $67^\circ30'=\left(\dfrac{135}{2}\right)^\circ$，所以
+		\[
+			67^\circ30'=\frac{135}{2}\times\frac{\pi}{180}\,\mathrm{rad}=\mathbf{\frac{3\pi}{8}}\,\mathrm{rad}\approx1.178\,\mathrm{rad}.
+		\]
+		(2) 由 $1\,\mathrm{rad}=\left(\frac{180}{\pi}\right)^\circ$，得
+		\[
+			3.14\,\mathrm{rad}=3.14\times\left(\frac{180}{\pi}\right)^\circ\approx\mathbf{179.909^\circ}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例6：弧长公式与扇形面积公式}
+	\begin{exam}
+		利用弧度制证明：半径为 $R$，圆心角为 $\alpha\,(0<\alpha<2\pi)$ 的扇形，弧长 $l=\alpha R$，面积 $S=\frac12\alpha R^2=\frac12 lR$.
+	\end{exam}
+	\pause
+	\begin{solve}
+		由 $|\alpha|=\dfrac{l}{r}$，得弧长公式
+		\[
+			l=\alpha R.
+		\]
+		角度制下 $S=\dfrac{n\pi R^2}{360}$，把 $\alpha=\dfrac{n\pi}{180}$ 代入，得
+		\[
+			S=\frac12\alpha R^2.
+		\]
+		再将 $l=\alpha R$ 代入，即得
+		\[
+			S=\frac12 lR.
+		\]
+		弧度制下公式形式更加简单.
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		\begin{enumerate}[(1)]
+			\item 把 $-210^\circ$、$1200^\circ$ 化成弧度；把 $\dfrac{\pi}{12}$、$-\dfrac{4\pi}{3}$ 化成角度.
+			\item 用弧度表示：终边在 $x$ 轴上的角的集合.
+			\item 已知半径为 $120\,\mathrm{mm}$ 的圆上，有一条弧的长是 $144\,\mathrm{mm}$，求该弧所对圆心角（正角）的弧度数.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		(1) $-210^\circ=-\frac{7\pi}{6}$，$1200^\circ=\frac{20\pi}{3}$；$\frac{\pi}{12}=15^\circ$，$-\frac{4\pi}{3}=-240^\circ$.
+
+		(3) $|\alpha|=\dfrac{l}{r}=\dfrac{144}{120}=1.2\,\mathrm{rad}$.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P176 习题 5.1：复习巩固 1，2，5，6；综合运用 8，9.
+			\item 背诵特殊角 $0^\circ\sim360^\circ$ 的角度-弧度对照表.
+			\item 预习：5.2 三角函数的概念.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

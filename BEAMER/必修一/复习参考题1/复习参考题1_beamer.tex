@@ -1,0 +1,454 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+	\usetheme{Madrid}      % 整体主题
+	\usecolortheme{beaver} % 配色主题（棕红系）
+	\usefonttheme{serif}   % 全局衬线字体（正文宋体类）
+	\setbeamertemplate{items}[default] % 【items父模板】控制 itemize+enumerate 符号
+%	\setbeamertemplate{items}{\Large\beamertemplateballitem}
+	\setbeamertemplate{sections/subsections in toc}[ball] % 目录里章节用圆圈标记
+
+	%  \setbeamertemplate{navigation symbols}{} % 取消注释可隐藏底部导航小图标
+	\setbeamertemplate{caption}[numbered] % 图/表标题带编号：图1、表1
+}
+\usepackage{array,booktabs}
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning,angles,quotes}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+
+% 配色（你前面需要的，每个环境单独颜色）
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%结论：
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%探究
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%解
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%证明
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{% 例子
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{% 练习
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{exercise}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题1答案解析]{复习参考题1答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	}
+
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+%================ 第1题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		用列举法表示下列集合：
+		\begin{enumerate}[(1)]
+			\item $A=\{x\mid x^2=9\}$；
+			\item $B=\{x\in \mathbf{N}\mid 1\leqslant x\leqslant 2\}$；
+			\item $C=\{x\mid x^2-3x+2=0\}$。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item 由 $x^2=9$ 得 $x=\pm 3$，故 $A=\{-3,\,3\}$。
+			\item 满足 $1\leqslant x\leqslant 2$ 的自然数为 $1,2$，故 $B=\{1,\,2\}$。
+			\item 由 $x^2-3x+2=(x-1)(x-2)=0$ 得 $x=1$ 或 $x=2$，故 $C=\{1,\,2\}$。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第2题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		设 $P$ 表示平面内的动点，属于下列集合的点组成什么图形？
+		\begin{enumerate}[(1)]
+			\item $\{P\mid PA=PB\}$（$A,B$ 是两个不同定点）；
+			\item $\{P\mid PO=3\ \mathrm{cm}\}$（$O$ 是定点）。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item 到两个定点 $A,B$ 距离相等的点的集合，是线段 $AB$ 的\textbf{垂直平分线}。
+			\item 到定点 $O$ 的距离等于定长 $3\ \mathrm{cm}$ 的点的集合，是以 $O$ 为圆心、$3\ \mathrm{cm}$ 为半径的\textbf{圆}。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第3题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		设平面内有 $\triangle ABC$，且 $P$ 表示这个平面内的动点，指出属于集合
+		$\{P\mid PA=PB\}\cap\{P\mid PA=PC\}$ 的点是什么。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		集合 $\{P\mid PA=PB\}$ 是边 $AB$ 的垂直平分线，集合 $\{P\mid PA=PC\}$ 是边 $AC$ 的垂直平分线。
+
+		它们的交集就是 $\triangle ABC$ 两条边的垂直平分线的交点，即 $\triangle ABC$ 的\textbf{外心}（三边垂直平分线的交点，也就是 $\triangle ABC$ 外接圆的圆心），该点到三个顶点 $A,B,C$ 的距离相等。
+	\end{solve}
+\end{frame}
+
+%================ 第4题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		请用``充分不必要条件''``必要不充分条件''``充要条件''``既不充分也不必要条件''填空：
+		\begin{enumerate}[(1)]
+			\item 三角形两边上的高相等是这个三角形为等腰三角形的 \underline{\hspace{3em}}；
+			\item $x\in A$ 是 $x\in A\cup B$ 的 \underline{\hspace{3em}}；
+			\item $x\in A$ 是 $x\in A\cap B$ 的 \underline{\hspace{3em}}；
+			\item $x,y$ 为无理数是 $x+y$ 为无理数的 \underline{\hspace{3em}}。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\textbf{答案：}(1) 充要条件；(2) 充分不必要条件；(3) 必要不充分条件；(4) 既不充分也不必要条件。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item 设三角形面积为 $S$，两边 $a,b$ 上的高分别为 $h_a,h_b$，则 $S=\frac12 a h_a=\frac12 b h_b$。由 $h_a=h_b$ 得 $a=b$，反之亦然，故为\textbf{充要条件}。
+			\item $x\in A\Rightarrow x\in A\cup B$，但 $x\in A\cup B$ 不一定有 $x\in A$（也可能 $x\in B$），故 $x\in A$ 是 $x\in A\cup B$ 的\textbf{充分不必要条件}。
+			\item $x\in A\cap B\Rightarrow x\in A$，但 $x\in A$ 不一定有 $x\in A\cap B$，故 $x\in A$ 是 $x\in A\cap B$ 的\textbf{必要不充分条件}。
+			\item 取 $x=\sqrt2,\ y=-\sqrt2$，均为无理数，但 $x+y=0$ 为有理数；又取 $x=1,\ y=\sqrt2$，$x+y=1+\sqrt2$ 为无理数，但 $1$ 是有理数。故为\textbf{既不充分也不必要条件}。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第5题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		已知 $a,b,c$ 是实数，判断下列命题的真假：
+		\begin{enumerate}[(1)]
+			\item ``$a>b$'' 是 ``$a^2>b^2$'' 的充分条件；\hfill（\quad）
+			\item ``$a>b$'' 是 ``$a^2>b^2$'' 的必要条件；\hfill（\quad）
+			\item ``$a>b$'' 是 ``$ac^2>bc^2$'' 的充分条件；\hfill（\quad）
+			\item ``$a>b$'' 是 ``$ac^2>bc^2$'' 的必要条件。\hfill（\quad）
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\small
+		\textbf{答案：}(1) 假；(2) 假；(3) 假；(4) 真。
+		\begin{enumerate}[(1)]
+			\item 反例：$a=1,\ b=-2$，$a>b$ 但 $a^2=1<4=b^2$，故为假。
+			\item 反例：$a=-2,\ b=1$，$a^2=4>1=b^2$ 但 $a<b$，故为假。
+			\item 反例：$c=0$ 时 $ac^2=bc^2=0$，故为假。
+			\item 由 $ac^2>bc^2$ 知 $c^2>0$，两边同除以 $c^2$ 得 $a>b$，故为真。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第6题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		用符号``$\forall$''与``$\exists$''表示下列含有量词的命题，并判断真假：
+		\begin{enumerate}[(1)]
+			\item 任意实数的平方大于或等于 $0$；
+			\item 对任意实数 $a$，二次函数 $y=x^2+a$ 的图象关于 $y$ 轴对称；
+			\item 存在整数 $x,y$，使得 $2x+4y=3$；
+			\item 存在一个无理数，它的立方是有理数。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item $\forall x\in\mathbf{R},\ x^2\geqslant 0$。\textbf{真}。
+			\item $\forall a\in\mathbf{R}$，二次函数 $y=x^2+a$ 的图象关于 $y$ 轴对称。\textbf{真}。
+			\item $\exists x,y\in\mathbf{Z},\ 2x+4y=3$。左边 $2x+4y=2(x+2y)$ 是偶数，右边 $3$ 是奇数，矛盾，\textbf{假}。
+			\item $\exists$ 无理数 $x$，使 $x^3$ 为有理数。取 $x=\sqrt[3]{2}$，它是无理数，而 $x^3=2$ 是有理数，\textbf{真}。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第7题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		写出下列命题的否定，并判断它们的真假：
+		\begin{enumerate}[(1)]
+			\item $\forall a\in\mathbf{R}$，一元二次方程 $x^2-ax-1=0$ 有实根；
+			\item 每个正方形都是平行四边形；
+			\item $\exists m\in\mathbf{N},\ \sqrt{m^2+1}\in\mathbf{N}$；
+			\item 存在一个四边形 $ABCD$，其内角和不等于 $360^\circ$。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item 否定：$\exists a\in\mathbf{R}$，方程 $x^2-ax-1=0$ 无实根。$\Delta=a^2+4>0$ 恒成立，原命题为真，故否定为\textbf{假}。
+			\item 否定：存在一个正方形不是平行四边形。显然\textbf{假}。
+			\item 否定：$\forall m\in\mathbf{N},\ \sqrt{m^2+1}\notin\mathbf{N}$。取 $m=0$，$\sqrt{1}=1\in\mathbf{N}$，原命题为真，故否定为\textbf{假}。
+			\item 否定：任意四边形 $ABCD$ 的内角和都等于 $360^\circ$。真命题，故否定为\textbf{真}。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第8题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		已知集合 $A=\{(x,y)\mid 2x-y=0\}$，$B=\{(x,y)\mid 3x+y=0\}$，$C=\{(x,y)\mid 2x-y=3\}$，求 $A\cap B$，$A\cap C$，并解释它们的几何意义。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\textbf{求 $A\cap B$：}解方程组 $\begin{cases}2x-y=0,\\ 3x+y=0,\end{cases}$ 两式相加得 $5x=0$，故 $x=0,\ y=0$。
+		\[A\cap B=\{(0,0)\}.\]
+		几何意义：直线 $2x-y=0$ 与直线 $3x+y=0$ \textbf{相交于原点} $(0,0)$。
+
+		\textbf{求 $A\cap C$：}方程组 $\begin{cases}2x-y=0,\\ 2x-y=3\end{cases}$ 矛盾，无解。
+		\[A\cap C=\varnothing.\]
+		几何意义：直线 $2x-y=0$ 与直线 $2x-y=3$ 斜率相同、截距不同，两直线\textbf{平行}，没有公共点。
+	\end{solve}
+\end{frame}
+
+%================ 第9题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		已知集合 $A=\{1,\,3,\,a^2\}$，$B=\{1,\,a+2\}$，是否存在实数 $a$，使得 $A\cup B=A$？若存在，试求出实数 $a$ 的值；若不存在，请说明理由。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		$A\cup B=A\iff B\subseteq A$。因为 $1\in A$，所以只需 $a+2\in A=\{1,3,a^2\}$，分三种情况：
+		\begin{enumerate}[(1)]
+			\item $a+2=1$，得 $a=-1$。此时 $a^2=1$，$A=\{1,3\}$，$B=\{1\}$，满足 $B\subseteq A$。
+			\item $a+2=3$，得 $a=1$。此时 $a^2=1$，$A=\{1,3\}$，$B=\{1,3\}$，满足 $B\subseteq A$。
+			\item $a+2=a^2$，即 $a^2-a-2=0$，得 $a=2$ 或 $a=-1$。
+			$a=2$ 时，$A=\{1,3,4\}$，$B=\{1,4\}$，满足 $B\subseteq A$；$a=-1$ 已在(1)中。
+		\end{enumerate}
+		综上，存在这样的实数 $a$，且 $a=-1$ 或 $a=1$ 或 $a=2$。
+	\end{solve}
+\end{frame}
+
+%================ 第10题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+		把下列定理表示的命题写成含有量词的命题：
+		\begin{enumerate}[(1)]
+			\item 勾股定理；
+			\item 三角形内角和定理。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+		\begin{enumerate}[(1)]
+			\item $\forall$ 直角三角形，若它的两条直角边长为 $a,b$，斜边长为 $c$，则 $a^2+b^2=c^2$。
+			\item $\forall \triangle ABC$，它的三个内角之和 $\angle A+\angle B+\angle C=180^\circ$。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%================ 第11题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		学校举办运动会时，高一(1)班共有 $28$ 名同学参加比赛，有 $15$ 人参加游泳比赛，有 $8$ 人参加田径比赛，有 $14$ 人参加球类比赛，同时参加游泳比赛和田径比赛的有 $3$ 人，同时参加游泳比赛和球类比赛的有 $3$ 人，没有人同时参加三项比赛。同时参加田径和球类比赛的有多少人？只参加游泳一项比赛的有多少人？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		设参加游泳、田径、球类比赛的同学集合分别为 $S,T,B$，记同时参加田径和球类比赛的有 $x$ 人。由题意：
+		\[|S|=15,\ |T|=8,\ |B|=14,\ |S\cup T\cup B|=28,\ |S\cap T|=3,\ |S\cap B|=3,\ |S\cap T\cap B|=0.\]
+		由容斥原理：
+		\[|S\cup T\cup B|=|S|+|T|+|B|-|S\cap T|-|S\cap B|-|T\cap B|+|S\cap T\cap B|,\]
+		即 $28=15+8+14-3-3-x+0$，解得 $x=0$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{solve}[接上页]
+	\vspace{1ex}
+	只参加游泳一项的人数为
+	\[|S|-|S\cap T|-|S\cap B|+|S\cap T\cap B|=15-3-3+0=9.\]
+	故同时参加田径和球类比赛的有 $0$ 人，只参加游泳一项比赛的有 $9$ 人。
+	\end{solve}
+\end{frame}
+
+%================ 第12题 =================
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+		根据下述事实，分别写出含有量词的全称量词命题或存在量词命题：
+		\begin{enumerate}[(1)]
+			\item $1=1^2$，$1+3=2^2$，$1+3+5=3^2$，$1+3+5+7=4^2$，$1+3+5+7+9=5^2$，$\cdots\cdots$
+			\item 如图，在 $\triangle ABC$ 中，$AD$，$BE$ 与 $CF$ 分别为 $BC$，$AC$ 与 $AB$ 边上的高，则 $AD$，$BE$ 与 $CF$ 所在的直线交于一点 $O$。
+		\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+		\begin{enumerate}[(1)]
+			\item $\forall n\in\mathbf{N}^{*}$，都有
+			\[1+3+5+\cdots+(2n-1)=n^2.\]
+			\item $\forall \triangle ABC$，它的三条高所在的直线交于一点（垂心）。
+		\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9, every node/.style={inner sep=1pt}]
+		% 坐标：A(3,5) B(0,0) C(8,0) D(3,0) E(4,4) F(2.12,3.53) O(3,3)
+		\coordinate (A) at (3,5);
+		\coordinate (B) at (0,0);
+		\coordinate (C) at (8,0);
+		\coordinate (D) at (3,0);
+		\coordinate (E) at (4,4);
+		\coordinate (F) at (2.12,3.53);
+		\coordinate (O) at (3,3);
+		% 三角形边
+		\draw[thick] (B)--(A)--(C)--cycle;
+		% 三条高
+		\draw[thick,xy_orange] (A)--(D);
+		\draw[thick,xy_orange] (B)--(E);
+		\draw[thick,xy_orange] (C)--(F);
+		% 垂足直角标记
+		\draw (D) rectangle +(0.3,0.3);
+		\draw pic[draw, angle radius=0.25cm] {right angle=C--E--B};
+		\draw pic[draw, angle radius=0.25cm] {right angle=A--F--C};
+		% 顶点标注
+		\node[above] at (A) {$A$};
+		\node[below left] at (B) {$B$};
+		\node[below right] at (C) {$C$};
+		\node[below] at (D) {$D$};
+		\node[right] at (E) {$E$};
+		\node[left] at (F) {$F$};
+		\node at ([xshift=4pt,yshift=-4pt]O) {$O$};
+		\fill (O) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,335 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[8.1成对数据的相关关系]{8.1 成对数据的相关关系}
+\subtitle{相关关系、散点图、正相关与负相关}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{变量之间的相关关系}
+
+\begin{frame}{两个变量之间的关系}
+	在客观世界中，普遍存在着变量之间的关系.
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[确定性关系]
+			当自变量取一定值时，因变量的取值是唯一确定的. 这是一种\textbf{函数关系}.
+			\vspace{0.5em}
+			
+			例如：正方形面积 \(S\) 与边长 \(x\)，\(S=x^2\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[相关关系]
+			当自变量取一定值时，因变量的取值带有一定的\textbf{随机性}. 这种两个变量间有一定联系，但又不能完全用函数关系式表达的关系，称为\textbf{相关关系}.
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		例如：人的身高与体重、粮食产量与施肥量、商品销售收入与广告支出等.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\begin{exploration}
+		某个男孩的年龄与身高的统计数据如下：
+		\[
+		\begin{array}{c|cccccccc}
+		\text{年龄/岁} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+		\text{身高/cm} & 78 & 87 & 98 & 108 & 115 & 120 & 125 & 130
+		\end{array}
+		\]
+		在平面直角坐标系中描出这些点，你能发现什么规律？
+	\end{exploration}
+\end{frame}
+
+\begin{frame}{散点图}
+	\begin{definition}
+		\textbf{散点图}：将两个变量的各对数据在直角坐标系中描点，得到的图形称为散点图.
+	\end{definition}
+	\vspace{-0.5em}
+	\begin{center}
+		\begin{tikzpicture}[baseline=3cm]
+			\begin{axis}[
+				width=8.5cm, height=5.5cm,
+				xmin=0, xmax=9,
+				ymin=70, ymax=140,
+				xtick={1,2,3,4,5,6,7,8},
+				ytick={80,90,100,110,120,130},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={年龄/岁}, ylabel={身高/cm},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2.5pt, color=xy_orange!80!black] coordinates {
+				(1,78) (2,87) (3,98) (4,108) (5,115) (6,120) (7,125) (8,130)
+			};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\captionof{figure}{年龄与身高的散点图}
+	\label{fig:scatter1}
+\end{frame}
+
+\section{正相关与负相关}
+
+\begin{frame}{正相关}
+	\begin{definition}
+		如果两个变量的散点图中点的分布，从整体上看\textbf{大致分布在一条直线附近}，并且当一个变量的值由小变大时，另一个变量的值也由小变大，这种相关称为\textbf{正相关}.
+	\end{definition}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}[baseline=3cm]
+			\begin{axis}[
+				width=7cm, height=4.5cm,
+				xmin=0, xmax=10, ymin=0, ymax=20,
+				xtick=\empty, ytick=\empty,
+				axis lines=middle, axis line style={->},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2pt, color=xy_orange!80!black] coordinates {
+				(1,2) (2,4) (3,5) (4,7) (5,8) (6,10) (7,12) (8,14) (9,16)
+			};
+			\addplot[color=xy_blue!70!blue, line width=1pt, dashed, domain=0.5:9.5] {1.8*x+0.5};
+			\end{axis}
+		\end{tikzpicture}
+		\column{0.4\textwidth}
+		\begin{summarybox-answer}
+			正相关时，散点图中的点散布在从左下角到右上角的区域.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{负相关}
+	\begin{definition}
+		如果两个变量的散点图中点的分布，从整体上看大致分布在一条直线附近，但是当一个变量的值由小变大时，另一个变量的值反而由大变小，这种相关称为\textbf{负相关}.
+	\end{definition}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{tikzpicture}[baseline=3cm]
+			\begin{axis}[
+				width=7cm, height=4.5cm,
+				xmin=0, xmax=10, ymin=0, ymax=20,
+				xtick=\empty, ytick=\empty,
+				axis lines=middle, axis line style={->},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2pt, color=xy_orange!80!black] coordinates {
+				(1,17) (2,15) (3,14) (4,12) (5,11) (6,9) (7,7) (8,5) (9,4)
+			};
+			\addplot[color=xy_blue!70!blue, line width=1pt, dashed, domain=0.5:9.5] {-1.7*x+18.5};
+			\end{axis}
+		\end{tikzpicture}
+		\column{0.4\textwidth}
+		\begin{summarybox-answer}
+			负相关时，散点图中的点散布在从左上角到右下角的区域.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{线性相关与非线性相关}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[线性相关]
+			如果两个变量的散点图中点的分布，从整体上看大致分布在一条\textbf{直线}附近，则称这两个变量之间具有\textbf{线性相关关系}.
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[非线性相关]
+			如果两个变量的散点图中点的分布大致分布在一条\textbf{曲线}附近，则称这两个变量之间具有\textbf{非线性相关关系}（或曲线相关）.
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\begin{center}
+	\begin{tikzpicture}[baseline=2.5cm]
+		\begin{axis}[
+			width=6.5cm, height=4cm,
+			xmin=0, xmax=10, ymin=0, ymax=20,
+			xtick=\empty, ytick=\empty,
+			axis lines=middle, axis line style={->},
+		]
+		\addplot[only marks, mark=*, mark size=1.5pt, color=xy_orange!80!black] coordinates {
+			(1,18) (2,14) (3,10) (4,7) (5,5) (6,5.5) (7,7) (8,11) (9,16)
+		};
+		\addplot[color=xy_blue!70!blue, line width=1pt, dashed, domain=0.5:9.5] {0.5*(x-5)^2+4.5};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\captionof{figure}{非线性相关的散点图}
+\end{frame}
+
+\begin{frame}{例1：判断相关关系类型}
+	\begin{exam}
+		在下列两个变量的关系中，哪些是相关关系？
+		\begin{enumerate}[(1)]
+			\item 正方形的边长与面积；
+			\item 一个学生的身高与学习成绩；
+			\item 汽车的重量与每消耗1升汽油所行驶的平均路程；
+			\item 日光照时间与农作物的产量.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 是函数关系（确定性关系）；\\
+		(2) 身高与学习成绩之间没有必然联系，不是相关关系；\\
+		(3) 汽车越重，每升油行驶路程越短，是\textbf{负相关}；\\
+		(4) 日光照时间在一定范围内越长，产量越高，是\textbf{正相关}.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		下面是某小卖部6天的营业额与气温的对比表：
+		\[
+		\begin{array}{c|cccccc}
+		\text{气温/$^\circ$C} & 14 & 12 & 8 & 6 & 10 & 13 \\ \hline
+		\text{营业额/元} & 200 & 195 & 190 & 190 & 200 & 205
+		\end{array}
+		\]
+		\begin{enumerate}[(1)]
+			\item 画出散点图；
+			\item 判断气温与营业额之间是正相关还是负相关.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		散点图中点从左下角到右上角分布，气温越高营业额越高，因此是\textbf{正相关}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节要点]
+		\begin{enumerate}[(1)]
+			\item 相关关系：两个变量之间有一定联系，但不能用函数关系式精确表示；
+			\item 散点图：在直角坐标系中描出各对数据点；
+			\item 正相关：一个变量增大，另一个变量也增大（点从左下到右上）；
+			\item 负相关：一个变量增大，另一个变量反而减小（点从左上到右下）；
+			\item 线性相关：点大致分布在一条直线附近.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P104 练习 第1、2题
+			\item 习题8.1\quad 复习巩固 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

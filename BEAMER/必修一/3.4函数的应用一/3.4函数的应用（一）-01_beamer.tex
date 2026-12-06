@@ -1,0 +1,94 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{ctex}
+\usepackage{booktabs}
+
+% 引入您提供的样式文件
+\usepackage{XyygU}
+
+\begin{document}
+	
+	\begin{frame}{3.4 函数的应用（一）}
+		\vspace{0.5em}
+		\begin{block}{}
+			我们学习过的一次函数、二次函数、幂函数等都与现实世界有紧密联系. 下面通过一些实例感受它们的广泛应用，体会利用函数模型解决实际问题的过程与方法.
+		\end{block}
+	\end{frame}
+	
+	\begin{frame}{例1}
+		\textbf{例1} 设小王的专项扣除比例、专项附加扣除金额、依法确定的其他扣除金额与 3.1.2 例8相同，全年综合所得收入额为 \(x\)（单位：元），应缴纳综合所得个税税额为 \(y\)（单位：元）.
+		\begin{itemize}
+			\item （1）求 \(y\) 关于 \(x\) 的函数解析式；
+			\item （2）如果小王全年的综合所得由 \(117\,600\) 元增加到 \(153\,600\) 元，那么他全年应缴纳多少综合所得个税？
+		\end{itemize}
+		
+		\vspace{0.5em}
+		\textbf{分析：}根据 3.1.2 例8中公式②，可得应纳税所得额 \(t\) 关于综合所得收入额 \(x\) 的解析式 \(t=g(x)\)，再结合 \(y=f(t)\) 的解析式③，即可得出 \(y\) 关于 \(x\) 的函数解析式.
+	\end{frame}
+	
+	\begin{frame}{解：（1）求函数解析式}
+		\textbf{解：}（1）由个人应纳税所得额计算公式，可得
+		\begin{align*}
+			t &= x - 60\,000 - x(8\% + 2\% + 1\% + 9\%) - 9\,600 - 560 \\
+			&= 0.8x - 70\,160.
+		\end{align*}
+		令 \(t=0\)，得 \(x=87\,700\).
+		
+		根据个人应纳税所得额的规定可知，当 \(0 \leqslant x \leqslant 87\,700\) 时，\(t=0\). 所以，个人应纳税所得额 \(t\) 关于综合所得收入额 \(x\) 的函数解析式为
+		\[
+		t = \begin{cases}
+			0, & 0 \leqslant x \leqslant 87\,700, \\
+			0.8x - 70\,160, & x > 87\,700.
+		\end{cases}
+		\]
+	\end{frame}
+	
+	\begin{frame}{求函数解析式（续）}
+		结合 3.1.2 例8 的解析式③，可得：
+		\small
+		\begin{itemize}
+			\item 当 \(0 \leqslant x \leqslant 87\,700\) 时，\(t=0\)，所以 \(y=0\)；
+			\item 当 \(87\,700 < x \leqslant 132\,700\) 时，\(0 < t \leqslant 36\,000\)，所以 \\ \(y = t \times 3\% = 0.024x - 2\,104.8\)；
+			\item 当 \(132\,700 < x \leqslant 267\,700\) 时，\(36\,000 < t \leqslant 144\,000\)，所以 \\ \(y = t \times 10\% - 2\,520 = 0.08x - 9\,536\)；
+			\item 当 \(267\,700 < x \leqslant 462\,700\) 时，\(144\,000 < t \leqslant 300\,000\)，所以 \\ \(y = t \times 20\% - 16\,920 = 0.16x - 30\,952\)；
+			\item 当 \(462\,700 < x \leqslant 612\,700\) 时，\(300\,000 < t \leqslant 420\,000\)，所以 \\ \(y = t \times 25\% - 31\,920 = 0.2x - 49\,460\)；
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{求函数解析式（续）}
+		\small
+		\begin{itemize}
+			\item 当 \(612\,700 < x \leqslant 912\,700\) 时，\(420\,000 < t \leqslant 660\,000\)，所以 \\ \(y = t \times 30\% - 52\,920 = 0.24x - 73\,968\)；
+			\item 当 \(912\,700 < x \leqslant 1\,287\,700\) 时，\(660\,000 < t \leqslant 960\,000\)，所以 \\ \(y = t \times 35\% - 85\,920 = 0.28x - 110\,476\)；
+			\item 当 \(x > 1\,287\,700\) 时，\(t > 960\,000\)，所以 \\ \(y = t \times 45\% - 181\,920 = 0.36x - 213\,492\).
+		\end{itemize}
+		
+		所以，函数解析式为
+		\begin{equation*}
+			y = \begin{cases}
+				0, & 0 \leqslant x \leqslant 87\,700, \\
+				0.024x - 2\,104.8, & 87\,700 < x \leqslant 132\,700, \\
+				0.08x - 9\,536, & 132\,700 < x \leqslant 267\,700, \\
+				0.16x - 30\,952, & 267\,700 < x \leqslant 462\,700, \\
+				0.2x - 49\,460, & 462\,700 < x \leqslant 612\,700, \\
+				0.24x - 73\,968, & 612\,700 < x \leqslant 912\,700, \\
+				0.28x - 110\,476, & 912\,700 < x \leqslant 1\,287\,700, \\
+				0.36x - 213\,492, & x > 1\,287\,700.
+			\end{cases} \tag{④}
+		\end{equation*}
+	\end{frame}
+	
+	\begin{frame}{解：（2）计算个税}
+		\textbf{（2）}根据④，当 \(x=153\,600\) 时，
+		\[
+		y = 0.08 \times 153\,600 - 9\,536 = 2\,752.
+		\]
+		所以，小王全年需要缴纳的综合所得个税税额为 \(2\,752\) 元.
+		
+		\vspace{1em}
+		根据个人收入情况，利用上面获得的个税和综合所得收入关系的函数解析式，就可以直接求得应缴纳的个税.
+	\end{frame}
+	
+\end{document}

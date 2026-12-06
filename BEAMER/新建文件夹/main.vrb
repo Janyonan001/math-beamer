@@ -1,0 +1,27 @@
+\frametitle{Bibliography}
+
+Use BibTeX. Put your bibliography in a separate file (e.g. biblio.bib):
+\begin{lstlisting}
+@book{lamport86 ,
+     author =    "Leslie Lamport" ,
+     title =     "\LaTeX: A Document Preparation System" ,
+     publisher = "Addison--Wesley Pub.\ Co." ,
+     year =      "1986" ,
+     address =   "Reading, MA" }
+\end{lstlisting}
+Now use it in your main file.
+\begin{columns}
+\begin{column}{5cm}
+\begin{lstlisting}
+In \cite{lamport86} is given a detailed description of the use of BibTeX.
+...
+\bibliographystyle{plain}
+\bibliography{biblio.bib}
+\end{lstlisting}
+\end{column}
+\begin{column}{5cm}
+In \cite{lamport86} is given a detailed description of the use of BibTeX.
+\end{column}
+\end{columns}
+\bibliographystyle{plain}
+\bibliography{biblio.bib}

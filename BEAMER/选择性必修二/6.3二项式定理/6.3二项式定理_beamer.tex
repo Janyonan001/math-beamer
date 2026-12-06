@@ -1,0 +1,473 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[6.3 二项式定理]{6.3 二项式定理}
+\subtitle{二项式定理及二项式系数的性质}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{二项式定理}
+
+\begin{frame}{问题引入}
+	\begin{exploration}
+	我们知道：
+	\[
+		(a+b)^2 = a^2 + 2ab + b^2
+	\]
+	\[
+		(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3
+	\]
+	那么 $(a+b)^n$ 展开后是什么样的呢？
+	\end{exploration}
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		观察 $(a+b)^2 = (a+b)(a+b)$ 的展开过程：\\
+		从两个括号中各选一个字母相乘，所有可能的结果：
+		\begin{itemize}
+			\item 选两个 $a$：$\mathrm{C}_{2}^{2} = 1$ 种，得到 $a^2$
+			\item 选一个 $a$ 一个 $b$：$\mathrm{C}_{2}^{1} = 2$ 种，得到 $2ab$
+			\item 选两个 $b$：$\mathrm{C}_{2}^{0} = 1$ 种，得到 $b^2$
+		\end{itemize}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{二项式定理}
+	\begin{summarybox}[二项式定理]
+	一般地，对于任意正整数 $n$，有
+	\[
+		(a+b)^n = \mathrm{C}_{n}^{0}a^n + \mathrm{C}_{n}^{1}a^{n-1}b + \cdots + \mathrm{C}_{n}^{k}a^{n-k}b^{k} + \cdots + \mathrm{C}_{n}^{n}b^n
+	\]
+	这个公式叫做\textbf{二项式定理}.
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{说明：}\\
+		① 展开式共有 $n+1$ 项；\\
+		② 各项中 $a$ 的次数从 $n$ 递减到 $0$，$b$ 的次数从 $0$ 递增到 $n$；\\
+		③ 每一项中 $a$ 与 $b$ 的次数之和为 $n$；\\
+		④ $\mathrm{C}_{n}^{k}$ 叫做\textbf{二项式系数}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{通项公式}
+	\begin{summarybox}[通项公式]
+	二项展开式的第 $k+1$ 项（$k = 0, 1, 2, \cdots, n$）为：
+	\[
+		T_{k+1} = \mathrm{C}_{n}^{k} a^{n-k} b^{k}
+	\]
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{注意：}\\
+		① 通项是第 $k+1$ 项，不是第 $k$ 项；\\
+		② $a$ 的指数是 $n-k$，$b$ 的指数是 $k$；\\
+		③ 二项式系数 $\mathrm{C}_{n}^{k}$ 与展开式中某一项的系数不一定相同.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{杨辉三角}
+	\begin{center}
+	\begin{tikzpicture}[every node/.style={font=\small, circle, draw, inner sep=1.5pt}]
+		\node at (0,0) {1};
+		\node at (-0.7,-0.8) {1};
+		\node at (0.7,-0.8) {1};
+		\node at (-1.4,-1.6) {1};
+		\node at (0,-1.6) {2};
+		\node at (1.4,-1.6) {1};
+		\node at (-2.1,-2.4) {1};
+		\node at (-0.7,-2.4) {3};
+		\node at (0.7,-2.4) {3};
+		\node at (2.1,-2.4) {1};
+		\node at (-2.8,-3.2) {1};
+		\node at (-1.4,-3.2) {4};
+		\node at (0,-3.2) {6};
+		\node at (1.4,-3.2) {4};
+		\node at (2.8,-3.2) {1};
+		\node at (-3.5,-4.0) {1};
+		\node at (-2.1,-4.0) {5};
+		\node at (-0.7,-4.0) {10};
+		\node at (0.7,-4.0) {10};
+		\node at (2.1,-4.0) {5};
+		\node at (3.5,-4.0) {1};
+	\end{tikzpicture}
+	\end{center}
+	\begin{summarybox-answer}
+		杨辉三角直观地展示了二项式系数的规律：每个数等于它肩上两个数之和.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{二项式系数的性质}
+
+\begin{frame}{对称性}
+	\begin{summarybox}[性质1：对称性]
+	与首末两端"等距离"的两个二项式系数相等，即
+	\[
+		\mathrm{C}_{n}^{k} = \mathrm{C}_{n}^{n-k}
+	\]
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		这与组合数的性质 1 是一致的. 从杨辉三角看，每行的系数关于中间位置对称.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{增减性与最大值}
+	\begin{summarybox}[性质2：增减性与最大值]
+	二项式系数 $\mathrm{C}_{n}^{k}$ 当 $k < \dfrac{n}{2}$ 时逐渐增大，当 $k > \dfrac{n}{2}$ 时逐渐减小，且在中间取得最大值.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{最大值位置：}\\
+		① 当 $n$ 为偶数时，中间一项 $\mathrm{C}_{n}^{\frac{n}{2}}$ 取得最大值；\\
+		② 当 $n$ 为奇数时，中间两项 $\mathrm{C}_{n}^{\frac{n-1}{2}}$ 和 $\mathrm{C}_{n}^{\frac{n+1}{2}}$ 取得最大值.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{二项式系数的图象}
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=10cm, height=5.5cm,
+			xmin=-0.5, xmax=8.5,
+			ymin=0, ymax=75,
+			xtick={0,1,2,3,4,5,6,7,8},
+			ytick={0,10,20,30,40,50,60,70},
+			axis lines=middle,
+			axis line style={->},
+			xlabel={$k$}, ylabel={$\mathrm{C}_{8}^{k}$},
+			xlabel style={below right},
+			ylabel style={above left},
+			tick label style={font=\small},
+		]
+		\addplot[only marks, mark=*, mark size=3pt, color=blue!70!purple] coordinates {
+			(0,1) (1,8) (2,28) (3,56) (4,70) (5,56) (6,28) (7,8) (8,1)
+		};
+		\addplot[color=blue!50, line width=1pt, dashed] coordinates {
+			(0,1) (1,8) (2,28) (3,56) (4,70) (5,56) (6,28) (7,8) (8,1)
+		};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{summarybox-answer}
+		$n=8$ 时，二项式系数在 $k=4$ 处取得最大值 $\mathrm{C}_{8}^{4} = 70$.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{各二项式系数之和}
+	\begin{summarybox}[性质3：各二项式系数之和]
+	\[
+		\mathrm{C}_{n}^{0} + \mathrm{C}_{n}^{1} + \mathrm{C}_{n}^{2} + \cdots + \mathrm{C}_{n}^{n} = 2^n
+	\]
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\textbf{证明：}在二项式定理中令 $a = b = 1$：
+		\[
+			(1+1)^n = \mathrm{C}_{n}^{0} + \mathrm{C}_{n}^{1} + \cdots + \mathrm{C}_{n}^{n}
+		\]
+		即 $2^n = \mathrm{C}_{n}^{0} + \mathrm{C}_{n}^{1} + \cdots + \mathrm{C}_{n}^{n}$.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{推论：}奇数项二项式系数之和等于偶数项二项式系数之和，即
+		\[
+			\mathrm{C}_{n}^{0} + \mathrm{C}_{n}^{2} + \mathrm{C}_{n}^{4} + \cdots = \mathrm{C}_{n}^{1} + \mathrm{C}_{n}^{3} + \mathrm{C}_{n}^{5} + \cdots = 2^{n-1}
+		\]
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：展开式}
+	\begin{exam}
+	求 $\left(x + \dfrac{1}{x}\right)^6$ 的展开式.
+	\end{exam}
+	\pause
+	\begin{solve}
+		由二项式定理：
+		\[
+			\left(x+\frac{1}{x}\right)^6 = \mathrm{C}_{6}^{0}x^6 + \mathrm{C}_{6}^{1}x^5\left(\frac{1}{x}\right) + \mathrm{C}_{6}^{2}x^4\left(\frac{1}{x}\right)^2 + \cdots + \mathrm{C}_{6}^{6}\left(\frac{1}{x}\right)^6
+		\]
+		化简得：
+		\[
+			= x^6 + 6x^4 + 15x^2 + 20 + 15x^{-2} + 6x^{-4} + x^{-6}
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：求特定项}
+	\begin{exam}
+	求 $\left(2x - \dfrac{1}{\sqrt{x}}\right)^9$ 的展开式中常数项.
+	\end{exam}
+	\pause
+	\begin{solve}
+		通项公式：
+		\[
+			T_{k+1} = \mathrm{C}_{9}^{k}(2x)^{9-k}\left(-\frac{1}{\sqrt{x}}\right)^k = \mathrm{C}_{9}^{k} \cdot 2^{9-k} \cdot (-1)^k \cdot x^{9-k-\frac{k}{2}}
+		\]
+		要求常数项，即 $x$ 的指数为 0：
+		\[
+			9 - k - \frac{k}{2} = 0 \quad\Rightarrow\quad 9 - \frac{3k}{2} = 0 \quad\Rightarrow\quad k = 6
+		\]
+		所以常数项为：
+		\[
+			T_{7} = \mathrm{C}_{9}^{6} \cdot 2^{3} \cdot (-1)^6 = 84 \times 8 \times 1 = 672
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3：系数之和}
+	\begin{exam}
+	求 $(1+2x)^7$ 的展开式中：
+	\begin{enumerate}[(1)]
+		\item 二项式系数之和；
+		\item 各项系数之和；
+		\item 奇数项系数之和.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) 二项式系数之和 = $2^7 = 128$.\\[0.3em]
+	(2) 令 $x = 1$，得各项系数之和 = $(1+2)^7 = 3^7 = 2187$.\\[0.3em]
+	(3) 设 $f(x) = (1+2x)^7$，奇数项系数之和 = $\dfrac{f(1)+f(-1)}{2} = \dfrac{3^7+(-1)^7}{2} = \dfrac{2187-1}{2} = 1093$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4：近似计算}
+	\begin{exam}
+	求 $1.02^5$ 的近似值（精确到 0.001）.
+	\end{exam}
+	\pause
+	\begin{solve}
+		\[
+			1.02^5 = (1+0.02)^5 = 1 + 5 \times 0.02 + 10 \times 0.02^2 + 10 \times 0.02^3 + \cdots
+		\]
+		计算各项：
+		\begin{itemize}
+			\item 第 1 项：$1$
+			\item 第 2 项：$5 \times 0.02 = 0.1$
+			\item 第 3 项：$10 \times 0.0004 = 0.004$
+			\item 第 4 项：$10 \times 0.000008 = 0.00008 < 0.001$
+		\end{itemize}
+		所以 $1.02^5 \approx 1 + 0.1 + 0.004 = 1.104$.
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1}
+	\begin{question}
+	求 $(2a+b)^4$ 的展开式.
+	\end{question}
+	\pause
+	\begin{solve}
+		\[
+			(2a+b)^4 = \mathrm{C}_{4}^{0}(2a)^4 + \mathrm{C}_{4}^{1}(2a)^3b + \mathrm{C}_{4}^{2}(2a)^2b^2 + \mathrm{C}_{4}^{3}(2a)b^3 + \mathrm{C}_{4}^{4}b^4
+		\]
+		\[
+			= 16a^4 + 32a^3b + 24a^2b^2 + 8ab^3 + b^4
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2}
+	\begin{question}
+	求 $(x^2 - \dfrac{1}{x})^9$ 的展开式中 $x^9$ 的系数.
+	\end{question}
+	\pause
+	\begin{solve}
+		通项：
+		\[
+			T_{k+1} = \mathrm{C}_{9}^{k}(x^2)^{9-k}\left(-\frac{1}{x}\right)^k = \mathrm{C}_{9}^{k}(-1)^k x^{18-2k-k} = \mathrm{C}_{9}^{k}(-1)^k x^{18-3k}
+		\]
+		令 $18 - 3k = 9$，得 $k = 3$.\\
+		所以 $x^9$ 的系数为 $\mathrm{C}_{9}^{3}(-1)^3 = -84$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3}
+	\begin{question}
+	求 $(1-x)^13$ 的展开式中前 3 项.
+	\end{question}
+	\pause
+	\begin{solve}
+		前 3 项分别为：
+		\[
+			T_1 = \mathrm{C}_{13}^{0} = 1
+		\]
+		\[
+			T_2 = \mathrm{C}_{13}^{1}(-x) = -13x
+		\]
+		\[
+			T_3 = \mathrm{C}_{13}^{2}(-x)^2 = 78x^2
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节课要点]
+	\begin{enumerate}
+		\item \textbf{二项式定理}：$(a+b)^n = \sum\limits_{k=0}^{n} \mathrm{C}_{n}^{k} a^{n-k} b^k$.
+		\item \textbf{通项公式}：$T_{k+1} = \mathrm{C}_{n}^{k} a^{n-k} b^k$.
+		\item \textbf{二项式系数性质}：
+		\begin{itemize}
+			\item 对称性：$\mathrm{C}_{n}^{k} = \mathrm{C}_{n}^{n-k}$
+			\item 中间最大：$k = \frac{n}{2}$ 附近取最大值
+			\item 系数和：$\sum \mathrm{C}_{n}^{k} = 2^n$
+		\end{itemize}
+		\item \textbf{常用方法}：赋值法求系数和，通项法求特定项.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P32 练习 第 1、2、3 题
+		\item 习题 6.3\quad 复习巩固 第 1、2、3、4 题
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

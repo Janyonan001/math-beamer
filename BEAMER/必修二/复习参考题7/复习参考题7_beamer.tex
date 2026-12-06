@@ -1,0 +1,161 @@
+\input{D:/BEAMER/必修二/preamble_review.tex}
+
+\title[复习参考题7 解答]{第七章 复数 \ 复习参考题7 解答}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{1. 选择题}
+    \begin{enumerate}[(1)]
+      \item 复数 $a+bi$ 与 $c+di$ 的积是实数的充要条件是（\quad）。\\
+        (A) $ad+bc=0$\quad (B) $ac+bd=0$\quad (C) $ac=bd$\quad (D) $ad=bc$
+      \item 复数 $\dfrac{5}{i-2}$ 的共轭复数是（\quad）。\\
+        (A) $i+2$\quad (B) $i-2$\quad (C) $-2-i$\quad (D) $2-i$
+      \item 当 $\dfrac{2}{3}<m<1$ 时，复数 $m(3+i)-(2+i)$ 在复平面内对应的点位于（\quad）。\\
+        (A) 第一象限\quad (B) 第二象限\quad (C) 第三象限\quad (D) 第四象限
+      \item 复数 $\sin40^\circ-i\cos40^\circ$ 的辐角主值是（\quad）。\\
+        (A) $40^\circ$\quad (B) $140^\circ$\quad (C) $220^\circ$\quad (D) $310^\circ$
+    \end{enumerate}
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$ 为实数 $\iff ad+bc=0$，选 \textbf{A}。\\
+    (2) $\dfrac{5}{i-2}=\dfrac{5(-2-i)}{(i-2)(-2-i)}=\dfrac{5(-2-i)}{5}=-2-i$，其共轭复数为 $-2+i=i-2$，选 \textbf{B}。\\
+    (3) $m(3+i)-(2+i)=(3m-2)+(m-1)i$。$\tfrac23<m<1$ 时 $3m-2>0,\ m-1<0$，点在第四象限，选 \textbf{D}。\\
+    (4) $\sin40^\circ-i\cos40^\circ=\cos50^\circ-i\sin50^\circ=\cos310^\circ+i\sin310^\circ$，选 \textbf{D}。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    \small
+    \textbf{2. 填空题}
+    \begin{enumerate}[(1)]
+      \item 若复数 $z$ 的模为 $5$，虚部为 $-4$，则 $z=$ \underline{\hspace{3em}}。
+      \item 已知复数 $z=1-2i$，那么 $\dfrac{1}{\bar z}=$ \underline{\hspace{3em}}。
+      \item 复数 $6+5i$ 与 $-3+4i$ 分别表示向量 $\overrightarrow{OA}$ 与 $\overrightarrow{OB}$，则表示向量 $\overrightarrow{BA}$ 的复数为 \underline{\hspace{3em}}。
+      \item 若 $\overrightarrow{OZ}$ 对应复数 $4i$，把 $\overrightarrow{OZ}$ 绕 $O$ 逆时针旋转 $45^\circ$ 后再把模变为原来的 $\sqrt2$ 倍得 $\overrightarrow{OZ_1}$，则与 $\overrightarrow{OZ_1}$ 对应的复数是 \underline{\hspace{3em}}。
+    \end{enumerate}
+  \end{Prob}
+  \vspace{-0.5em}
+  \begin{solve}
+    \small
+    (1) 设 $z=a-4i$，则 $a^2+16=25,\ a=\pm3$，故 $z=\pm3-4i$。\\
+    (2) $\bar z=1+2i$，$\dfrac{1}{\bar z}=\dfrac{1}{1+2i}=\dfrac{1-2i}{5}=\dfrac15-\dfrac25 i$。\\
+    (3) $\overrightarrow{BA}=\overrightarrow{OA}-\overrightarrow{OB}=(6+5i)-(-3+4i)=9+i$。\\
+    (4) 乘以 $\sqrt2\left(\cos45^\circ+i\sin45^\circ\right)=1+i$：$4i(1+i)=-4+4i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    3. 求证：$\,z\cdot\bar z=|z|^2=|\bar z|^2$。
+  \end{Prob}
+  \begin{solve}
+    设 $z=a+bi$（$a,b\in\mathbf{R}$），则 $\bar z=a-bi$。
+    \[ z\cdot\bar z=(a+bi)(a-bi)=a^2-(bi)^2=a^2+b^2.\]
+    又 $|z|=\sqrt{a^2+b^2},\ |\bar z|=\sqrt{a^2+(-b)^2}=\sqrt{a^2+b^2}$，故
+    \[ z\cdot\bar z=|z|^2=|\bar z|^2.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    4. 已知复数 $z$ 与 $(z+2)^2-8i$ 都是纯虚数，求 $z$。
+  \end{Prob}
+  \begin{solve}
+    因 $z$ 为纯虚数，设 $z=bi$（$b\in\mathbf{R},\ b\neq0$）。则
+    \[ (z+2)^2-8i=(2+bi)^2-8i=(4-b^2)+(4b-8)i.\]
+    它为纯虚数，需实部为 $0$：$4-b^2=0$，$b=\pm2$。\\
+    当 $b=2$ 时，虚部 $4b-8=0$，原式 $=0$ 不是纯虚数，舍去；\\
+    当 $b=-2$ 时，原式 $=-16i$ 为纯虚数。故 $z=-2i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    5. 在复数集 $\mathbf{C}$ 中解下列方程：
+    \begin{enumerate}[(1)]
+      \item $4x^2+9=0$；\qquad (2) $(x-3)(x-5)+2=0$。
+    \end{enumerate}
+  \end{Prob}
+  \begin{solve}
+    (1) $x^2=-\dfrac94$，故 $x=\pm\dfrac32 i$。\\[4pt]
+    (2) 展开 $x^2-8x+17=0$，$\Delta=64-68=-4<0$，
+    \[ x=\frac{8\pm\sqrt{-4}\,i}{2}=\frac{8\pm2i}{2}=4\pm i.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    6. 已知 $z_1=5+10i$，$z_2=3-4i$，$\dfrac{1}{z}=\dfrac{1}{z_1}+\dfrac{1}{z_2}$，求 $z$。
+  \end{Prob}
+  \begin{solve}
+    \[ \frac{1}{z}=\frac{z_1+z_2}{z_1z_2},\qquad z=\frac{z_1z_2}{z_1+z_2}.\]
+    $z_1+z_2=8+6i$，\ $z_1z_2=(5+10i)(3-4i)=55+10i$。故
+    \[ z=\frac{55+10i}{8+6i}=\frac{(55+10i)(8-6i)}{8^2+6^2}
+    =\frac{500-250i}{100}=5-\frac52 i.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    7. 已知 $(1+2i)z=4+3i$，求 $z$ 及 $\dfrac{\bar z}{z}$。
+  \end{Prob}
+  \begin{solve}
+    \[ z=\frac{4+3i}{1+2i}=\frac{(4+3i)(1-2i)}{5}=\frac{10-5i}{5}=2-i.\]
+    $\bar z=2+i$，故
+    \[ \frac{\bar z}{z}=\frac{2+i}{2-i}=\frac{(2+i)^2}{5}=\frac{3+4i}{5}=\frac35+\frac45 i.\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    8. (1) 求 $i^1,i^2,i^3,i^4,i^5,i^6,i^7,i^8$ 的值；\\
+    (2) 推测 $i^n$（$n\in\mathbf{N}^*$）的变化规律，并用式子表示。
+  \end{Prob}
+  \begin{solve}
+    (1) $i^1=i,\ i^2=-1,\ i^3=-i,\ i^4=1,\ i^5=i,\ i^6=-1,\ i^7=-i,\ i^8=1$。\\[4pt]
+    (2) $i^n$ 的值以 $4$ 为周期循环：
+    \[ i^{4k+1}=i,\quad i^{4k+2}=-1,\quad i^{4k+3}=-i,\quad i^{4k}=1\ (k\in\mathbf{N}).\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    9. 已知 $z_1=m+(4-m^2)i$（$m\in\mathbf{R}$），$z_2=2\cos\theta+(\lambda+3\sin\theta)i$（$\lambda,\theta\in\mathbf{R}$），且 $z_1=z_2$，求 $\lambda$ 的取值范围。
+  \end{Prob}
+  \begin{solve}
+    由 $z_1=z_2$ 得 $m=2\cos\theta$，且 $4-m^2=\lambda+3\sin\theta$。故
+    \[ \lambda=4-m^2-3\sin\theta=4-4\cos^2\theta-3\sin\theta=4\sin^2\theta-3\sin\theta.\]
+    令 $t=\sin\theta\in[-1,1]$，则 $\lambda=4t^2-3t$。该二次函数开口向上，对称轴 $t=\tfrac38\in[-1,1]$。\\
+    最小值在 $t=\tfrac38$：$\lambda_{\min}=4\cdot\tfrac{9}{64}-\tfrac98=-\tfrac{9}{16}$；\\
+    最大值在 $t=-1$：$\lambda_{\max}=4+3=7$。\\
+    所以 $\lambda\in\left[-\dfrac{9}{16},\,7\right]$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}
+    10. 在复平面的上半平面内有一个菱形 $OABC$，$\angle AOC=120^\circ$，点 $A$ 对应的复数是 $2+i$，求另外两个顶点 $B,C$ 对应的复数。
+  \end{Prob}
+  \begin{solve}
+    菱形邻边相等，$|OC|=|OA|=\sqrt5$，且 $C$ 由 $A$ 绕 $O$ 旋转得到。上半平面取逆时针旋转 $120^\circ$：
+    \[ C=(2+i)\left(\cos120^\circ+i\sin120^\circ\right)
+    =(2+i)\left(-\tfrac12+\tfrac{\sqrt3}{2}i\right)
+    =-1-\tfrac{\sqrt3}{2}+\left(\tfrac{\sqrt3}{2}-\tfrac12\right)i.\]
+    由平行四边形法则 $B=A+C$：
+    \[ B=(2+i)+C=1-\tfrac{\sqrt3}{2}+\left(\tfrac12+\tfrac{\sqrt3}{2}\right)i.\]
+  \end{solve}
+\end{frame}
+
+\end{document}

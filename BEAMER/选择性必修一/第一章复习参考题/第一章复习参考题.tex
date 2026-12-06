@@ -1,0 +1,203 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+\providecommand{\bm}[1]{\boldsymbol{#1}}
+
+\title[第一章复习参考题]{第一章 空间向量与立体几何\\复习参考题}
+\author{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}{复习巩固\quad 题1（向量分解·选择）}
+	\begin{Prob}[第1题]
+		如图，在四面体 $OABC$ 中，$\overrightarrow{OA}=\bm a$，$\overrightarrow{OB}=\bm b$，$\overrightarrow{OC}=\bm c$。点 $M$ 在 $OA$ 上，且 $OM=2MA$，$N$ 为 $BC$ 中点，则 $\overrightarrow{MN}$ 等于（　）。
+		\[
+		\text{(A) }\tfrac12\bm a-\tfrac23\bm b+\tfrac12\bm c \qquad
+		\text{(B) }-\tfrac23\bm a+\tfrac12\bm b+\tfrac12\bm c
+		\]
+		\[
+		\text{(C) }\tfrac12\bm a+\tfrac12\bm b-\tfrac12\bm c \qquad
+		\text{(D) }\tfrac23\bm a+\tfrac23\bm b-\tfrac12\bm c
+		\]
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9,>=Stealth]
+		\coordinate (O) at (2.6,2.6);
+		\coordinate (A) at (0.4,0.2);
+		\coordinate (B) at (1.6,-0.3);
+		\coordinate (C) at (3.4,0.4);
+		\coordinate (M) at ($(O)!0.667!(A)$);
+		\coordinate (N) at ($(B)!0.5!(C)$);
+		\draw (O)--(A)--(B)--(C)--(O) (A)--(C);
+		\draw[gray!60,dashed] (O)--(B);
+		\draw[blue!70,thick,->] (M)--(N);
+		\node[above] at (O) {$O$}; \node[below left] at (A) {$A$};
+		\node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+		\node[left] at (M) {$M$}; \node[below right] at (N) {$N$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		$OM=2MA\Rightarrow \overrightarrow{OM}=\tfrac23\overrightarrow{OA}=\tfrac23\bm a$；$N$ 为 $BC$ 中点，$\overrightarrow{ON}=\tfrac12(\bm b+\bm c)$。
+		\[
+		\overrightarrow{MN}=\overrightarrow{ON}-\overrightarrow{OM}
+		=\tfrac12\bm b+\tfrac12\bm c-\tfrac23\bm a
+		=-\tfrac23\bm a+\tfrac12\bm b+\tfrac12\bm c .
+		\]
+		故选 \textbf{(B)}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题2（用基底表示向量）}
+	\begin{Prob}[第2题]
+		在平行六面体 $ABCD$-$A'B'C'D'$ 中，$\overrightarrow{AB}=\bm a$，$\overrightarrow{AD}=\bm b$，$\overrightarrow{AA'}=\bm c$。$P,M,N$ 分别是 $CA'$，$CD'$，$C'D'$ 的中点，点 $Q$ 在 $CA'$ 上且 $CQ:QA'=4:1$。用基底 $\{\bm a,\bm b,\bm c\}$ 表示：(1) $\overrightarrow{AP}$；(2) $\overrightarrow{AM}$；(3) $\overrightarrow{AN}$；(4) $\overrightarrow{AQ}$。
+	\end{Prob}
+	\begin{solve}
+		以 $A$ 为原点：$\overrightarrow{AC'}=\bm a+\bm b+\bm c$。
+		\par (1) $P$ 为 $CA'$ 中点：$\overrightarrow{AP}=\tfrac12(\bm a+\bm b+\bm c)$。
+		\par (2) $M$ 为 $CD'$ 中点：$C=\bm a+\bm b$，$D'=\bm b+\bm c$，$\overrightarrow{AM}=\tfrac12\big(\bm a+\bm b+\bm b+\bm c\big)=\tfrac12\bm a+\bm b+\tfrac12\bm c$。
+		\par (3) $N$ 为 $C'D'$ 中点：$C'=\bm a+\bm b+\bm c$，$D'=\bm b+\bm c$，$\overrightarrow{AN}=\tfrac12\bm a+\bm b+\bm c$。
+		\par (4) $CQ:QA'=4:1$：$\overrightarrow{AQ}=\tfrac15\overrightarrow{AC}+\tfrac45\overrightarrow{AA'}=\tfrac15\bm a+\tfrac15\bm b+\tfrac45\bm c$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题3（向量证垂直）}
+	\begin{Prob}[第3题]
+		在直三棱柱 $ABC$-$A_1B_1C_1$ 中，$\angle ABC=90^\circ$，$CB=1$，$CA=2$，$AA_1=\sqrt6$，$M$ 是 $CC_1$ 的中点。求证：$AM\perp BA_1$。
+	\end{Prob}
+	\begin{solve}
+		以 $B$ 为原点，$\overrightarrow{BC}$ 为 $x$ 轴，$\overrightarrow{BA}$ 为 $y$ 轴，$BB_1$ 为 $z$ 轴。由 $CB=1$，$CA=2$ 得 $AB=\sqrt{CA^2-CB^2}=\sqrt3$。
+		\[
+		B(0,0,0),\ C(1,0,0),\ A(0,\sqrt3,0),\ A_1(0,\sqrt3,\sqrt6),\ M(1,0,\tfrac{\sqrt6}{2}).
+		\]
+		\[
+		\overrightarrow{AM}=(1,-\sqrt3,\tfrac{\sqrt6}{2}),\quad
+		\overrightarrow{BA_1}=(0,\sqrt3,\sqrt6).
+		\]
+		\[
+		\overrightarrow{AM}\cdot\overrightarrow{BA_1}
+		=0+(-\sqrt3)(\sqrt3)+\tfrac{\sqrt6}{2}\cdot\sqrt6=-3+3=0.
+		\]
+		故 $\overrightarrow{AM}\perp\overrightarrow{BA_1}$，即 $AM\perp BA_1$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题5（面积与向量坐标）}
+	\begin{Prob}[第5题]
+		已知空间三点 $A(0,2,3)$，$B(-2,1,6)$，$C(1,-1,5)$。
+		(1) 求以 $\overrightarrow{AB}$，$\overrightarrow{AC}$ 为邻边的平行四边形的面积；
+		(2) 若向量 $\bm a$ 分别与 $\overrightarrow{AB}$，$\overrightarrow{AC}$ 垂直，且 $|\bm a|=\sqrt3$，求向量 $\bm a$ 的坐标。
+	\end{Prob}
+	\begin{solve}
+		$\overrightarrow{AB}=(-2,-1,3)$，$\overrightarrow{AC}=(1,-3,2)$。
+		\par (1) $\overrightarrow{AB}\times\overrightarrow{AC}=(7,7,7)$，$|\overrightarrow{AB}\times\overrightarrow{AC}|=7\sqrt3$。
+		\par \emph{面积}$=7\sqrt3$。
+		\par (2) $\bm a\parallel\overrightarrow{AB}\times\overrightarrow{AC}\parallel(1,1,1)$。单位向量为 $\pm\tfrac{(1,1,1)}{\sqrt3}$，乘以 $\sqrt3$ 得
+		\[
+		\bm a=\pm(1,1,1).
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题8（正方体中的垂直、夹角与长度）}
+	\begin{Prob}[第8题]
+		在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，$E,F,G$ 分别是 $DD_1$，$BD$，$BB_1$ 的中点。
+		(1) 求证 $EF\perp CF$；(2) 求 $EF$ 与 $CG$ 所成角的余弦值；(3) 求 $CE$ 的长。
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8,>=Stealth]
+		\coordinate (D)  at (0,0);
+		\coordinate (A)  at (1.6,0);
+		\coordinate (B)  at (2.6,0.7);
+		\coordinate (C)  at (1,0.7);
+		\coordinate (D1) at (0,1.8);
+		\coordinate (A1) at (1.6,1.8);
+		\coordinate (B1) at (2.6,2.5);
+		\coordinate (C1) at (1,2.5);
+		\draw (D)--(A)--(B)--(C)--(D);
+		\draw (D1)--(A1)--(B1)--(C1)--(D1);
+		\draw (D)--(D1) (A)--(A1) (B)--(B1) (C)--(C1);
+		\coordinate (E) at ($(D)!0.5!(D1)$);
+		\coordinate (F) at ($(B)!0.5!(D)$);
+		\coordinate (G) at ($(B)!0.5!(B1)$);
+		\draw[blue!70,thick] (E)--(F) (C)--(G);
+		\node[below left] at (D) {$D$}; \node[below right] at (A) {$A$};
+		\node[right] at (B) {$B$}; \node[left] at (C) {$C$};
+		\node[above left] at (D1) {$D_1$}; \node[above right] at (A1) {$A_1$};
+		\node[above right] at (B1) {$B_1$}; \node[above left] at (C1) {$C_1$};
+		\node[left] at (E) {$E$}; \node[below] at (F) {$F$}; \node[right] at (G) {$G$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		建系 $D(0,0,0),A(1,0,0),B(1,1,0),C(0,1,0),D_1(0,0,1)$，得 $E(0,0,\tfrac12)$，$F(\tfrac12,\tfrac12,0)$，$G(1,1,\tfrac12)$。
+		\par (1) $\overrightarrow{EF}=(\tfrac12,\tfrac12,-\tfrac12)$，$\overrightarrow{CF}=(\tfrac12,-\tfrac12,0)$，点积 $=\tfrac14-\tfrac14=0$，故 $EF\perp CF$。
+		\par (2) $\overrightarrow{CG}=(1,0,-\tfrac12)$，$\overrightarrow{EF}\cdot\overrightarrow{CG}=\tfrac34$，$|\overrightarrow{EF}|=\tfrac{\sqrt3}{2}$，$|\overrightarrow{CG}|=\tfrac{\sqrt5}{2}$，$\cos\theta=\tfrac{3/4}{\sqrt{15}/4}=\tfrac{\sqrt{15}}5$。
+		\par (3) $\overrightarrow{CE}=(0,-1,\tfrac12)$，$CE=\sqrt{1+\tfrac14}=\tfrac{\sqrt5}{2}$。
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}{综合运用\quad 题10（平行六面体中长度与夹角）}
+	\begin{Prob}[第10题]
+		在平行六面体 $ABCD$-$A'B'C'D'$ 中，底面 $ABCD$ 是边长为 $a$ 的正方形，侧棱 $AA'$ 的长为 $b$，且 $\angle A'AB=\angle A'AD=120^\circ$。求：(1) $AC'$ 的长；(2) 直线 $BD'$ 与 $AC$ 所成角的余弦值。
+	\end{Prob}
+	\begin{solve}
+		记 $\overrightarrow{AB}=\bm a$，$\overrightarrow{AD}=\bm b_0$，$\overrightarrow{AA'}=\bm c$，则 $\bm a\cdot\bm b_0=0$，$\bm a\cdot\bm c=\bm b_0\cdot\bm c=ab\cos120^\circ=-\tfrac12ab$。
+		\par (1) $\overrightarrow{AC'}=\bm a+\bm b_0+\bm c$，
+		\[
+		|\overrightarrow{AC'}|^2=a^2+a^2+b^2+2(-\tfrac12ab)+2(-\tfrac12ab)=2a^2+b^2-2ab,
+		\]
+		\emph{故 }$AC'=\sqrt{2a^2+b^2-2ab}$。
+		\par (2) $\overrightarrow{BD'}=-\bm a+\bm b_0+\bm c$，$\overrightarrow{AC}=\bm a+\bm b_0$，
+		\[
+		\overrightarrow{BD'}\cdot\overrightarrow{AC}=-ab,\quad
+		|\overrightarrow{BD'}|^2=2a^2+b^2,\quad |\overrightarrow{AC}|^2=2a^2.
+		\]
+		\[
+		\cos\theta=\frac{ab}{\sqrt{2a^2+b^2}\cdot a\sqrt2}=\frac{b}{\sqrt2\,\sqrt{2a^2+b^2}}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题13（折叠问题·求夹角）}
+	\begin{Prob}[第13题]
+		把正方形纸片 $ABCD$ 沿对角线 $AC$ 折成直二面角，$E,F$ 分别为 $AD$，$BC$ 的中点，$O$ 是原正方形 $ABCD$ 的中心，求折纸后 $\angle EOF$ 的大小。
+	\end{Prob}
+	\begin{solve}
+		折成直二面角后，以 $O$ 为原点，$AC$ 为 $x$ 轴，两半平面分别为 $xy$ 与 $xz$ 平面。设正方形边长为 $1$，则 $A(-\tfrac{\sqrt2}{2},0,0)$，$C(\tfrac{\sqrt2}{2},0,0)$，$B(0,\tfrac{\sqrt2}{2},0)$，$D(0,0,\tfrac{\sqrt2}{2})$。
+		\[
+		E=\tfrac{A+D}{2}=(-\tfrac{\sqrt2}{4},0,\tfrac{\sqrt2}{4}),\quad
+		F=\tfrac{B+C}{2}=(\tfrac{\sqrt2}{4},\tfrac{\sqrt2}{4},0).
+		\]
+		\[
+		\overrightarrow{OE}\cdot\overrightarrow{OF}=-\tfrac18,\quad
+		|\overrightarrow{OE}|=|\overrightarrow{OF}|=\tfrac12.
+		\]
+		\[
+		\cos\angle EOF=\frac{-1/8}{1/4}=-\tfrac12\ \Rightarrow\ \angle EOF=120^\circ.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{小结}
+	\begin{summarybox}[本章复习要点]
+		\begin{itemize}
+			\item 向量基底分解：选准原点，用 $\overrightarrow{MN}=\overrightarrow{ON}-\overrightarrow{OM}$ 首尾相接。
+			\item 坐标法：建系写坐标 $\to$ 向量坐标 $\to$ 点积判垂直、算夹角与长度。
+			\item 平行/垂直条件：$\bm u\perp\bm v\Leftrightarrow\bm u\cdot\bm v=0$；夹角 $\cos\theta=\dfrac{\bm u\cdot\bm v}{|\bm u||\bm v|}$。
+			\item 折叠问题：折痕两侧长度不变，二面角决定两平面的垂直关系，建系后角度/长度均可算。
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

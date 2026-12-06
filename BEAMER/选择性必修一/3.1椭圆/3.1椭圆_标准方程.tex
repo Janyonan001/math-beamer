@@ -1,0 +1,332 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[3.1 椭圆（一）]{3.1 椭圆及其标准方程}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+% ===================== 问题情景 =====================
+\section{问题情景：椭圆的画法}
+
+\begin{frame}{问题情景：画一画}
+\begin{question}
+取一条\textbf{定长}的细绳，把它的两端都固定在图板的同一点，套上铅笔，拉紧绳子，移动笔尖，这时笔尖（动点）画出的轨迹是一个\textbf{圆}.
+\end{question}
+\vspace{0.2em}
+\pause
+\begin{question}
+如果把细绳的两端拉开一段距离，分别固定在图板的两点 \(F_1,F_2\)，套上铅笔，\textbf{拉紧绳子}，移动笔尖，画出的轨迹是什么曲线？
+
+在这一过程中，移动的笔尖（动点）满足的几何条件是什么？
+\end{question}
+\end{frame}
+
+\begin{frame}{问题情景：画一画}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+	axis lines=center, width=7.5cm, height=5.2cm,
+	xmin=-4.2, xmax=4.2, ymin=-3.0, ymax=3.0,
+	xtick={-2,2}, ytick=\empty,
+	xticklabels={$F_1$,$F_2$},
+	xlabel={}, ylabel={},
+	samples=120, domain=0:360, axis equal image,
+	tick label style={font=\small},
+]
+\addplot[xy_blue, very thick] ({3*cos(x)},{2.236*sin(x)});
+\addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,0) (2,0)};
+\addplot[only marks, mark=*, mark size=1.8pt, xy_orange] coordinates {(1.2,2.0)};
+\addplot[xy_orange, thick] coordinates {(-2,0) (1.2,2.0) (2,0)};
+\node[above right, xy_orange] at (axis cs:1.2,2.0) {$M$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\pause
+\centering 笔尖移动过程中，细绳长度保持不变，即笔尖到两个定点的距离之\textbf{和}等于\textbf{常数}.
+\end{frame}
+
+% ===================== 椭圆的定义 =====================
+\section{椭圆的定义}
+
+\begin{frame}{椭圆的定义}
+\begin{definition}[椭圆]
+\onslide<1->
+平面内与两个定点 \(F_1,F_2\) 的距离之\textbf{和}等于\textbf{常数}（这个常数\textbf{大于} \(|F_1F_2|\)）的点的轨迹叫做\textbf{椭圆}（ellipse）.
+\onslide<2->
+\begin{itemize}
+	\item 这两个定点叫做椭圆的\textbf{焦点}（focus）；
+	\item 两焦点间的距离 \(|F_1F_2|\) 叫做椭圆的\textbf{焦距}（focus distance）；
+	\item 焦距的一半 \(\dfrac{|F_1F_2|}{2}\) 叫做\textbf{半焦距}.
+\end{itemize}
+\end{definition}
+\vspace{0.3em}
+\pause
+\begin{summarybox}[想一想]
+若常数\emph{等于} \(|F_1F_2|\)，轨迹是什么？若常数\emph{小于} \(|F_1F_2|\) 呢？
+\end{summarybox}
+\end{frame}
+
+\begin{frame}{椭圆定义的符号表示}
+设两定点 \(F_1,F_2\)，常数为 \(2a\)，焦距 \(|F_1F_2|=2c\;(c>0)\)，则椭圆可看作点集
+\[
+P=\{M\mid |MF_1|+|MF_2|=2a\},\qquad 2a>2c>0.
+\]
+\vspace{0.5em}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+	axis lines=center, width=7cm, height=4.8cm,
+	xmin=-4.2, xmax=4.2, ymin=-2.8, ymax=2.8,
+	xtick={-3,3}, ytick=\empty,
+	xticklabels={$F_1$,$F_2$},
+	samples=120, domain=0:360, axis equal image,
+	tick label style={font=\small},
+]
+\addplot[xy_blue, very thick] ({3.5*cos(x)},{2.5*sin(x)});
+\addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-3,0) (3,0)};
+\addplot[only marks, mark=*, mark size=1.8pt, xy_orange] coordinates {(-1,2.3)};
+\addplot[xy_orange, thick] coordinates {(-3,0) (-1,2.3) (3,0)};
+\node[above left, xy_orange] at (axis cs:-1,2.3) {$M$};
+\node[below, font=\small] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% ===================== 标准方程推导 =====================
+\section{椭圆标准方程的推导}
+
+\begin{frame}{思考：怎样建系？}
+\begin{summarybox}[观察与思考]
+观察椭圆的形状，你认为怎样建立坐标系可能使所得的椭圆方程形式简单？
+\end{summarybox}
+\vspace{0.5em}
+\pause
+椭圆具有对称性，\textbf{过两个焦点的直线}是它的对称轴. 因此：
+\begin{itemize}
+	\item 以经过 \(F_1,F_2\) 的直线为 \(x\) 轴；
+	\item 线段 \(F_1F_2\) 的\textbf{垂直平分线}为 \(y\) 轴；
+	\item 建立平面直角坐标系 \(Oxy\).
+\end{itemize}
+设焦距 \(|F_1F_2|=2c\;(c>0)\)，则
+\[
+F_1(-c,0),\qquad F_2(c,0).
+\]
+\end{frame}
+
+\begin{frame}{推导：由定义列方程}
+设 \(M(x,y)\) 是椭圆上任意一点，由定义 \(|MF_1|+|MF_2|=2a\).
+由两点间距离公式：
+\[
+|MF_1|=\sqrt{(x+c)^2+y^2},\qquad |MF_2|=\sqrt{(x-c)^2+y^2}.
+\]
+\pause
+于是 \(M\) 满足
+\begin{equation}
+\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a. \tag{1}
+\end{equation}
+\pause
+为化简，把左边一个根式移到右边：
+\begin{equation}
+\sqrt{(x+c)^2+y^2}=2a-\sqrt{(x-c)^2+y^2}. \tag{2}
+\end{equation}
+\end{frame}
+
+\begin{frame}{推导：两次平方化简}
+对方程 (2) 两边平方：
+\[
+(x+c)^2+y^2=4a^2-4a\sqrt{(x-c)^2+y^2}+(x-c)^2+y^2,
+\]
+\pause
+整理得
+\begin{equation}
+a^2-cx=a\sqrt{(x-c)^2+y^2}. \tag{3}
+\end{equation}
+\pause
+再对方程 (3) 两边平方：
+\[
+a^4-2a^2cx+c^2x^2=a^2x^2-2a^2cx+a^2c^2+a^2y^2,
+\]
+\pause
+整理得
+\begin{equation}
+(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2). \tag{4}
+\end{equation}
+\end{frame}
+
+\begin{frame}{推导：化到最简形式}
+将方程 (4) 两边同除以 \(a^2(a^2-c^2)\)：
+\begin{equation}
+\frac{x^2}{a^2}+\frac{y^2}{a^2-c^2}=1. \tag{5}
+\end{equation}
+\pause
+由椭圆定义 \(2a>2c>0\)，即 \(a>c>0\)，所以 \(a^2-c^2>0\).
+\pause
+\begin{summarybox}[看图找线段]
+如图，设 \(P(0,b)\)，则 \(|PF_1|=|PF_2|=a,\ |OF_1|=|OF_2|=c,\ |OP|=\sqrt{a^2-c^2}\).
+\end{summarybox}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+	axis lines=center, width=6.5cm, height=4.6cm,
+	xmin=-4.2, xmax=4.2, ymin=-2.8, ymax=2.8,
+	xtick={-3,3}, ytick={2},
+	xticklabels={$F_1$,$F_2$}, yticklabels={$P$},
+	samples=120, domain=0:360, axis equal image,
+	tick label style={font=\small},
+]
+\addplot[xy_blue, very thick] ({3.5*cos(x)},{2.5*sin(x)});
+\addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-3,0) (3,0) (0,2.5)};
+\addplot[xy_orange, thick] coordinates {(-3,0) (0,2.5) (3,0)};
+\node[below, font=\small] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{椭圆的标准方程（焦点在 \(x\) 轴）}
+\onslide<1->
+令 \(b=|OP|=\sqrt{a^2-c^2}\;(b>0)\)，则方程 (5) 成为
+\begin{equation}
+\boxed{\;\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\quad (a>b>0)\;}
+\end{equation}
+\onslide<2->
+\vspace{0.3em}
+这就是\textbf{焦点在 \(x\) 轴上}的椭圆的\textbf{标准方程}.
+\begin{itemize}
+	\item 两个焦点：\(F_1(-c,0),\ F_2(c,0)\)；
+	\item 三者关系：\(\boxed{\,c^2=a^2-b^2\,}\)；
+	\item \(a\) 是长半轴长，\(b\) 是短半轴长.
+\end{itemize}
+\end{frame}
+
+% ===================== 焦点在y轴 =====================
+\section{焦点在 \(y\) 轴上的椭圆}
+
+\begin{frame}{焦点在 \(y\) 轴上}
+\begin{summarybox}[思考]
+如果焦点 \(F_1,F_2\) 在 \(y\) 轴上，坐标分别为 \((0,-c),(0,c)\)，\(a,b\) 的意义同上，椭圆的方程是什么？
+\end{summarybox}
+\vspace{0.3em}
+\pause
+此时，只需把 \(x,y\) 互换，得
+\begin{equation}
+\boxed{\;\frac{y^2}{a^2}+\frac{x^2}{b^2}=1\quad (a>b>0)\;}
+\end{equation}
+\pause
+\vspace{0.2em}
+这也是椭圆的标准方程，它表示焦点在 \(y\) 轴上、焦点为 \(F_1(0,-c),F_2(0,c)\) 的椭圆.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+	axis lines=center, width=5.5cm, height=4.5cm,
+	xmin=-2.8, xmax=2.8, ymin=-4.2, ymax=4.2,
+	xtick=\empty, ytick={-3,3},
+	yticklabels={$F_1$,$F_2$},
+	samples=120, domain=0:360, axis equal image,
+	tick label style={font=\small},
+]
+\addplot[xy_blue, very thick] ({2.2*cos(x)},{3.2*sin(x)});
+\addplot[only marks, mark=*, mark size=1.5pt] coordinates {(0,-3) (0,3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% ===================== 例题 =====================
+\section{例题与解答}
+
+\begin{frame}{例 1}
+\begin{exam}
+已知椭圆的两个焦点坐标分别是 \((-2,0),(2,0)\)，并且经过点 \(\left(\dfrac{5}{2},-\dfrac{3}{2}\right)\)，求它的标准方程.
+\end{exam}
+\pause
+\begin{solve}
+由于焦点在 \(x\) 轴上，设标准方程为 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\;(a>b>0)\).
+
+由题意 \(c=2\). 由椭圆定义：
+\[
+2a=\sqrt{\left(\tfrac{5}{2}+2\right)^2+\left(-\tfrac{3}{2}\right)^2}
++\sqrt{\left(\tfrac{5}{2}-2\right)^2+\left(-\tfrac{3}{2}\right)^2}=2\sqrt{10},
+\]
+所以 \(a=\sqrt{10}\). 于是
+\[
+b^2=a^2-c^2=10-4=6.
+\]
+故所求椭圆的标准方程为
+\[
+\frac{x^2}{10}+\frac{y^2}{6}=1.
+\]
+\end{solve}
+\end{frame}
+
+\begin{frame}{例 2（由圆"压缩"得到椭圆）}
+\begin{exam}
+在圆 \(x^2+y^2=4\) 上任取一点 \(P\)，过点 \(P\) 作 \(x\) 轴的垂线段 \(PD\)，\(D\) 为垂足. 当点 \(P\) 在圆上运动时，求线段 \(PD\) 的中点 \(M\) 的轨迹.
+\end{exam}
+\pause
+\begin{solve}
+设 \(M(x,y)\)，\(P(x_0,y_0)\)，则 \(D(x_0,0)\). 由 \(M\) 是 \(PD\) 中点：
+\[
+x=x_0,\qquad y=\frac{y_0}{2}.
+\]
+因为 \(P(x_0,y_0)\) 在圆 \(x^2+y^2=4\) 上，所以 \(x_0^2+y_0^2=4\).
+把 \(x_0=x,\ y_0=2y\) 代入，得
+\[
+x^2+4y^2=4,\quad\text{即}\quad \frac{x^2}{4}+y^2=1.
+\]
+所以点 \(M\) 的轨迹是\textbf{椭圆}.
+\end{solve}
+\end{frame}
+
+\begin{frame}{例 3（斜率之积为定值）}
+\begin{exam}
+设 \(A,B\) 两点的坐标分别为 \((-5,0),(5,0)\). 直线 \(AM,BM\) 相交于点 \(M\)，且它们的斜率之积是 \(-\dfrac{4}{9}\)，求点 \(M\) 的轨迹方程.
+\end{exam}
+\pause
+\begin{solve}
+设 \(M(x,y)\)，则
+\[
+k_{AM}=\frac{y}{x+5},\qquad k_{BM}=\frac{y}{x-5}\quad (x\neq\pm5).
+\]
+由已知 \(\dfrac{y}{x+5}\cdot\dfrac{y}{x-5}=-\dfrac{4}{9}\)，化简得
+\[
+\frac{x^2}{25}+\frac{y^2}{\frac{100}{9}}=1\quad (x\neq\pm5).
+\]
+点 \(M\) 的轨迹是\textbf{除去} \((-5,0),(5,0)\) 两点的椭圆.
+\end{solve}
+\end{frame}
+
+\begin{frame}{练习}
+\begin{enumerate}
+	\item 如果椭圆 \(\dfrac{x^2}{100}+\dfrac{y^2}{36}=1\) 上一点 \(P\) 与焦点 \(F_1\) 的距离等于 \(6\)，那么点 \(P\) 与另一个焦点 \(F_2\) 的距离是 \underline{\quad\quad}.
+	\vspace{0.3em}
+	\item 求适合下列条件的椭圆的标准方程：
+	\begin{enumerate}[(1)]
+		\item \(a=4,\ b=1\)，焦点在 \(x\) 轴上；
+		\item \(a=4,\ c=\sqrt{15}\)，焦点在 \(y\) 轴上；
+		\item \(a+b=10,\ c=2\sqrt{5}\).
+	\end{enumerate}
+	\vspace{0.3em}
+	\item 已知 \(A(-1,0),B(1,0)\)，直线 \(AM,BM\) 相交于 \(M\)，且斜率之商为 \(2\)，求点 \(M\) 的轨迹.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+\begin{itemize}
+	\item 课本 P109 练习：第 1、2、3、4 题；
+	\item 习题 3.1 复习巩固：第 1、2、4 题；
+	\item 思考题：你能由圆通过"拉伸"得到椭圆吗？椭圆与圆之间有何关系？
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,321 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.5 正态分布]{7.5 正态分布}
+\subtitle{正态曲线、正态分布的性质与\(3\sigma\)原则}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{正态曲线}
+
+\begin{frame}{情境引入}
+	当测量某班学生身高、零件尺寸、考试成绩时，随着分组越来越细，频率分布直方图的上边沿会趋近于一条``中间高、两头低、左右对称''的光滑曲线.
+	\vspace{0.3em}
+	这条曲线在统计学中极为重要——\textbf{正态曲线}.
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[width=8cm,height=4.2cm,
+				xmin=-4,xmax=4,ymin=0,ymax=0.45,
+				axis lines=middle,xtick=\empty,ytick=\empty,
+				xlabel={$x$},xlabel style={below right}]
+			\addplot[domain=-3.2:3.2,samples=100,cyan!70!blue,line width=1.5pt]
+				{1/(sqrt(2*pi))*exp(-x^2/2)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{正态曲线的函数表达式}
+	\begin{summarybox}[正态曲线]
+		函数
+		\[
+			\varphi_{\mu,\sigma}(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}},\quad x\in\mathbf{R}
+		\]
+		的图象称为\textbf{正态曲线}. 其中 \(\mu,\sigma\) 为参数（\(\sigma>0\)）.
+	\end{summarybox}
+	\vspace{0.3em}
+	若随机变量 \(X\) 的概率分布密度函数为 \(\varphi_{\mu,\sigma}(x)\)，则称 \(X\) 服从\textbf{正态分布}，记作
+	\[
+		X\sim N(\mu,\sigma^2).
+	\]
+\end{frame}
+
+\section{正态曲线的性质}
+
+\begin{frame}{参数 \(\mu\) 与 \(\sigma\) 的意义}
+	\begin{columns}[t]
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[baseline={(0,5)}]
+				\begin{axis}[width=5.3cm,height=3.6cm,
+					xmin=-5,xmax=5,ymin=0,ymax=0.5,
+					axis lines=middle,xtick=\empty,ytick=\empty]
+				\addplot[domain=-4:4,samples=80,cyan!70!blue,line width=1.3pt]{1/(sqrt(2*pi))*exp(-x^2/2)};
+				\addplot[domain=-4:4,samples=80,xy_orange,line width=1.3pt]{1/(1.5*sqrt(2*pi))*exp(-(x-1.5)^2/(2*1.5^2))};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		\column{0.45\textwidth}
+		\begin{summarybox-answer}
+			\(\mu\) 决定对称轴位置（均值）；\\
+			\(\sigma\) 决定曲线``胖瘦''（标准差）.
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{正态曲线的性质}
+	\begin{enumerate}
+		\item 曲线关于直线 \(x=\mu\)\textbf{对称}（钟形）；
+		\item 当 \(x=\mu\) 时，曲线达到\textbf{最高点}；
+		\item \(\sigma\) 越小，曲线越``瘦高''（越集中）；\(\sigma\) 越大，曲线越``矮胖''（越分散）；
+		\item 曲线与 \(x\) 轴之间的面积为 \(1\).
+	\end{enumerate}
+\end{frame}
+
+\section{\texorpdfstring{\(3\sigma\) 原则}{3 sigma 原则}}
+
+\begin{frame}{\(3\sigma\) 原则}
+	\begin{summarybox}[3\(\sigma\) 原则]
+		正态分布在三个区间内取值的概率：
+		\[
+			\begin{aligned}
+			P(\mu-\sigma<X\le\mu+\sigma)&\approx0.6827,\\
+			P(\mu-2\sigma<X\le\mu+2\sigma)&\approx0.9545,\\
+			P(\mu-3\sigma<X\le\mu+3\sigma)&\approx0.9973.
+			\end{aligned}
+		\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		随机变量 \(X\) 几乎总落在 \((\mu-3\sigma,\mu+3\sigma)\) 内，超出该范围的概率不到 \(0.3\%\). 这称为\textbf{3\(\sigma\)原则}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{\(3\sigma\) 区间示意}
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[width=11cm,height=5cm,
+				xmin=-4,xmax=4,ymin=0,ymax=0.45,
+				axis lines=middle,
+				xtick={-3,-2,-1,0,1,2,3},
+				xticklabels={\(\mu-3\sigma\),\(\mu-2\sigma\),\(\mu-\sigma\),\(\mu\),\(\mu+\sigma\),\(\mu+2\sigma\),\(\mu+3\sigma\)},
+				ytick=\empty,
+				tick label style={font=\scriptsize}]
+			\addplot[domain=-1:1,samples=50,fill=cyan!30!blue,opacity=0.5,draw=none]
+				{1/(sqrt(2*pi))*exp(-x^2/2)} \closedcycle;
+			\addplot[domain=-3.4:3.4,samples=100,cyan!70!blue,line width=1.5pt]
+				{1/(sqrt(2*pi))*exp(-x^2/2)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	中间阴影部分面积约为 \(0.6827\)，即 \((\mu-\sigma,\mu+\sigma)\) 内的概率.
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：利用对称性求概率}
+	\begin{exam}
+		已知 \(X\sim N(\mu,\sigma^2)\)，且 \(P(X\le\mu)=0.5\)，\(P(\mu-\sigma<X\le\mu+\sigma)=0.6827\).
+		求：
+		\begin{enumerate}[(1)]
+			\item \(P(X>\mu+\sigma)\)；
+			\item \(P(\mu<X\le\mu+\sigma)\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		由对称性，曲线关于 \(x=\mu\) 对称，故 \(P(X\le\mu)=P(X>\mu)=0.5\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1解答}
+	\begin{solve}
+		(2) \(P(\mu<X\le\mu+\sigma)=\dfrac12 P(\mu-\sigma<X\le\mu+\sigma)=\dfrac12\times0.6827=0.34135\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(1) \(P(X>\mu+\sigma)=\dfrac12[1-P(\mu-\sigma<X\le\mu+\sigma)]=\dfrac12(1-0.6827)=0.15865\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：零件尺寸}
+	\begin{exam}
+		某零件尺寸 \(X\)（mm）服从 \(X\sim N(10, 0.1^2)\). 求尺寸落在 \((9.8,\,10.2]\) 内的概率.
+	\end{exam}
+	\pause
+	\begin{solve}
+		这里 \(\mu=10\)，\(\sigma=0.1\). 区间 \((9.8,10.2]=(\mu-2\sigma,\mu+2\sigma)\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		由 \(3\sigma\) 原则：
+		\[
+			P(9.8<X\le10.2)=P(\mu-2\sigma<X\le\mu+2\sigma)\approx0.9545.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		设 \(X\sim N(0,1)\)，已知 \(P(-1<X\le1)=0.6827\). 求 \(P(X>1)\).
+	\end{question}
+	\pause
+	\begin{solve}
+		由对称性：
+		\[
+			P(X>1)=\dfrac12[1-P(-1<X\le1)]=\dfrac12(1-0.6827)=0.15865.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 正态曲线：\(\varphi_{\mu,\sigma}(x)=\dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)
+		\item 正态分布 \(X\sim N(\mu,\sigma^2)\)
+		\item 性质：关于 \(x=\mu\) 对称，\(\sigma\) 决定胖瘦
+		\item \(3\sigma\) 原则：\(0.6827,\ 0.9545,\ 0.9973\)
+		\item 利用对称性求概率
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P84 练习 1、2
+			\item 习题7.5\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}
+

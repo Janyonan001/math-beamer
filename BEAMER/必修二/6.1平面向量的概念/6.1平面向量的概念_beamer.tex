@@ -1,0 +1,453 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[6.1 平面向量的概念]{6.1 平面向量的概念}
+\subtitle{向量的物理背景、几何表示与相等向量}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{向量的物理背景与概念}
+
+\begin{frame}
+	\frametitle{情境引入}
+	在本章引言中，小船位移的大小是 \(A,B\) 两地之间的距离 \(15\,\text{n mile}\)，位移的方向是东南方向；小船航行速度的大小是 \(10\,\text{n mile/h}\)，速度的方向是东南方向。
+
+	\vspace{1em}
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			% 重力示意图
+			\draw[thick] (0,0) rectangle (1.2,0.8);
+			\draw[->, thick, blue] (0.6,0.8) -- (0.6,-0.8) node[midway,right] {$G$};
+			\node[below] at (0.6,-0.9) {图6.1-1 重力};
+		\end{tikzpicture}
+
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			% 浮力示意图
+			\draw[thick] (0,0) rectangle (1.2,0.8);
+			\draw[->, thick, red] (0.6,0) -- (0.6,1.5) node[midway,right] {$F$};
+			\node[above] at (0.6,1.6) {图6.1-2 浮力};
+		\end{tikzpicture}
+	\end{columns}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		力、位移、速度等有各自的特性，而\textbf{“既有大小，又有方向”}是它们的共同属性。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量与数量}
+	\begin{summarybox}[向量的定义]
+		在数学中，我们把\textbf{既有大小又有方向}的量叫做\textbf{向量}（vector）。
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{summarybox}[数量的定义]
+		把\textbf{只有大小没有方向}的量称为\textbf{数量}，如年龄、身高、长度、面积、体积、质量等都是数量。
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{思考：}你还能举出物理学中的一些向量和数量吗？\\
+		物理中常称向量为\textbf{矢量}，数量为\textbf{标量}。
+	\end{summarybox-answer}
+\end{frame}
+
+\section{向量的几何表示}
+
+\begin{frame}
+	\frametitle{有向线段}
+	以位移为例：小船以 \(A\) 为起点，\(B\) 为终点，用连接 \(A,B\) 两点的线段长度代表小船行进的距离，并在终点 \(B\) 处加上箭头表示行驶的方向。
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick] (0,0) -- (4,0) node[midway,below=6pt] {有向线段 \(\overrightarrow{AB}\)};
+			\node[below left] at (0,0) {$A\)（起点）};
+			\node[below right] at (4,0) {$B\)（终点）};
+			\draw[dashed] (0,0.3) -- (4,0.3);
+			\node[above] at (2,0.4) {线段长度 = 向量的大小};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[有向线段]
+		具有方向的线段叫做\textbf{有向线段}（directed line segment）。以 \(A\) 为起点、\(B\) 为终点的有向线段记作 \(\overrightarrow{AB}\)。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{有向线段的三要素}
+	\begin{summarybox}[有向线段的三要素]
+		有向线段包含三个要素：\textbf{起点、方向、长度}。
+
+		知道了有向线段的起点、方向和长度，它的终点就唯一确定了。
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[向量的表示]
+			向量可以用有向线段 \(\overrightarrow{AB}\) 来表示。
+
+			有向线段的长度 \(|\overrightarrow{AB}|\) 表示向量的大小，有向线段的方向表示向量的方向。
+		\end{summarybox}
+
+		\column{0.48\textwidth}
+		\begin{summarybox-answer}
+			向量也可以用字母 \(\vec{a},\vec{b},\vec{c},\ldots\) 表示。
+
+			印刷用黑体 \(\boldsymbol{a}\)，书写用 \(\vec{a}\)。
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{向量的模、零向量与单位向量}
+	\begin{summarybox}[向量的模]
+		向量 \(\overrightarrow{AB}\) 的大小称为向量 \(\overrightarrow{AB}\) 的\textbf{长度}（或称\textbf{模}），记作 \(|\overrightarrow{AB}|\)。
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[零向量]
+			长度为 \(0\) 的向量叫做\textbf{零向量}（zero vector），记作 \(\vec{0}\)。
+
+			零向量的方向是任意的。
+		\end{summarybox}
+
+		\column{0.48\textwidth}
+		\begin{summarybox}[单位向量]
+			长度等于 \(1\) 个单位长度的向量，叫做\textbf{单位向量}（unit vector）。
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例1：位移的表示}
+	\begin{exam}
+		在图中，分别用向量表示 \(A\) 地至 \(B,C\) 两地的位移，并根据图中的比例尺，求出 \(A\) 地至 \(B,C\) 两地的实际距离（精确到 \(1\,\text{km}\)）。
+	\end{exam}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\coordinate (A) at (0,0);
+			\coordinate (B) at (2.5,1.5);
+			\coordinate (C) at (3,-1);
+			\draw[->, thick, blue] (A) -- (B) node[midway, above left] {$\overrightarrow{AB}$};
+			\draw[->, thick, red] (A) -- (C) node[midway, below] {$\overrightarrow{AC}$};
+			\node[below left] at (A) {$A$};
+			\node[above right] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[below] at (1.5,-1.8) {比例尺 \(1:8\,000\,000\)};
+		\end{tikzpicture}
+
+		\column{0.45\textwidth}
+		\pause
+		\begin{solve}
+			\(\overrightarrow{AB}\) 表示 \(A\) 地至 \(B\) 地的位移；
+
+			\(\overrightarrow{AC}\) 表示 \(A\) 地至 \(C\) 地的位移。
+
+			量出图上距离，按比例尺换算即可得到实际距离。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\section{相等向量与共线向量}
+
+\begin{frame}
+	\frametitle{平行向量}
+	\begin{summarybox}[平行向量]
+		\textbf{方向相同或相反}的非零向量叫做\textbf{平行向量}（parallel vectors）。
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,0) -- (2,0) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (0,-1) -- (2,-1) node[midway, below] {$\vec{b}$};
+			\node[right] at (2.5,-0.5) {\(\vec{a}\parallel\vec{b}\)};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		我们规定：\textbf{零向量与任意向量平行}，即对于任意向量 \(\vec{a}\)，都有 \(\vec{0}\parallel\vec{a}\)。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{相等向量}
+	\begin{summarybox}[相等向量]
+		\textbf{长度相等且方向相同}的向量叫做\textbf{相等向量}（equal vectors）。
+
+		记作 \(\vec{a}=\vec{b}\)。
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,0) -- (2,0.5) node[midway, above] {$\vec{a}$};
+			\draw[->, thick, red] (0,-1.5) -- (2,-1) node[midway, below] {$\vec{b}$};
+			\node[right] at (2.5,-0.5) {\(\vec{a}=\vec{b}\)};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		任意两个相等的非零向量，都可用同一条有向线段表示，并且\textbf{与有向线段的起点无关}。向量完全由它的模和方向确定。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{共线向量}
+	如图，\(\vec{a},\vec{b},\vec{c}\) 是一组平行向量，任作一条与 \(\vec{a}\) 所在直线平行的直线 \(l\)，在 \(l\) 上任取一点 \(O\)，则可在 \(l\) 上分别作出 \(\overrightarrow{OA}=\vec{a}\)，\(\overrightarrow{OB}=\vec{b}\)，\(\overrightarrow{OC}=\vec{c}\)。
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[thick, gray, dashed] (-0.5,-1) -- (4,-1) node[right] {$l$};
+			\coordinate (O) at (0,-1);
+			\coordinate (A) at (1.5,-1);
+			\coordinate (B) at (2.5,-1);
+			\coordinate (C) at (3.5,-1);
+			\draw[->, thick, blue] (O) -- (A) node[midway, above] {$\vec{a}$};
+			\draw[->, thick, red] (O) -- (B) node[midway, below] {$\vec{b}$};
+			\draw[->, thick, green!60!black] (O) -- (C) node[midway, above] {$\vec{c}$};
+			\node[below left] at (O) {$O$};
+			\node[below] at (A) {$A$};
+			\node[below] at (B) {$B$};
+			\node[below] at (C) {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{summarybox}[共线向量]
+		任一组平行向量都可以平移到同一条直线上，因此，平行向量也叫做\textbf{共线向量}（collinear vectors）。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2：正六边形中的向量}
+	\begin{exam}
+		如图，设 \(O\) 是正六边形 \(ABCDEF\) 的中心。
+
+		（1）写出图中的共线向量；
+
+		（2）分别写出图中与 \(\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}\) 相等的向量。
+	\end{exam}
+
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			% 正六边形顶点
+			\def\r{1.5}
+			\coordinate (A) at (\r,0);
+			\coordinate (B) at (\r*0.5,\r*0.866);
+			\coordinate (C) at (-\r*0.5,\r*0.866);
+			\coordinate (D) at (-\r,0);
+			\coordinate (E) at (-\r*0.5,-\r*0.866);
+			\coordinate (F) at (\r*0.5,-\r*0.866);
+			\coordinate (O) at (0,0);
+			% 六边形边框
+			\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+			% 中心到各顶点
+			\draw[->, thick, blue] (O)--(A);
+			\draw[->, thick, red] (O)--(B);
+			\draw[->, thick, green!60!black] (O)--(C);
+			\node[right] at (A) {$A$};
+			\node[above right] at (B) {$B$};
+			\node[above left] at (C) {$C$};
+			\node[left] at (D) {$D$};
+			\node[below left] at (E) {$E$};
+			\node[below right] at (F) {$F$};
+			\node[below left] at (O) {$O$};
+		\end{tikzpicture}
+
+		\column{0.5\textwidth}
+		\pause
+		\begin{solve}
+			（1）共线向量：
+
+			\(\overrightarrow{OA},\overrightarrow{CB},\overrightarrow{DO},\overrightarrow{FE}\) 是共线向量；
+
+			\(\overrightarrow{OB},\overrightarrow{DC},\overrightarrow{EO},\overrightarrow{AF}\) 是共线向量；
+
+			\(\overrightarrow{OC},\overrightarrow{AB},\overrightarrow{ED},\overrightarrow{FO}\) 是共线向量。
+		\end{solve}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2解答（续）}
+	\begin{solve}
+		（2）相等向量：
+
+		\(\overrightarrow{OA}=\overrightarrow{CB}=\overrightarrow{DO}\)；
+
+		\(\overrightarrow{OB}=\overrightarrow{DC}=\overrightarrow{EO}\)；
+
+		\(\overrightarrow{OC}=\overrightarrow{AB}=\overrightarrow{ED}=\overrightarrow{FO}\)。
+	\end{solve}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{关键：}相等向量需要同时满足\textbf{长度相等}和\textbf{方向相同}两个条件。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节知识梳理}
+	\begin{summarybox}[知识结构]
+		\begin{itemize}
+			\item \textbf{向量}：既有大小又有方向的量
+			\item \textbf{数量}：只有大小没有方向的量
+			\item \textbf{有向线段}：三要素——起点、方向、长度
+			\item \textbf{向量的模}：向量的大小，记作 \(|\vec{a}|\)
+			\item \textbf{零向量}：长度为 \(0\)，方向任意
+			\item \textbf{单位向量}：长度为 \(1\) 个单位
+			\item \textbf{平行向量（共线向量）}：方向相同或相反
+			\item \textbf{相等向量}：长度相等且方向相同
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+	\frametitle{练习1：判断向量}
+	\begin{question}
+		下列量中哪些是向量？
+
+		悬挂物受到的拉力，压强，摩擦力，频率，加速度。
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\textbf{向量}：拉力、摩擦力、加速度（既有大小又有方向）。
+
+		\textbf{数量}：压强、频率（只有大小没有方向）。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习2：画有向线段表示力}
+	\begin{question}
+		画两条有向线段，分别表示一个竖直向下、大小为 \(18\,\text{N}\) 的力和一个水平向左、大小为 \(28\,\text{N}\) 的力。（用 \(1\,\text{cm}\) 长表示 \(10\,\text{N}\)）
+	\end{question}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, blue] (0,1.5) -- (0,-0.3) node[midway, right] {$18\,\text{N}$};
+			\node[below] at (0,-0.5) {竖直向下};
+		\end{tikzpicture}
+
+		\column{0.45\textwidth}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[->, thick, red] (2,0.5) -- (-0.8,0.5) node[midway, above] {$28\,\text{N}$};
+			\node[below] at (0.5,0.2) {水平向左};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习3：方格中的向量}
+	\begin{question}
+		指出图中各向量的长度。（规定小方格的边长为 \(0.5\)）
+	\end{question}
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth, scale=0.8]
+			% 方格
+			\foreach \x in {0,...,4} \draw[gray!30] (\x,0) -- (\x,3);
+			\foreach \y in {0,...,3} \draw[gray!30] (0,\y) -- (4,\y);
+			% 向量
+			\draw[->, thick, blue] (0,0.5) -- (3,0.5) node[midway, below] {$\vec{a}$};
+			\draw[->, thick, red] (0,1.5) -- (2,2.5) node[midway, above] {$\vec{b}$};
+			\draw[->, thick, green!60!black] (1,0) -- (1,2.5) node[midway, right] {$\vec{c}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.5em}
+	\pause
+	\begin{solve}
+		\(|\vec{a}|=3\times0.5=1.5\)；\quad
+		\(|\vec{b}|=\sqrt{2^2+1^2}\times0.5=\dfrac{\sqrt{5}}{2}\)；\quad
+		\(|\vec{c}|=2.5\times0.5=1.25\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{练习4：相等向量与平行向量}
+	\begin{question}
+		将向量用具有同一起点 \(O\) 的有向线段表示。
+
+		（1）当 \(\overrightarrow{OM}\) 与 \(\overrightarrow{ON}\) 是相等向量时，判断终点 \(M\) 与 \(N\) 的位置关系；
+
+		（2）当 \(\overrightarrow{OM}\) 与 \(\overrightarrow{ON}\) 是平行向量，且 \(|\overrightarrow{OM}|=2|\overrightarrow{ON}|=1\) 时，求向量 \(\overrightarrow{MN}\) 的长度，并判断 \(\overrightarrow{MN}\) 的方向与 \(\overrightarrow{ON}\) 的方向之间的关系。
+	\end{question}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{（1）} \(M\) 与 \(N\) 重合（相等向量方向相同、长度相等）。
+
+		\textbf{（2）} 分两种情况：\(M,N\) 同向时，\(|\overrightarrow{MN}|=0.5\)，方向与 \(\overrightarrow{ON}\) 相反；\(M,N\) 反向时，\(|\overrightarrow{MN}|=1.5\)，方向与 \(\overrightarrow{ON}\) 相同。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{判断题辨析}
+	\begin{question}
+		判断下列结论是否正确（正确的打“√”，错误的打“×”），并说明理由。
+
+		（1）若 \(\vec{a}\) 与 \(\vec{b}\) 都是单位向量，则 \(\vec{a}=\vec{b}\)。（\(\times\)）
+
+		（2）方向为南偏西 \(60^\circ\) 的向量与北偏东 \(60^\circ\) 的向量是共线向量。（\(\checkmark\)）
+
+		（3）直角坐标平面上的 \(x\) 轴、\(y\) 轴都是向量。（\(\times\)）
+
+		（4）若 \(\vec{a}\) 与 \(\vec{b}\) 是平行向量，则 \(\vec{a}=\vec{b}\)。（\(\times\)）
+	\end{question}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		单位向量方向不一定相同；坐标轴只有方向没有大小（长度），不是向量；平行向量方向相同或相反，长度不一定相等。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P5 习题 6.1：1，2，3，4
+			\item 整理本节笔记，区分向量与数量、相等向量与平行向量
+			\item 预习：6.2 平面向量的运算——向量的加法
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

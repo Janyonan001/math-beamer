@@ -1,0 +1,383 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\title[5.1.1 平均变化率]{第五章 一元函数的导数及其应用\\5.1.1 平均变化率}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节内容}
+  \tableofcontents
+\end{frame}
+
+\section{问题情境}
+
+\begin{frame}
+  \frametitle{问题情境：高台跳水}
+  \begin{question}[高台跳水]
+    跳水池中，某运动员相对于水面的高度 $h$（单位：$\mathrm{m}$）与起跳后的时间 $t$（单位：$\mathrm{s}$）存在函数关系
+    \[
+      h(t)=-4.9t^2+6.5t+10.
+    \]
+    如何计算运动员在某段时间内的平均速度？如何精确刻画他在某一时刻的运动快慢？
+  \end{question}
+  \pause
+  \begin{exploration}[思考]
+    平均速度 $\bar v=\dfrac{\Delta h}{\Delta t}=\dfrac{h(t_2)-h(t_1)}{t_2-t_1}$ 反映的是一段时间内的运动平均快慢，而不是某一时刻的瞬时速度。
+  \end{exploration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{问题情境：气温变化}
+  \begin{question}[气温的变化]
+    某地 2 月下旬某日的气温变化曲线如图所示。如何描述气温在某一时间段内的变化快慢？
+  \end{question}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$t/\mathrm{h}$}, ylabel={$T/^\circ\mathrm{C}$},
+      xmin=0,xmax=24,ymin=-5,ymax=15,
+      xtick={0,6,12,18,24}, ytick={-5,0,5,10,15},
+      width=9cm,height=5cm,grid=none]
+      \addplot[blue,thick,domain=0:24,samples=100]
+        {3*sin((x-9)*180/12)+2};
+      \addplot[red,dashed,thick] coordinates {(6,0) (14,8)};
+      \fill[red] (6,0) circle (2pt);
+      \fill[red] (14,8) circle (2pt);
+      \node[red,above left] at (6,0) {$A$};
+      \node[red,above right] at (14,8) {$B$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\section{平均变化率的概念}
+
+\begin{frame}
+  \frametitle{平均变化率的定义}
+  \begin{summarybox}[平均变化率]
+    一般地，对于函数 $y=f(x)$，当 $x_1$ 变为 $x_2$ 时，函数值从 $f(x_1)$ 变为 $f(x_2)$，我们把
+    \[
+      \Delta x=x_2-x_1,\qquad \Delta y=f(x_2)-f(x_1)
+    \]
+    分别称为自变量的改变量和函数值的改变量，并称
+    \[
+      \frac{\Delta y}{\Delta x}=\frac{f(x_2)-f(x_1)}{x_2-x_1}
+      =\frac{f(x_1+\Delta x)-f(x_1)}{\Delta x}
+    \]
+    为函数 $y=f(x)$ 从 $x_1$ 到 $x_2$ 的\textbf{平均变化率}。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{平均变化率的几何意义}
+  \begin{peroration}[几何意义]
+    平均变化率 $\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$ 表示函数 $y=f(x)$ 图象上两点 $P(x_1,f(x_1))$、$Q(x_2,f(x_2))$ 连线（割线 $PQ$）的斜率。
+  \end{peroration}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=0,xmax=6,ymin=0,ymax=10,
+      xtick={\empty},ytick={\empty},
+      width=9cm,height=5.5cm]
+      \addplot[blue,thick,domain=0.5:5.5,samples=100]
+        {0.5*(x-3)^2+2};
+      \coordinate (P) at (1.5,3.125);
+      \coordinate (Q) at (4.5,2.975);
+      \addplot[red,dashed,thick] coordinates {(0.5,3.2) (5.5,2.9)};
+      \fill[red] (P) circle (2.5pt);
+      \fill[red] (Q) circle (2.5pt);
+      \node[above left] at (P) {$P(x_1,f(x_1))$};
+      \node[above right] at (Q) {$Q(x_2,f(x_2))$};
+      \draw[<->,red] (1.5,2.2) -- (4.5,2.2);
+      \node[red,below] at (3,2.2) {$\Delta x$};
+      \draw[<->,red] (5.0,3.125) -- (5.0,2.975);
+      \node[red,right] at (5.1,3.05) {$\Delta y$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}
+  \frametitle{例1：求函数的平均变化率}
+  \begin{instance}[例1]
+    已知函数 $f(x)=x^2$，分别计算函数在下列区间上的平均变化率：
+    \begin{enumerate}
+      \item $[1,1.1]$；
+      \item $[1,1.01]$；
+      \item $[1,1.001]$。
+    \end{enumerate}
+  \end{instance}
+  \begin{solve}
+    \[
+      \frac{f(1+\Delta x)-f(1)}{\Delta x}
+      =\frac{(1+\Delta x)^2-1}{\Delta x}
+      =\frac{2\Delta x+(\Delta x)^2}{\Delta x}
+      =2+\Delta x.
+    \]
+    \begin{enumerate}
+      \item $\Delta x=0.1$，平均变化率 $=2.1$；
+      \item $\Delta x=0.01$，平均变化率 $=2.01$；
+      \item $\Delta x=0.001$，平均变化率 $=2.001$。
+    \end{enumerate}
+    可见，$\Delta x$ 越小，平均变化率越接近 $2$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：高台跳水问题}
+  \begin{instance}[例2]
+    质点按规律 $h(t)=-4.9t^2+6.5t+10$ 做直线运动，求：
+    \begin{enumerate}
+      \item 质点在 $t=1$ 到 $t=2$ 这段时间内的平均速度；
+      \item 质点在 $t=1$ 到 $t=1+\Delta t$ 这段时间内的平均速度。
+    \end{enumerate}
+  \end{instance}
+  \begin{solve}
+    \begin{enumerate}
+      \item $\bar v=\dfrac{h(2)-h(1)}{2-1}=\dfrac{(-19.6+13+10)-(-4.9+6.5+10)}{1}=-6\ \mathrm{m/s}$。
+      \item $\bar v=\dfrac{h(1+\Delta t)-h(1)}{\Delta t}$
+      $=\dfrac{-4.9(1+\Delta t)^2+6.5(1+\Delta t)+10-11.6}{\Delta t}$
+      $=\dfrac{-9.8\Delta t-4.9(\Delta t)^2+6.5\Delta t}{\Delta t}$
+      $=-3.3-4.9\Delta t\ \mathrm{m/s}$。
+    \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：比较平均变化率的大小}
+  \begin{instance}[例3]
+    如图是函数 $y=f(x)$ 的图象，根据图象比较：
+    \[
+      \frac{f(b)-f(a)}{b-a}\quad\text{与}\quad
+      \frac{f(d)-f(c)}{d-c}
+    \]
+    的大小，并说明它们的几何意义。
+  \end{instance}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=0,xmax=8,ymin=0,ymax=8,
+      xtick={\empty},ytick={\empty},
+      width=9cm,height=5cm]
+      \addplot[blue,thick,domain=0.5:7.5,samples=100]
+        {0.3*(x-4)^2+1};
+      \coordinate (A) at (1.5,3.175);
+      \coordinate (B) at (3,1.3);
+      \coordinate (C) at (5,1.3);
+      \coordinate (D) at (6.5,3.175);
+      \addplot[red,dashed,thick] coordinates {(0.8,3.8) (3.5,0.6)};
+      \addplot[red,dashed,thick] coordinates {(4.5,0.6) (7.2,3.8)};
+      \fill[red] (A) circle (2pt);
+      \fill[red] (B) circle (2pt);
+      \fill[red] (C) circle (2pt);
+      \fill[red] (D) circle (2pt);
+      \node[red,above left] at (A) {$a$};
+      \node[red,below left] at (B) {$b$};
+      \node[red,below right] at (C) {$c$};
+      \node[red,above right] at (D) {$d$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3 解答}
+  \begin{solve}
+    \[
+      \frac{f(b)-f(a)}{b-a}<0,\qquad \frac{f(d)-f(c)}{d-c}>0,
+    \]
+    所以
+    \[
+      \frac{f(b)-f(a)}{b-a}<\frac{f(d)-f(c)}{d-c}.
+    \]
+    \pause
+    \begin{peroration}[结论]
+      \begin{itemize}
+        \item 平均变化率为正，表示函数值在区间内\textbf{整体上升}；
+        \item 平均变化率为负，表示函数值在区间内\textbf{整体下降}；
+        \item 平均变化率的绝对值越大，函数在该区间内变化得越\textbf{剧烈}。
+      \end{itemize}
+    \end{peroration}
+  \end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+  \frametitle{练习}
+  \begin{enumerate}
+    \item 已知函数 $f(x)=2x+1$，求从 $x=0$ 到 $x=3$ 的平均变化率。
+    \item 已知函数 $f(x)=\dfrac{1}{x}$，求从 $x=1$ 到 $x=2$ 的平均变化率。
+    \item 物体自由下落的位移 $s=\dfrac{1}{2}gt^2$（$g=9.8\ \mathrm{m/s^2}$），求物体在 $t=2\ \mathrm{s}$ 到 $t=3\ \mathrm{s}$ 这段时间内的平均速度。
+  \end{enumerate}
+  \vfill
+  \begin{summarybox-answer}
+    参考答案：1.\ $2$；\ 2.\ $-\dfrac{1}{2}$；\ 3.\ $24.5\ \mathrm{m/s}$。
+  \end{summarybox-answer}
+\end{frame}
+
+\section{课堂小结}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}[本节要点]
+    \begin{enumerate}
+      \item 平均变化率：$\dfrac{\Delta y}{\Delta x}=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$。
+      \item 几何意义：函数图象上两点连线（割线）的斜率。
+      \item 平均变化率反映函数在区间内\textbf{整体}变化的快慢，不能精确刻画某一时刻的变化快慢。
+      \item 当 $\Delta x\to 0$ 时，平均变化率将趋近于\textbf{瞬时变化率}——这正是下一节要研究的导数概念。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 课本 $P_{5}$ 练习第 1、2、3 题。
+    \item 习题 5.1 第 1、2、3 题。
+    \item 思考：当 $\Delta x$ 越来越小时，平均变化率 $\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$ 会趋近于哪个常数？这个常数有什么含义？
+  \end{enumerate}
+\end{frame}
+
+\end{document}

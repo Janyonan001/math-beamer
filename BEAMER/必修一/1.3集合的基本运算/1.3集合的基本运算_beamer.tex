@@ -1,0 +1,445 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+} 
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:} 
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[1.3集合的基本运算]{1.3 集合的基本运算}
+\subtitle{并集、交集、补集}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{并集}
+
+\begin{frame}{观察：类比实数的加法}
+	观察下面的集合，类比实数的加法，说出集合 $C$ 与 $A,B$ 的关系：
+	\begin{enumerate}[(1)]
+		\item $A=\{1,3,5\}$，$B=\{2,4,6\}$，$C=\{1,2,3,4,5,6\}$；
+		\item $A=\{x\mid x\text{ 是有理数}\}$，$B=\{x\mid x\text{ 是无理数}\}$，$C=\{x\mid x\text{ 是实数}\}$.
+	\end{enumerate}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+	在这两个问题中，集合 $C$ 都是由所有属于集合 $A$ \textbf{或}属于集合 $B$ 的元素组成的.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{并集的定义}
+	\begin{summarybox}[并集（union set）]
+	一般地，由\textbf{所有属于集合 $A$ 或属于集合 $B$} 的元素组成的集合，称为集合 $A$ 与 $B$ 的\textbf{并集}，记作 $A\cup B$（读作``$A$ 并 $B$''），即
+	\[
+		A\cup B=\{\,x\mid x\in A,\ \text{或}\ x\in B\,\}.
+	\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{summarybox-answer}
+		在求两个集合的并集时，它们的公共元素在并集中\textbf{只出现一次}.
+		\end{summarybox-answer}
+		\column{0.4\textwidth}
+		\begin{tikzpicture}
+			\fill[xy_orange!20] (-0.5,0) circle (1cm);
+			\fill[xy_blue!20] (0.5,0) circle (1cm);
+			\draw[thick] (-0.5,0) circle (1cm);
+			\draw[thick] (0.5,0) circle (1cm);
+			\node at (-1.1,0.55) {$A$};
+			\node at (1.1,0.55) {$B$};
+			\node at (0,-1.3) {$A\cup B$};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例1：求两个列举式集合的并集}
+	\begin{exam}
+	设 $A=\{4,5,6,8\}$，$B=\{3,5,7,8\}$，求 $A\cup B$.
+	\end{exam}
+	\pause
+	\begin{solve}
+	\[
+	\begin{aligned}
+		A\cup B &=\{4,5,6,8\}\cup\{3,5,7,8\}\\
+				&=\{3,4,5,6,7,8\}.
+	\end{aligned}
+	\]
+	注意：公共元素 $5,8$ 在并集中\textbf{只写一次}.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：求两个区间的并集}
+	\begin{exam}
+	设集合 $A=\{x\mid -1<x<2\}$，集合 $B=\{x\mid 1<x<3\}$，求 $A\cup B$.
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例2：解答与数轴表示}
+	\begin{solve}
+	\[
+	\begin{aligned}
+		A\cup B &=\{x\mid -1<x<2\}\cup\{x\mid 1<x<3\}\\
+				&=\{x\mid -1<x<3\}.
+	\end{aligned}
+	\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{center}
+	\begin{tikzpicture}[scale=1.0]
+		\draw[->, thick] (-0.5,0) -- (6.5,0);
+		\foreach \x/\lab in {0/{-1},2/{0},3.5/{1},5/{2},6/{3}}{
+			\draw (\x,0.08) -- (\x,-0.08);
+			\node[below] at (\x,-0.15) {\small \lab};
+		}
+		\draw[xy_orange!70!red, very thick] (0,0.25) -- (5,0.25);
+		\draw[xy_blue!70!black, very thick] (3.5,0.45) -- (6,0.45);
+		\draw[fill=white] (0,0.25) circle (2pt);
+		\draw[fill=white] (5,0.25) circle (2pt);
+		\draw[fill=white] (3.5,0.45) circle (2pt);
+		\draw[fill=white] (6,0.45) circle (2pt);
+		\node[above, xy_orange!70!red] at (2.5,0.25) {\small $A$};
+		\node[above, xy_blue!70!black] at (4.75,0.45) {\small $B$};
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{并集的性质}
+	\begin{summarybox}[思考：下列关系式成立吗？]
+	\begin{enumerate}[(1)]
+		\item $A\cup A=A$；
+		\item $A\cup\varnothing=A$.
+	\end{enumerate}
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+	两式都成立. 此外还有 $A\cup B=B\cup A$（交换律）.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{交集}
+
+\begin{frame}{交集的定义}
+	观察：$A=\{2,4,6,8,10\}$，$B=\{3,5,8,12\}$，$C=\{8\}$. 集合 $C$ 由所有\textbf{既属于 $A$ 又属于 $B$} 的元素组成.
+	\vspace{0.5em}
+	\begin{summarybox}[交集（intersection set）]
+	一般地，由\textbf{所有属于集合 $A$ 且属于集合 $B$} 的元素组成的集合，称为集合 $A$ 与 $B$ 的\textbf{交集}，记作 $A\cap B$（读作``$A$ 交 $B$''），即
+	\[
+		A\cap B=\{\,x\mid x\in A,\ \text{且}\ x\in B\,\}.
+	\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{center}
+	\begin{tikzpicture}
+		\fill[green!40!gray] (0,0) circle (1cm);
+		\fill[xy_blue!20] (-1.0,0) circle (1cm);
+		\fill[xy_orange!20] (1.0,0) circle (1cm);
+		\draw[thick] (-1.0,0) circle (1cm);
+		\draw[thick] (1.0,0) circle (1cm);
+		\node at (-1.5,0.55) {$A$};
+		\node at (1.5,0.55) {$B$};
+		\node at (0,0) {$A\cap B$};
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例3：运动会中的交集}
+	\begin{exam}
+	立德中学开运动会，设
+	\[
+		A=\{\,x\mid x\text{ 是高一年级参加百米赛跑的同学}\,\},
+		\]
+		\[
+		B=\{\,x\mid x\text{ 是高一年级参加跳高比赛的同学}\,\},
+		\]
+		求 $A\cap B$.
+	\end{exam}
+	\pause
+	\begin{solve}
+	$A\cap B$ 就是高一年级中那些\textbf{既参加百米赛跑又参加跳高比赛}的同学组成的集合. 所以
+	\[
+		A\cap B=\{\,x\mid x\text{ 是高一年级既参加百米赛跑又参加跳高比赛的同学}\,\}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4：用集合运算表示两直线位置关系}
+	\begin{exam}
+	设平面内直线 $l_1$ 上点的集合为 $L_1$，直线 $l_2$ 上点的集合为 $L_2$，试用集合的运算表示 $l_1,l_2$ 的位置关系.
+	\end{exam}
+	\pause
+	\begin{solve}
+	平面内直线 $l_1,l_2$ 可能有三种位置关系：
+	\begin{enumerate}[(1)]
+		\item 相交于一点 $P$：$L_1\cap L_2=\{\text{点 }P\}$；
+		\item 平行：$L_1\cap L_2=\varnothing$；
+		\item 重合：$L_1\cap L_2=L_1=L_2$.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}{交集的性质}
+	\begin{summarybox}[思考：下列关系式成立吗？]
+	\begin{enumerate}[(1)]
+		\item $A\cap A=A$；
+		\item $A\cap\varnothing=\varnothing$.
+	\end{enumerate}
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+	两式都成立. 此外还有 $A\cap B=B\cap A$（交换律），且 $A\cap B\subseteq A\subseteq A\cup B$.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{补集}
+
+\begin{frame}{全集与补集}
+	在研究问题时，我们经常需要确定研究对象的范围. 如果一个集合含有研究问题中涉及的\textbf{所有元素}，就称这个集合为\textbf{全集}，通常记作 $U$.
+	\vspace{0.5em}
+	\begin{summarybox}[补集（complementary set）]
+	对于一个集合 $A$，由全集 $U$ 中\textbf{不属于集合 $A$} 的所有元素组成的集合，称为集合 $A$ 相对于全集 $U$ 的\textbf{补集}，记作 $\complement_U A$，即
+	\[
+		\complement_U A=\{\,x\mid x\in U,\ \text{且}\ x\notin A\,\}.
+	\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{center}
+	\begin{tikzpicture}
+		\fill[teal!30] (-1.6,-1.0) rectangle (1.6,1.0);
+		\fill[white] (0.3,0) circle (0.8cm);
+		\draw[thick] (-1.6,-1.0) rectangle (1.6,1.0);
+		\draw[thick] (0.3,0) circle (0.8cm);
+		\node at (-1.4,0.8) {$U$};
+		\node at (0.3,0) {$A$};
+		\node at (-0.9,-0.7) {$\complement_U A$};
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例5：求集合的补集}
+	\begin{exam}
+	设 $U=\{\,x\mid x\text{ 是小于 }9\text{ 的正整数}\,\}$，$A=\{1,2,3\}$，$B=\{3,4,5,6\}$，求 $\complement_U A$，$\complement_U B$.
+	\end{exam}
+	\pause
+	\begin{solve}
+	由题意知 $U=\{1,2,3,4,5,6,7,8\}$，所以
+	\[
+		\complement_U A=\{4,5,6,7,8\},
+		\]
+		\[
+		\complement_U B=\{1,2,7,8\}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例6：补集的综合运用}
+	\begin{exam}
+	设全集 $U=\{\,x\mid x\text{ 是三角形}\,\}$，$A=\{\,x\mid x\text{ 是锐角三角形}\,\}$，$B=\{\,x\mid x\text{ 是钝角三角形}\,\}$，求 $A\cap B$，$\complement_U(A\cup B)$.
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例6：解答}
+	\begin{solve}
+	根据三角形的分类可知：
+	\[
+		A\cap B=\varnothing,
+		\]
+		\[
+		A\cup B=\{\,x\mid x\text{ 是锐角三角形或钝角三角形}\,\},
+		\]
+		\[
+		\complement_U(A\cup B)=\{\,x\mid x\text{ 是直角三角形}\,\}.
+		\]
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习1：并集与交集}
+	\begin{question}
+	设 $A=\{3,5,6,8\}$，$B=\{4,5,7,8\}$，求 $A\cap B$，$A\cup B$.
+	\end{question}
+	\pause
+	\begin{solve}
+	公共元素为 $5,8$，故
+	\[
+		A\cap B=\{5,8\},\qquad A\cup B=\{3,4,5,6,7,8\}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习2：方程解集的运算}
+	\begin{question}
+	设 $A=\{x\mid x^2-4x-5=0\}$，$B=\{x\mid x^2=1\}$，求 $A\cup B$，$A\cap B$.
+	\end{question}
+	\pause
+	\begin{solve}
+	$x^2-4x-5=(x-5)(x+1)=0\Rightarrow A=\{-1,5\}$；\\
+	$x^2=1\Rightarrow B=\{-1,1\}$. 故
+	\[
+		A\cup B=\{-1,1,5\},\qquad A\cap B=\{-1\}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习3：三角形集合的运算}
+	\begin{question}
+	设 $A=\{\,x\mid x\text{ 是等腰三角形}\,\}$，$B=\{\,x\mid x\text{ 是直角三角形}\,\}$，求 $A\cap B$，$A\cup B$.
+	\end{question}
+	\pause
+	\begin{solve}
+	$A\cap B=\{\,x\mid x\text{ 是等腰直角三角形}\,\}$；\\
+	$A\cup B=\{\,x\mid x\text{ 是等腰三角形或直角三角形}\,\}$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P14 习题 1.3：复习巩固 1，2，3.
+		\item 综合运用：4（已知 $A,B$ 求 $\complement_{\mathbf R}(A\cup B)$ 等）.
+		\item 拓广探索：6（已知全集与补集反求集合 $B$）.
+		\item 预习：1.4 充分条件与必要条件.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

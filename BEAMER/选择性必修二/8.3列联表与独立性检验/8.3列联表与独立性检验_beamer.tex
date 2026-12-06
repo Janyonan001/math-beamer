@@ -1,0 +1,282 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[8.3列联表与独立性检验]{8.3 列联表与独立性检验}
+\subtitle{2×2列联表、卡方统计量、独立性检验}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{2×2列联表}
+
+\begin{frame}{问题背景}
+	某医疗机构为了了解呼吸道疾病与吸烟是否有关，进行了一次抽样调查，共调查了515个成年人，其中吸烟者220人，不吸烟者295人. 调查结果是：吸烟的220人中有37人患呼吸道疾病；不吸烟的295人中有21人患呼吸道疾病.
+
+	\vspace{0.5em}
+	\begin{summarybox}[思考]
+		根据这些数据，能否断定患呼吸道疾病与吸烟有关？
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{2×2列联表}
+	为了研究上述问题，我们将数据整理成下表：
+	\[
+	\begin{array}{c|ccc}
+	 & \text{患呼吸道疾病} & \text{未患呼吸道疾病} & \text{合计} \\ \hline
+	\text{吸烟} & 37 & 183 & 220 \\
+	\text{不吸烟} & 21 & 274 & 295 \\ \hline
+	\text{合计} & 58 & 457 & 515
+	\end{array}
+	\]
+	\vspace{-0.5em}
+	\begin{summarybox}[2×2列联表]
+		一般地，假设有两个分类变量 \(X\) 和 \(Y\)，它们的取值分别为 \(\{x_1,x_2\}\) 和 \(\{y_1,y_2\}\)，其样本频数列联表（称为\textbf{2×2列联表}）为：
+		\[
+		\begin{array}{c|ccc}
+		 & y_1 & y_2 & \text{总计} \\ \hline
+		x_1 & a & b & a+b \\
+		x_2 & c & d & c+d \\ \hline
+		\text{总计} & a+c & b+d & n=a+b+c+d
+		\end{array}
+		\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{直观判断}
+	吸烟群体中患病的比例：
+	\[
+		\frac{37}{220} \approx 16.8\%,
+	\]
+	不吸烟群体中患病的比例：
+	\[
+		\frac{21}{295} \approx 7.1\%.
+	\]
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		两个比例相差较大，说明患病与吸烟可能有关. 但这个差异是否由随机误差引起？需要用\textbf{独立性检验}来判断.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{独立性检验}
+
+\begin{frame}{独立性检验的基本思想}
+	我们提出假设：
+	\[
+		H_0:\text{患病与吸烟无关（即两个变量独立）}.
+	\]
+	如果 \(H_0\) 成立，那么在吸烟和不吸烟的人群中，患病的比例应该差不多. 我们构造一个统计量来衡量实际数据与 \(H_0\) 之间的差异.
+	\vspace{0.5em}
+	\begin{summarybox}[卡方统计量 \(\chi^2\)]
+		\[
+			\chi^2 = \frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)},
+		\]
+		其中 \(n=a+b+c+d\) 为样本容量.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{独立性检验的规则}
+	当 \(\chi^2\) 很小时，说明两个变量的观测数据与“独立”假设吻合得好；当 \(\chi^2\) 很大时，说明实际数据与 \(H_0\) 的差异显著，我们拒绝 \(H_0\).
+
+	\begin{center}
+	\begin{tabular}{c|c}
+	\toprule
+	\(\chi^2\) 的范围 & 判断结论 \\ \midrule
+	\(\chi^2 \leqslant 2.706\) & 没有充分证据推断 \(H_0\) 不成立 \\
+	\(\chi^2 > 2.706\) & 有90\%的把握认为 \(X\) 与 \(Y\) 有关 \\
+	\(\chi^2 > 3.841\) & 有95\%的把握认为 \(X\) 与 \(Y\) 有关 \\
+	\(\chi^2 > 6.635\) & 有99\%的把握认为 \(X\) 与 \(Y\) 有关 \\
+	\bottomrule
+	\end{tabular}
+	\end{center}
+	\captionof{table}{独立性检验的临界值表}
+\end{frame}
+
+\begin{frame}{例1：患病与吸烟是否有关}
+	\begin{exam}
+		根据前面的数据，判断患呼吸道疾病与吸烟是否有关.
+	\end{exam}
+	\begin{solve}
+		由列联表知：\(a=37,\ b=183,\ c=21,\ d=274,\ n=515\).
+		\[
+			\chi^2 = \frac{515\times(37\times274-183\times21)^2}{220\times295\times58\times457}.
+		\]
+		计算得：
+		\[
+			ad-bc = 10138 - 3843 = 6295,
+		\]
+		\[
+			\chi^2 = \frac{515\times 6295^2}{220\times295\times58\times457} \approx 10.56.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{solve}
+		因为 \(\chi^2 \approx 10.56 > 6.635\)，
+	\end{solve}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		所以我们有\textbf{99\%的把握}认为“患呼吸道疾病与吸烟有关”.
+	\end{summarybox-answer}
+	\vspace{1em}
+	注意：独立性检验所得结论是概率性的，不是绝对肯定. 我们说“有99\%的把握认为两个变量有关”，意思是当假设 \(H_0\) 成立时，出现当前样本数据的概率不超过1\%.
+\end{frame}
+
+\begin{frame}{独立性检验的步骤}
+	\begin{summarybox}[独立性检验的基本步骤]
+		\begin{enumerate}[(1)]
+			\(H_0\)：两个分类变量无关（独立）；
+			\item 由2×2列联表查找 \(a,b,c,d\)；
+			\item 计算 \(\chi^2 = \dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\)；
+			\item 比较 \(\chi^2\) 与临界值的大小；
+			\item 作出推断：当 \(\chi^2\) 大于临界值时，拒绝 \(H_0\)，即认为两个变量有关.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		在一项打鼾与患心脏病的调查中，共调查了1671人，经过计算 \(\chi^2 = 27.63\). 根据这一数据分析，我们有多大把握认为打鼾与患心脏病有关？
+	\end{question}
+	\pause
+	\begin{solve}
+		因为 \(\chi^2 = 27.63 > 6.635\)，
+	\end{solve}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		所以我们有\textbf{99\%以上的把握}认为打鼾与患心脏病有关.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节要点]
+		\begin{enumerate}[(1)]
+			\item 2×2列联表：两个分类变量各取两个值的频数表；
+			\item 卡方统计量：\(\chi^2 = \frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}\)；
+			\item 独立性检验：通过比较 \(\chi^2\) 与临界值（2.706, 3.841, 6.635）的大小，判断两个分类变量是否有关；
+			\item 当 \(\chi^2 > 6.635\) 时，有99\%的把握认为两个变量有关.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P120 练习 第1、2题
+			\item 习题8.3\quad 复习巩固 第1、2题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

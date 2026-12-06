@@ -1,0 +1,472 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[10.1 随机事件与概率]{10.1 随机事件与概率}
+\subtitle{样本空间、事件关系与运算、古典概型、概率性质}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{随机试验与样本空间}
+
+\begin{frame}
+	\frametitle{随机试验}
+	对随机现象的实现和观察称为\textbf{随机试验}（random trial），简称试验，常用字母 \(E\) 表示。
+
+	\vspace{0.5em}
+	\begin{summarybox}[随机试验的特点]
+		\begin{enumerate}
+			\item 试验可以在\textbf{相同条件下重复}进行；
+			\item 试验的所有可能结果是\textbf{明确可知}的，并且不止一个；
+			\item 每次试验总是\textbf{恰好出现}这些可能结果中的一个，但事先不能确定出现哪一个结果。
+		\end{enumerate}
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{举例：}抛掷硬币、掷骰子、彩票摇奖、抽测灯管寿命等。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{样本点与样本空间}
+	\begin{summarybox}[基本概念]
+		\(\bullet\) 随机试验 \(E\) 的每个\textbf{可能的基本结果}称为\textbf{样本点}，记作 \(\omega\)；\\
+		\(\bullet\) 全体样本点的集合称为试验 \(E\) 的\textbf{样本空间}，记作 \(\Omega\)；\\
+		\(\bullet\) 若样本空间 \(\Omega=\{\omega_1,\omega_2,\ldots,\omega_n\}\)，则称其为\textbf{有限样本空间}。
+	\end{summarybox}
+
+	\vspace{0.8em}
+	\begin{exam}
+		例1：抛掷一枚硬币，写出试验的样本空间。
+	\end{exam}
+	\begin{solve}
+		用 \(h\) 表示“正面朝上”，\(t\) 表示“反面朝上”，则
+		\[ \Omega=\{h,t\}. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2--例3：写出样本空间}
+	\begin{exam}
+		例2：抛掷一枚骰子，观察朝上面的点数。
+	\end{exam}
+	\begin{solve}
+		用 \(i\) 表示朝上面的“点数为 \(i\)”，则
+		\[ \Omega=\{1,2,3,4,5,6\}. \]
+	\end{solve}
+
+	\vspace{0.5em}
+	\begin{exam}
+		例3：抛掷两枚硬币，观察它们落地时朝上的面的情况。
+	\end{exam}
+	\begin{solve}
+		用 \(1\) 表示“正面朝上”，\(0\) 表示“反面朝上”，\((x,y)\) 表示第一枚、第二枚的结果，则
+		\[ \Omega=\{(1,1),(1,0),(0,1),(0,0)\}. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{随机事件}
+	\begin{summarybox}[事件的定义]
+		\(\bullet\) 将样本空间 \(\Omega\) 的\textbf{子集}称为\textbf{随机事件}（random event），简称事件，用 \(A,B,C,\ldots\) 表示；\\
+		\(\bullet\) 只含一个样本点的事件称为\textbf{基本事件}；\\
+		\(\bullet\) 在每次试验中，当且仅当 \(A\) 中某个样本点出现时，称事件 \(A\)\textbf{发生}。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[必然事件]
+			\(\Omega\) 作为自身的子集，包含所有样本点，每次试验中总发生，称为\textbf{必然事件}。
+			\[ P(\Omega)=1. \]
+		\end{summarybox}
+
+		\column{0.48\textwidth}
+		\begin{summarybox}[不可能事件]
+			空集 \(\varnothing\) 不含任何样本点，每次试验中都不发生，称为\textbf{不可能事件}。
+			\[ P(\varnothing)=0. \]
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例4：电路问题}
+	\begin{exam}
+		电路中有 \(A,B,C\) 三个元件，每个可能正常（记 \(1\)）或失效（记 \(0\)）。
+		（1）写出样本空间；（2）用集合表示 \(M=\)“恰好两个元件正常”，\(N=\)“电路是通路”，\(T=\)“电路是断路”。
+	\end{exam}
+	\begin{solve}
+		（1）用 \((x_1,x_2,x_3)\) 表示 \(A,B,C\) 的状态：
+		\[ \Omega=\{(0,0,0),(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,1),(0,1,1),(1,1,1)\}. \]
+		（2）\(M=\{(1,1,0),(1,0,1),(0,1,1)\}\)；\\
+		电路通路要求 \(A\) 正常且 \(B,C\) 至少一个正常：\(N=\{(1,1,0),(1,0,1),(1,1,1)\}\)；\\
+		\(T=\{(0,0,0),(0,1,0),(0,0,1),(0,1,1),(1,0,0)\}\)。
+	\end{solve}
+\end{frame}
+
+\section{事件的关系与运算}
+
+\begin{frame}
+	\frametitle{包含关系与相等}
+	\begin{summarybox}[包含关系]
+		若事件 \(A\) 发生，则事件 \(B\) 一定发生，称事件 \(B\)\textbf{包含}事件 \(A\)（或 \(A\) 包含于 \(B\)），记作
+		\[ B\supseteq A \quad(\text{或 } A\subseteq B). \]
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) rectangle (3.2,2.2);
+			\node[above right] at (3.2,2.2) {$\Omega$};
+			\draw[thick, fill=blue!20] (1.0,1.1) circle (0.55);
+			\node at (1.0,1.1) {$A$};
+			\draw[thick, fill=blue!8] (1.9,1.1) circle (0.95);
+			\node at (2.5,1.5) {$B$};
+			\node[below] at (1.6,-0.1) {$A\subseteq B$};
+		\end{tikzpicture}
+
+		\column{0.5\textwidth}
+		\begin{summarybox-answer}
+			若 \(B\supseteq A\) 且 \(A\supseteq B\)，则称事件 \(A\) 与 \(B\)\textbf{相等}，记作 \(A=B\)。
+			\vspace{0.5em}
+			\textbf{例：}掷骰子中 \(C_1=\{1\}\subseteq G=\{1,3,5\}\)（奇数）。
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{并事件（和事件）}
+	\begin{summarybox}[并事件]
+		事件 \(A\) 与 \(B\)\textbf{至少有一个发生}，这样的事件称为 \(A\) 与 \(B\) 的\textbf{并事件}（和事件），记作
+		\[ A\cup B \quad(\text{或 } A+B). \]
+		其中样本点或者在 \(A\) 中，或者在 \(B\) 中。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) rectangle (4.5,2.4);
+			\node[above right] at (4.5,2.4) {$\Omega$};
+			\fill[green!30] (1.6,1.2) circle (0.85);
+			\fill[yellow!50] (2.9,1.2) circle (0.85);
+			\draw[thick] (1.6,1.2) circle (0.85);
+			\draw[thick] (2.9,1.2) circle (0.85);
+			\node at (1.2,1.2) {$A$};
+			\node at (3.3,1.2) {$B$};
+			\node[below] at (2.25,-0.1) {$A\cup B$（绿黄合并区域）};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{交事件（积事件）}
+	\begin{summarybox}[交事件]
+		事件 \(A\) 与 \(B\)\textbf{同时发生}，这样的事件称为 \(A\) 与 \(B\) 的\textbf{交事件}（积事件），记作
+		\[ A\cap B \quad(\text{或 } AB). \]
+		其中样本点既在 \(A\) 中，也在 \(B\) 中。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) rectangle (4.5,2.4);
+			\node[above right] at (4.5,2.4) {$\Omega$};
+			\fill[blue!30] (1.6,1.2) circle (0.85);
+			\fill[blue!30] (2.9,1.2) circle (0.85);
+			\draw[thick] (1.6,1.2) circle (0.85);
+			\draw[thick] (2.9,1.2) circle (0.85);
+			\node at (1.1,1.2) {$A$};
+			\node at (3.4,1.2) {$B$};
+			\node at (2.25,1.2) {\small $A\cap B$};
+			\node[below] at (2.25,-0.1) {$A\cap B$（蓝色重叠区域）};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{互斥事件与对立事件}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[互斥（互不相容）]
+			若 \(A\) 与 \(B\)\textbf{不能同时发生}，即
+			\[ A\cap B=\varnothing, \]
+			则称 \(A\) 与 \(B\)\textbf{互斥}。
+		\end{summarybox}
+
+		\column{0.48\textwidth}
+		\begin{summarybox}[对立事件]
+			若 \(A\) 与 \(B\)\textbf{有且仅有一个发生}，即
+			\[ A\cup B=\Omega,\quad A\cap B=\varnothing, \]
+			则称 \(A\) 与 \(B\)\textbf{互为对立}。\(A\) 的对立事件记作 \(\bar A\)。
+		\end{summarybox}
+	\end{columns}
+
+	\vspace{0.5em}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		% 互斥
+		\draw[thick] (0,0) rectangle (2.6,1.8);
+		\node[above right] at (2.6,1.8) {$\Omega$};
+		\draw[thick, fill=blue!15] (0.85,0.9) circle (0.5);
+		\draw[thick, fill=red!15] (1.95,0.9) circle (0.5);
+		\node at (0.85,0.9) {$A$};
+		\node at (1.95,0.9) {$B$};
+		\node[below] at (1.3,0) {互斥 $A\cap B=\varnothing$};
+		% 对立
+		\begin{scope}[xshift=3.5cm]
+			\draw[thick] (0,0) rectangle (2.6,1.8);
+			\node[above right] at (2.6,1.8) {$\Omega$};
+			\fill[blue!15] (0,0) rectangle (1.3,1.8);
+			\draw[thick] (1.3,0) -- (1.3,1.8);
+			\node at (0.65,0.9) {$A$};
+			\node at (1.95,0.9) {$\bar A$};
+			\node[below] at (1.3,0) {对立 $A\cup\bar A=\Omega$};
+		\end{scope}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+	\frametitle{事件关系与运算小结}
+	\begin{table}
+		\centering
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|l|l|l|}
+			\hline
+			\textbf{关系/运算} & \textbf{含义} & \textbf{符号} \\
+			\hline
+			包含 & \(A\) 发生导致 \(B\) 发生 & \(A\subseteq B\) \\
+			并事件（和事件） & \(A\) 与 \(B\) 至少一个发生 & \(A\cup B\) 或 \(A+B\) \\
+			交事件（积事件） & \(A\) 与 \(B\) 同时发生 & \(A\cap B\) 或 \(AB\) \\
+			互斥 & \(A\) 与 \(B\) 不能同时发生 & \(A\cap B=\varnothing\) \\
+			互为对立 & \(A\) 与 \(B\) 有且仅有一个发生 & \(A\cap B=\varnothing,\ A\cup B=\Omega\) \\
+			\hline
+		\end{tabular}
+	\end{table}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		多个事件：\(A\cup B\cup C\) 表示至少一个发生；\(A\cap B\cap C\) 表示同时发生。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例6：摸球事件关系判断}
+	\begin{exam}
+		袋中有 4 个球：2 红（标号 1,2）、2 绿（标号 3,4），不放回依次摸出 2 个。\(R_1=\)“第一次红球”，\(R_2=\)“第二次红球”，\(R=\)“两次都红球”，\(G=\)“两次都绿球”，\(M=\)“两球同色”，\(N=\)“两球异色”。判断它们的关系。
+	\end{exam}
+	\begin{solve}
+		样本空间共 \(4\times3=12\) 个等可能样本点。\\
+		\(\bullet\) \(R=\{(1,2),(2,1)\}\)，\(G=\{(3,4),(4,3)\}\)，\(R\cap G=\varnothing\)，故 \(R\) 与 \(G\)\textbf{互斥}；\\
+		\(\bullet\) \(M=R\cup G=\{(1,2),(2,1),(3,4),(4,3)\}\)，\(M\cup N=\Omega,\ M\cap N=\varnothing\)，故 \(M\) 与 \(N\)\textbf{互为对立}；\\
+		\(\bullet\) \(R\subseteq R_1\)（两次都红则第一次必红），\(R\subseteq R_2\)；\\
+		\(\bullet\) \(R=R_1\cap R_2\)。
+	\end{solve}
+\end{frame}
+
+\section{古典概型}
+
+\begin{frame}
+	\frametitle{古典概型的特征}
+	\begin{summarybox}[古典概型试验]
+		具有以下两个特征的试验称为\textbf{古典概型}试验：
+		\begin{enumerate}
+			\item \textbf{有限性}：样本空间的样本点只有\textbf{有限个}；
+			\item \textbf{等可能性}：每个样本点发生的\textbf{可能性相等}。
+		\end{enumerate}
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{举例：}抛均匀硬币、掷均匀骰子、彩票摇奖等。\\
+		\textbf{注意：}抛不均匀硬币、掷不均匀骰子不满足等可能性，不是古典概型。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{古典概型的概率公式}
+	\begin{summarybox}[概率的古典定义]
+		设试验 \(E\) 是古典概型，样本空间 \(\Omega\) 含 \(n\) 个样本点，事件 \(A\) 含其中 \(k\) 个样本点，则定义事件 \(A\) 的概率
+		\[ P(A)=\frac{k}{n}=\frac{n(A)}{n(\Omega)}. \]
+		其中 \(n(A)\)、\(n(\Omega)\) 分别表示事件 \(A\) 和样本空间 \(\Omega\) 包含的样本点个数。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{求解步骤：}（1）用适当符号表示样本点并列出 \(\Omega\)；（2）判断等可能性；（3）数出 \(n(A)\) 与 \(n(\Omega)\)，代入公式。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例7：单项选择题}
+	\begin{exam}
+		考生一道单选题不会做，从 \(A,B,C,D\) 中随机选一个答案，求答对的概率。
+	\end{exam}
+	\begin{solve}
+		样本空间 \(\Omega=\{A,B,C,D\}\)，\(n(\Omega)=4\)，每个样本点等可能，是古典概型。\\
+		设 \(M=\)“选中正确答案”，则 \(n(M)=1\)，故
+		\[ P(M)=\frac{1}{4}. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例8：抛掷两枚骰子}
+	\begin{exam}
+		同时抛掷两枚均匀骰子（Ⅰ号、Ⅱ号），求：（1）样本空间；（2）\(A=\)“点数之和为 5”，\(B=\)“两点数相等”，\(C=\)“Ⅰ号点数大于Ⅱ号点数”的概率。
+	\end{exam}
+	\begin{solve}
+		（1）\(\Omega=\{(m,n)\mid m,n\in\{1,\ldots,6\}\}\)，\(n(\Omega)=36\)，是古典概型。\\
+		（2）\(A=\{(1,4),(2,3),(3,2),(4,1)\}\)，\(n(A)=4\)，故 \(P(A)=\dfrac{4}{36}=\dfrac{1}{9}\)；\\
+		\(B=\{(1,1),(2,2),\ldots,(6,6)\}\)，\(n(B)=6\)，故 \(P(B)=\dfrac{6}{36}=\dfrac{1}{6}\)；\\
+		\(n(C)=15\)，故 \(P(C)=\dfrac{15}{36}=\dfrac{5}{12}\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例9：不放回摸球}
+	\begin{exam}
+		袋中有 5 个球：2 红（编号 1,2）、3 黄（编号 3,4,5），不放回依次摸 2 个。求：（1）\(A=\)“第一次红球”；（2）\(B=\)“第二次红球”；（3）\(AB=\)“两次都红球”的概率。
+	\end{exam}
+	\begin{solve}
+		样本空间共 \(5\times4=20\) 个等可能样本点。\\
+		（1）第一次红球有 \(2\times4=8\) 种：\(n(A)=8\)，\(P(A)=\dfrac{8}{20}=\dfrac{2}{5}\)；\\
+		（2）第二次红球也有 \(8\) 种：\(n(B)=8\)，\(P(B)=\dfrac{8}{20}=\dfrac{2}{5}\)；\\
+		（3）两次都红球：\((1,2),(2,1)\)，\(n(AB)=2\)，\(P(AB)=\dfrac{2}{20}=\dfrac{1}{10}\)。
+	\end{solve}
+\end{frame}
+
+\section{概率的基本性质}
+
+\begin{frame}
+	\frametitle{性质 1--2：非负性与规范性}
+	\begin{summarybox}[概率的基本性质]
+		\textbf{性质 1（非负性）：}对任意事件 \(A\)，都有
+		\[ P(A)\ge 0. \]
+		\textbf{性质 2（规范性）：}必然事件的概率为 \(1\)，不可能事件的概率为 \(0\)，即
+		\[ P(\Omega)=1,\qquad P(\varnothing)=0. \]
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		由单调性（性质 5）可得：对任意事件 \(A\)，因为 \(\varnothing\subseteq A\subseteq\Omega\)，所以
+		\[ 0\le P(A)\le 1. \]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{性质 3：互斥事件的加法公式}
+	\begin{summarybox}[互斥事件加法公式]
+		若事件 \(A\) 与 \(B\)\textbf{互斥}，则
+		\[ P(A\cup B)=P(A)+P(B). \]
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\textbf{推广：}若 \(A_1,A_2,\ldots,A_m\) 两两互斥，则
+	\[ P(A_1\cup A_2\cup\cdots\cup A_m)=P(A_1)+P(A_2)+\cdots+P(A_m). \]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{依据：}互斥事件不含相同样本点，故 \(n(A\cup B)=n(A)+n(B)\)，两边同除以 \(n(\Omega)\) 即得。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{性质 4：对立事件的概率}
+	\begin{summarybox}[对立事件公式]
+		若事件 \(A\) 与 \(B\)\textbf{互为对立}，则
+		\[ P(B)=1-P(A),\qquad P(A)=1-P(B). \]
+		即 \(P(\bar A)=1-P(A)\)。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\textbf{推导：}对立事件 \(A,B\) 互斥且 \(A\cup B=\Omega\)，故
+	\[ 1=P(\Omega)=P(A\cup B)=P(A)+P(B). \]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{应用：}当“正面情况”较多而“反面情况”较少时，用 \(P(A)=1-P(\bar A)\) 可简化计算。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{性质 5--6：单调性与一般加法公式}
+	\begin{summarybox}[概率的单调性]
+		\textbf{性质 5：}若 \(A\subseteq B\)，则 \(P(A)\le P(B)\)。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox}[一般加法公式]
+		\textbf{性质 6：}对任意两个事件 \(A,B\)，都有
+		\[ P(A\cup B)=P(A)+P(B)-P(A\cap B). \]
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		性质 3 是性质 6 在 \(A\cap B=\varnothing\) 时的特殊情况（此时 \(P(A\cap B)=0\)）。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例11：扑克牌中的概率}
+	\begin{exam}
+		从 52 张扑克牌（不含大小王）中随机抽一张。设 \(A=\)“抽到红心”，\(B=\)“抽到方片”，\(P(A)=P(B)=\tfrac14\)。求：（1）\(C=\)“抽到红花色”的概率；（2）\(D=\)“抽到黑花色”的概率。
+	\end{exam}
+	\begin{solve}
+		（1）\(C=A\cup B\)，且 \(A\) 与 \(B\) 互斥（一张牌不能既是红心又是方片），故
+		\[ P(C)=P(A)+P(B)=\frac14+\frac14=\frac12. \]
+		（2）\(C\) 与 \(D\) 互为对立事件（红花色与黑花色必有其一），故
+		\[ P(D)=1-P(C)=1-\frac12=\frac12. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例12：有奖促销问题}
+	\begin{exam}
+		某饮料厂将 6 罐饮料装一箱，每箱放 2 罐中奖饮料。从一箱中随机抽 2 罐，求能中奖的概率。
+	\end{exam}
+	\begin{solve}
+		样本空间共 \(6\times5=30\) 个等可能结果。\\
+		设 \(A=\)“中奖”，则 \(\bar A=\)“两罐都不中奖”。两罐都不中奖的取法有 \(4\times3=12\) 种：
+		\[ P(\bar A)=\frac{12}{30}=\frac{2}{5}. \]
+		故
+		\[ P(A)=1-P(\bar A)=1-\frac{2}{5}=\frac{3}{5}. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节知识梳理}
+	\begin{summarybox}[知识结构]
+		\begin{itemize}
+			\item \textbf{随机试验}：可重复、结果明确、结果随机
+			\item \textbf{样本空间 \(\Omega\)}：所有样本点 \(\omega\) 的集合
+			\item \textbf{事件}：\(\Omega\) 的子集；必然事件 \(\Omega\)、不可能事件 \(\varnothing\)
+			\item \textbf{事件关系}：包含 \(\subseteq\)、并 \(\cup\)、交 \(\cap\)、互斥、对立
+			\item \textbf{古典概型}：有限性 + 等可能性，\(P(A)=\dfrac{n(A)}{n(\Omega)}\)
+			\item \textbf{概率性质}：\(P(A)\ge0\)；\(P(\Omega)=1,P(\varnothing)=0\)；互斥加法；对立 \(P(\bar A)=1-P(A)\)；单调性；一般加法 \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P245--248 习题 10.1：第 2，5，7，10，12，16 题
+			\item 整理本节笔记，画出事件关系的文氏图
+			\item 预习：10.2 事件的相互独立性
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

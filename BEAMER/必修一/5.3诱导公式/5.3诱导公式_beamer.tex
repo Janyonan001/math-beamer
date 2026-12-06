@@ -1,0 +1,411 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[5.3诱导公式]{5.3 诱导公式}
+\subtitle{三角函数的诱导公式}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{诱导公式的探究}
+
+\begin{frame}{为什么要研究诱导公式}
+	我们已经学习了同角三角函数的基本关系：
+	\[
+		\sin^2\alpha+\cos^2\alpha=1,\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}.
+	\]
+	\vspace{0.5em}
+	\begin{summarybox}[引入]
+		圆最重要的性质是\textbf{对称性}，而对称性（如奇偶性）也是函数的重要性质. 由此想到：可以利用圆的对称性，研究三角函数的对称性.
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		设任意角 \(\alpha\) 的终边与单位圆交于点 \(P_1(x_1,y_1)\)，作 \(P_1\) 关于原点、\(x\) 轴、\(y\) 轴的对称点，就能得到新的角及其三角函数值.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{探究：关于原点对称得到公式二}
+	\begin{exploration}
+		以 \(OP_2\) 为终边的角都是 \(\pi+\alpha\) 终边相同的角，即 \(\beta=2k\pi+(\pi+\alpha)\,(k\in\mathbf{Z})\). 只要探究角 \(\pi+\alpha\) 与 \(\alpha\) 的三角函数值之间的关系.
+	\end{exploration}
+	\vspace{0.3em}
+	设 \(P_1(x_1,y_1)\)，\(P_2(x_2,y_2)\). 因为 \(P_2\) 是 \(P_1\) 关于原点的对称点，所以
+	\[
+		x_2=-x_1,\qquad y_2=-y_1.
+	\]
+	由三角函数定义：\(\sin\alpha=y_1,\ \cos\alpha=x_1\)；而 \(\sin(\pi+\alpha)=y_2,\ \cos(\pi+\alpha)=x_2\).
+	\vspace{0.3em}
+	\pause
+	\begin{summarybox}[公式二]
+		\(\sin(\pi+\alpha)=-\sin\alpha,\quad \cos(\pi+\alpha)=-\cos\alpha,\quad \tan(\pi+\alpha)=\tan\alpha.\)
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{公式三与公式四}
+	\begin{columns}
+		\column{0.48\textwidth}
+		作 \(P_1\) 关于 \(x\) 轴的对称点 \(P_3\)，以 \(OP_3\) 为终边的角为 \(-\alpha\)：
+		\begin{summarybox}[公式三]
+			\(\sin(-\alpha)=-\sin\alpha,\)\\
+			\(\cos(-\alpha)=\cos\alpha,\)\\
+			\(\tan(-\alpha)=-\tan\alpha.\)
+		\end{summarybox}
+		\column{0.48\textwidth}
+		作 \(P_1\) 关于 \(y\) 轴的对称点 \(P_4\)，以 \(OP_4\) 为终边的角为 \(\pi-\alpha\)：
+		\begin{summarybox}[公式四]
+			\(\sin(\pi-\alpha)=\sin\alpha,\)\\
+			\(\cos(\pi-\alpha)=-\cos\alpha,\)\\
+			\(\tan(\pi-\alpha)=-\tan\alpha.\)
+		\end{summarybox}
+	\end{columns}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		回忆公式一：\(\sin(2k\pi+\alpha)=\sin\alpha,\ \cos(2k\pi+\alpha)=\cos\alpha,\ \tan(2k\pi+\alpha)=\tan\alpha\ (k\in\mathbf{Z})\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{公式一～四的共同特点}
+	\begin{peroration}
+		公式一、二、三、四中，角 \(2k\pi\pm\alpha,\ \pi\pm\alpha,\ -\alpha\) 的三角函数值，等于 \(\alpha\) 的同名三角函数值，前面加上一个把 \(\alpha\) 看成锐角时原函数值的符号.
+	\end{peroration}
+	\vspace{0.5em}
+	\begin{summarybox}[作用]
+		利用公式一～四，可以把\textbf{任意角}的三角函数转化为\textbf{锐角}的三角函数.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{化任意角为锐角的步骤}
+	\begin{center}
+		\renewcommand{\arraystretch}{1.6}
+		\begin{tabular}{c}
+			任意负角的\\三角函数\\
+			$\downarrow$ 用公式三或一\\
+			任意正角的\\三角函数\\
+			$\downarrow$ 用公式一\\
+			$0\sim 2\pi$ 的角\\的三角函数\\
+			$\downarrow$ 用公式二或四\\
+			\textbf{锐角的三角函数}
+		\end{tabular}
+	\end{center}
+\end{frame}
+
+\section{例题与应用}
+
+\begin{frame}{例1：求三角函数值（1）（2）}
+	\begin{exam}
+		利用公式求下列三角函数值：
+		(1) \(\cos 225^\circ\)；\qquad (2) \(\sin\dfrac{8\pi}{3}\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\cos 225^\circ=\cos(180^\circ+45^\circ)=-\cos45^\circ=-\dfrac{\sqrt2}{2}\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(2) \(\sin\dfrac{8\pi}{3}=\sin\left(2\pi+\dfrac{2\pi}{3}\right)=\sin\dfrac{2\pi}{3}=\sin\left(\pi-\dfrac{\pi}{3}\right)=\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1：求三角函数值（3）（4）}
+	\begin{solve}
+		(3) \(\sin\left(-\dfrac{16\pi}{3}\right)=-\sin\dfrac{16\pi}{3}=-\sin\left(5\pi+\dfrac{\pi}{3}\right)=-\left(-\sin\dfrac{\pi}{3}\right)=\dfrac{\sqrt3}{2}\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(4) \(\tan(-2040^\circ)=-\tan2040^\circ=-\tan(6\times360^\circ-120^\circ)=\tan120^\circ=\tan(180^\circ-60^\circ)=-\tan60^\circ=-\sqrt3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：化简}
+	\begin{exam}
+		化简 \(\dfrac{\cos(180^\circ+\alpha)\sin(\alpha+360^\circ)}{\tan(-\alpha-180^\circ)\cos(-180^\circ+\alpha)}\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		\(\tan(-\alpha-180^\circ)=\tan[-(180^\circ+\alpha)]=-\tan(180^\circ+\alpha)=-\tan\alpha\).
+	\end{solve}
+	\vspace{0.2em}
+	\begin{solve}
+		\(\cos(-180^\circ+\alpha)=\cos[-(180^\circ-\alpha)]=\cos(180^\circ-\alpha)=-\cos\alpha\).
+	\end{solve}
+	\vspace{0.2em}
+	\pause
+	\begin{summarybox-answer}
+		所以 原式 \(=\dfrac{-\cos\alpha\sin\alpha}{(-\tan\alpha)(-\cos\alpha)}=-\cos\alpha\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{公式五、六与记忆口诀}
+
+\begin{frame}{探究2：关于直线 \(y=x\) 对称——公式五}
+	\begin{exploration}
+		作 \(P_1\) 关于直线 \(y=x\) 的对称点 \(P_5\)，以 \(OP_5\) 为终边的角 \(\gamma=\dfrac{\pi}{2}-\alpha\).
+	\end{exploration}
+	\vspace{0.3em}
+	设 \(P_5(x_5,y_5)\)，由关于 \(y=x\) 对称：\(x_5=y_1,\ y_5=x_1\).
+	而 \(\sin\left(\dfrac{\pi}{2}-\alpha\right)=y_5,\ \cos\left(\dfrac{\pi}{2}-\alpha\right)=x_5\).
+	\vspace{0.3em}
+	\pause
+	\begin{summarybox}[公式五]
+		\(\sin\left(\dfrac{\pi}{2}-\alpha\right)=\cos\alpha,\qquad \cos\left(\dfrac{\pi}{2}-\alpha\right)=\sin\alpha.\)
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{探究3：公式六}
+	作 \(P_5\) 关于 \(y\) 轴的对称点，类似地可得：
+	\begin{summarybox}[公式六]
+		\(\sin\left(\dfrac{\pi}{2}+\alpha\right)=\cos\alpha,\qquad \cos\left(\dfrac{\pi}{2}+\alpha\right)=-\sin\alpha.\)
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		利用公式五或公式六，可以实现\textbf{正弦函数与余弦函数的相互转化}.\\
+		公式一～公式六都叫做\textbf{诱导公式}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{记忆口诀：奇变偶不变，符号看象限}
+	\begin{peroration}
+		对 \(k\cdot\dfrac{\pi}{2}\pm\alpha\ (k\in\mathbf{Z})\) 的三角函数值：
+		\begin{enumerate}
+			\item \textbf{奇变偶不变}：\(k\) 为奇数，函数名改变（\(\sin\leftrightarrow\cos\)）；\(k\) 为偶数，函数名不变.
+			\item \textbf{符号看象限}：把 \(\alpha\) 看成锐角，由原角所在象限确定原函数值的正负号.
+		\end{enumerate}
+	\end{peroration}
+	\vspace{0.3em}
+	\pause
+	\begin{summarybox-answer}
+		例：\(\sin\left(\dfrac{3\pi}{2}-\alpha\right)\)，\(k=3\) 为奇数，变为 \(\cos\alpha\)；\(\dfrac{3\pi}{2}-\alpha\) 在第四象限，正弦为负，故 \(=-\cos\alpha\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例3：证明}
+	\begin{exam}
+		证明：(1) \(\sin\left(\dfrac{3\pi}{2}-\alpha\right)=-\cos\alpha\)；\qquad (2) \(\cos\left(\dfrac{3\pi}{2}+\alpha\right)=\sin\alpha\).
+	\end{exam}
+	\pause
+	\begin{prooft}
+		(1) \(\sin\left(\dfrac{3\pi}{2}-\alpha\right)=\sin\left[\pi+\left(\dfrac{\pi}{2}-\alpha\right)\right]=-\sin\left(\dfrac{\pi}{2}-\alpha\right)=-\cos\alpha\).
+	\end{prooft}
+	\vspace{0.2em}
+	\begin{prooft}
+		(2) \(\cos\left(\dfrac{3\pi}{2}+\alpha\right)=\cos\left[\pi+\left(\dfrac{\pi}{2}+\alpha\right)\right]=-\cos\left(\dfrac{\pi}{2}+\alpha\right)=\sin\alpha\).
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{例4：综合化简}
+	\begin{exam}
+		化简 \(\dfrac{\sin(2\pi-\alpha)\cos(\pi+\alpha)\cos\left(\dfrac{\pi}{2}+\alpha\right)\cos\left(\dfrac{11\pi}{2}-\alpha\right)}{\cos(\pi-\alpha)\sin(3\pi-\alpha)\sin(-\pi-\alpha)\sin\left(\dfrac{9\pi}{2}+\alpha\right)}\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		原式 \(=\dfrac{(-\sin\alpha)(-\cos\alpha)(-\sin\alpha)\cos\left[5\pi+\left(\dfrac{\pi}{2}-\alpha\right)\right]}{(-\cos\alpha)\sin(\pi-\alpha)[-\sin(\pi+\alpha)]\sin\left[4\pi+\left(\dfrac{\pi}{2}+\alpha\right)\right]}\)
+		\vspace{0.3em}
+		\(=\dfrac{-\sin^2\alpha\cos\alpha\left[-\cos\left(\dfrac{\pi}{2}-\alpha\right)\right]}{(-\cos\alpha)\sin\alpha[-(-\sin\alpha)]\sin\left(\dfrac{\pi}{2}+\alpha\right)}=-\dfrac{\sin\alpha}{\cos\alpha}=-\tan\alpha.\)
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例5：整体代换}
+	\begin{exam}
+		已知 \(\sin(53^\circ-\alpha)=\dfrac15\)，且 \(-270^\circ<\alpha<-90^\circ\)，求 \(\sin(37^\circ+\alpha)\) 的值.
+	\end{exam}
+	\pause
+	\begin{solve}
+		因为 \((53^\circ-\alpha)+(37^\circ+\alpha)=90^\circ\)，所以由公式五：\\
+		\(\sin(37^\circ+\alpha)=\sin[90^\circ-(53^\circ-\alpha)]=\cos(53^\circ-\alpha)\).
+	\end{solve}
+	\vspace{0.2em}
+	\begin{solve}
+		由 \(-270^\circ<\alpha<-90^\circ\) 得 \(143^\circ<53^\circ-\alpha<323^\circ\). 又 \(\sin(53^\circ-\alpha)=\dfrac15>0\)，故 \(143^\circ<53^\circ-\alpha<180^\circ\).
+	\end{solve}
+	\vspace{0.2em}
+	\begin{solve}
+		所以 \(\cos(53^\circ-\alpha)=-\sqrt{1-\sin^2(53^\circ-\alpha)}=-\sqrt{1-\dfrac1{25}}=-\dfrac{2\sqrt6}{5}\).
+	\end{solve}
+\end{frame}
+
+\section{课堂练习与作业}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		将下列三角函数转化为锐角三角函数：\\
+		(1) \(\cos\dfrac{13\pi}{9}=\underline{\quad\quad}\)；\qquad (2) \(\sin(1+\pi)=\underline{\quad\quad}\)；\\
+		(3) \(\sin\left(-\dfrac{\pi}{5}\right)=\underline{\quad\quad}\)；\qquad (4) \(\cos\dfrac{6\pi}{7}=\underline{\quad\quad}\).
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		(1) \(-\cos\dfrac{4\pi}{9}\)；(2) \(-\sin1\)；(3) \(-\sin\dfrac{\pi}{5}\)；(4) \(-\cos\dfrac{\pi}{7}\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习（续）}
+	\begin{question}
+		利用诱导公式求下列三角函数值：\\
+		(1) \(\cos(-420^\circ)\)；\qquad (2) \(\sin\left(-\dfrac{7\pi}{6}\right)\)；\qquad (3) \(\tan(-1140^\circ)\).
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		(1) \(\cos420^\circ=\cos60^\circ=\dfrac12\)；\\
+		(2) \(-\sin\dfrac{7\pi}{6}=-\left(-\sin\dfrac{\pi}{6}\right)=\dfrac12\)；\\
+		(3) \(-\tan1140^\circ=-\tan(3\times360^\circ+60^\circ)=-\tan60^\circ=-\sqrt3\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P194 习题 5.3：复习巩固 1，2，3
+			\item 化简：\(\sin(-\alpha-180^\circ)\cos(-\alpha)\sin(-\alpha+180^\circ)\)
+			\item 预习：5.4 三角函数的图象与性质
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		牢记口诀：\textbf{奇变偶不变，符号看象限}.
+	\end{summarybox-answer}
+\end{frame}
+
+\end{document}

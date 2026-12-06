@@ -1,0 +1,686 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[6.3 平面向量基本定理及坐标表示]{6.3 平面向量基本定理及坐标表示}
+\subtitle{人教A版高中数学必修第二册}
+\author{数学课件}
+\institute{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{目录}
+  \tableofcontents
+\end{frame}
+
+%==================================================================
+\section{平面向量基本定理}
+%==================================================================
+
+\begin{frame}
+  \frametitle{问题引入：力的分解}
+  \begin{columns}
+    \column{0.55\textwidth}
+    我们知道，已知两个力，可以求出它们的合力；反过来，一个力也可以分解为两个力。
+
+    \vspace{0.5em}
+    \begin{exploration}
+      能否通过作平行四边形，将向量$\boldsymbol{a}$分解为两个向量，使$\boldsymbol{a}$是这两个向量的和？
+    \end{exploration}
+
+    \column{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \draw[->,thick] (0,0) -- (2.5,0) node[right]{$F$};
+      \draw[->,xy_blue,thick] (0,0) -- (1.5,1.2) node[above right]{$F_1$};
+      \draw[->,xy_orange,thick] (0,0) -- (1.5,-1.2) node[below right]{$F_2$};
+      \draw[gray!50,dashed] (1.5,1.2) -- (2.5,0);
+      \draw[gray!50,dashed] (1.5,-1.2) -- (2.5,0);
+    \end{tikzpicture}
+    \captionof{figure}{力的分解（平行四边形法则）}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{向量的分解}
+  \begin{columns}
+    \column{0.5\textwidth}
+    设$\boldsymbol{e}_1,\boldsymbol{e}_2$是同一平面内两个不共线向量，$\boldsymbol{a}$是这一平面内的任一向量。
+
+    \vspace{0.3em}
+    在平面内任取一点$O$，作$\overrightarrow{OA}=\boldsymbol{e}_1$，$\overrightarrow{OB}=\boldsymbol{e}_2$，$\overrightarrow{OC}=\boldsymbol{a}$。
+
+    \vspace{0.3em}
+    过$C$作平行于$OB$的直线交$OA$于$M$；过$C$作平行于$OA$的直线交$OB$于$N$，则
+    \[
+    \overrightarrow{OC}=\overrightarrow{OM}+\overrightarrow{ON}.
+    \]
+
+    \column{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.85]
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (3,0);
+      \coordinate (B) at (1,2.5);
+      \coordinate (C) at (2.5,2);
+      \coordinate (M) at (2.5,0);
+      \coordinate (N) at (1,2);
+      \draw[->,xy_blue,very thick] (O)--(A) node[below right]{$\boldsymbol{e}_1$};
+      \draw[->,xy_green,very thick] (O)--(B) node[above left]{$\boldsymbol{e}_2$};
+      \draw[->,xy_orange,very thick] (O)--(C) node[above right]{$\boldsymbol{a}$};
+      \draw[gray!60,dashed] (C)--(M);
+      \draw[gray!60,dashed] (C)--(N);
+      \node at (O) [below left]{$O$};
+      \node at (A) [below]{$A$};
+      \node at (B) [above]{$B$};
+      \node at (C) [above right]{$C$};
+      \node at (M) [below]{$M$};
+      \node at (N) [left]{$N$};
+    \end{tikzpicture}
+    \captionof{figure}{$\boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2$}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{平面向量基本定理}
+  由$\overrightarrow{OM}$与$\boldsymbol{e}_1$共线，$\overrightarrow{ON}$与$\boldsymbol{e}_2$共线，存在实数$\lambda_1,\lambda_2$，使
+  \[
+  \overrightarrow{OM}=\lambda_1\boldsymbol{e}_1,\qquad \overrightarrow{ON}=\lambda_2\boldsymbol{e}_2.
+  \]
+  所以
+  \[
+  \boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2.
+  \]
+
+  \vspace{0.5em}
+  \begin{summarybox}[平面向量基本定理]
+    如果$\boldsymbol{e}_1,\boldsymbol{e}_2$是同一平面内的两个\textbf{不共线}向量，那么对于这一平面内的任一向量$\boldsymbol{a}$，\textbf{有且只有一对实数}$\lambda_1,\lambda_2$，使
+    \[
+    \boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2.
+    \]
+  \end{summarybox}
+
+  \vspace{0.5em}
+  若$\boldsymbol{e}_1,\boldsymbol{e}_2$不共线，我们把$\{\boldsymbol{e}_1,\boldsymbol{e}_2\}$叫做表示这一平面内所有向量的一个\textbf{基底}（base）。
+\end{frame}
+
+\begin{frame}
+  \frametitle{例1：用基底表示向量}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{exam}[直线上的向量表示]
+      如图，$\overrightarrow{OA},\overrightarrow{OB}$不共线，且$\overrightarrow{AP}=t\overrightarrow{AB}\ (t\in\mathbb{R})$，用$\overrightarrow{OA},\overrightarrow{OB}$表示$\overrightarrow{OP}$。
+    \end{exam}
+
+    \begin{solve}
+      因为$\overrightarrow{AP}=t\overrightarrow{AB}$，
+      \begin{align*}
+      \overrightarrow{OP}&=\overrightarrow{OA}+\overrightarrow{AP}\\
+      &=\overrightarrow{OA}+t\overrightarrow{AB}\\
+      &=\overrightarrow{OA}+t(\overrightarrow{OB}-\overrightarrow{OA})\\
+      &=(1-t)\overrightarrow{OA}+t\overrightarrow{OB}.
+      \end{align*}
+    \end{solve}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.8]
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (2,0.5);
+      \coordinate (B) at (1,2.5);
+      \coordinate (P) at (1.6,1.3);
+      \draw[->,thick] (O)--(A) node[below right]{$A$};
+      \draw[->,thick] (O)--(B) node[above left]{$B$};
+      \draw[->,xy_orange,very thick] (O)--(P) node[right]{$P$};
+      \draw[gray!60,dashed] (A)--(P)--(B);
+      \node at (O)[below left]{$O$};
+    \end{tikzpicture}
+    \captionof{figure}{}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：证明直角三角形}
+  \begin{exam}[中线与直角三角形]
+    $CD$是$\triangle ABC$的中线，$CD=\dfrac12 AB$，用向量方法证明$\triangle ABC$是直角三角形。
+  \end{exam}
+
+  \vspace{0.3em}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}
+      设$\overrightarrow{CD}=\boldsymbol{a}$，$\overrightarrow{DA}=\boldsymbol{b}$，则
+      \[
+      \overrightarrow{CA}=\boldsymbol{a}+\boldsymbol{b},\quad \overrightarrow{CB}=\boldsymbol{a}-\boldsymbol{b}.
+      \]
+      \[
+      \overrightarrow{CA}\cdot\overrightarrow{CB}=(\boldsymbol{a}+\boldsymbol{b})\cdot(\boldsymbol{a}-\boldsymbol{b})=\boldsymbol{a}^2-\boldsymbol{b}^2.
+      \]
+      因为$CD=\dfrac12 AB$，所以$CD=DA$，即$\boldsymbol{a}^2=\boldsymbol{b}^2$。
+
+      故$\overrightarrow{CA}\cdot\overrightarrow{CB}=0$，$\overrightarrow{CA}\perp\overrightarrow{CB}$，$\triangle ABC$是直角三角形。
+    \end{solve}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \coordinate (A) at (-2,0);
+      \coordinate (B) at (2,0);
+      \coordinate (D) at (0,0);
+      \coordinate (C) at (0,1.8);
+      \draw[thick] (A)--(C)--(B)--cycle;
+      \draw[thick,gray] (C)--(D);
+      \node at (A)[below left]{$A$};
+      \node at (B)[below right]{$B$};
+      \node at (D)[below]{$D$};
+      \node at (C)[above]{$C$};
+    \end{tikzpicture}
+    \captionof{figure}{$CD=\frac12 AB$}
+  \end{columns}
+\end{frame}
+
+%==================================================================
+\section{正交分解及坐标表示}
+%==================================================================
+
+\begin{frame}
+  \frametitle{正交分解}
+  \begin{columns}
+    \column{0.55\textwidth}
+    不共线的两个向量\textbf{相互垂直}是一种重要情形。
+
+    \vspace{0.5em}
+    \begin{block}{定义}
+      把一个向量分解为两个互相垂直的向量，叫做把向量作\textbf{正交分解}。
+    \end{block}
+
+    \vspace{0.5em}
+    如图，重力$G$沿互相垂直的两个方向分解，就是正交分解：
+    \begin{itemize}
+      \item $F_1$：平行于斜面，使木块下滑的力；
+      \item $F_2$：垂直于斜面的压力。
+    \end{itemize}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.85]
+      \draw[thick] (-2,-0.5) -- (2,1.5);
+      \draw[->,xy_orange,very thick] (0,0) -- (0,-2) node[below]{$G$};
+      \draw[->,xy_blue,very thick] (0,0) -- (-1.2,-1.5) node[below left]{$F_1$};
+      \draw[->,xy_green,very thick] (0,0) -- (1.5,-0.8) node[below right]{$F_2$};
+      \draw[gray!50,dashed] (-1.2,-1.5) -- (0.3,-2.3);
+      \draw[gray!50,dashed] (1.5,-0.8) -- (0.3,-2.3);
+    \end{tikzpicture}
+    \captionof{figure}{重力的正交分解}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{平面向量的坐标表示}
+  \begin{columns}
+    \column{0.55\textwidth}
+    在平面直角坐标系中，取与$x$轴、$y$轴方向相同的两个单位向量$\boldsymbol{i},\boldsymbol{j}$作为基底。
+
+    \vspace{0.3em}
+    对平面内任一向量$\boldsymbol{a}$，有且只有一对实数$x,y$，使得
+    \[
+    \boldsymbol{a}=x\boldsymbol{i}+y\boldsymbol{j}.
+    \]
+
+    \vspace{0.3em}
+    把有序数对$(x,y)$叫做向量$\boldsymbol{a}$的\textbf{坐标}，记作
+    \[
+    \boldsymbol{a}=(x,y).
+    \]
+
+    \vspace{0.3em}
+    显然$\boldsymbol{i}=(1,0)$，$\boldsymbol{j}=(0,1)$，$\boldsymbol{0}=(0,0)$。
+
+    \column{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \draw[->] (-0.5,0)--(3.5,0) node[right]{$x$};
+      \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \draw[->,xy_blue,thick] (0,0)--(1,0) node[below right]{$\boldsymbol{i}$};
+      \draw[->,xy_green,thick] (0,0)--(0,1) node[left]{$\boldsymbol{j}$};
+      \draw[->,xy_orange,very thick] (0,0)--(2.2,1.8) node[above right]{$\boldsymbol{a}$};
+    \end{tikzpicture}
+    \captionof{figure}{$\boldsymbol{a}=x\boldsymbol{i}+y\boldsymbol{j}$}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{向量坐标与点的坐标}
+  \begin{columns}
+    \column{0.55\textwidth}
+    以原点$O$为起点作$\overrightarrow{OA}=\boldsymbol{a}$，则点$A$的位置由$\boldsymbol{a}$唯一确定。
+
+    \vspace{0.5em}
+    设$\overrightarrow{OA}=x\boldsymbol{i}+y\boldsymbol{j}$，则向量$\overrightarrow{OA}$的坐标$(x,y)$就是终点$A$的坐标；反过来，终点$A$的坐标$(x,y)$也就是向量$\overrightarrow{OA}$的坐标。
+
+    \vspace{0.5em}
+    \begin{summarybox}{联系}
+      向量的坐标与点的坐标之间建立了一一对应关系。
+    \end{summarybox}
+
+    \column{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \draw[->] (-0.5,0)--(3.5,0) node[right]{$x$};
+      \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \coordinate (A) at (2.2,1.8);
+      \draw[->,xy_orange,very thick] (0,0)--(A) node[above right]{$A(x,y)$};
+      \draw[gray!50,dashed] (A)--(2.2,0);
+      \draw[gray!50,dashed] (A)--(0,1.8);
+      \node at (2.2,0)[below]{$x$};
+      \node at (0,1.8)[left]{$y$};
+    \end{tikzpicture}
+    \captionof{figure}{$\overrightarrow{OA}=\boldsymbol{a}=(x,y)$}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：用基底表示向量并求坐标}
+  \begin{exam}
+    分别用基底$\{\boldsymbol{i},\boldsymbol{j}\}$表示向量$\boldsymbol{a},\boldsymbol{b},\boldsymbol{c},\boldsymbol{d}$，并求出它们的坐标。
+  \end{exam}
+
+  \vspace{0.3em}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}
+      \begin{align*}
+      \boldsymbol{a}&=2\boldsymbol{i}+3\boldsymbol{j}=(2,3),\\
+      \boldsymbol{b}&=-2\boldsymbol{i}+3\boldsymbol{j}=(-2,3),\\
+      \boldsymbol{c}&=-2\boldsymbol{i}-3\boldsymbol{j}=(-2,-3),\\
+      \boldsymbol{d}&=2\boldsymbol{i}-3\boldsymbol{j}=(2,-3).
+      \end{align*}
+    \end{solve}
+
+    \column{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.7]
+      \draw[->] (-3.5,0)--(3.5,0) node[right]{$x$};
+      \draw[->] (0,-5.5)--(0,5.5) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \draw[->,xy_orange,very thick] (0,0)--(2,3) node[above right]{$\boldsymbol{a}$};
+      \draw[->,xy_blue,very thick] (0,0)--(-2,3) node[above left]{$\boldsymbol{b}$};
+      \draw[->,xy_green,very thick] (0,0)--(-2,-3) node[below left]{$\boldsymbol{c}$};
+      \draw[->,xy_gold,very thick] (0,0)--(2,-3) node[below right]{$\boldsymbol{d}$};
+    \end{tikzpicture}
+    \captionof{figure}{}
+  \end{columns}
+\end{frame}
+
+%==================================================================
+\section{平面向量的坐标运算}
+%==================================================================
+
+\begin{frame}
+  \frametitle{向量加法、减法的坐标表示}
+  已知$\boldsymbol{a}=(x_1,y_1)$，$\boldsymbol{b}=(x_2,y_2)$，则
+  \begin{align*}
+  \boldsymbol{a}+\boldsymbol{b}&=(x_1\boldsymbol{i}+y_1\boldsymbol{j})+(x_2\boldsymbol{i}+y_2\boldsymbol{j})=(x_1+x_2)\boldsymbol{i}+(y_1+y_2)\boldsymbol{j},\\
+  \boldsymbol{a}-\boldsymbol{b}&=(x_1-x_2)\boldsymbol{i}+(y_1-y_2)\boldsymbol{j}.
+  \end{align*}
+
+  \vspace{0.5em}
+  \begin{summarybox}{坐标运算法则}
+    \[
+    \boldsymbol{a}+\boldsymbol{b}=(x_1+x_2,\ y_1+y_2),\qquad
+    \boldsymbol{a}-\boldsymbol{b}=(x_1-x_2,\ y_1-y_2).
+    \]
+    两个向量和（差）的坐标分别等于这两个向量相应坐标的和（差）。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例4：求向量的和与差}
+  \begin{exam}
+    已知$\boldsymbol{a}=(2,1)$，$\boldsymbol{b}=(-3,4)$，求$\boldsymbol{a}+\boldsymbol{b}$，$\boldsymbol{a}-\boldsymbol{b}$的坐标。
+  \end{exam}
+
+  \vspace{0.5em}
+  \begin{solve}
+    \begin{align*}
+    \boldsymbol{a}+\boldsymbol{b}&=(2,1)+(-3,4)=(2+(-3),\ 1+4)=(-1,5),\\
+    \boldsymbol{a}-\boldsymbol{b}&=(2,1)-(-3,4)=(2-(-3),\ 1-4)=(5,-3).
+    \end{align*}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{向量坐标与终点、起点坐标}
+  \begin{columns}
+    \column{0.55\textwidth}
+    已知$A(x_1,y_1)$，$B(x_2,y_2)$，求$\overrightarrow{AB}$的坐标。
+
+    \vspace{0.5em}
+    \[
+    \overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=(x_2,y_2)-(x_1,y_1)=(x_2-x_1,\ y_2-y_1).
+    \]
+
+    \vspace{0.5em}
+    \begin{summarybox}{重要结论}
+      一个向量的坐标等于表示此向量的有向线段\textbf{终点}的坐标减去\textbf{起点}的坐标。
+    \end{summarybox}
+
+    \column{0.4\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.85]
+      \draw[->] (-0.5,0)--(3.5,0) node[right]{$x$};
+      \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \coordinate (A) at (1,1);
+      \coordinate (B) at (2.8,2.3);
+      \draw[->,thick] (0,0)--(A) node[below left]{$A(x_1,y_1)$};
+      \draw[->,thick] (0,0)--(B) node[above right]{$B(x_2,y_2)$};
+      \draw[->,xy_orange,very thick] (A)--(B) node[above right]{$\overrightarrow{AB}$};
+      \draw[gray!50,dashed] (A)--(1,0);
+      \draw[gray!50,dashed] (B)--(2.8,0);
+    \end{tikzpicture}
+    \captionof{figure}{}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例5：求平行四边形顶点坐标}
+  \begin{exam}
+    已知$\square ABCD$的三个顶点$A(-2,1)$，$B(-1,3)$，$C(3,4)$，求顶点$D$的坐标。
+  \end{exam}
+
+  \vspace{0.3em}
+  \begin{solve}
+    设$D(x,y)$。因为$\overrightarrow{AB}=\overrightarrow{DC}$，
+    \[
+    \overrightarrow{AB}=(-1-(-2),\ 3-1)=(1,2),\quad
+    \overrightarrow{DC}=(3-x,\ 4-y).
+    \]
+    所以$(1,2)=(3-x,\ 4-y)$，即
+    \[
+    \begin{cases}1=3-x\\ 2=4-y\end{cases}\Rightarrow \begin{cases}x=2\\ y=2.\end{cases}
+    \]
+    所以顶点$D$的坐标为$(2,2)$。
+  \end{solve}
+\end{frame}
+
+%==================================================================
+\section{数乘运算的坐标表示}
+%==================================================================
+
+\begin{frame}
+  \frametitle{数乘向量的坐标表示}
+  已知$\boldsymbol{a}=(x,y)$，则
+  \[
+  \lambda\boldsymbol{a}=\lambda(x\boldsymbol{i}+y\boldsymbol{j})=\lambda x\boldsymbol{i}+\lambda y\boldsymbol{j},
+  \]
+  即
+  \[
+  \lambda\boldsymbol{a}=(\lambda x,\ \lambda y).
+  \]
+
+  \vspace{0.5em}
+  \begin{summarybox}{数乘坐标法则}
+    实数与向量的积的坐标等于用这个实数乘原来向量的相应坐标。
+  \end{summarybox}
+
+  \vspace{0.5em}
+  \begin{exam}
+    已知$\boldsymbol{a}=(2,1)$，$\boldsymbol{b}=(-3,4)$，求$3\boldsymbol{a}+4\boldsymbol{b}$。
+  \end{exam}
+  \begin{solve}
+    $3\boldsymbol{a}+4\boldsymbol{b}=3(2,1)+4(-3,4)=(6,3)+(-12,16)=(-6,19)$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{平面向量共线的坐标表示}
+  设$\boldsymbol{a}=(x_1,y_1)$，$\boldsymbol{b}=(x_2,y_2)$，其中$\boldsymbol{b}\neq\boldsymbol{0}$。
+
+  \vspace{0.3em}
+  $\boldsymbol{a},\boldsymbol{b}$共线$\iff$存在实数$\lambda$，使$\boldsymbol{a}=\lambda\boldsymbol{b}$，即
+  \[
+  (x_1,y_1)=\lambda(x_2,y_2)\Rightarrow \begin{cases}x_1=\lambda x_2\\ y_1=\lambda y_2.\end{cases}
+  \]
+  消去$\lambda$，得
+  \[
+  x_1y_2-x_2y_1=0.
+  \]
+
+  \vspace{0.5em}
+  \begin{summarybox}{向量共线的充要条件}
+    $\boldsymbol{a}=(x_1,y_1)$与$\boldsymbol{b}=(x_2,y_2)$共线$\iff x_1y_2-x_2y_1=0$。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例7：利用共线条件求参数}
+  \begin{exam}
+    已知$\boldsymbol{a}=(4,2)$，$\boldsymbol{b}=(6,y)$，且$\boldsymbol{a}\parallel\boldsymbol{b}$，求$y$。
+  \end{exam}
+  \begin{solve}
+    因为$\boldsymbol{a}\parallel\boldsymbol{b}$，所以
+    \[
+    4y-2\times 6=0,
+    \]
+    解得$y=3$。
+  \end{solve}
+
+  \vspace{0.8em}
+  \begin{exam}
+    已知$A(-1,-1)$，$B(1,3)$，$C(2,5)$，判断$A,B,C$三点的位置关系。
+  \end{exam}
+  \begin{solve}
+    $\overrightarrow{AB}=(2,4)$，$\overrightarrow{AC}=(3,6)$。
+
+    因为$2\times 6-4\times 3=0$，所以$\overrightarrow{AB}\parallel\overrightarrow{AC}$。
+
+    又直线$AB,AC$有公共点$A$，所以$A,B,C$三点共线。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例9：中点坐标公式与三等分点}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{exam}
+      $P$是线段$P_1P_2$上一点，$P_1(x_1,y_1)$，$P_2(x_2,y_2)$。
+      \begin{enumerate}
+        \item 当$P$是中点时，求$P$的坐标；
+        \item 当$P$是三等分点时，求$P$的坐标。
+      \end{enumerate}
+    \end{exam}
+    \begin{solve}
+      \textbf{(1)} 由$\overrightarrow{OP}=\dfrac12(\overrightarrow{OP_1}+\overrightarrow{OP_2})$，得
+      \[
+      P\left(\frac{x_1+x_2}{2},\ \frac{y_1+y_2}{2}\right).
+      \]
+      \textbf{(2)} 若$\overrightarrow{P_1P}=\dfrac12\overrightarrow{PP_2}$，则
+      \[
+      P\left(\frac{2x_1+x_2}{3},\ \frac{2y_1+y_2}{3}\right).
+      \]
+    \end{solve}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.8]
+      \draw[->] (-0.5,0)--(3.5,0) node[right]{$x$};
+      \draw[->] (0,-0.5)--(0,3) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \coordinate (P1) at (0.8,0.8);
+      \coordinate (P) at (1.8,1.8);
+      \coordinate (P2) at (2.8,2.8);
+      \draw[thick] (P1)--(P2);
+      \node at (P1)[below left]{$P_1$};
+      \node at (P)[above]{$P$};
+      \node at (P2)[above right]{$P_2$};
+    \end{tikzpicture}
+    \captionof{figure}{线段的定比分点}
+  \end{columns}
+\end{frame}
+
+%==================================================================
+\section{数量积的坐标表示}
+%==================================================================
+
+\begin{frame}
+  \frametitle{数量积的坐标表示}
+  已知$\boldsymbol{a}=(x_1,y_1)$，$\boldsymbol{b}=(x_2,y_2)$，因为$\boldsymbol{a}=x_1\boldsymbol{i}+y_1\boldsymbol{j}$，$\boldsymbol{b}=x_2\boldsymbol{i}+y_2\boldsymbol{j}$，所以
+  \[
+  \boldsymbol{a}\cdot\boldsymbol{b}=(x_1\boldsymbol{i}+y_1\boldsymbol{j})\cdot(x_2\boldsymbol{i}+y_2\boldsymbol{j})=x_1x_2+y_1y_2.
+  \]
+
+  \vspace{0.5em}
+  \begin{summarybox}{数量积坐标公式}
+    \[
+    \boldsymbol{a}\cdot\boldsymbol{b}=x_1x_2+y_1y_2.
+    \]
+    两个向量的数量积等于它们对应坐标的乘积的和。
+  \end{summarybox}
+
+  \vspace{0.3em}
+  由此可得：
+  \begin{enumerate}
+    \item 若$\boldsymbol{a}=(x,y)$，则$|\boldsymbol{a}|=\sqrt{x^2+y^2}$；
+    \item $\boldsymbol{a}\perp\boldsymbol{b}\iff x_1x_2+y_1y_2=0$。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例10：判断三角形形状}
+  \begin{exam}
+    若点$A(1,2)$，$B(2,3)$，$C(-2,5)$，则$\triangle ABC$是什么形状？证明你的猜想。
+  \end{exam}
+
+  \vspace{0.3em}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}
+      \[
+      \overrightarrow{AB}=(2-1,\ 3-2)=(1,1),
+      \]
+      \[
+      \overrightarrow{AC}=(-2-1,\ 5-2)=(-3,3).
+      \]
+      所以
+      \[
+      \overrightarrow{AB}\cdot\overrightarrow{AC}=1\times(-3)+1\times 3=0.
+      \]
+      于是$\overrightarrow{AB}\perp\overrightarrow{AC}$，$\triangle ABC$是直角三角形。
+    \end{solve}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.75]
+      \draw[->] (-3,0)--(3,0) node[right]{$x$};
+      \draw[->] (0,-0.5)--(0,5.5) node[above]{$y$};
+      \node at (0,0)[below left]{$O$};
+      \coordinate (A) at (1,2);
+      \coordinate (B) at (2,3);
+      \coordinate (C) at (-2,5);
+      \draw[thick] (A)--(B)--(C)--cycle;
+      \node at (A)[below right]{$A$};
+      \node at (B)[below right]{$B$};
+      \node at (C)[above left]{$C$};
+    \end{tikzpicture}
+    \captionof{figure}{}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{夹角公式}
+  设$\boldsymbol{a},\boldsymbol{b}$都是非零向量，$\boldsymbol{a}=(x_1,y_1)$，$\boldsymbol{b}=(x_2,y_2)$，$\theta$是$\boldsymbol{a}$与$\boldsymbol{b}$的夹角，则
+  \[
+  \cos\theta=\frac{\boldsymbol{a}\cdot\boldsymbol{b}}{|\boldsymbol{a}||\boldsymbol{b}|}=\frac{x_1x_2+y_1y_2}{\sqrt{x_1^2+y_1^2}\sqrt{x_2^2+y_2^2}}.
+  \]
+
+  \vspace{0.5em}
+  \begin{exam}
+    设$\boldsymbol{a}=(5,-7)$，$\boldsymbol{b}=(-6,-4)$，求$\boldsymbol{a}\cdot\boldsymbol{b}$及夹角$\theta$（精确到$1^\circ$）。
+  \end{exam}
+  \begin{solve}
+    $\boldsymbol{a}\cdot\boldsymbol{b}=5\times(-6)+(-7)\times(-4)=-30+28=-2$。
+
+    $|\boldsymbol{a}|=\sqrt{74}$，$|\boldsymbol{b}|=\sqrt{52}$，故
+    \[
+    \cos\theta=\frac{-2}{\sqrt{74}\times\sqrt{52}}\approx -0.03,\quad \theta\approx 92^\circ.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例12：用向量证明两角差的余弦公式}
+  \begin{exam}
+    用向量方法证明$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$。
+  \end{exam}
+
+  \vspace{0.3em}
+  \begin{columns}
+    \column{0.55\textwidth}
+    \begin{solve}
+      在单位圆中，角$\alpha,\beta$终边与单位圆交于$A,B$，则
+      \[
+      \overrightarrow{OA}=(\cos\alpha,\sin\alpha),\quad \overrightarrow{OB}=(\cos\beta,\sin\beta).
+      \]
+      \[
+      \overrightarrow{OA}\cdot\overrightarrow{OB}=\cos\alpha\cos\beta+\sin\alpha\sin\beta.
+      \]
+      设夹角为$\theta$，则$\overrightarrow{OA}\cdot\overrightarrow{OB}=\cos\theta$。
+
+      又$\alpha-\beta=2k\pi\pm\theta$，故$\cos(\alpha-\beta)=\cos\theta$。
+
+      所以$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$。
+    \end{solve}
+
+    \column{0.35\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth,scale=0.8]
+      \draw[->] (-1.5,0)--(1.8,0) node[right]{$x$};
+      \draw[->] (0,-1.5)--(0,1.8) node[above]{$y$};
+      \draw[thick] (0,0) circle (1);
+      \coordinate (A) at (120:1);
+      \coordinate (B) at (40:1);
+      \draw[->,xy_orange,very thick] (0,0)--(A) node[above left]{$A$};
+      \draw[->,xy_blue,very thick] (0,0)--(B) node[above right]{$B$};
+    \end{tikzpicture}
+    \captionof{figure}{单位圆中的向量}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂练习}
+  \begin{enumerate}
+    \item 已知$\boldsymbol{a}=(-3,4)$，$\boldsymbol{b}=(5,2)$，求$|\boldsymbol{a}|$，$|\boldsymbol{b}|$，$\boldsymbol{a}\cdot\boldsymbol{b}$。
+    \item 当$x$为何值时，$\boldsymbol{a}=(2,3)$与$\boldsymbol{b}=(x,-6)$共线？
+    \item 求线段$AB$的中点坐标：$A(2,1)$，$B(4,3)$。
+    \item 已知$A(0,1)$，$B(1,0)$，$C(1,2)$，$D(2,1)$，判断$\overrightarrow{AB}$与$\overrightarrow{CD}$的位置关系。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 习题6.3 复习巩固：第1、3、4、6题。
+    \item 习题6.3 综合运用：第8、10、13题。
+    \item 预习6.4 平面向量的应用。
+  \end{enumerate}
+
+  \vspace{1em}
+  \begin{summarybox}{本节小结}
+    \begin{itemize}
+      \item 平面向量基本定理：$\boldsymbol{a}=\lambda_1\boldsymbol{e}_1+\lambda_2\boldsymbol{e}_2$
+      \item 坐标表示：$\boldsymbol{a}=(x,y)$
+      \item 坐标运算：加减、数乘、数量积
+      \item 共线条件：$x_1y_2-x_2y_1=0$
+      \item 垂直条件：$x_1x_2+y_1y_2=0$
+    \end{itemize}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

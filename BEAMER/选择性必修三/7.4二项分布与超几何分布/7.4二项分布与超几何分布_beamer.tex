@@ -1,0 +1,573 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period,}
+
+\usepackage[,most]{tcolorbox}
+
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[7.4 二项分布与超几何分布]{7.4 二项分布与超几何分布}
+\subtitle{n次独立重复试验、二项分布、超几何分布}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{伯努利试验与二项分布}
+
+\begin{frame}{伯努利试验}
+	在实际问题中，有许多随机试验与掷硬币试验具有相同的特征，它们只包含两个可能结果.
+	\begin{itemize}
+		\item 检验一件产品：合格 / 不合格；
+		\item 飞碟射击：中靶 / 脱靶；
+		\item 医学检验：阳性 / 阴性.
+	\end{itemize}
+	\vspace{0.5em}
+	\begin{summarybox}[伯努利试验]
+		我们把只包含\textbf{两个可能结果}的试验叫做\textbf{伯努利试验}（Bernoulli trial）.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{\(n\) 重伯努利试验}
+	将一个伯努利试验\textbf{独立地重复进行 \(n\) 次}所组成的随机试验称为 \(n\) 重伯努利试验.
+	\vspace{0.5em}
+	\begin{summarybox}[共同特征]
+		\begin{enumerate}[(1)]
+			\item 同一个伯努利试验重复做 \(n\) 次；
+			\item 各次试验的结果相互独立.
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		``重复''意味着各次试验成功的概率相同.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{探究：判断是否为 \(n\) 重伯努利试验}
+	\begin{exploration}
+		下面 3 个随机试验是否为 \(n\) 重伯努利试验？如果是，那么其中的伯努利试验是什么？对于每个试验，定义``成功''的事件为 \(A\)，那么 \(P(A)\) 是多大？重复试验的次数是多少？
+		\begin{enumerate}[(1)]
+			\item 抛掷一枚质地均匀的硬币 10 次.
+			\item 某飞碟运动员每次射击中靶的概率为 0.8，连续射击 3 次.
+			\item 一批产品的次品率为 5\%，有放回地随机抽取 20 件.
+		\end{enumerate}
+	\end{exploration}
+	\pause
+	\begin{solve}
+		三者都是 \(n\) 重伯努利试验：\(n=10,\ P(A)=0.5\)；\(n=3,\ P(A)=0.8\)；\(n=20,\ P(A)=0.05\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{问题：飞碟射击中靶次数的分布列}
+	\begin{question}
+		某飞碟运动员每次射击中靶的概率为 0.8. 连续 3 次射击，中靶次数 \(X\) 的概率分布列是怎样的？
+	\end{question}
+	\vspace{-0.5em}
+	用 \(A_i\) 表示``第 \(i\) 次射击中靶''（\(i=1,2,3\)），由分步乘法计数原理，共有 \(2^3=8\) 种可能结果.
+	\pause
+	\begin{solve}
+		\[
+		\begin{aligned}
+		P(X=0)&=0.2^3,\\
+		P(X=1)&=3\times 0.8\times 0.2^2,\\
+		P(X=2)&=3\times 0.8^2\times 0.2,\\
+		P(X=3)&=0.8^3.
+		\end{aligned}
+		\]
+		即 \(P(X=k)=\mathrm{C}_3^k\,0.8^k\,0.2^{3-k},\ k=0,1,2,3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{二项分布的定义}
+	\begin{summarybox}[二项分布]
+		一般地，在 \(n\) 重伯努利试验中，设每次试验中事件 \(A\) 发生的概率为 \(p\)（\(0<p<1\)），用 \(X\) 表示事件 \(A\) 发生的次数，则 \(X\) 的分布列为
+		\[
+			P(X=k)=\mathrm{C}_n^k\,p^k\,(1-p)^{n-k},\quad k=0,1,2,\ldots,n.
+		\]
+		如果随机变量 \(X\) 的分布列具有上式的形式，则称随机变量 \(X\) 服从\textbf{二项分布}（binomial distribution），记作 \(X\sim B(n,p)\).
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	由二项式定理：\(\displaystyle\sum_{k=0}^{n}P(X=k)=\sum_{k=0}^{n}\mathrm{C}_n^k p^k(1-p)^{n-k}=[p+(1-p)]^n=1\).
+\end{frame}
+
+\begin{frame}{例1：抛掷硬币}
+	\setcounter{exam}{0}
+	\begin{exam}
+	将一枚质地均匀的硬币重复抛掷 10 次，求：
+	\begin{enumerate}[(1)]
+		\item 恰好出现 5 次正面朝上的概率；
+		\item 正面朝上出现的频率在 \([0.4,0.6]\) 内的概率.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		设 \(A=\)``正面朝上''，则 \(P(A)=0.5\). 用 \(X\) 表示事件 \(A\) 发生的次数，则 \(X\sim B(10,0.5)\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1 解答}
+	\begin{solve}
+		(1) 恰好出现 5 次正面朝上等价于 \(X=5\)，于是
+		\[
+			P(X=5)=\mathrm{C}_{10}^5\times 0.5^{10}=\frac{252}{1024}=\frac{63}{256}.
+		\]
+		(2) 正面朝上出现的频率在 \([0.4,0.6]\) 内等价于 \(4\le X\le 6\)，于是
+		\[
+			P(4\le X\le 6)=\frac{\mathrm{C}_{10}^4+\mathrm{C}_{10}^5+\mathrm{C}_{10}^6}{2^{10}}=\frac{672}{1024}=\frac{21}{32}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：高尔顿板}
+	\setcounter{exam}{1}
+	\begin{exam}
+	高尔顿板：木板上钉着若干排相互平行但相互错开的圆柱形小木钉，小球从顶端放入，每次碰到小木钉后都等可能地向左或向右落下，最后落入底部格子中. 格子从左到右编号为 \(0,1,2,\ldots,10\)，用 \(X\) 表示小球最后落入格子的号码，求 \(X\) 的分布列.
+	\end{exam}
+	\pause
+	\begin{solve}
+		小球共碰撞小木钉 10 次，每次向左/向右的概率都是 0.5，且相互独立，这是一个 10 重伯努利试验. 落入格子的号码等于向右落下的次数，故 \(X\sim B(10,0.5)\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：\(X\sim B(10,0.5)\) 的概率分布图}
+	\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=10cm, height=5.5cm,
+			xmin=-0.5, xmax=10.5,
+			ymin=0, ymax=0.28,
+			xtick={0,1,2,3,4,5,6,7,8,9,10},
+			ytick={0,0.05,0.10,0.15,0.20,0.25},
+			yticklabel={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\tick}},
+			axis lines=middle,
+			axis line style={->},
+			xlabel={$X$}, ylabel={$P$},
+			xlabel style={below right},
+			ylabel style={above left},
+			tick label style={font=\small},
+			ybar, bar width=7pt,
+			enlarge x limits=0.02,
+		]
+		\addplot[fill=cyan!60!blue, draw=cyan!60!blue] coordinates {
+			(0,0.00098) (1,0.00977) (2,0.04395) (3,0.11719) (4,0.20508)
+			(5,0.24609) (6,0.20508) (7,0.11719) (8,0.04395) (9,0.00977) (10,0.00098)
+		};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\vspace{-1em}
+	\begin{center}\small \(P(X=k)=\mathrm{C}_{10}^k\times 0.5^{10},\ k=0,1,\ldots,10\).\end{center}
+\end{frame}
+
+\begin{frame}{例3：象棋比赛赛制}
+	\setcounter{exam}{2}
+	\begin{exam}
+	甲、乙两选手进行象棋比赛，如果每局比赛甲获胜的概率为 0.6，乙获胜的概率为 0.4，那么采用 3 局 2 胜制还是采用 5 局 3 胜制对甲更有利？
+	\end{exam}
+	\pause
+	\begin{solve}
+		不妨设赛满 3 局，用 \(X\) 表示 3 局比赛中甲胜的局数，则 \(X\sim B(3,0.6)\). 甲最终获胜的概率为
+		\[
+		p_1=P(X=2)+P(X=3)=\mathrm{C}_3^2\times 0.6^2\times 0.4+\mathrm{C}_3^3\times 0.6^3=0.648.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3 解答}
+	\begin{solve}
+		采用 5 局 3 胜制，设赛满 5 局，用 \(X\) 表示 5 局比赛中甲胜的局数，则 \(X\sim B(5,0.6)\). 甲最终获胜的概率为
+		\[
+		\begin{aligned}
+		p_2&=P(X=3)+P(X=4)+P(X=5)\\
+		&=\mathrm{C}_5^3\times 0.6^3\times 0.4^2+\mathrm{C}_5^4\times 0.6^4\times 0.4+\mathrm{C}_5^5\times 0.6^5\\
+		&=0.68256.
+		\end{aligned}
+		\]
+		因为 \(p_2>p_1\)，所以 5 局 3 胜制对甲有利. 实际上，比赛局数越多，对实力较强者越有利.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{确定二项分布模型的步骤}
+	\begin{summarybox}[建模步骤]
+		\begin{enumerate}[(1)]
+			\item 明确伯努利试验及事件 \(A\) 的意义，确定事件 \(A\) 发生的概率 \(p\)；
+			\item 确定重复试验的次数 \(n\)，并判断各次试验的独立性；
+			\item 设 \(X\) 为 \(n\) 次独立重复试验中事件 \(A\) 发生的次数，则 \(X\sim B(n,p)\).
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{二项分布的均值与方差}
+	\begin{summarybox}[结论]
+		如果 \(X\sim B(n,p)\)，那么
+		\[
+			E(X)=np,\qquad D(X)=np(1-p).
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{prooft}
+		令 \(q=1-p\)，由 \(k\mathrm{C}_n^k=n\mathrm{C}_{n-1}^{k-1}\)，
+		\[
+		E(X)=\sum_{k=0}^{n}k\mathrm{C}_n^k p^k q^{n-k}
+		=np\sum_{k=1}^{n}\mathrm{C}_{n-1}^{k-1}p^{k-1}q^{n-1-(k-1)}
+		=np(p+q)^{n-1}=np.
+		\]
+	\end{prooft}
+\end{frame}
+
+\section{超几何分布}
+
+\begin{frame}{问题：有放回与不放回抽样}
+	\begin{question}
+		已知 100 件产品中有 8 件次品，分别采用有放回和不放回的方式随机抽取 4 件. 设抽取的 4 件产品中次品数为 \(X\)，求随机变量 \(X\) 的分布列.
+	\end{question}
+	\pause
+	\begin{solve}
+		\textbf{有放回抽样}：每次抽到次品的概率为 0.08，且各次抽样相互独立，此时 \(X\sim B(4,0.08)\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{不放回抽样：古典概型}
+	\begin{solve}
+		\textbf{不放回抽样}：各次抽取结果不独立，不服从二项分布. 由古典概型，\(X\) 可能的取值为 \(0,1,2,3,4\)，样本空间含 \(\mathrm{C}_{100}^4\) 个样本点，其中恰有 \(k\) 件次品的结果数为 \(\mathrm{C}_8^k\mathrm{C}_{92}^{4-k}\). 故
+		\[
+			P(X=k)=\frac{\mathrm{C}_8^k\mathrm{C}_{92}^{4-k}}{\mathrm{C}_{100}^4},\quad k=0,1,2,3,4.
+		\]
+	\end{solve}
+	\vspace{0.3em}
+	\begin{center}\small
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		\(X\) & 0 & 1 & 2 & 3 & 4 \\ \hline
+		\(P\) & 0.71257 & 0.25621 & 0.02989 & 0.00131 & 0.00002 \\ \hline
+	\end{tabular}
+	\end{center}
+\end{frame}
+
+\begin{frame}{超几何分布的定义}
+	\begin{summarybox}[超几何分布]
+		假设一批产品共有 \(N\) 件，其中有 \(M\) 件次品. 从 \(N\) 件产品中随机抽取 \(n\) 件（不放回），用 \(X\) 表示抽取的 \(n\) 件产品中的次品数，则 \(X\) 的分布列为
+		\[
+			P(X=k)=\frac{\mathrm{C}_M^k\,\mathrm{C}_{N-M}^{n-k}}{\mathrm{C}_N^n},\quad k=m,m+1,\ldots,r.
+		\]
+		其中 \(m=\max\{0,n-N+M\}\)，\(r=\min\{n,M\}\). 此时称随机变量 \(X\) 服从\textbf{超几何分布}（hypergeometric distribution）.
+	\end{summarybox}
+	\vspace{0.3em}
+	\pause
+	\begin{summarybox-answer}
+		超几何分布的均值：\(\displaystyle E(X)=n\cdot\frac{M}{N}=np\)，其中 \(p=\dfrac{M}{N}\) 为次品率.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例4：选学生代表}
+	\setcounter{exam}{3}
+	\begin{exam}
+	从 50 名学生中随机选出 5 名学生代表，求甲被选中的概率.
+	\end{exam}
+	\pause
+	\begin{solve}
+		设 \(X\) 表示选出的 5 名学生中含甲的人数（只能取 0 或 1），则 \(X\) 服从超几何分布，且 \(N=50,\ M=1,\ n=5\). 因此甲被选中的概率为
+		\[
+			P(X=1)=\frac{\mathrm{C}_1^1\mathrm{C}_{49}^4}{\mathrm{C}_{50}^5}=\frac{1}{10}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例5：零件检测}
+	\setcounter{exam}{4}
+	\begin{exam}
+	一批零件共有 30 个，其中有 3 个不合格. 随机抽取 10 个零件进行检测，求至少有 1 件不合格的概率.
+	\end{exam}
+	\pause
+	\begin{solve}
+		设抽取的 10 个零件中不合格品数为 \(X\)，则 \(X\) 服从超几何分布，且 \(N=30,\ M=3,\ n=10\). 用对立事件求解：
+		\[
+		P(X\ge 1)=1-P(X=0)=1-\frac{\mathrm{C}_3^0\mathrm{C}_{27}^{10}}{\mathrm{C}_{30}^{10}}\approx 0.7192.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例6：有放回与不放回摸球}
+	\setcounter{exam}{5}
+	\begin{exam}
+	一个袋子中有 100 个大小相同的球，其中有 40 个黄球、60 个白球，从中随机地摸出 20 个球作为样本. 用 \(X\) 表示样本中黄球的个数.
+	\begin{enumerate}[(1)]
+		\item 分别就有放回摸球和不放回摸球，求 \(X\) 的分布列；
+		\item 分别就两种摸球方式，求用样本中黄球比例估计总体黄球比例，误差绝对值不超过 0.1 的概率.
+	\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例6 解答}
+	\begin{solve}
+		(1) \textbf{有放回}：每次摸到黄球的概率为 0.4，各次独立，故 \(X\sim B(20,0.4)\)，
+		\[
+			P_1(X=k)=\mathrm{C}_{20}^k\times 0.4^k\times 0.6^{20-k},\quad k=0,1,\ldots,20.
+		\]
+		\textbf{不放回}：各次结果不独立，\(X\) 服从超几何分布，
+		\[
+			P_2(X=k)=\frac{\mathrm{C}_{40}^k\mathrm{C}_{60}^{20-k}}{\mathrm{C}_{100}^{20}},\quad k=0,1,\ldots,20.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例6 解答（续）}
+	\begin{solve}
+		(2) 样本中黄球的比例 \(f_{20}=\dfrac{X}{20}\)，误差绝对值不超过 0.1 即 \(|f_{20}-0.4|\le 0.1\)，等价于 \(6\le X\le 10\).
+		\[
+		\begin{aligned}
+		\text{有放回：}&\ P(6\le X\le 10)\approx 0.7469,\\
+		\text{不放回：}&\ P(6\le X\le 10)\approx 0.7988.
+		\end{aligned}
+		\]
+		在相同的误差限制下，采用不放回摸球估计的结果更可靠些.
+	\end{solve}
+	\vspace{0.3em}
+	\pause
+	\begin{summarybox-answer}
+		两种分布均值相同（都是 \(np=8\)），但不放回时超几何分布更集中在均值附近. 当 \(n\) 远小于 \(N\) 时，超几何分布可用二项分布近似.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1：抛硬币 4 次}
+	\begin{question}
+	将一枚质地均匀的硬币连续抛掷 4 次，\(X\) 表示``正面朝上''出现的次数.
+	\begin{enumerate}[(1)]
+		\item 求 \(X\) 的分布列；
+		\item \(E(X)=\) \underline{\hspace{2em}}，\(D(X)=\) \underline{\hspace{2em}}.
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		\(X\sim B(4,0.5)\)，分布列为 \(P(X=k)=\mathrm{C}_4^k\times 0.5^4,\ k=0,1,2,3,4\).
+		\[
+		E(X)=np=4\times 0.5=2,\qquad D(X)=np(1-p)=4\times 0.5\times 0.5=1.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2：疫苗接种}
+	\begin{question}
+	鸡接种一种疫苗后，有 80\% 不会感染某种病毒. 如果 5 只鸡接种了疫苗，求：
+	\begin{enumerate}[(1)]
+		\item 没有鸡感染病毒的概率；
+		\item 恰好有 1 只鸡感染病毒的概率.
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		设感染病毒的鸡数为 \(X\)，则 \(X\sim B(5,0.2)\).
+		\[
+		(1)\ P(X=0)=0.8^5=0.32768.
+		\]
+		\[
+		(2)\ P(X=1)=\mathrm{C}_5^1\times 0.2\times 0.8^4=5\times 0.2\times 0.4096=0.4096.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3：判断正误}
+	\begin{question}
+	判断下列表述正确与否，并说明理由：
+	\begin{enumerate}[(1)]
+		\item 12 道四选一的单选题，随机猜结果，猜对答案的题目数 \(X\sim B(12,0.25)\)；
+		\item 100 件产品中包含 10 件次品，不放回地随机抽取 6 件，其中的次品数 \(Y\sim B(6,0.1)\).
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) 正确. 每道题猜对的概率为 0.25，各题独立，是 12 重伯努利试验.\\
+		(2) 错误. 不放回抽样各次抽取不独立，\(Y\) 服从超几何分布，而非二项分布.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 4：奖券饮料}
+	\begin{question}
+	一箱 24 罐的饮料中 4 罐有奖券，每张奖券奖励饮料一罐，从中任意抽取 2 罐，求这 2 罐中有奖券的概率.
+	\end{question}
+	\pause
+	\begin{solve}
+		设抽到的 2 罐中有奖券的罐数为 \(X\)，则 \(X\) 服从超几何分布，\(N=24,\ M=4,\ n=2\).
+		\[
+		P(X\ge 1)=1-P(X=0)=1-\frac{\mathrm{C}_4^0\mathrm{C}_{20}^2}{\mathrm{C}_{24}^2}
+		=1-\frac{190}{276}=\frac{86}{276}=\frac{43}{138}\approx 0.3116.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 5：学生会选举}
+	\begin{question}
+	学校要从 12 名候选人中选 4 名同学组成学生会，已知有 4 名候选人来自甲班. 假设每名候选人都有相同的机会被选到，求甲班恰有 2 名同学被选到的概率.
+	\end{question}
+	\pause
+	\begin{solve}
+		设甲班被选到的人数为 \(X\)，则 \(X\) 服从超几何分布，\(N=12,\ M=4,\ n=4\).
+		\[
+		P(X=2)=\frac{\mathrm{C}_4^2\mathrm{C}_8^2}{\mathrm{C}_{12}^4}
+		=\frac{6\times 28}{495}=\frac{168}{495}=\frac{56}{165}\approx 0.3394.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的内容：
+	\begin{enumerate}[(1)]
+		\item \textbf{伯努利试验}：只含两个可能结果；\(n\) 重伯努利试验要求重复、独立.
+		\item \textbf{二项分布} \(X\sim B(n,p)\)：
+		\[P(X=k)=\mathrm{C}_n^k p^k(1-p)^{n-k},\quad E(X)=np,\ D(X)=np(1-p).\]
+		\item \textbf{超几何分布}：不放回抽样，
+		\[P(X=k)=\frac{\mathrm{C}_M^k\mathrm{C}_{N-M}^{n-k}}{\mathrm{C}_N^n},\quad E(X)=n\frac{M}{N}.\]
+		\item 当 \(n\ll N\) 时，超几何分布可用二项分布近似.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P80 习题 7.4\quad 复习巩固 1、2、3、4
+			\item 综合运用 5、6、7
+			\item 拓广探索 8
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,472 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[6.1 分类加法与分步乘法计数原理]{6.1 分类加法计数原理与分步乘法计数原理}
+\subtitle{两个基本计数原理}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning,trees}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{分类加法计数原理}
+
+\begin{frame}{问题引入}
+	\begin{exploration}
+	从甲地到乙地，可以乘火车，也可以乘汽车. 一天中，火车有 4 班，汽车有 2 班. 那么一天中乘坐这些交通工具从甲地到乙地共有多少种不同的走法？
+	\end{exploration}
+	\vspace{1em}
+	\pause
+	\begin{center}
+	\begin{tikzpicture}[
+		node distance=1.5cm,
+		every node/.style={font=\small},
+	]
+		\node[draw, rectangle, rounded corners, fill=blue!15] (A) {甲地};
+		\node[draw, rectangle, rounded corners, fill=green!15, right=4cm of A] (B) {乙地};
+		\node[above=0.8cm of A] (train) {火车：4班};
+		\node[below=0.8cm of A] (bus) {汽车：2班};
+		\draw[->, thick, blue!70!black] (A) -- node[above, sloped] {} (train);
+		\draw[->, thick, green!60!black] (A) -- node[below, sloped] {} (bus);
+		\draw[->, thick, blue!70!black, dashed] (train) -- (B);
+		\draw[->, thick, green!60!black, dashed] (bus) -- (B);
+	\end{tikzpicture}
+	\end{center}
+	\pause
+	\vspace{0.5em}
+	共有 $4 + 2 = 6$ 种不同的走法.
+\end{frame}
+
+\begin{frame}{分类加法计数原理}
+	\begin{summarybox}[分类加法计数原理]
+	完成一件事有两类不同方案，在第 1 类方案中有 $m$ 种不同的方法，在第 2 类方案中有 $n$ 种不同的方法. 那么完成这件事共有
+	\[
+		N = m + n
+	\]
+	种不同的方法.
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{要点：}\\
+		① 各类方案之间相互独立，且都能独立完成这件事；\\
+		② 完成一件事只需选择其中一类方案中的一种方法即可；\\
+		③ 推广：完成一件事有 $k$ 类方案，第 $i$ 类有 $m_i$ 种方法，则共有 $N = m_1 + m_2 + \cdots + m_k$ 种方法.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例1：书架取书问题}
+	\begin{exam}
+	在填写高考志愿表时，一名高中毕业生了解到，A、B 两所大学各有一些自己感兴趣的强项专业，具体如下：
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{summarybox}[A大学]
+			生物学、化学、医学、物理学、会计学
+		\end{summarybox}
+		\column{0.45\textwidth}
+		\begin{summarybox}[B大学]
+			数学、计算机科学、会计学、信息技术、法学
+		\end{summarybox}
+	\end{columns}
+	如果这名同学只能选一个专业，那么他共有多少种选择呢？
+	\end{exam}
+	\pause
+	\begin{solve}
+		A大学有 5 个专业，B大学有 5 个专业.\\
+		由于这名同学在 A、B 两所大学中只能选择一所，而且只能选择一个专业，根据分类加法计数原理：
+		\[
+			N = 5 + 5 = 10
+		\]
+		共有 10 种不同的选择.
+	\end{solve}
+\end{frame}
+
+\section{分步乘法计数原理}
+
+\begin{frame}{问题引入}
+	\begin{exploration}
+	从甲地到乙地，需要从甲地先乘汽车到丙地，再于次日从丙地乘火车到乙地. 一天中，汽车有 3 班，火车有 2 班. 那么两天中，从甲地到乙地共有多少种不同的走法？
+	\end{exploration}
+	\vspace{1em}
+	\pause
+	\begin{center}
+	\begin{tikzpicture}[
+		every node/.style={font=\small},
+	]
+		\node[draw, rectangle, rounded corners, fill=blue!15] (A) {甲地};
+		\node[draw, rectangle, rounded corners, fill=orange!15, right=2.5cm of A] (C) {丙地};
+		\node[draw, rectangle, rounded corners, fill=green!15, right=2.5cm of C] (B) {乙地};
+		\node[above=0.6cm of A] (c1) {汽车1};
+		\node[above=0.0cm of A] (c2) {汽车2};
+		\node[above=-0.6cm of A] (c3) {汽车3};
+		\node[above=0.3cm of C] (t1) {火车1};
+		\node[below=0.3cm of C] (t2) {火车2};
+		\draw[->, thick, orange!70!black] (A) -- (c1) -- (C);
+		\draw[->, thick, orange!70!black] (A) -- (c2) -- (C);
+		\draw[->, thick, orange!70!black] (A) -- (c3) -- (C);
+		\draw[->, thick, blue!70!black, dashed] (C) -- (t1) -- (B);
+		\draw[->, thick, blue!70!black, dashed] (C) -- (t2) -- (B);
+	\end{tikzpicture}
+	\end{center}
+	\pause
+	\vspace{0.3em}
+	共有 $3 \times 2 = 6$ 种不同的走法.
+\end{frame}
+
+\begin{frame}{分步乘法计数原理}
+	\begin{summarybox}[分步乘法计数原理]
+	完成一件事需要两个步骤，做第 1 步有 $m$ 种不同的方法，做第 2 步有 $n$ 种不同的方法. 那么完成这件事共有
+	\[
+		N = m \times n
+	\]
+	种不同的方法.
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{要点：}\\
+		① 完成这件事需要连续完成若干个步骤，各步骤之间相互依存；\\
+		② 只有每一个步骤都完成了，这件事才算完成；\\
+		③ 推广：完成一件事需要 $k$ 个步骤，第 $i$ 步有 $m_i$ 种方法，则共有 $N = m_1 \times m_2 \times \cdots \times m_k$ 种方法.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：书架取书问题}
+	\begin{exam}
+	设某班有男生 30 名，女生 24 名. 现要从中选出男、女生各一名代表班级参加比赛，共有多少种不同的选法？
+	\end{exam}
+	\pause
+	\begin{solve}
+		完成这件事需要分两个步骤：
+		\begin{enumerate}[(1)]
+			\item 选一名男生：有 30 种方法；
+			\item 选一名女生：有 24 种方法.
+		\end{enumerate}
+		根据分步乘法计数原理：
+		\[
+			N = 30 \times 24 = 720
+		\]
+		共有 720 种不同的选法.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3：从甲地到丁地的路线问题}
+	\begin{exam}
+	要从甲、乙、丙 3 幅不同的画中选出 2 幅，分别挂在左、右两边墙上的指定位置，问共有多少种不同的挂法？
+	\end{exam}
+	\pause
+	\begin{solve}
+		完成这件事需要分两个步骤：
+		\begin{enumerate}[(1)]
+			\item 从 3 幅画中选 1 幅挂在左边墙上：有 3 种选法；
+			\item 从剩下的 2 幅画中选 1 幅挂在右边墙上：有 2 种选法.
+		\end{enumerate}
+		根据分步乘法计数原理：
+		\[
+			N = 3 \times 2 = 6
+		\]
+		共有 6 种不同的挂法.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{树状图分析：}左墙选甲时，右墙可选乙或丙；左墙选乙时，右墙可选甲或丙；左墙选丙时，右墙可选甲或乙. 共 $2+2+2=6$ 种.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{两个原理的综合应用}
+
+\begin{frame}{分类与分步的区别}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[分类加法计数原理]
+			完成一件事有若干类方案.\\[0.5em]
+			\textbf{关键词：}分类、独立\\[0.5em]
+			各类方案相互排斥，\\
+			每类方案都能独立完成这件事.\\[0.5em]
+			\textbf{公式：} $N = m_1 + m_2 + \cdots + m_k$
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[分步乘法计数原理]
+			完成一件事需要若干个步骤.\\[0.5em]
+			\textbf{关键词：}分步、依存\\[0.5em]
+			各步骤相互依存，\\
+			只有所有步骤都完成，事情才完成.\\[0.5em]
+			\textbf{公式：} $N = m_1 \times m_2 \times \cdots \times m_k$
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{判断方法：}完成这件事能否一步到位？能——分类加法；不能，需要多步——分步乘法.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例4：综合应用}
+	\begin{exam}
+	书架的第 1 层放有 4 本不同的计算机书，第 2 层放有 3 本不同的文艺书，第 3 层放有 2 本不同的体育书.
+	\begin{enumerate}[(1)]
+		\item 从书架上任取 1 本书，有多少种不同的取法？
+		\item 从书架的第 1、2、3 层各取 1 本书，有多少种不同的取法？
+		\item 从书架上任取两本不同学科的书，有多少种不同的取法？
+	\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例4解答}
+	\begin{solve}
+	(1) 从书架上任取 1 本书，可分为 3 类：
+	\begin{itemize}
+		\item 第 1 类：取计算机书，有 4 种方法；
+		\item 第 2 类：取文艺书，有 3 种方法；
+		\item 第 3 类：取体育书，有 2 种方法.
+	\end{itemize}
+	根据分类加法计数原理：$N = 4 + 3 + 2 = 9$ 种.
+	\end{solve}
+	\pause
+	\begin{solve}
+	(2) 从书架的第 1、2、3 层各取 1 本书，需要分 3 步：
+	\[
+		N = 4 \times 3 \times 2 = 24 \text{ 种}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4（3）解答}
+	\begin{solve}
+	(3) 任取两本不同学科的书，需先分类再分步：
+	\begin{enumerate}
+		\item 计算机书 + 文艺书：$4 \times 3 = 12$ 种；
+		\item 计算机书 + 体育书：$4 \times 2 = 8$ 种；
+		\item 文艺书 + 体育书：$3 \times 2 = 6$ 种.
+	\end{enumerate}
+	根据分类加法计数原理：
+	\[
+		N = 12 + 8 + 6 = 26 \text{ 种}.
+	\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{注意：}第（3）问既要分类又要分步，是两个原理的综合应用.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例5：电话号码问题}
+	\begin{exam}
+	一种号码拨号锁有 4 个拨号盘，每个拨号盘上有从 0 到 9 共 10 个数字，这 4 个拨号盘可以组成多少个四位数号码？
+	\end{exam}
+	\pause
+	\begin{solve}
+		完成这件事需要分 4 步，依次确定每个拨号盘上的数字：
+		\[
+			N = 10 \times 10 \times 10 \times 10 = 10^4 = 10000
+		\]
+		可以组成 10000 个四位数号码.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{思考：}如果每位数字都不相同，结果会怎样？
+		答：$10 \times 9 \times 8 \times 7 = 5040$ 种.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1}
+	\begin{question}
+	一个商店销售某种型号的电视机，其中本地的产品有 4 种，外地的产品有 7 种. 要买 1 台这种型号的电视机，有多少种不同的选法？
+	\end{question}
+	\pause
+	\begin{solve}
+		根据分类加法计数原理：
+		\[
+			N = 4 + 7 = 11 \text{ 种}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2}
+	\begin{question}
+	要从甲、乙、丙 3 名工人中选出 2 名分别安排值周一和周六的班，有多少种不同的安排方法？
+	\end{question}
+	\pause
+	\begin{solve}
+		完成这件事需要分两步：
+		\begin{enumerate}
+			\item 选 1 人值周一：有 3 种方法；
+			\item 从剩下 2 人中选 1 人值周六：有 2 种方法.
+		\end{enumerate}
+		根据分步乘法计数原理：
+		\[
+			N = 3 \times 2 = 6 \text{ 种}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3}
+	\begin{question}
+	现有高一年级的学生 3 名，高二年级的学生 5 名，高三年级的学生 4 名.
+	\begin{enumerate}[(1)]
+		\item 从中任选 1 人参加接待外宾的活动，有多少种不同的选法？
+		\item 从 3 个年级的学生中各选 1 人参加接待外宾的活动，有多少种不同的选法？
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+	(1) 分类加法：$N = 3 + 5 + 4 = 12$ 种.\\
+	(2) 分步乘法：$N = 3 \times 5 \times 4 = 60$ 种.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节课要点]
+	\begin{enumerate}
+		\item \textbf{分类加法计数原理}：完成一件事有 $n$ 类方案，各类相互独立，$N = m_1 + m_2 + \cdots + m_n$.
+		\item \textbf{分步乘法计数原理}：完成一件事需 $n$ 个步骤，各步相互依存，$N = m_1 \times m_2 \times \cdots \times m_n$.
+		\item \textbf{关键区别}：分类——一步到位；分步——多步完成.
+		\item \textbf{综合应用}：先分类，再分步，最后汇总.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P6 练习 第 1、2、3 题
+		\item 习题 6.1\quad 复习巩固 第 1、2、3、4 题
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

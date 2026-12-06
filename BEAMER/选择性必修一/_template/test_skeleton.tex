@@ -1,0 +1,23 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[测试]{测试骨架}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+\begin{frame}{}\titlepage\end{frame}
+\section{第一节}
+\begin{frame}{余弦与三角形}
+  向量加法：\(\vec a+\vec b=\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\).
+  \begin{tikzpicture}
+    \draw[->] (0,0) -- (3,0) node[below]{$x$};
+    \draw[->] (0,0) -- (0,2) node[left]{$y$};
+  \end{tikzpicture}
+  \begin{tikzpicture}
+    \begin{axis}[width=5cm,height=3cm,axis lines=middle]
+      \addplot[blue,domain=-2:2]{x^2};
+    \end{axis}
+  \end{tikzpicture}
+\end{frame}
+\end{document}

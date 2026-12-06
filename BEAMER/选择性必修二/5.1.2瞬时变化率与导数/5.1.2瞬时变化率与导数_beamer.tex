@@ -1,0 +1,310 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\title[5.1.2 瞬时变化率与导数]{5.1.2 导数的概念}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节内容}
+  \tableofcontents
+\end{frame}
+
+\section{瞬时速度的探究}
+
+\begin{frame}
+  \frametitle{从平均速度到瞬时速度}
+  \begin{question}[高台跳水]
+    质点高度 $h(t)=-4.9t^2+6.5t+10$，我们在 $t=1$ 附近取越来越小的时间间隔 $\Delta t$，计算平均速度 $\bar v$：
+  \end{question}
+  \begin{center}
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    $\Delta t$ & 区间 $[1,1+\Delta t]$ & $\bar v=-3.3-4.9\Delta t$ \\
+    \midrule
+    $0.1$  & $[1,1.1]$   & $-3.79$ \\
+    $0.01$ & $[1,1.01]$  & $-3.349$ \\
+    $0.001$& $[1,1.001]$ & $-3.3049$ \\
+    $0.0001$&$[1,1.0001]$& $-3.30049$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \pause
+  \begin{peroration}[观察]
+    当 $\Delta t\to 0$ 时，平均速度 $\bar v$ 无限趋近于常数 $-3.3\ \mathrm{m/s}$。这个常数就是质点在 $t=1$ 时的\textbf{瞬时速度}。
+  \end{peroration}
+\end{frame}
+
+\section{导数的定义}
+
+\begin{frame}
+  \frametitle{导数的定义}
+  \begin{summarybox}[导数的定义]
+    一般地，函数 $y=f(x)$ 在 $x=x_0$ 处的瞬时变化率是
+    \[
+      \lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x},
+    \]
+    我们称它为函数 $y=f(x)$ 在 $x=x_0$ 处的\textbf{导数}，记作
+    \[
+      f'(x_0)\quad\text{或}\quad y'\big|_{x=x_0},
+    \]
+    即
+    \[
+      f'(x_0)=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.
+    \]
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{导函数的概念}
+  \begin{summarybox}[导函数]
+    如果函数 $y=f(x)$ 在其定义域内每一点 $x$ 处都可导，那么对于每一个确定的 $x$ 值，都对应着一个确定的导数 $f'(x)$。这样就构成了一个新的函数，我们称这个新函数为 $f(x)$ 的\textbf{导函数}（简称\textbf{导数}），记作
+    \[
+      f'(x)\quad\text{或}\quad y',
+    \]
+    即
+    \[
+      f'(x)=y'=\lim_{\Delta x\to 0}\frac{f(x+\Delta x)-f(x)}{\Delta x}.
+    \]
+  \end{summarybox}
+  \pause
+  \begin{peroration}[说明]
+    $f'(x_0)$ 是 $f'(x)$ 在 $x=x_0$ 处的函数值，即 $f'(x_0)=f'(x)\big|_{x=x_0}$。
+  \end{peroration}
+\end{frame}
+
+\section{用定义求导数}
+
+\begin{frame}
+  \frametitle{例1：用定义求导数}
+  \begin{instance}[例1]
+    已知函数 $f(x)=x^2$，求：
+    \begin{enumerate}
+      \item $f'(x)$；
+      \item $f'(2)$。
+    \end{enumerate}
+  \end{instance}
+  \begin{solve}
+    \begin{enumerate}
+      \item
+      $\Delta y=f(x+\Delta x)-f(x)=(x+\Delta x)^2-x^2=2x\Delta x+(\Delta x)^2$.
+      \[
+        \frac{\Delta y}{\Delta x}=\frac{2x\Delta x+(\Delta x)^2}{\Delta x}=2x+\Delta x,
+      \]
+      \[
+        f'(x)=\lim_{\Delta x\to 0}(2x+\Delta x)=2x.
+      \]
+      \item $f'(2)=2\times 2=4$。
+    \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：用定义求导数}
+  \begin{instance}[例2]
+    已知函数 $f(x)=\dfrac{1}{x}$（$x\neq 0$），求 $f'(x)$ 和 $f'(1)$。
+  \end{instance}
+  \begin{solve}
+    \[
+      \Delta y=f(x+\Delta x)-f(x)=\frac{1}{x+\Delta x}-\frac{1}{x}
+      =\frac{x-(x+\Delta x)}{x(x+\Delta x)}=\frac{-\Delta x}{x(x+\Delta x)}.
+    \]
+    \[
+      \frac{\Delta y}{\Delta x}=\frac{-1}{x(x+\Delta x)}.
+    \]
+    \[
+      f'(x)=\lim_{\Delta x\to 0}\frac{-1}{x(x+\Delta x)}=-\frac{1}{x^2}.
+    \]
+    所以 $f'(1)=-1$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：瞬时速度问题}
+  \begin{instance}[例3]
+    质点做直线运动，位移函数 $s(t)=t^2+2t$（单位：$\mathrm{m}$），求质点在 $t=3\ \mathrm{s}$ 时的瞬时速度。
+  \end{instance}
+  \begin{solve}
+    \[
+      \Delta s=s(3+\Delta t)-s(3)=(3+\Delta t)^2+2(3+\Delta t)-15
+      =6\Delta t+(\Delta t)^2+2\Delta t=8\Delta t+(\Delta t)^2.
+    \]
+    \[
+      \frac{\Delta s}{\Delta t}=8+\Delta t.
+    \]
+    \[
+      v(3)=s'(3)=\lim_{\Delta t\to 0}(8+\Delta t)=8\ \mathrm{m/s}.
+    \]
+  \end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+  \frametitle{练习}
+  \begin{enumerate}
+    \item 用导数定义求 $f(x)=C$（$C$ 为常数）的导数。
+    \item 用导数定义求 $f(x)=x$ 的导数。
+    \item 用导数定义求 $f(x)=x^3$ 在 $x=1$ 处的导数。
+  \end{enumerate}
+  \vfill
+  \begin{summarybox-answer}
+    参考答案：1.\ $f'(x)=0$；\ 2.\ $f'(x)=1$；\ 3.\ $f'(1)=3$。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}[本节要点]
+    \begin{enumerate}
+      \item 导数的定义：$f'(x_0)=\lim\limits_{\Delta x\to 0}\dfrac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$。
+      \item 导函数：$f'(x)=\lim\limits_{\Delta x\to 0}\dfrac{f(x+\Delta x)-f(x)}{\Delta x}$。
+      \item 求导数的步骤：\textbf{一差、二比、三极限}。
+      \item 导数刻画的是函数在某一点处\textbf{瞬时}变化的快慢。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 课本 $P_{8}$ 练习第 1、2、3 题。
+    \item 习题 5.1 第 4、5、6 题。
+    \item 预习：导数的几何意义是什么？
+  \end{enumerate}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,181 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[7.2 复数的四则运算]{第七章 复数 \ 7.2 复数的四则运算}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{复数的加法法则}
+  \begin{block}{加法法则}
+    设 $z_1=a+bi,\ z_2=c+di$（$a,b,c,d\in\mathbf{R}$），则
+    \[ (a+bi)+(c+di)=(a+c)+(b+d)i .\]
+  \end{block}
+  \begin{itemize}
+    \item 两个复数的和仍是唯一确定的复数；
+    \item 复数相加类似于多项式相加（合并同类项）；
+    \item 满足交换律、结合律：
+      \[ z_1+z_2=z_2+z_1,\qquad (z_1+z_2)+z_3=z_1+(z_2+z_3).\]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{复数加法的几何意义}
+  \begin{columns}
+  \begin{column}{0.55\textwidth}
+    设 $\overrightarrow{OZ_1},\overrightarrow{OZ_2}$ 分别与复数 $a+bi,\ c+di$ 对应。由向量加法，
+    \[ \overrightarrow{OZ_1}+\overrightarrow{OZ_2}=(a+c,\ b+d),\]
+    即与复数 $(a+c)+(b+d)i$ 对应。
+    \begin{peroration}
+      复数加法可按\textbf{向量加法}（平行四边形法则/三角形法则）进行。
+    \end{peroration}
+  \end{column}
+  \begin{column}{0.4\textwidth}
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \draw[->] (-0.5,0)--(3.8,0) node[below]{$x$};
+      \draw[->] (0,-0.5)--(0,3.2) node[left]{$y$};
+      \coordinate (Z1) at (1,0.8);
+      \coordinate (Z2) at (1.5,1.8);
+      \coordinate (Z) at (2.5,2.6);
+      \draw[->,thick,xy_blue] (0,0)--(Z1) node[below right]{$Z_1$};
+      \draw[->,thick,xy_green] (0,0)--(Z2) node[above left]{$Z_2$};
+      \draw[->,very thick,xy_orange] (0,0)--(Z) node[above right]{$Z_1+Z_2$};
+      \draw[dashed] (Z1)--(Z);
+      \draw[dashed] (Z2)--(Z);
+      \fill (Z) circle (1.5pt);
+      \node[below left] at (0,0){$O$};
+    \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{复数的减法}
+  \begin{block}{减法法则}
+    减法是加法的逆运算：
+    \[ (a+bi)-(c+di)=(a-c)+(b-d)i .\]
+  \end{block}
+  两个复数的差仍是唯一确定的复数。
+  \begin{instance}
+    计算 $(5-6i)+(-2-i)-(3+4i)$。
+  \end{instance}
+  \begin{solve}
+    原式 $=(5-2-3)+(-6-1-4)i=-11i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{复数减法的几何意义与两点间距离}
+  \begin{columns}
+  \begin{column}{0.55\textwidth}
+    $z_2-z_1$ 对应的向量为 $\overrightarrow{Z_1Z_2}$。
+    \begin{peroration}
+      复平面内两点 $Z_1(x_1,y_1),Z_2(x_2,y_2)$ 的距离
+      \[ |Z_1Z_2|=|z_2-z_1|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.\]
+    \end{peroration}
+    这与平面直角坐标系中的距离公式一致。
+  \end{column}
+  \begin{column}{0.4\textwidth}
+    \begin{tikzpicture}[>=Stealth,scale=0.9]
+      \draw[->] (-0.5,0)--(3.8,0) node[below]{$x$};
+      \draw[->] (0,-0.5)--(0,3.2) node[left]{$y$};
+      \coordinate (Z1) at (1,0.8);
+      \coordinate (Z2) at (2.6,2.2);
+      \draw[->,thick,xy_blue] (0,0)--(Z1) node[below right]{$Z_1$};
+      \draw[->,thick,xy_green] (0,0)--(Z2) node[above right]{$Z_2$};
+      \draw[->,very thick,xy_orange] (Z1)--(Z2) node[midway,above,sloped]{$z_2-z_1$};
+      \fill (Z1) circle (1.5pt); \fill (Z2) circle (1.5pt);
+      \node[below left] at (0,0){$O$};
+    \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{复数的乘法法则}
+  \begin{block}{乘法法则}
+    \[ (a+bi)(c+di)=(ac-bd)+(ad+bc)i .\]
+  \end{block}
+  类似于多项式相乘，结果中把 $i^2$ 换成 $-1$，再合并实部、虚部。
+  \begin{itemize}
+    \item 交换律：$z_1z_2=z_2z_1$；
+    \item 结合律：$(z_1z_2)z_3=z_1(z_2z_3)$；
+    \item 分配律：$z_1(z_2+z_3)=z_1z_2+z_1z_3$。
+  \end{itemize}
+  \begin{instance}
+    计算 $(1-2i)(3+4i)(-2+i)$。
+  \end{instance}
+  \begin{solve}
+    $(1-2i)(3+4i)=11-2i$，再乘 $(-2+i)$ 得 $-20+15i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{乘法公式与共轭复数的积}
+  \begin{instance}
+    计算：(1) $(2+3i)(2-3i)$；\quad (2) $(1+i)^2$。
+  \end{instance}
+  \begin{solve}
+    (1) $(2+3i)(2-3i)=2^2-(3i)^2=4-(-9)=13$。\\
+    (2) $(1+i)^2=1+2i+i^2=2i$。
+  \end{solve}
+  \begin{peroration}
+    一对共轭复数 $z=a+bi$ 与 $\bar z=a-bi$ 的积
+    \[ z\cdot\bar z=(a+bi)(a-bi)=a^2+b^2=|z|^2,\]
+    是一个实数。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}{复数的除法}
+  \begin{block}{除法法则}
+    除法是乘法的逆运算。计算时先写成分式，再将分子、分母同乘分母的共轭复数，使分母\textbf{实数化}：
+    \[ \frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}\,i .\]
+  \end{block}
+  \begin{instance}
+    计算 $(1+2i)\div(3-4i)$。
+  \end{instance}
+  \begin{solve}
+    $\dfrac{1+2i}{3-4i}=\dfrac{(1+2i)(3+4i)}{3^2+4^2}=\dfrac{-5+10i}{25}=-\dfrac15+\dfrac25 i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{复数范围内解一元二次方程}
+  \begin{instance}
+    在复数范围内解：(1) $x^2+2=0$；\quad (2) $ax^2+bx+c=0$（$a\neq0$，$\Delta=b^2-4ac<0$）。
+  \end{instance}
+  \begin{solve}
+    (1) $(\pm\sqrt2\,i)^2=-2$，故 $x=\pm\sqrt2\,i$。\\[4pt]
+    (2) 配方得 $\left(x+\dfrac{b}{2a}\right)^2=\dfrac{-(b^2-4ac)}{(2a)^2}$，故
+    \[ x=\frac{-b\pm\sqrt{-(b^2-4ac)}\,i}{2a}.\]
+  \end{solve}
+  \begin{peroration}
+    $\Delta<0$ 时，实系数一元二次方程有一对共轭虚根。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}{课堂练习}
+  \begin{enumerate}
+    \item 计算：$(2+4i)+(3-4i)$；$5-(3+2i)$。
+    \item 求 $z_1=2+i,\ z_2=3-i$ 对应两点间的距离。
+    \item 计算：$\dfrac{1+i}{1-i}$；$\quad\dfrac{7+i}{3+4i}$。
+  \end{enumerate}
+  \begin{solve}
+    (1) $5$；$2-2i$。\\
+    (2) $|z_2-z_1|=|1-2i|=\sqrt5$。\\
+    (3) $\dfrac{1+i}{1-i}=\dfrac{(1+i)^2}{2}=i$；$\ \dfrac{7+i}{3+4i}=\dfrac{(7+i)(3-4i)}{25}=1-i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{本节小结}
+  \begin{summarybox}{7.2 复数的四则运算}
+  \begin{itemize}
+    \item 加、减：实部、虚部分别相加减；几何意义即向量的加、减。
+    \item 两点距离 $|Z_1Z_2|=|z_2-z_1|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。
+    \item 乘：按多项式乘法展开，$i^2=-1$；满足交换、结合、分配律。
+    \item $z\cdot\bar z=|z|^2=a^2+b^2$。
+    \item 除：分子分母同乘分母的共轭复数，使分母实数化。
+    \item $\Delta<0$ 时实系数二次方程有一对共轭虚根。
+  \end{itemize}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

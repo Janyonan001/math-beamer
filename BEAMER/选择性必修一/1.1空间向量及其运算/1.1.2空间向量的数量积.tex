@@ -1,0 +1,285 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[1.1.2空间向量的数量积]{1.1.2 空间向量的数量积运算}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{向量的夹角与垂直}
+
+\begin{frame}{为什么可以类比平面向量定义？}
+	\begin{question}
+		由于任意两个空间向量都可以通过\textbf{平移}转化为同一平面内的向量，因此两个空间向量的\textbf{夹角}和\textbf{数量积}就可以像平面向量那样来定义.
+
+		本节课的研究路径：夹角 \(\to\) 数量积 \(\to\) 投影向量 \(\to\) 运算律 \(\to\) 用向量方法解决立体几何问题.
+	\end{question}
+\end{frame}
+
+\begin{frame}{向量的夹角}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+	\begin{definition}[夹角]
+		已知两个\textbf{非零}向量 \(a,b\)，在空间任取一点 \(O\)，作 \(\overrightarrow{OA}=a,\overrightarrow{OB}=b\)，则 \(\angle AOB\) 叫做向量 \(a,b\) 的\textbf{夹角}，记作 \(\langle a,b\rangle\).
+	\end{definition}
+	\small
+	通常规定
+	\[
+	0\leqslant\langle a,b\rangle\leqslant\pi.
+	\]
+	这样两个向量的夹角是唯一确定的，且 \(\langle a,b\rangle=\langle b,a\rangle\). 如果 \(\langle a,b\rangle=\dfrac{\pi}{2}\)，那么向量 \(a,b\) 互相\textbf{垂直}，记作 \(a\perp b\).
+\end{column}
+\begin{column}{0.38\textwidth}
+	\centering
+	\begin{tikzpicture}[>=Stealth, scale=0.9]
+		\coordinate (O) at (0,0);
+		\coordinate (A) at (1.5,1.15);
+		\coordinate (B) at (2.6,0);
+		\draw[->, very thick, xy_blue] (O)--(A) node[above right] {\(a\)};
+		\draw[->, very thick, xy_orange] (O)--(B) node[below right] {\(b\)};
+		\draw pic[draw, angle radius=0.75cm] {angle=B--O--A};
+		\node at (1.0,0.42) {\small $\langle a,b\rangle$};
+		\node[below left] at (O) {\(O\)};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{数量积的定义与性质}
+
+\begin{frame}{空间向量的数量积}
+	\begin{definition}[数量积]
+		已知两个非零向量 \(a,b\)，则 \(|a|\,|b|\cos\langle a,b\rangle\) 叫做 \(a,b\) 的\textbf{数量积}（inner product），记作 \(a\cdot b\)，即
+		\[
+		a\cdot b=|a|\,|b|\cos\langle a,b\rangle.
+		\]
+		特别地，\textbf{零向量}与\textbf{任意向量}的数量积为 \(0\).
+	\end{definition}
+	\begin{summarybox}[由定义直接得到]
+		\[
+		a\perp b\ \Longleftrightarrow\ a\cdot b=0;
+		\qquad
+		a\cdot a=|a|\,|a|\cos0=|a|^2\ (\text{也记作 }a^2).
+		\]
+	\end{summarybox}
+\end{frame}
+
+\section{投影向量}
+
+\begin{frame}{向量 \(a\) 在向量 \(b\) 上的投影向量}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+	\begin{exploration}
+		由于 \(a,b\) 是自由向量，先将它们平移到同一平面 \(\alpha\) 内，再利用平面上向量的投影，得到与 \(b\) 共线的向量 \(c\)：
+		\[
+		c=|a|\cos\langle a,b\rangle\,\frac{b}{|b|},
+		\]
+		\(c\) 称为向量 \(a\) 在向量 \(b\) 上的\textbf{投影向量}. 类似地，也可以将向量 \(a\) 向直线 \(l\) 投影.
+	\end{exploration}
+\end{column}
+\begin{column}{0.4\textwidth}
+	\centering
+	\begin{tikzpicture}[>=Stealth, scale=0.9]
+		\draw[fill=xy_blue!8] (0,0.1) -- (2.7,0.1) -- (3.3,0.85) -- (0.6,0.85) -- cycle;
+		\node at (0.3,0.28) {\(\alpha\)};
+		\coordinate (O) at (0.5,0.35);
+		\draw[->, very thick, xy_orange] (O)--(2.7,0.35) node[right] {\(b\)};
+		\draw[->, very thick, xy_blue] (O)--(1.6,1.15) node[above left] {\(a\)};
+		\draw[dashed] (1.6,1.15) -- (1.6,0.35);
+		\draw[->, very thick, magenta!80!purple] (O)--(1.6,0.35) node[midway, below=2pt] {\(c\)};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{向量 \(a\) 在平面 \(\beta\) 上的投影向量}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+	\begin{definition}[向平面投影]
+		向量 \(a\) 向平面 \(\beta\) 投影：分别由 \(a\) 的起点 \(A\)、终点 \(B\) 作平面 \(\beta\) 的垂线，垂足分别为 \(A',B'\)，得到向量 \(\overrightarrow{A'B'}\)，它就是 \(a\) 在平面 \(\beta\) 上的投影向量.
+	\end{definition}
+	\small
+	这时，向量 \(a\) 与 \(\overrightarrow{A'B'}\) 的夹角，就是向量 \(a\) 所在直线与平面 \(\beta\) 所成的角.
+\end{column}
+\begin{column}{0.4\textwidth}
+	\centering
+	\begin{tikzpicture}[>=Stealth, scale=0.9]
+		\draw[fill=xy_blue!8] (0,0.05) -- (2.8,0.05) -- (3.5,0.85) -- (0.7,0.85) -- cycle;
+		\node at (0.35,0.25) {\(\beta\)};
+		\coordinate (A) at (0.9,1.35);
+		\coordinate (B) at (2.6,1.75);
+		\coordinate (Ap) at (0.9,0.4);
+		\coordinate (Bp) at (2.6,0.6);
+		\draw[->, very thick, xy_blue] (A)--(B) node[above right] {\(a\)};
+		\draw[dashed] (A)--(Ap);
+		\draw[dashed] (B)--(Bp);
+		\draw[->, very thick, magenta!80!purple] (Ap)--(Bp) node[midway, below=2pt] {\(\overrightarrow{A'B'}\)};
+		\node[left] at (A) {\(A\)};
+		\node[above right] at (B) {\(B\)};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{数量积的运算律}
+
+\begin{frame}{数量积的运算律}
+	\begin{definition}[运算律]
+	\[
+	(\lambda a)\cdot b=\lambda(a\cdot b),\qquad \lambda\in\mathbf R;
+	\]
+	\[
+	a\cdot b=b\cdot a\qquad\text{（交换律）};
+	\]
+	\[
+	(a+b)\cdot c=a\cdot c+b\cdot c\qquad\text{（分配律）}.
+	\]
+	\end{definition}
+	\vspace{0.2em}
+	\small\itshape
+	由于空间向量的线性运算和数量积运算具有鲜明的几何背景，立体几何中的许多问题可以用向量运算的方法加以解决.
+\end{frame}
+
+\begin{frame}{辨析：数量积没有这些"运算律"}
+	\begin{summarybox}[思考]
+	\begin{enumerate}
+		\item 由 \(a\cdot b=a\cdot c\) \textbf{不能}推出 \(b=c\)（消去律不成立，可举反例）；
+		\item \(a\cdot b=k\) \textbf{不能}写成 \(a=\dfrac{k}{b}\)（数量积不能像数那样"约分"）；
+		\item \((a\cdot b)c=a(b\cdot c)\) \textbf{一般不成立}（两边是方向不同的向量，结合律不成立）.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\section{例题}
+
+\begin{frame}{例 2}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+	\begin{example}
+		如图，在平行六面体 \(ABCD\text{-}A'B'C'D'\) 中，\(AB=5,\ AD=3,\ AA'=7\)，\(\angle BAD=60^\circ,\ \angle BAA'=45^\circ,\ \angle DAA'=45^\circ\). 求：
+		\begin{enumerate}[(1)]
+			\item \(\overrightarrow{AB}\cdot\overrightarrow{AD}\)；
+			\item \(AC'\) 的长（精确到 \(0.1\)）.
+		\end{enumerate}
+	\end{example}
+\end{column}
+\begin{column}{0.4\textwidth}
+	\centering
+	\begin{tikzpicture}[>=Stealth, scale=0.8]
+		\coordinate (A) at (0,0);
+		\coordinate (B) at (2.2,0);
+		\coordinate (D) at (0.9,0.75);
+		\coordinate (C) at (3.1,0.75);
+		\coordinate (Ap) at (0,1.7);
+		\coordinate (Bp) at (2.2,1.7);
+		\coordinate (Dp) at (0.9,2.45);
+		\coordinate (Cp) at (3.1,2.45);
+		\draw[dashed] (A)--(D);
+		\draw (A)--(B);
+		\draw (B)--(C);
+		\draw (C)--(D);
+		\draw (A)--(Ap);
+		\draw (B)--(Bp);
+		\draw (C)--(Cp);
+		\draw[dashed] (D)--(Dp);
+		\draw (Ap)--(Bp);
+		\draw (Bp)--(Cp);
+		\draw (Cp)--(Dp);
+		\draw (Dp)--(Ap);
+		\draw[->, very thick, xy_blue] (A)--(B);
+		\draw[->, very thick, xy_green] (A)--(D);
+		\draw[->, very thick, xy_orange] (A)--(Ap);
+		\draw[->, very thick, magenta!80!purple] (A)--(Cp) node[right=2pt] {\(C'\)};
+		\node[below left] at (A) {\(A\)};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{例 2 解答}
+	\begin{solve}
+		(1)
+		\[
+		\overrightarrow{AB}\cdot\overrightarrow{AD}
+		=|\overrightarrow{AB}|\,|\overrightarrow{AD}|\cos\langle\overrightarrow{AB},\overrightarrow{AD}\rangle
+		=5\times3\times\cos60^\circ=7.5.
+		\]
+		(2)
+		\[
+		\begin{aligned}
+		|\overrightarrow{AC'}|^2
+		&=(\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'})^2\\
+		&=|\overrightarrow{AB}|^2+|\overrightarrow{AD}|^2+|\overrightarrow{AA'}|^2
+		 +2(\overrightarrow{AB}\cdot\overrightarrow{AD}
+		    +\overrightarrow{AB}\cdot\overrightarrow{AA'}
+		    +\overrightarrow{AD}\cdot\overrightarrow{AA'})\\
+		&=5^2+3^2+7^2
+		 +2(5\times3\cos60^\circ+5\times7\cos45^\circ+3\times7\cos45^\circ)\\
+		&=98+56\sqrt2,
+		\end{aligned}
+		\]
+		所以 \(AC'=\sqrt{98+56\sqrt2}\approx13.3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 3}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+	\begin{example}
+		如图，\(m,n\) 是平面 \(\alpha\) 内的两条相交直线. 如果 \(l\perp m,\ l\perp n\)，求证：\(l\perp\alpha\).
+	\end{example}
+	\small
+	\textbf{分析：}要证 \(l\perp\alpha\)，只需证 \(l\) 垂直于 \(\alpha\) 内\textbf{任意}一条直线 \(g\). 若能把 \(g\) 用 \(m,n\) 线性表示，再由 \(l\perp m,\ l\perp n\) 推出 \(l\perp g\) 即可.
+\end{column}
+\begin{column}{0.4\textwidth}
+	\centering
+	\begin{tikzpicture}[>=Stealth, scale=0.9]
+		\draw[fill=xy_blue!8] (0,0.05) -- (2.9,0.05) -- (3.6,0.9) -- (0.7,0.9) -- cycle;
+		\node at (0.35,0.22) {\(\alpha\)};
+		\coordinate (O) at (1.7,0.45);
+		\draw[thick] (0.6,0.32)--(2.9,0.55) node[right] {\(m\)};
+		\draw[thick] (1.2,0.12)--(2.2,0.85) node[above] {\(n\)};
+		\draw[->, very thick, xy_orange] (O)--(1.7,1.8) node[above] {\(l\)};
+		\draw[->, very thick, xy_green] (O)--(2.6,0.75) node[right] {\(g\)};
+		\node[below left] at (O) {\(O\)};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{例 3 证明}
+	\begin{prooft}
+		在平面 \(\alpha\) 内作任意一条直线 \(g\)，分别在直线 \(l,m,n,g\) 上取非零向量 \(l,m,n,g\). 因为 \(m\) 与 \(n\) 相交，所以向量 \(m,n\) 不平行. 由向量共面的充要条件，存在唯一的有序实数对 \((x,y)\)，使
+		\[
+		g=xm+yn.
+		\]
+		将上式两边分别与向量 \(l\) 作数量积运算，得
+		\[
+		l\cdot g=x\,l\cdot m+y\,l\cdot n.
+		\]
+		因为 \(l\cdot m=0,\ l\cdot n=0\)，所以 \(l\cdot g=0\)，从而 \(l\perp g\). 这就证明了直线 \(l\) 垂直于平面 \(\alpha\) 内的任意一条直线，所以 \(l\perp\alpha\).
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{Prob}[教材 P8--P9 \;练习]
+		第 \(1\sim4\) 题：
+		\begin{enumerate}[(1)]
+			\item 正三棱柱 \(ABC\text{-}A_1B_1C_1\) 中，若 \(AB=\sqrt2\,BB_1\)，求 \(AB_1\) 与 \(BC_1\) 所成角的大小（选择）；
+			\item 正方体棱长为 \(1\)，设 \(\overrightarrow{AB}=a,\overrightarrow{AD}=b,\overrightarrow{AA'}=c\)，求 \(a\cdot(b+c)\)、\(a\cdot(a+b+c)\)、\((a+b)\cdot(b+c)\)；
+			\item 平行六面体中求 \(\overrightarrow{AA'}\cdot\overrightarrow{AB}\)、\(AB'\) 与 \(AC'\) 的长；
+			\item 由 \(AB=a,BD=b,AC=c\)（\(BD\perp AB,AC\perp\alpha\)）求 \(C,D\) 两点间的距离.
+		\end{enumerate}
+	\end{Prob}
+\end{frame}
+
+\end{document}

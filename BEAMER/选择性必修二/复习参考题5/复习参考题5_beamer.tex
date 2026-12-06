@@ -1,0 +1,358 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+
+\usepackage{array,booktabs}
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title[复习参考题5]{第五章 复习参考题5}
+\subtitle{一元函数的导数及其应用}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{题目分布}
+  \tableofcontents
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}
+  \begin{Prob}[第1题]
+    求下列函数的导数：
+    \begin{enumerate}
+      \item $y=x^{10}$；
+      \item $y=x^2\sin x$；
+      \item $y=\dfrac{1}{x^3}$；
+      \item $y=e^{2x+1}$。
+    \end{enumerate}
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    \begin{enumerate}
+      \item $y'=10x^9$。
+      \item $y'=(x^2)'\sin x+x^2(\sin x)'=2x\sin x+x^2\cos x$。
+      \item $y'=(x^{-3})'=-3x^{-4}=-\dfrac{3}{x^4}$。
+      \item $y'=e^{2x+1}\cdot(2x+1)'=2e^{2x+1}$。
+    \end{enumerate}
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第2题]
+    求曲线 $y=x^3-2x$ 在点 $(1,-1)$ 处的切线方程。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    $y'=3x^2-2$，在 $x=1$ 处的切线斜率
+    \[
+      k=y'\big|_{x=1}=3-2=1.
+    \]
+    切线方程为
+    \[
+      y-(-1)=1\cdot(x-1),
+    \]
+    即
+    \[
+      x-y-2=0.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第3题]
+    求函数 $f(x)=x^2-4x+3$ 的单调区间。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    $f'(x)=2x-4$。
+    令 $f'(x)>0$，得 $x>2$；令 $f'(x)<0$，得 $x<2$。
+    \pause
+    所以，$f(x)$ 的单调递增区间为 $(2,+\infty)$，单调递减区间为 $(-\infty,2)$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第4题]
+    求函数 $f(x)=x^3-3x^2-9x+5$ 在区间 $[-4,4]$ 上的最大值和最小值。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    $f'(x)=3x^2-6x-9=3(x+1)(x-3)$。令 $f'(x)=0$，得 $x=-1$ 或 $x=3$。
+    \[
+      f(-4)=-64-48+36+5=-71,\quad f(-1)=-1-3+9+5=10,
+    \]
+    \[
+      f(3)=27-27-27+5=-22,\quad f(4)=64-48-36+5=-15.
+    \]
+    比较得：最大值为 $f(-1)=10$，最小值为 $f(-4)=-71$。
+  \end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}
+  \begin{Prob}[第5题]
+    已知函数 $f(x)=x^3+ax^2+bx+a^2$ 在 $x=1$ 处取得极值 $10$，求 $a,b$ 的值。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    $f'(x)=3x^2+2ax+b$。由题意：
+    \[
+      \begin{cases}
+        f'(1)=3+2a+b=0,\\
+        f(1)=1+a+b+a^2=10.
+      \end{cases}
+    \]
+    由第一式 $b=-3-2a$，代入第二式：
+    \[
+      1+a-3-2a+a^2=10 \implies a^2-a-12=0,
+    \]
+    解得 $a=4$ 或 $a=-3$。
+    \pause
+    当 $a=4$ 时，$b=-11$；当 $a=-3$ 时，$b=3$。
+    检验：当 $a=-3,b=3$ 时，$f'(x)=3(x-1)^2\ge 0$，$x=1$ 不是极值点，舍去。
+    所以 $a=4$，$b=-11$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第6题]
+    求证：当 $x>1$ 时，$\ln x>\dfrac{2(x-1)}{x+1}$。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    设 $f(x)=\ln x-\dfrac{2(x-1)}{x+1}$，则
+    \[
+      f'(x)=\frac{1}{x}-\frac{4}{(x+1)^2}=\frac{(x+1)^2-4x}{x(x+1)^2}
+      =\frac{(x-1)^2}{x(x+1)^2}>0\quad (x>1).
+    \]
+    所以 $f(x)$ 在 $(1,+\infty)$ 上单调递增。
+    又 $f(1)=0$，故当 $x>1$ 时，$f(x)>f(1)=0$，即
+    \[
+      \ln x>\frac{2(x-1)}{x+1}.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第7题]
+    如图，用铁丝弯成一个上面是半圆、下面是矩形的图形，其周长为 $l$。当半圆半径 $r$ 为多少时，图形的面积 $S$ 最大？
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    设矩形高为 $h$，则周长
+    \[
+      l=\pi r+2h+2r \implies h=\frac{l-(\pi+2)r}{2}.
+    \]
+    面积
+    \[
+      S=\frac{1}{2}\pi r^2+2rh=\frac{1}{2}\pi r^2+2r\cdot\frac{l-(\pi+2)r}{2}
+      =lr-\left(\frac{\pi}{2}+2\right)r^2.
+    \]
+    \[
+      S'=l-(\pi+4)r.
+    \]
+    令 $S'=0$，得 $r=\dfrac{l}{\pi+4}$。此时 $S$ 取最大值。
+  \end{solve}
+\end{frame}
+
+\section{拓广探索}
+
+\begin{frame}
+  \begin{Prob}[第8题]
+    已知函数 $f(x)=x^3+ax^2+bx+c$，曲线 $y=f(x)$ 在点 $x=1$ 处的切线为 $y=3x+1$，且在 $x=2$ 处有极值。求 $a,b,c$ 的值。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    $f'(x)=3x^2+2ax+b$。
+    由题意：
+    \[
+      \begin{cases}
+        f(1)=1+a+b+c=4 \quad (\text{切线过 }(1,4)),\\
+        f'(1)=3+2a+b=3,\\
+        f'(2)=12+4a+b=0.
+      \end{cases}
+    \]
+    由后两式：$2a+b=0$，$4a+b=-12$，解得 $a=-6$，$b=12$。
+    代入第一式：$1-6+12+c=4$，得 $c=-3$。
+    所以 $a=-6$，$b=12$，$c=-3$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \begin{Prob}[第9题]
+    讨论函数 $f(x)=\ln x-x$ 的单调性、极值，并求在区间 $(0,+\infty)$ 上的最大值。
+  \end{Prob}
+\end{frame}
+
+\begin{frame}
+  \begin{solve}
+    定义域为 $(0,+\infty)$。
+    \[
+      f'(x)=\frac{1}{x}-1=\frac{1-x}{x}.
+    \]
+    令 $f'(x)=0$，得 $x=1$。
+    \begin{center}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      $x$ & $(0,1)$ & $1$ & $(1,+\infty)$ \\
+      \midrule
+      $f'(x)$ & $+$ & $0$ & $-$ \\
+      $f(x)$  & $\nearrow$ & 极大值 $-1$ & $\searrow$ \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    所以 $f(x)$ 在 $(0,1)$ 上单调递增，在 $(1,+\infty)$ 上单调递减；在 $x=1$ 处取得极大值 $f(1)=-1$，也是最大值。
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{结语}
+  \begin{center}
+    \Large 第五章复习参考题 完
+    \vskip 1cm
+    \large 一元函数的导数及其应用
+  \end{center}
+\end{frame}
+
+\end{document}

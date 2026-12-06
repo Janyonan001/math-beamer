@@ -1,0 +1,362 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+\usepackage{booktabs}
+
+\title[9.2 用样本估计总体]{第九章 统计 \ 9.2 用样本估计总体}
+\subtitle{频率分布 \ 数字特征}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{频率分布表与频率分布直方图}
+
+\begin{frame}
+  \frametitle{问题引入：居民月均用水量}
+  \begin{question}
+    为制定阶梯水价，需确定居民月均用水量标准 $a$。如何通过样本了解全市居民月均用水量的分布？
+  \end{question}
+  \begin{block}{样本数据}
+    简单随机抽样获得 $100$ 户居民月均用水量（单位：t），最小值 $1.3$，最大值 $28.0$。
+  \end{block}
+  \begin{peroration}{思路}
+    用\textbf{频率分布表}和\textbf{频率分布直方图}整理数据，用样本频率分布估计总体分布。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{制作频率分布直方图的步骤}
+  \begin{enumerate}
+    \item \textbf{求极差}：$28.0-1.3=26.7$；
+    \item \textbf{决定组距与组数}：取组距 $3$，$\dfrac{26.7}{3}=8.9$，分 $9$ 组；
+    \item \textbf{数据分组}：$[1.2,4.2),[4.2,7.2),\dots,[25.2,28.2]$；
+    \item \textbf{列频率分布表}：计算各组频数、频率；
+    \item \textbf{画频率分布直方图}：纵轴为 $\dfrac{\text{频率}}{\text{组距}}$。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{频率分布表}
+  \begin{center}\small
+  \begin{tabular}{c|c|c}
+    \toprule
+    分组 & 频数 & 频率\\
+    \midrule
+    $[1.2,4.2)$ & 23 & 0.23\\
+    $[4.2,7.2)$ & 32 & 0.32\\
+    $[7.2,10.2)$ & 13 & 0.13\\
+    $[10.2,13.2)$ & 9 & 0.09\\
+    $[13.2,16.2)$ & 9 & 0.09\\
+    $[16.2,19.2)$ & 5 & 0.05\\
+    $[19.2,22.2)$ & 3 & 0.03\\
+    $[22.2,25.2)$ & 4 & 0.04\\
+    $[25.2,28.2]$ & 2 & 0.02\\
+    \midrule
+    合计 & 100 & 1.00\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{频率分布直方图（由100个原始数据 hist 自动统计）}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6cm,
+      ymin=0, ymax=0.13,
+      xmin=1.2, xmax=29.2,
+      ylabel={频率/组距},
+      ytick={0,0.02,0.04,0.06,0.08,0.10,0.12},
+      xtick={2.7,5.7,8.7,11.7,14.7,17.7,20.7,23.7,26.7},
+      xticklabels={{$[1.2,4.2)$},{$[4.2,7.2)$},{$[7.2,10.2)$},{$[10.2,13.2)$},
+      	{$[13.2,16.2)$},{$[16.2,19.2)$},{$[19.2,22.2)$},{$[22.2,25.2)$},{$[25.2,28.2]$}},
+      xticklabel style={rotate=30,font=\scriptsize},
+      yticklabel style={/pgf/number format/.cd,fixed,precision=2},
+      xtick style={opacity=0},      
+      nodes near coords={\ifnum\coordindex<9 \pgfmathprintnumber[fixed,fixed zerofill,precision=3]{\pgfplotspointmeta}\fi},
+%      \coordindex：PGFPlots 提供的宏，表示当前数据点的索引（从 0 开始）
+%      \pgfplotspointmeta 是 PGFPlots 中的一个内部宏，它存储了当前数据点的“元数据”（point meta），
+%		主要用于nodes near coords 环境：这是最常用的场景。
+%		当你想在数据点旁显示标签（比如柱状图的数值）时，该宏就代表当前点的值。
+      nodes near coords align={vertical},
+      every node near coord/.append style={font=\tiny,anchor=south,xshift=1em},
+      axis lines=left,
+      ytick align=outside,
+    ]
+    \addplot[
+      hist={bins=9, data min=1.2, data max=28.2, density=true},
+      fill=cyan!40, draw=blue!60,
+    ] table[row sep=\\, y=x] {
+      x\\
+      9.0\\ 13.6\\ 14.9\\ 5.9\\ 4.0\\ 7.1\\ 6.4\\ 5.4\\ 19.4\\ 2.0\\
+      2.2\\ 8.6\\ 13.8\\ 5.4\\ 10.2\\ 4.9\\ 6.8\\ 14.0\\ 2.0\\ 10.5\\
+      2.1\\ 5.7\\ 5.1\\ 16.8\\ 6.0\\ 11.1\\ 1.3\\ 11.2\\ 7.7\\ 4.9\\
+      2.3\\ 10.0\\ 16.7\\ 12.0\\ 12.4\\ 7.8\\ 5.2\\ 13.6\\ 2.6\\ 22.4\\
+      3.6\\ 7.1\\ 8.8\\ 25.6\\ 3.2\\ 18.3\\ 5.1\\ 2.0\\ 3.0\\ 12.0\\
+      22.2\\ 10.8\\ 5.5\\ 2.0\\ 24.3\\ 9.9\\ 3.6\\ 5.6\\ 4.4\\ 7.9\\
+      5.1\\ 24.5\\ 6.4\\ 7.5\\ 4.7\\ 20.5\\ 5.5\\ 15.7\\ 2.6\\ 5.7\\
+      5.5\\ 6.0\\ 16.0\\ 2.4\\ 9.5\\ 3.7\\ 17.0\\ 3.8\\ 4.1\\ 2.3\\
+      5.3\\ 7.8\\ 8.1\\ 4.3\\ 13.3\\ 6.8\\ 1.3\\ 7.0\\ 4.9\\ 1.8\\
+      7.1\\ 28.0\\ 10.2\\ 13.8\\ 17.9\\ 10.1\\ 5.5\\ 4.6\\ 3.2\\ 21.6\\
+    };
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{center}\small
+    注：组距 $=3$，频率/组距 $=$ 频数 $/ (100 \times 3)$，各柱上数值为频数
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{频率分布直方图的理解}
+  \begin{block}{要点}
+    \begin{itemize}
+      \item 纵轴是 $\dfrac{\text{频率}}{\text{组距}}$，不是频率；
+      \item 小长方形面积 $=$ 组距 $\times\dfrac{\text{频率}}{\text{组距}}=$ 频率；
+      \item 所有小长方形面积之和 $=1$；
+      \item 直方图以面积反映数据落在各组的频率大小。
+    \end{itemize}
+  \end{block}
+  \begin{peroration}{分布规律}
+    图形左高右低，右边有长尾巴：大部分居民月均用水量集中在较低值区（$[1.2,7.2)$ 最集中），少数居民用水量偏多。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{组数多少的影响}
+  \begin{center}\small
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=7cm, height=4.5cm,
+      ybar=0pt, bar width=0.6cm,
+      ymin=0, ymax=0.08, xmin=0, xmax=3,
+      xtick={0.5,1.5,2.5},
+      xticklabels={{$[1.2,10.2)$},{$[10.2,19.2)$},{$[19.2,28.2]$}},
+      xticklabel style={font=\scriptsize},
+      ylabel={频率/组距}, title={组数=3},
+      axis lines=left,
+    ]
+    \addplot[fill=cyan!40] coordinates {(0.5,0.026)(1.5,0.012)(2.5,0.005)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{peroration}{结论}
+    组数少、组距大：易看整体规律，但损失组内信息；\\
+    组数多、组距小：保留信息多，但图形不规则，难看出整体规律。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{其他统计图的选择}
+  \begin{center}\small
+  \begin{tabular}{c|l}
+    \toprule
+    统计图 & 适用特点\\
+    \midrule
+    扇形图 & 直观描述各类数据占总数的比例\\
+    条形图 & 描述离散型数据的频数/频率\\
+    直方图 & 描述连续型数据的频数/频率\\
+    折线图 & 描述数据随时间的变化趋势\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{peroration}{原则}
+    根据实际问题特点，选择恰当的统计图进行可视化描述。
+  \end{peroration}
+\end{frame}
+
+\section{百分位数}
+
+\begin{frame}
+  \frametitle{第 $p$ 百分位数}
+  \begin{block}{定义}
+    一组数据的第 $p$ 百分位数是这样一个值：它使得这组数据中至少有 $p\%$ 的数据小于或等于这个值，且至少有 $(100-p)\%$ 的数据大于或等于这个值。
+  \end{block}
+  \begin{block}{计算步骤}
+    \begin{enumerate}
+      \item 按从小到大排列原始数据；
+      \item 计算 $i=n\times p\%$；
+      \item 若 $i$ 不是整数，取大于 $i$ 的比邻整数 $j$，则第 $p$ 百分位数为第 $j$ 项数据；\\
+            若 $i$ 是整数，则为第 $i$ 项与第 $(i+1)$ 项数据的平均数。
+    \end{enumerate}
+  \end{block}
+  \begin{peroration}{特殊值}
+    中位数 $=$ 第 $50$ 百分位数；常用的还有第 $25$（下四分位数）、第 $75$（上四分位数）百分位数。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例题：$80\%$ 分位数}
+  \begin{block}{问题}
+    希望 $80\%$ 居民用水支出不受影响，求月均用水量标准 $a$。
+  \end{block}
+  \begin{block}{解}
+    $100$ 个数据排序后，第 $80,81$ 个数据为 $13.6,13.8$。\\
+    $i=100\times 80\%=80$ 是整数，故第 $80$ 百分位数
+    \[\dfrac{13.6+13.8}{2}=13.7.\]
+    建议标准取 $14\,\mathrm{t}$。
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{由频率分布表估计分位数}
+  \begin{block}{例：估计 $80\%$、$95\%$ 分位数}
+    $13.2$ t 以下占 $23\%+32\%+13\%+9\%=77\%$；$16.2$ t 以下占 $86\%$。\\
+    故 $80\%$ 分位数在 $[13.2,16.2)$ 内，设组内均匀分布：
+    \[13.2+3\times\frac{0.80-0.77}{0.86-0.77}=14.2.\]
+    同理 $95\%$ 分位数在 $[22.2,25.2)$ 内：
+    \[22.2+3\times\frac{0.95-0.94}{0.98-0.94}=22.95.\]
+  \end{block}
+\end{frame}
+
+\section{集中趋势：平均数、中位数、众数}
+
+\begin{frame}
+  \frametitle{三种集中趋势量}
+  \begin{center}\small
+  \begin{tabular}{c|p{4.5cm}|p{4.5cm}}
+    \toprule
+     & 定义 & 特点\\
+    \midrule
+    \textbf{平均数} & $\bar y=\frac1n\sum y_i$ & 利用所有数据，对极端值敏感\\
+    \textbf{中位数} & 排序后中间位置的值 & 只利用中间位置，抗极端值\\
+    \textbf{众数} & 出现次数最多的值 & 适用于分类数据，信息少\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{peroration}{分布形态}
+    对称分布：平均数$\approx$中位数；右拖尾：平均数$>$中位数；左拖尾：平均数$<$中位数。\\
+    平均数总在\"长尾巴\"一侧。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例题：$100$ 户用水量的平均数与中位数}
+  \begin{block}{解}
+    平均数 $\bar y=\dfrac{y_1+\cdots+y_{100}}{100}=8.79\,\mathrm{t}$。\\
+    排序后第 $50,51$ 个数均为 $6.8$，故中位数 $=6.8\,\mathrm{t}$。
+  \end{block}
+  \begin{exploration}{思考}
+    若把数据 $7.7$ 误录为 $77$，平均数变为 $9.483$，中位数仍为 $6.8$。\\
+    这说明平均数对极端值更敏感。
+  \end{exploration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{由频率分布直方图估计数字特征}
+  \begin{block}{平均数近似}
+    用每个小矩形底边中点横坐标 $\times$ 小矩形面积求和：
+    \[0.077\times 3\times 2.7+0.107\times 3\times 5.7+\cdots+0.007\times 3\times 26.7=8.96.\]
+    （与原始数据 $8.79$ 接近）
+  \end{block}
+  \begin{block}{中位数近似}
+    中位数左右直方图面积相等。$[1.2,4.2)$ 面积 $0.231$，$[4.2,7.2)$ 累计 $0.552$，故中位数在 $[4.2,7.2)$ 内：
+    \[0.077\times 3+0.107(x-4.2)=0.5\Rightarrow x\approx 6.71.\]
+  \end{block}
+  \begin{peroration}{众数}
+    最高矩形底边中点 $5.7$ 作为众数估计。
+  \end{peroration}
+\end{frame}
+
+\section{离散程度：极差、方差、标准差}
+
+\begin{frame}
+  \frametitle{问题引入：射击成绩}
+  \begin{block}{数据}
+    甲：$7,8,7,9,5,4,9,10,7,4$\\
+    乙：$9,5,7,8,7,6,8,6,7,7$
+  \end{block}
+  \begin{peroration}{发现}
+    两人平均数、中位数、众数都是 $7$，但甲成绩分散，乙集中。\\
+    需引入\textbf{离散程度}的度量。
+  \end{peroration}
+  \begin{block}{极差}
+    甲极差 $=10-4=6$；乙极差 $=9-5=4$。\\
+    极差只用到最大最小值，信息量少。
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{方差与标准差}
+  \begin{block}{定义}
+    数据 $x_1,\dots,x_n$，平均数 $\bar x$，则
+    \[s^2=\frac1n\sum_{i=1}^n (x_i-\bar x)^2\quad\text{称\textbf{方差}},\]
+    \[s=\sqrt{\frac1n\sum_{i=1}^n (x_i-\bar x)^2}\quad\text{称\textbf{标准差}}.\]
+    等价形式：$s^2=\dfrac1n\sum x_i^2-\bar x^2$。
+  \end{block}
+  \begin{peroration}{意义}
+    标准差刻画数据离散程度：标准差越大，数据越分散；越小越集中。\\
+    实际问题中多用标准差（单位与原始数据一致）。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例题：比较甲、乙成绩}
+  \begin{block}{计算}
+    $\bar x_{\text{甲}}=\bar x_{\text{乙}}=7$。\\
+    $s_{\text{甲}}=\sqrt{\dfrac1{10}\sum (x_i-7)^2}=2$；\\
+    $s_{\text{乙}}\approx 1.095$。
+  \end{block}
+  \begin{peroration}{结论}
+    $s_{\text{甲}}>s_{\text{乙}}$，甲成绩离散程度大，乙更稳定。\\
+    选拔时若两人平均成绩都靠前，选稳定的乙。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{分层抽样总样本方差}
+  \begin{block}{例}
+    男生 $23$ 人：$\bar x=170.6,\ s_x^2=12.59$；女生 $27$ 人：$\bar y=160.6,\ s_y^2=38.62$。
+  \end{block}
+  \begin{block}{公式}
+    \[s^2=\frac1{m+n}\Big\{m[s_x^2+(\bar x-\bar w)^2]+n[s_y^2+(\bar y-\bar w)^2]\Big\}.\]
+    其中 $\bar w=\dfrac{23\times 170.6+27\times 160.6}{50}=165.2$。
+  \end{block}
+  \begin{block}{计算}
+    \[s^2=\frac1{50}\{23[12.59+(170.6-165.2)^2]+27[38.62+(160.6-165.2)^2]\}=51.49.\]
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{$\bar x\pm s$ 区间}
+  \begin{block}{$100$ 户用水量}
+    $\bar x=8.79$，$s\approx 6.20$。\\
+    $[\bar x-s,\bar x+s]=[2.59,14.99]$；\\
+    $[\bar x-2s,\bar x+2s]=[-3.61,21.19]$。
+  \end{block}
+  \begin{peroration}{结论}
+    $100$ 个数据中大部分落在 $[\bar x-s,\bar x+s]$ 内，在 $[\bar x-2s,\bar x+2s]$ 外的只有 $7$ 个。\\
+    即\textbf{绝大部分数据落在 $\bar x\pm 2s$ 范围内}。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{方差的性质}
+  \begin{peroration}{性质}
+    \begin{itemize}
+      \item 数据整体加常数 $b$：$s_y^2=s_x^2$（平移不改变方差）；
+      \item 数据整体乘常数 $a$：$s_y^2=a^2 s_x^2$，$s_y=|a|s_x$；
+      \item $s^2=0\iff$ 所有数据相同；
+      \item 方差越小，数据越稳定。
+    \end{itemize}
+  \end{peroration}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}{本节要点}
+    \begin{enumerate}
+      \item 频率分布直方图：纵轴 $\dfrac{\text{频率}}{\text{组距}}$，面积 $=$ 频率；
+      \item 第 $p$ 百分位数：$i=np\%$，按规则取第 $i$ 或 $i,i+1$ 项平均；
+      \item 集中趋势：平均数（敏感）、中位数（抗极端）、众数（分类数据）；
+      \item 离散程度：极差、方差 $s^2=\frac1n\sum(x_i-\bar x)^2$、标准差 $s=\sqrt{s^2}$；
+      \item 用样本数字特征估计总体相应数字特征。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

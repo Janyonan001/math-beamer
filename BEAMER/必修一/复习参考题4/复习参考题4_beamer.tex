@@ -1,0 +1,506 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+	\usetheme{Madrid}      % 整体主题
+	\usecolortheme{beaver} % 配色主题（棕红系）
+	\usefonttheme{serif}   % 全局衬线字体（正文宋体类）
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+\usepackage{array,booktabs}
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%结论：
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%探究
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%解
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%证明
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{% 例子
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{% 练习
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{exercise}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题4答案解析]{复习参考题4答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	}
+
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+% ============ 第1题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{1. 选择题}
+	\begin{enumerate}[(1)]
+		\item 函数 $y=-2^{-x}$ 与 $y=2^x$ 的图象（\quad）.
+		\begin{enumerate}[(A)]
+			\item 关于 $x$ 轴对称 \quad 关于 $y$ 轴对称 \quad 关于原点对称 \quad 关于直线 $y=x$ 对称
+		\end{enumerate}
+		\item 图(1)中，①②③④中不属于函数 $y=2^x$，$y=6^x$，$y=\left(\tfrac12\right)^x$ 的一个是（\quad）.
+		\item 图(2)中，①②③④中不属于函数 $y=\log_{\frac12}x$，$y=\log_{\frac13}x$，$y=\log_2 x$ 的一个是（\quad）.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\small
+	\textbf{答案：}(1) C \quad (2) A \quad (3) C
+	\begin{enumerate}[(1)]
+		\item $y=-2^{-x}$：若 $(x,2^x)$ 在 $y=2^x$ 上，则 $(-x,-2^x)$ 满足 $-2^{-(-x)}=-2^x$，即关于原点对称.
+		\item $y=2^x$、$y=6^x$ 递增，$y=\left(\tfrac12\right)^x$ 递减；图中①为更陡的递减曲线（如 $y=(1/3)^x$），不属于三者.
+		\item $y=\log_{\frac12}x$、$y=\log_{\frac13}x$ 递减，$y=\log_2 x$ 递增；图中③为较平缓的递增曲线（如 $y=\log_3 x$），不属于三者.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第2题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{2.} 用“$<$”“$>$”“$=$”填空：
+	\begin{enumerate}[(1)]
+		\item $e^{0.8}$ \underline{\hspace{2em}} $0.8^e$；
+		\item $2^{a+1}$ \underline{\hspace{2em}} $3^a\,(a>2)$；
+		\item $a^{0.2}$ \underline{\hspace{2em}} $a^{0.3}\,(0<a<1)$；
+		\item $\lg e$ \underline{\hspace{2em}} $\ln 0.8$；
+		\item $\log_2 3$ \underline{\hspace{2em}} $\log_3 2$；
+		\item $\log_a 0.2$ \underline{\hspace{2em}} $\log_a 0.3\,(a>1)$.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\small
+	\textbf{答案：}(1) $>$ \quad (2) $<$ \quad (3) $>$ \quad (4) $>$ \quad (5) $>$ \quad (6) $<$
+	\begin{enumerate}[(1)]
+		\item $e^{0.8}>1$，而 $0.8^e<1$；
+		\item $\dfrac{2^{a+1}}{3^a}=2\left(\dfrac23\right)^a<2\left(\dfrac23\right)^2=\dfrac89<1$；
+		\item $0<a<1$ 时指数函数递减，$0.2<0.3\Rightarrow a^{0.2}>a^{0.3}$；
+		\item $\lg e>0$，$\ln 0.8<0$；
+		\item $\log_2 3>1>\log_3 2$；
+		\item $a>1$ 时对数函数递增，$0.2<0.3\Rightarrow \log_a 0.2<\log_a 0.3$.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第3题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{3.} 借助信息技术，用二分法求：
+	\begin{enumerate}[(1)]
+		\item 方程 $2x^3-4x^2-3x+1=0$ 的最大的根（精确度 $0.01$）；
+		\item 函数 $f(x)=\lg x$ 和 $g(x)=\dfrac1x$ 交点的横坐标（精确度 $0.1$）.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}
+	\small
+	\begin{enumerate}[(1)]
+		\item 设 $f(x)=2x^3-4x^2-3x+1$。$f(2)=-5<0$，$f(3)=10>0$，最大根在 $(2,3)$ 内；二分缩小区间至 $(2.51,2.52)$，故 $x\approx 2.52$.
+		\item 交点满足 $\lg x=\dfrac1x$，即 $x\lg x=1$。设 $h(x)=x\lg x-1$，$h(2.5)\approx -0.005$，$h(2.6)\approx 0.079$，故横坐标约为 $x\approx 2.5$.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第4题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{4.} 已知函数 $f(x)=\begin{cases}x^2+2x-3, & x\leq 0,\\ -2+\ln x, & x>0,\end{cases}$ 求使方程 $f(x)=k$ 的实数解个数分别为 $1,\,2,\,3$ 时 $k$ 的相应取值范围.
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	左支 $y=(x+1)^2-4\,(x\leq0)$，顶点 $(-1,-4)$，$x=0$ 时 $y=-3$；右支 $y=-2+\ln x\,(x>0)$ 单调递增，值域为 $\mathbf{R}$，恒有 $1$ 个交点。
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+	\begin{axis}[axis lines=middle,width=6cm,height=4.5cm,xtick={-3,-1,0,2},ytick={-4,-3,0},
+		xmin=-4,xmax=3.5,ymin=-5,ymax=2,
+		xlabel={$x$},ylabel={$y$}]
+	\addplot[domain=-3.5:0,thick,blue]{x^2+2*x-3};
+	\addplot[domain=0.1:3.5,thick,red]{-2+ln(x)};
+	\addplot[dashed,thin] coordinates {(-4,-3.5) (3.5,-3.5)};
+	\node[blue] at (axis cs:-2.5,1.5) {$y=x^2+2x-3$};
+	\node[red] at (axis cs:1.5,0.5) {$y=-2+\ln x$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	左支交点数：$k<-4$ 为 $0$；$k=-4$ 为 $1$；$-4<k<-3$ 为 $2$；$k=-3$ 为 $2$（$x=-2,0$）；$k>-3$ 为 $1$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{solve}[接上页]\small
+	合计交点数（右支恒为 $1$）：
+	\begin{itemize}
+		\item $1$ 个解：左支 $0$ 个，即 $k<-4$；
+		\item $2$ 个解：$k=-4$（左支 $1$）或 $k>-3$（左支 $1$）；
+		\item $3$ 个解：$-4<k\leq -3$（左支 $2$）.
+	\end{itemize}
+	\textbf{答案：}
+	\begin{center}
+	\begin{tabular}{c|c}
+	\toprule
+	$f(x)=k$ 解的个数 & $k$ 的取值范围 \\
+	\midrule
+	$1$ & $k<-4$ \\
+	$2$ & $k=-4$ 或 $k>-3$ \\
+	$3$ & $-4<k\leq -3$ \\
+	\bottomrule
+	\end{tabular}
+	\end{center}
+	\end{solve}
+\end{frame}
+
+% ============ 第5题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\textbf{5. 选择题}
+	\begin{enumerate}[(1)]
+		\item 已知集合 $A=\{y\mid y=\log_{0.5}x,\,x>1\}$，$B=\{y\mid y=\tfrac1{2^x},\,x>1\}$，则 $A\cap B=$（\quad）.
+		\item 已知 $f(x)=|\lg x|$，若 $a=f\!\left(\tfrac14\right)$，$b=f\!\left(\tfrac13\right)$，$c=f(2)$，则（\quad）.
+		\item 已知函数 $f(x)=2^x+x$，$g(x)=\log_2 x+x$，$h(x)=x^3+x$ 的零点分别为 $a,b,c$，则 $a,b,c$ 的大小顺序为（\quad）.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\textbf{答案：}(1) D \quad (2) C \quad (3) B
+	\begin{enumerate}[(1)]
+		\item $x>1$ 时 $\log_{0.5}x<0$，$A=(-\infty,0)$；$0<\left(\tfrac12\right)^x<\tfrac12$，$B=(0,\tfrac12)$，故 $A\cap B=\varnothing$.
+		\item $a=|\lg\tfrac14|=\lg4$，$b=\lg3$，$c=\lg2$，故 $c<b<a$.
+		\item $f(x)=0\Rightarrow 2^x=-x$，故 $a<0$；$h(x)=x(x^2+1)=0$，故 $c=0$；$g(x)=0\Rightarrow \log_2 x=-x$，根在 $(\tfrac12,1)$，故 $b>0$. 于是 $b>c>a$.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第6题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{6.} 设 $f(x)=\dfrac{e^x-e^{-x}}2$，$g(x)=\dfrac{e^x+e^{-x}}2$，求证：
+	\begin{enumerate}[(1)]
+		\item $[g(x)]^2-[f(x)]^2=1$；
+		\item $f(2x)=2f(x)g(x)$；
+		\item $g(2x)=[g(x)]^2+[f(x)]^2$.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $[g(x)]^2-[f(x)]^2=(g-f)(g+f)=e^{-x}\cdot e^x=1$.
+		\item $2f(x)g(x)=2\cdot\dfrac{e^x-e^{-x}}2\cdot\dfrac{e^x+e^{-x}}2=\dfrac{e^{2x}-e^{-2x}}2=f(2x)$.
+		\item $[g(x)]^2+[f(x)]^2=\dfrac{(e^x+e^{-x})^2+(e^x-e^{-x})^2}{4}=\dfrac{e^{2x}+e^{-2x}}2=g(2x)$.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第7题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{7.} 指数函数 $y=\left(\dfrac ba\right)^x$ 的图象如图所示，求二次函数 $y=ax^2+bx$ 图象顶点的横坐标的取值范围.
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+	\begin{axis}[axis lines=middle,width=4.5cm,height=3.8cm,xtick=\empty,ytick=\empty,
+		xmin=-1,xmax=3,ymin=-0.5,ymax=3]
+	\addplot[domain=0.05:3,thick]{2^(-x)};
+	\node at (axis cs:1.5,2) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\vspace{-1em}
+	\begin{solve}\small
+	由图象知 $y=\left(\dfrac ba\right)^x$ 递减，故 $0<\dfrac ba<1$。
+	二次函数 $y=ax^2+bx$ 顶点横坐标为
+	\[
+	x=-\frac{b}{2a}=-\frac12\cdot\frac ba\in\left(-\frac12,\,0\right).
+	\]
+	故顶点横坐标的取值范围是 $\left(-\dfrac12,0\right)$.
+	\end{solve}
+\end{frame}
+
+% ============ 第8题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{8.} 1986 年 4 月 26 日，乌克兰境内的切尔诺贝利核电站爆炸，核泄漏导致事故所在地被严重污染。主要的核污染物是锶 90，它每年的衰减率为 $2.47\%$。专家估计，要完全消除这次核事故对自然环境的影响至少需要 800 年，到那时原有的锶 90 还剩百分之几？
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	每年衰减率为 $2.47\%$，则每年剩余比例为 $1-2.47\%=0.9753$。
+	经过 $800$ 年后剩余比例为
+	\[
+	0.9753^{800}=10^{800\lg 0.9753}\approx 10^{-8.72}\approx 1.9\times 10^{-9}.
+	\]
+	即到那时原有的锶 90 还剩约 $1.9\times 10^{-7}\%$，几乎完全消失。
+	\end{solve}
+\end{frame}
+
+% ============ 第9题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\textbf{9.} 某工厂产生的废气经过过滤后排放，过滤过程中废气的污染物含量 $P$（单位：mg/L）与时间 $t$（单位：h）间的关系为 $P=P_0e^{-kt}$，其中 $P_0,k$ 是正常数。如果在前 $5$ h 消除了 $10\%$ 的污染物，那么
+	\begin{enumerate}[(1)]
+		\item $10$ h 后还剩百分之几的污染物？
+		\item 污染物减少 $50\%$ 需要花多少时间（精确到 $1$ h）？
+		\item 画出 $P$ 关于 $t$ 变化的函数图象.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	由 $5$ h 消除 $10\%$，得 $0.9P_0=P_0e^{-5k}$，故 $e^{-5k}=0.9$。
+	\begin{enumerate}[(1)]
+		\item $t=10$ 时 $\dfrac{P}{P_0}=e^{-10k}=(e^{-5k})^2=0.9^2=0.81$，即还剩 $81\%$.
+		\item $e^{-kt}=0.5$，即 $0.9^{t/5}=0.5$，故 $t=\dfrac{5\ln 0.5}{\ln 0.9}\approx 33$ h.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\begin{solve}[接上页]\small
+	(3) $P=P_0e^{-kt}$，其中 $k=-\dfrac15\ln 0.9\approx 0.0211$，为单调递减的指数衰减曲线：
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+	\begin{axis}[axis lines=middle,width=7cm,height=4.5cm,xtick={5,10,20,30,40},ytick={0.2,0.4,0.6,0.8,1.0},
+		xmin=0,xmax=45,ymin=0,ymax=1.1,xlabel={$t$/h},ylabel={$P/P_0$}]
+	\addplot[domain=0:45,thick,blue,samples=100]{exp(-0.0211*x)};
+	\addplot[dashed,thin] coordinates {(0,0.5) (33,0.5) (33,0)};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\end{solve}
+\end{frame}
+
+% ============ 第10题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\textbf{10.} 把物体放在冷空气中冷却，如果物体原来的温度是 $\theta_1\,^\circ\mathrm{C}$，空气的温度是 $\theta_0\,^\circ\mathrm{C}$，那么 $t$ min 后物体的温度 $\theta$（单位：$^\circ\mathrm{C}$）可由公式
+	\[
+	\theta=\theta_0+(\theta_1-\theta_0)e^{-kt}
+	\]
+	求得，其中 $k$ 是一个随着物体与空气的接触状况而定的正常数。现有 $62\,^\circ\mathrm{C}$ 的物体，放在 $15\,^\circ\mathrm{C}$ 的空气中冷却，$1$ min 以后物体的温度是 $52\,^\circ\mathrm{C}$。
+	\begin{enumerate}[(1)]
+		\item 求 $k$ 的值（精确到 $0.01$）；
+		\item 若要将物体的温度降为 $42\,^\circ\mathrm{C}$，$32\,^\circ\mathrm{C}$，求分别需要冷却的时间（精确到 $0.1$ min）.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	$\theta_0=15$，$\theta_1=62$，故 $\theta=15+47e^{-kt}$。
+	\begin{enumerate}[(1)]
+		\item $t=1$ 时 $\theta=52$：$52=15+47e^{-k}$，$e^{-k}=\dfrac{37}{47}\approx 0.787$，$k=-\ln 0.787\approx 0.24$.
+		\item $\theta=42$：$e^{-0.24t}=\dfrac{27}{47}\approx 0.574$，$t=\dfrac{-\ln 0.574}{0.24}\approx 2.3$ min；\\
+		$\theta=32$：$e^{-0.24t}=\dfrac{17}{47}\approx 0.362$，$t=\dfrac{-\ln 0.362}{0.24}\approx 4.2$ min.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第11题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{11.} 已知函数 $f(x)=\log_a(x+1)$，$g(x)=\log_a(1-x)$（$a>0$，且 $a\neq 1$），
+	\begin{enumerate}[(1)]
+		\item 求函数 $f(x)+g(x)$ 的定义域；
+		\item 判断函数 $f(x)+g(x)$ 的奇偶性，并说明理由.
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $f(x)+g(x)=\log_a(x+1)+\log_a(1-x)=\log_a(1-x^2)$。
+		由 $\begin{cases}x+1>0,\\1-x>0,\end{cases}$ 得 $-1<x<1$，故定义域为 $(-1,1)$.
+		\item 设 $F(x)=f(x)+g(x)=\log_a(1-x^2)$，定义域 $(-1,1)$ 关于原点对称。
+		$F(-x)=\log_a[1-(-x)^2]=\log_a(1-x^2)=F(x)$，故 $f(x)+g(x)$ 为偶函数.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第12题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{12.} 对于函数 $f(x)=a-\dfrac{2}{2^x+1}$（$a\in\mathbf{R}$），
+	\begin{enumerate}[(1)]
+		\item 探索函数 $f(x)$ 的单调性；
+		\item 是否存在实数 $a$ 使函数 $f(x)$ 为奇函数？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $2^x$ 在 $\mathbf{R}$ 上单调递增，故 $\dfrac{2}{2^x+1}$ 单调递减，$f(x)=a-\dfrac{2}{2^x+1}$ 在 $\mathbf{R}$ 上单调递增.
+		\item 若 $f(x)$ 为奇函数，则 $f(0)=a-\dfrac{2}{2}=a-1=0$，得 $a=1$。
+		此时 $f(x)=1-\dfrac{2}{2^x+1}=\dfrac{2^x-1}{2^x+1}$，
+		$f(-x)=\dfrac{2^{-x}-1}{2^{-x}+1}=\dfrac{1-2^x}{1+2^x}=-f(x)$，确为奇函数。
+		故存在 $a=1$ 使 $f(x)$ 为奇函数.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+% ============ 第13题 ============
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}
+	\textbf{13.} 如图，函数 $y=f(x)$ 的图象由曲线段 $OA$ 和直线段 $AB$ 构成。
+	\begin{enumerate}[(1)]
+		\item 写出函数 $y=f(x)$ 的一个解析式；
+		\item 提出一个能满足函数 $y=f(x)$ 图象变化规律的实际问题.
+	\end{enumerate}
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+	\begin{axis}[axis lines=middle,width=6cm,height=4.5cm,xtick={1,2,3,4,5},ytick={1,2,3},
+		xmin=-0.3,xmax=5.5,ymin=-0.3,ymax=3.5,xlabel={$x$},ylabel={$y$}]
+	\addplot[domain=0:2,thick,blue,samples=50]{0.75*x^2};
+	\addplot[domain=2:5,thick,blue]{5-x};
+	\addplot[dashed,thin] coordinates {(2,0) (2,3) (0,3)};
+	\addplot[only marks] coordinates {(2,3) (5,0) (0,0)};
+	\node at (axis cs:2.2,3.2) {$A(2,3)$};
+	\node at (axis cs:5.2,-0.3) {$B(5,0)$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 曲线段 $OA$ 取 $y=\dfrac34x^2$（过 $(0,0),(2,3)$）；直线段 $AB$ 过 $(2,3),(5,0)$，斜率为 $-1$，$y=5-x$。故
+		\[
+		f(x)=\begin{cases}\dfrac34x^2, & 0\leq x\leq 2,\\[2pt] 5-x, & 2<x\leq 5.\end{cases}
+		\]
+		\item 例如：一水池先以逐渐加快的方式注水，$2$ min 时水量达 $3$ 吨，然后匀速放水，$5$ min 时放完；请建立水量关于时间的函数关系.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\end{document}

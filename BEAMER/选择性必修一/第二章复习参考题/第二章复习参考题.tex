@@ -1,0 +1,185 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[第二章复习参考题]{第二章 直线和圆的方程\\复习参考题}
+\author{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}{复习巩固\quad 题1（方向向量·倾斜角·对称）}
+	\begin{Prob}[第1题　选择]
+		(1) 直线 $3x+2y-1=0$ 的一个方向向量是（　）。
+		\par (A) $(2,-3)$　(B) $(2,3)$　(C) $(-3,2)$　(D) $(3,2)$
+		\par\smallskip
+		(2) 直线 $l$：$x-y\sin\theta+2=0$，则 $l$ 的倾斜角 $\alpha$ 的范围是（　）。
+		\par (A) $[0,\pi]$　(B) $[\tfrac\pi4,\tfrac\pi2]$　(C) $[\tfrac\pi4,\tfrac{3\pi}4]$　(D) $[\tfrac\pi4,\tfrac\pi2)\cup(\tfrac\pi2,\tfrac{3\pi}4)$
+		\par\smallskip
+		(3) 与直线 $3x-4y+5=0$ 关于 $x$ 轴对称的直线是（　）。
+		\par (A) $3x+4y-5=0$　(B) $3x+4y+5=0$　(C) $3x-4y+5=0$　(D) $3x-4y-5=0$
+	\end{Prob}
+	\begin{solve}
+		(1) 法向量 $(3,2)$，方向向量与之垂直，取 $(2,-3)$，选 \textbf{(A)}。
+		\par (2) 斜率 $k=\tan\alpha=\dfrac1{\sin\theta}$，$|\sin\theta|\le1$ 故 $|k|\ge1$；$\sin\theta=0$ 时直线竖直（$\alpha=\tfrac\pi2$）。$\alpha\in[\tfrac\pi4,\tfrac{3\pi}4]$，选 \textbf{(C)}。
+		\par (3) 关于 $x$ 轴对称，以 $-y$ 代 $y$：$3x+4y+5=0$，选 \textbf{(B)}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题4（平行线间距离）}
+	\begin{Prob}[第4题]
+		求平行于直线 $x-y-2=0$，且与它的距离为 $2\sqrt2$ 的直线的方程。
+	\end{Prob}
+	\begin{solve}
+		设所求直线为 $x-y+C=0$。两平行线距离
+		\[
+		d=\frac{|C-(-2)|}{\sqrt{1^2+(-1)^2}}=\frac{|C+2|}{\sqrt2}=2\sqrt2.
+		\]
+		故 $|C+2|=4$，$C=2$ 或 $C=-6$。
+		\par\textbf{所求直线为 }$x-y+2=0$\textbf{ 或 }$x-y-6=0$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题6（求圆的方程）}
+	\begin{Prob}[第6题]
+		求下列各圆的方程：
+		\par (1) 圆心为 $M(-5,3)$，且过点 $A(-8,-1)$；
+		\par (2) 过 $A(-2,4)$，$B(-1,3)$，$C(2,6)$ 三点；
+		\par (3) 圆心在直线 $3x+y-5=0$ 上，且经过原点和点 $(3,-1)$。
+	\end{Prob}
+	\begin{solve}
+		(1) $r^2=(-8+5)^2+(-1-3)^2=25$，$(x+5)^2+(y-3)^2=25$。
+		\par (2) 设 $x^2+y^2+Dx+Ey+F=0$，代入三点解得 $D=0,E=-10,F=20$，即
+		\[
+		x^2+(y-5)^2=5.
+		\]
+		\par (3) 设圆心 $(h,k)$：$3h+k=5$；由到 $(0,0)$ 与 $(3,-1)$ 等距得 $3h-k=5$。联立 $h=\tfrac53,k=0$，$r^2=\tfrac{25}{9}$：
+		\[
+		(x-\tfrac53)^2+y^2=\tfrac{25}{9}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题8（判断两圆位置关系）}
+	\begin{Prob}[第8题]
+		判断圆 $x^2+y^2-6x+4y+12=0$ 与圆 $x^2+y^2-14x-2y+14=0$ 是否相切。
+	\end{Prob}
+	\begin{solve}
+		化标准式：
+		\[
+		C_1:(x-3)^2+(y+2)^2=1,\quad O_1(3,-2),\ r_1=1;
+		\]
+		\[
+		C_2:(x-7)^2+(y-1)^2=36,\quad O_2(7,1),\ r_2=6.
+		\]
+		圆心距 $d=\sqrt{(7-3)^2+(1+2)^2}=\sqrt{16+9}=5$。
+		\par 而 $|r_2-r_1|=5=d$，故两圆\textbf{内切}，即相切。
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}{综合运用\quad 题10（点到直线族的最大距离）}
+	\begin{Prob}[第10题]
+		求点 $P(-2,-1)$ 到直线 $l:(1+3\lambda)x+(1+\lambda)y-2-4\lambda=0$（$\lambda$ 为任意实数）的距离的最大值。
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,scale=1]
+		\draw[->] (-0.3,0)--(4.5,0) node[right] {$x$};
+		\draw[->] (0,-0.3)--(0,3.5) node[above] {$y$};
+		\draw[gray!50] plot[domain=0:4.2,samples=50] (\x, {2-\x});
+		\draw[gray!50] plot[domain=0:2.2,samples=50] (\x, {4-3*\x});
+		\filldraw[red] (2,2) circle (1.5pt) node[above right] {$Q(1,1)$};
+		\filldraw[blue] (0.4,0.6) circle (1.5pt) node[below left] {$P(-2,-1)$};
+		\draw[blue!60,dashed] (0.4,0.6)--(2,2);
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		按 $\lambda$ 整理：$(x+y-2)+\lambda(3x+y-4)=0$，直线恒过两定直线交点 $Q$：
+		\[
+		\begin{cases}x+y-2=0\\3x+y-4=0\end{cases}\Rightarrow Q(1,1).
+		\]
+		过定点 $Q$ 的所有直线中，点 $P$ 到它的距离不超过 $|PQ|$（当直线 $\perp PQ$ 时取等）。
+		\[
+		d_{\max}=|PQ|=\sqrt{(1+2)^2+(1+1)^2}=\sqrt{13}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题12（轴对称求最短距离和）}
+	\begin{Prob}[第12题]
+		已知直线 $l:x-2y-8=0$ 和点 $A(-2,0)$，$B(2,4)$。若 $l$ 上存在点 $P$ 使 $|PA|+|PB|$ 最小，求点 $P$ 的坐标。
+	\end{Prob}
+	\begin{solve}
+		$A,B$ 代入 $x-2y-8$ 均为负，两点在 $l$ 同侧。作 $A$ 关于 $l$ 的对称点 $A'$。
+		\[
+		A'=A-2\frac{-2-8}{1^2+(-2)^2}(1,-2)=(-2,0)+4(1,-2)=(2,-8).
+		\]
+		则 $|PA|+|PB|=|PA'|+|PB|\ge|A'B|$。$A'(2,-8)$，$B(2,4)$，连线为 $x=2$，与 $l$：$2-2y-8=0$ 联立得 $y=-3$。
+		\par\textbf{故 }$P(2,-3)$\textbf{，最小值 }$|A'B|=12$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题18（曲线围成面积）}
+	\begin{Prob}[第18题]
+		求由曲线 $x^2+y^2=|x|+|y|$ 围成的图形的面积。
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,scale=1.1]
+		\draw[->] (-1.8,0)--(1.8,0) node[right] {$x$};
+		\draw[->] (0,-1.8)--(0,1.8) node[above] {$y$};
+		\draw[blue!70,thick] (0.5,0.5) circle ({sqrt(0.5)});
+		\draw[blue!70,thick] (-0.5,0.5) circle ({sqrt(0.5)});
+		\draw[blue!70,thick] (-0.5,-0.5) circle ({sqrt(0.5)});
+		\draw[blue!70,thick] (0.5,-0.5) circle ({sqrt(0.5)});
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		方程即 $(|x|-\tfrac12)^2+(|y|-\tfrac12)^2=\tfrac12$，图形关于两坐标轴对称。
+		\par 在第一象限：$(x-\tfrac12)^2+(y-\tfrac12)^2=\tfrac12$，是圆心 $(\tfrac12,\tfrac12)$、半径 $\tfrac{\sqrt2}{2}$ 的圆在 $x\ge0,y\ge0$ 的部分。它由整圆面积 $\tfrac\pi2$ 减去两个直角弓形（每个弓形面积 $\tfrac14(\tfrac\pi2-1)$）得到：
+		\[
+		S_1=\frac\pi2-2\cdot\frac14\Big(\frac\pi2-1\Big)=\frac\pi4+\frac12.
+		\]
+		\par\textbf{总面积 }$S=4S_1=\pi+2$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题20（直线系过定点·弦最长最短）}
+	\begin{Prob}[第20题]
+		已知圆 $C:(x-1)^2+(y-2)^2=25$，直线 $l:(2m+1)x+(m+1)y-7m-4=0$。
+		(1) 求证：直线 $l$ 恒过定点；
+		(2) $l$ 被圆 $C$ 截得的弦何时最长、何时最短？求弦最短时 $m$ 的值及最短弦长。
+	\end{Prob}
+	\begin{solve}
+		(1) 整理为 $(x+y-4)+m(2x+y-7)=0$，由 $\begin{cases}x+y-4=0\\2x+y-7=0\end{cases}$ 得定点 $Q(3,1)$。又 $(3-1)^2+(1-2)^2=5<25$，$Q$ 在圆内。
+		\par (2) 圆心 $O(1,2)$，半径 $r=5$，$|OQ|=\sqrt5$。
+		\par 弦过圆心时\textbf{最长}，最长弦为直径 $10$；
+		\par 当 $l\perp OQ$ 时弦\textbf{最短}。$OQ$ 方向 $(2,-1)$，令法向量 $(2m+1,m+1)\parallel(2,-1)$，解得 $m=-\tfrac34$。
+		\[
+		l_{\min}=2\sqrt{r^2-|OQ|^2}=2\sqrt{25-5}=4\sqrt5.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{小结}
+	\begin{summarybox}[本章复习要点]
+		\begin{itemize}
+			\item 平行 $A_1B_2=A_2B_1$；垂直 $A_1A_2+B_1B_2=0$。
+			\item 点到直线距离 $d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$；平行线距离 $=\dfrac{|C_1-C_2|}{\sqrt{A^2+B^2}}$。
+			\item 圆的方程：标准式看圆心半径，一般式配方法化标准。
+			\item 直线系过定点：按参数整理，令系数为零解方程组。
+			\item 圆的弦：半弦长、弦心距、半径构成直角三角形 $($ 弦长 $)=2\sqrt{r^2-d^2}$。
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

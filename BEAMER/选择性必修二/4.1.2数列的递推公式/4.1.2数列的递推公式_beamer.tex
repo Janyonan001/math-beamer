@@ -1,0 +1,318 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[4.1.2 数列的递推公式]{4.1.2 数列的递推公式}
+\subtitle{递推公式、前\(n\)项和与通项的关系}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{递推公式的概念}
+
+\begin{frame}{情境引入}
+	如果一个数列 \(\{a_n\}\) 的首项是 \(a_1 = 1\)，从第2项起每一项等于它的前一项的2倍加1，即
+	\[
+		a_n = 2a_{n-1} + 1 \quad (n \geqslant 2).
+	\]
+	你能写出这个数列的前5项吗？
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		\[
+			a_1 = 1,\quad a_2 = 2\times 1 + 1 = 3,\quad a_3 = 2\times 3 + 1 = 7,
+		\]
+		\[
+			a_4 = 2\times 7 + 1 = 15,\quad a_5 = 2\times 15 + 1 = 31.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{递推公式的定义}
+	\begin{summarybox}[递推公式]
+		如果已知数列 \(\{a_n\}\) 的第1项（或前几项），且\textbf{任一项} \(a_n\) 与它的前一项 \(a_{n-1}\)（或前几项）间的关系可以用一个公式来表示，那么这个公式就叫做这个数列的\textbf{递推公式}.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		递推公式是给出数列的一种重要方法，它包含两部分：
+		\begin{enumerate}
+			\item 初始条件（首项或前几项）
+			\item 递推关系（\(a_n\) 与 \(a_{n-1}\) 的关系式）
+		\end{enumerate}
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{通项公式与递推公式的比较}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\begin{summarybox}[通项公式]
+			直接给出 \(a_n\) 与 \(n\) 的关系.\\
+			已知 \(n\) 可直接求出 \(a_n\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[递推公式]
+			给出 \(a_n\) 与 \(a_{n-1}\) 的关系.\\
+			需逐项计算才能得到 \(a_n\).
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		有些数列可以用递推公式表示，但不易写出通项公式.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{前\(n\)项和与通项的关系}
+
+\begin{frame}{数列的前\(n\)项和}
+	\begin{summarybox}[前\(n\)项和]
+		数列 \(\{a_n\}\) 中，\(a_1 + a_2 + \cdots + a_n\) 称为数列的前\(n\)项和，记作 \(S_n\)，即
+		\[
+			S_n = a_1 + a_2 + \cdots + a_n.
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox}[重要关系]
+		\[
+			a_n = \begin{cases}
+				S_1, & n = 1,\\
+				S_n - S_{n-1}, & n \geqslant 2.
+			\end{cases}
+		\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{例：由 \(S_n\) 求通项公式}
+	\begin{exam}
+		已知数列 \(\{a_n\}\) 的前\(n\)项和为 \(S_n = n^2 + n\)，求数列的通项公式.
+	\end{exam}
+	\pause
+	\begin{solve}
+		当 \(n = 1\) 时，\(a_1 = S_1 = 1^2 + 1 = 2\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		当 \(n \geqslant 2\) 时，
+		\[
+			a_n = S_n - S_{n-1} = (n^2+n) - [(n-1)^2+(n-1)] = 2n.
+		\]
+	\end{solve}
+	\pause
+	\begin{solve}
+		检验 \(n=1\) 时，\(a_1 = 2\times 1 = 2\)，与 \(S_1\) 一致.
+		故通项公式为 \(a_n = 2n\).
+	\end{solve}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例：根据递推公式写前几项}
+	\begin{exam}
+		已知数列 \(\{a_n\}\) 满足 \(a_1 = 1\)，\(a_{n+1} = a_n + \dfrac{1}{n(n+1)}\)，写出前5项并归纳通项公式.
+	\end{exam}
+	\pause
+	\begin{solve}
+		\(a_1 = 1\)，\\
+		\(a_2 = 1 + \frac{1}{1\cdot 2} = \frac{3}{2}\)，\\
+		\(a_3 = \frac{3}{2} + \frac{1}{2\cdot 3} = \frac{5}{3}\)，\\
+		\(a_4 = \frac{5}{3} + \frac{1}{3\cdot 4} = \frac{7}{4}\)，\\
+		\(a_5 = \frac{7}{4} + \frac{1}{4\cdot 5} = \frac{9}{5}\).
+	\end{solve}
+	\pause
+	\begin{summarybox-answer}
+		归纳：\(a_n = \dfrac{2n-1}{n}\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{递推数列的图象}
+	数列 \(a_1 = 1,\ a_{n+1} = 2a_n + 1\) 的前几项：
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=7,
+				ymin=0, ymax=35,
+				xtick={1,2,3,4,5,6},
+				ytick={5,10,15,20,25,30},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$a_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=3pt, color=magenta!70!purple] coordinates {
+				(1,1) (2,3) (3,7) (4,15) (5,31)
+			};
+			\addplot[dashed, color=cyan!70!blue, mark=none, domain=1:5] {2^x - 1};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\begin{summarybox-answer}
+		递推公式 \(a_{n+1} = 2a_n+1\) 的通项公式为 \(a_n = 2^n - 1\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		已知数列 \(\{a_n\}\) 的前\(n\)项和 \(S_n = 2n^2 - n\)，求通项公式 \(a_n\).
+	\end{question}
+	\pause
+	\begin{solve}
+		当 \(n=1\) 时，\(a_1 = S_1 = 2-1 = 1\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		当 \(n\geqslant 2\) 时，
+		\[
+			a_n = S_n - S_{n-1} = (2n^2-n) - [2(n-1)^2-(n-1)] = 4n - 3.
+		\]
+		\(n=1\) 时 \(4\times 1-3=1=a_1\)，故 \(a_n = 4n-3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{enumerate}
+		\item \textbf{递推公式}：已知首项（或前几项）和相邻项之间的关系
+		\item 递推公式包含\textbf{初始条件}和\textbf{递推关系}两部分
+		\item \textbf{前\(n\)项和} \(S_n = a_1+a_2+\cdots+a_n\)
+		\item 重要关系：\(a_n = S_n - S_{n-1}\ (n\geqslant 2)\)，注意检验 \(n=1\) 的情况
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P10 练习 1、2、3
+			\item 习题4.1\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

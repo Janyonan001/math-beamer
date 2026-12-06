@@ -1,0 +1,891 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+	\usetheme{Madrid}      % 整体主题
+	\usecolortheme{beaver} % 配色主题（棕红系）
+	\usefonttheme{serif}   % 全局衬线字体（正文宋体类）
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+\usepackage{array,booktabs}
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%结论：
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%探究
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%解
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\endgroup
+}
+\BeforeBeginEnvironment{prooft}{%证明
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+
+\BeforeBeginEnvironment{instance}{% 例子
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{% 练习
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{exercise}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+
+\BeforeBeginEnvironment{Prob}{% 习题
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\title[复习参考题5答案解析]{复习参考题5答案解析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+\setbeamertemplate{theorems}[numbered]
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	}
+
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+%=========== 第1题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	写出与下列各角终边相同的角的集合 $S$，并且把 $S$ 中适合不等式 $-2\pi\leqslant\beta<4\pi$ 的元素 $\beta$ 写出来：
+	\begin{enumerate}[(1)]
+		\item $\dfrac{\pi}{4}$；\quad
+		\item $-\dfrac{2\pi}{3}$；\quad
+		\item $\dfrac{12\pi}{5}$；\quad
+		\item $0$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $S=\left\{\beta\mid\beta=\dfrac{\pi}{4}+2k\pi,\ k\in\mathbf{Z}\right\}$。
+		由 $-2\pi\leqslant\dfrac{\pi}{4}+2k\pi<4\pi$，得 $k=-1,0,1$，故 $\beta=-\dfrac{7\pi}{4},\ \dfrac{\pi}{4},\ \dfrac{9\pi}{4}$。
+		\item $S=\left\{\beta\mid\beta=-\dfrac{2\pi}{3}+2k\pi,\ k\in\mathbf{Z}\right\}$。
+		由 $-2\pi\leqslant-\dfrac{2\pi}{3}+2k\pi<4\pi$，得 $k=0,1,2$，故 $\beta=-\dfrac{2\pi}{3},\ \dfrac{4\pi}{3},\ \dfrac{10\pi}{3}$。
+		\item $S=\left\{\beta\mid\beta=\dfrac{12\pi}{5}+2k\pi,\ k\in\mathbf{Z}\right\}$。
+		由 $-2\pi\leqslant\dfrac{12\pi}{5}+2k\pi<4\pi$，得 $k=-2,-1,0$，故 $\beta=-\dfrac{8\pi}{5},\ \dfrac{2\pi}{5},\ \dfrac{12\pi}{5}$。
+		\item $S=\left\{\beta\mid\beta=2k\pi,\ k\in\mathbf{Z}\right\}$。
+		由 $-2\pi\leqslant2k\pi<4\pi$，得 $k=-1,0,1$，故 $\beta=-2\pi,\ 0,\ 2\pi$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第2题 ===========
+\begin{frame}
+	\begin{Prob}
+	一个扇形的弧长与面积的数值都是 $5$，求这个扇形中心角的度数（精确到 $1^\circ$）。
+	\end{Prob}
+	\begin{solve}
+	设扇形半径为 $r$，中心角为 $\alpha$（弧度制）。由弧长 $l=\alpha r=5$，
+	\[
+	S=\frac{1}{2}\alpha r^2=\frac{1}{2}lr=\frac{5}{2}r=5,
+	\]
+	得 $r=2$。于是 $\alpha=\dfrac{l}{r}=\dfrac{5}{2}=2.5$ rad。
+	\[
+	\alpha=2.5\times\frac{180^\circ}{\pi}\approx143^\circ.
+	\]
+	即扇形中心角约为 $143^\circ$。
+	\end{solve}
+\end{frame}
+
+%=========== 第3题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 已知 $\cos\varphi=\dfrac{1}{4}$，求 $\sin\varphi$，$\tan\varphi$。
+		\item 已知 $\sin x=2\cos x$，求角 $x$ 的三个三角函数值。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 由 $\cos\varphi=\dfrac{1}{4}>0$，知 $\varphi$ 是第一或第四象限角。
+		\[
+		\sin\varphi=\pm\sqrt{1-\cos^2\varphi}=\pm\frac{\sqrt{15}}{4},\qquad
+		\tan\varphi=\frac{\sin\varphi}{\cos\varphi}=\pm\sqrt{15}.
+		\]
+		（$\varphi$ 在第一象限时取正号，第四象限时取负号。）
+		\item 由 $\sin x=2\cos x$，得 $\tan x=2$。又 $\sin^2x+\cos^2x=1$，即 $5\cos^2x=1$，所以
+		\[
+		\cos x=\pm\frac{\sqrt{5}}{5},\quad \sin x=\pm\frac{2\sqrt{5}}{5}\ (\text{同号}),\quad \tan x=2.
+		\]
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第4题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知 $\tan\alpha=-\dfrac{1}{3}$，计算：
+	\begin{enumerate}[(1)]
+		\item $\dfrac{\sin\alpha+2\cos\alpha}{5\cos\alpha-\sin\alpha}$；\qquad
+		\item $\dfrac{1}{2\sin\alpha\cos\alpha+\cos^2\alpha}$；
+		\item $\sin\alpha\cos\alpha$；\qquad
+		\item $(\sin\alpha+\cos\alpha)^2$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 分子分母同除以 $\cos\alpha$：$\dfrac{\tan\alpha+2}{5-\tan\alpha}=\dfrac{-\frac{1}{3}+2}{5+\frac{1}{3}}=\dfrac{5/3}{16/3}=\dfrac{5}{16}$。
+		\item 分子分母同除以 $\cos^2\alpha$：$\dfrac{\tan^2\alpha+1}{2\tan\alpha+1}=\dfrac{\frac{1}{9}+1}{-\frac{2}{3}+1}=\dfrac{10/9}{1/3}=\dfrac{10}{3}$。
+		\item $\sin\alpha\cos\alpha=\dfrac{\tan\alpha}{\tan^2\alpha+1}=\dfrac{-\frac{1}{3}}{\frac{1}{9}+1}=-\dfrac{3}{10}$。
+		\item $(\sin\alpha+\cos\alpha)^2=1+2\sin\alpha\cos\alpha=1+2\times\left(-\dfrac{3}{10}\right)=\dfrac{2}{5}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第5题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	计算（第(2)(3)题精确到 $0.0001$）：
+	\begin{enumerate}[(1)]
+		\item $\sin\dfrac{25\pi}{6}+\cos\dfrac{25\pi}{3}+\tan\left(-\dfrac{25\pi}{4}\right)$；
+		\item $\sin 2+\cos 3+\tan 4$；
+		\item $\cos(\sin 2)$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 利用诱导公式：
+		\[
+		\sin\frac{25\pi}{6}=\sin\left(4\pi+\frac{\pi}{6}\right)=\sin\frac{\pi}{6}=\frac{1}{2},
+		\]
+		\[
+		\cos\frac{25\pi}{3}=\cos\left(8\pi+\frac{\pi}{3}\right)=\cos\frac{\pi}{3}=\frac{1}{2},
+		\]
+		\[
+		\tan\left(-\frac{25\pi}{4}\right)=\tan\left(-6\pi-\frac{\pi}{4}\right)=\tan\left(-\frac{\pi}{4}\right)=-1.
+		\]
+		所以原式 $=\dfrac{1}{2}+\dfrac{1}{2}-1=0$。
+		\item $\sin 2\approx0.9093$，$\cos 3\approx-0.9900$，$\tan 4\approx1.1578$，
+		原式 $\approx0.9093-0.9900+1.1578\approx1.0771$。
+		\item $\sin 2\approx0.9093$，$\cos(\sin 2)\approx\cos(0.9093)\approx0.6143$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第6题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	设 $\pi<x<2\pi$，填表：
+	\begin{center}\small
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+	\hline
+	$x$ & $\dfrac{7\pi}{6}$ & & & & $\dfrac{7\pi}{4}$ & \\
+	\hline
+	$\sin x$ & & & & $-1$ & & \\
+	\hline
+	$\cos x$ & & & $-\dfrac{\sqrt{2}}{2}$ & & & $\dfrac{\sqrt{3}}{2}$ \\
+	\hline
+	$\tan x$ & & & & $\sqrt{3}$ & & \\
+	\hline
+	\end{tabular}
+	\end{center}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	由已知条件逐列确定 $x$，再填表：
+	\begin{center}\small
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+	\hline
+	$x$ & $\dfrac{7\pi}{6}$ & $\dfrac{4\pi}{3}$ & $\dfrac{5\pi}{4}$ & $\dfrac{3\pi}{2}$ & $\dfrac{7\pi}{4}$ & $\dfrac{11\pi}{6}$ \\
+	\hline
+	$\sin x$ & $-\dfrac{1}{2}$ & $-\dfrac{\sqrt{3}}{2}$ & $-\dfrac{\sqrt{2}}{2}$ & $-1$ & $-\dfrac{\sqrt{2}}{2}$ & $-\dfrac{1}{2}$ \\
+	\hline
+	$\cos x$ & $-\dfrac{\sqrt{3}}{2}$ & $-\dfrac{1}{2}$ & $-\dfrac{\sqrt{2}}{2}$ & $0$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ \\
+	\hline
+	$\tan x$ & $\dfrac{\sqrt{3}}{3}$ & $\sqrt{3}$ & $1$ & 不存在 & $-1$ & $-\dfrac{\sqrt{3}}{3}$ \\
+	\hline
+	\end{tabular}
+	\end{center}
+	\end{solve}
+\end{frame}
+
+%=========== 第7题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	求下列函数的最大值、最小值，并求使函数取得最大、最小值的 $x$ 的集合：
+	\begin{enumerate}[(1)]
+		\item $y=\sqrt{2}+\sin\dfrac{x}{\pi}$；\qquad
+		\item $y=3-2\cos x$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 因为 $-1\leqslant\sin\dfrac{x}{\pi}\leqslant1$，
+		\[
+		y_{\max}=\sqrt{2}+1,\quad \frac{x}{\pi}=\frac{\pi}{2}+2k\pi,\ x=\frac{\pi^2}{2}+2k\pi^2;
+		\]
+		\[
+		y_{\min}=\sqrt{2}-1,\quad \frac{x}{\pi}=-\frac{\pi}{2}+2k\pi,\ x=-\frac{\pi^2}{2}+2k\pi^2\ (k\in\mathbf{Z}).
+		\]
+		\item 因为 $-1\leqslant\cos x\leqslant1$，
+		\[
+		y_{\max}=3+2=5,\quad \cos x=-1,\ x=\pi+2k\pi;
+		\]
+		\[
+		y_{\min}=3-2=1,\quad \cos x=1,\ x=2k\pi\ (k\in\mathbf{Z}).
+		\]
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第8题 ===========
+\begin{frame}
+	\vspace{-0.5em}
+	\begin{Prob}\small
+	画出下列函数在长度为一个周期的闭区间上的简图，并指出由 $y=\sin x$ 的图象经过怎样的变换得到：
+	\begin{enumerate}[(1)]
+		\item $y=\dfrac{1}{2}\sin\left(3x-\dfrac{\pi}{3}\right)$；\quad
+		\item $y=-2\sin\left(x+\dfrac{\pi}{4}\right)$；
+		\item $y=1-\sin\left(2x-\dfrac{\pi}{5}\right)$；\quad
+		\item $y=3\sin\left(\dfrac{\pi}{6}-\dfrac{x}{3}\right)$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{columns}
+	\column{0.48\textwidth}\small
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 周期 $T=\dfrac{2\pi}{3}$。将 $y=\sin x$ 横坐标缩短为原来的 $\dfrac{1}{3}$，向右平移 $\dfrac{\pi}{9}$，纵坐标缩短为原来的 $\dfrac{1}{2}$。
+		\item 周期 $T=2\pi$。将 $y=\sin x$ 向左平移 $\dfrac{\pi}{4}$，纵坐标伸长为原来的 $2$ 倍，再关于 $x$ 轴翻折。
+	\end{enumerate}
+	\end{solve}
+	\column{0.48\textwidth}
+	\begin{tikzpicture}[scale=0.75]
+	\begin{axis}[axis lines=center,width=5.5cm,height=3.8cm,
+		xmin=-0.3,xmax=3.0,ymin=-0.8,ymax=0.8,
+		xtick={0.5236,1.5708,2.618},xticklabels={$\frac{\pi}{9}$,$\frac{5\pi}{9}$,$\frac{8\pi}{9}$},
+		ytick={-0.5,0.5},yticklabels={$-\frac12$,$\frac12$},
+		samples=100,domain=0.5236:2.618]
+	\addplot[blue,thick]{0.5*sin(3*deg(x)-deg(pi/3))};
+	\end{axis}
+	\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{columns}
+	\column{0.48\textwidth}\small
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\setcounter{enumi}{2}
+		\item 周期 $T=\pi$。将 $y=\sin x$ 横坐标缩短为原来的 $\dfrac{1}{2}$，向右平移 $\dfrac{\pi}{10}$，关于 $x$ 轴翻折，再向上平移 $1$ 个单位。
+		\item $y=-3\sin\left(\dfrac{x}{3}-\dfrac{\pi}{6}\right)$，周期 $T=6\pi$。将 $y=\sin x$ 横坐标伸长为原来的 $3$ 倍，向右平移 $\dfrac{\pi}{2}$，纵坐标伸长为原来的 $3$ 倍，再关于 $x$ 轴翻折。
+	\end{enumerate}
+	\end{solve}
+	\column{0.48\textwidth}
+	\begin{tikzpicture}[scale=0.75]
+	\begin{axis}[axis lines=center,width=5.5cm,height=3.8cm,
+		xmin=-1,xmax=6,ymin=-4,ymax=4,
+		xtick={-0.5236,2.618,5.760},xticklabels={$-\frac{\pi}{6}$,$\frac{5\pi}{2}$,$\frac{11\pi}{2}$},
+		ytick={-3,3},yticklabels={$-3$,$3$},
+		samples=100,domain=-0.5236:5.760]
+	\addplot[blue,thick]{3*sin(deg(pi/6-x/3))};
+	\end{axis}
+	\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+%=========== 第9题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 用描点法画出函数 $y=\sin x$，$x\in\left[0,\dfrac{\pi}{2}\right]$ 的图象。
+		\item 如何根据第(1)小题并运用正弦函数的性质，得到 $y=\sin x$，$x\in[0,2\pi]$ 的图象？
+		\item 如何根据第(2)小题并通过平行移动坐标轴，得到 $y=\sin(x+\varphi)+k$，$x\in[0,2\pi]$ 的图象？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{columns}
+	\column{0.55\textwidth}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 列表描点连线，得 $y=\sin x$ 在 $\left[0,\dfrac{\pi}{2}\right]$ 上从 $(0,0)$ 上升到 $\left(\dfrac{\pi}{2},1\right)$ 的曲线。
+		\item 由 $\sin(\pi-x)=\sin x$，曲线关于直线 $x=\dfrac{\pi}{2}$ 对称，可得 $\left[\dfrac{\pi}{2},\pi\right]$；再由 $\sin(2\pi-x)=-\sin x$ 及周期性，可得 $[\pi,2\pi]$。
+		\item 保持图象不动，将坐标轴向左（$\varphi>0$）或向右（$\varphi<0$）平移 $|\varphi|$ 个单位，再向上（$k>0$）或向下（$k<0$）平移 $|k|$ 个单位，即得。
+	\end{enumerate}
+	\end{solve}
+	\column{0.4\textwidth}
+	\begin{tikzpicture}[scale=0.75]
+	\begin{axis}[axis lines=middle,width=5.5cm,height=4cm,
+		xmin=-0.5,xmax=6.8,ymin=-1.5,ymax=1.5,
+		xtick={1.5708,3.1416,4.7124,6.2832},xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+		ytick={-1,1},yticklabels={$-1$,$1$},
+		samples=100,domain=0:6.2832]
+	\addplot[blue,thick,domain=0:1.5708]{sin(deg(x))};
+	\addplot[red,thick,dashed,domain=1.5708:6.2832]{sin(deg(x))};
+	\end{axis}
+	\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+%=========== 第10题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	不通过画图，写出下列函数的振幅、周期、初相，并说明如何由正弦曲线得到它们的图象：
+	\begin{enumerate}[(1)]
+		\item $y=\sin\left(5x+\dfrac{\pi}{6}\right)$；\qquad
+		\item $y=2\sin\dfrac{x}{6}$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 振幅 $A=1$，周期 $T=\dfrac{2\pi}{5}$，初相 $\varphi=\dfrac{\pi}{6}$。
+		将 $y=\sin x$ 图象向左平移 $\dfrac{\pi}{6}$ 个单位，再将横坐标缩短为原来的 $\dfrac{1}{5}$（纵坐标不变）即得。
+		\item 振幅 $A=2$，周期 $T=12\pi$，初相 $\varphi=0$。
+		将 $y=\sin x$ 图象横坐标伸长为原来的 $6$ 倍（纵坐标不变），再将纵坐标伸长为原来的 $2$ 倍（横坐标不变）即得。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第11题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 已知 $\alpha,\beta$ 都是锐角，$\sin\alpha=\dfrac{4}{5}$，$\cos(\alpha+\beta)=\dfrac{5}{13}$，求 $\sin\beta$。
+		\item 已知 $\cos\left(\dfrac{\pi}{4}-\alpha\right)=\dfrac{3}{5}$，$\sin\left(\dfrac{5\pi}{4}+\beta\right)=-\dfrac{12}{13}$，$\alpha\in\left(\dfrac{\pi}{4},\dfrac{3\pi}{4}\right)$，$\beta\in\left(0,\dfrac{\pi}{4}\right)$，求 $\sin(\alpha+\beta)$。
+		\item 已知 $\alpha,\beta$ 都是锐角，$\tan\alpha=\dfrac{1}{7}$，$\sin\beta=\dfrac{\sqrt{10}}{10}$，求 $\tan(\alpha+2\beta)$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $\cos\alpha=\dfrac{3}{5}$，$\sin(\alpha+\beta)=\dfrac{12}{13}$。
+		\[
+		\sin\beta=\sin[(\alpha+\beta)-\alpha]=\frac{12}{13}\cdot\frac{3}{5}-\frac{5}{13}\cdot\frac{4}{5}=\frac{16}{65}.
+		\]
+		\item 由 $\sin\left(\dfrac{5\pi}{4}+\beta\right)=-\sin\left(\dfrac{\pi}{4}+\beta\right)=-\dfrac{12}{13}$，得 $\sin\left(\dfrac{\pi}{4}+\beta\right)=\dfrac{12}{13}$，$\cos\left(\dfrac{\pi}{4}+\beta\right)=\dfrac{5}{13}$。
+		由 $\dfrac{\pi}{4}-\alpha\in\left(-\dfrac{\pi}{2},0\right)$，得 $\sin\left(\dfrac{\pi}{4}-\alpha\right)=-\dfrac{4}{5}$。
+		\[
+		\sin(\alpha+\beta)=\sin\left[\left(\frac{\pi}{4}+\beta\right)-\left(\frac{\pi}{4}-\alpha\right)\right]
+		=\frac{12}{13}\cdot\frac{3}{5}-\frac{5}{13}\cdot\left(-\frac{4}{5}\right)=\frac{56}{65}.
+		\]
+		\item $\cos\beta=\dfrac{3\sqrt{10}}{10}$，$\tan\beta=\dfrac{1}{3}$。$\tan2\beta=\dfrac{2/3}{1-1/9}=\dfrac{3}{4}$。
+		\[
+		\tan(\alpha+2\beta)=\frac{\frac{1}{7}+\frac{3}{4}}{1-\frac{1}{7}\cdot\frac{3}{4}}=\frac{25/28}{25/28}=1.
+		\]
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第12题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 证明：$\tan\alpha+\tan\beta=\tan(\alpha+\beta)-\tan\alpha\tan\beta\tan(\alpha+\beta)$。
+		\item 求 $\tan20^\circ+\tan40^\circ+\sqrt{3}\tan20^\circ\tan40^\circ$ 的值。
+		\item 若 $\alpha+\beta=\dfrac{3\pi}{4}$，求 $(1-\tan\alpha)(1-\tan\beta)$ 的值。
+		\item 求 $\dfrac{\tan20^\circ+\tan40^\circ+\tan120^\circ}{\tan20^\circ\tan40^\circ}$ 的值。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 由 $\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$，移项即得。
+		\item 由 $\tan60^\circ=\sqrt{3}=\dfrac{\tan20^\circ+\tan40^\circ}{1-\tan20^\circ\tan40^\circ}$，得 $\tan20^\circ+\tan40^\circ=\sqrt{3}-\sqrt{3}\tan20^\circ\tan40^\circ$。
+		故原式 $=\sqrt{3}$。
+		\item 由 $\tan(\alpha+\beta)=\tan\dfrac{3\pi}{4}=-1$，得 $\tan\alpha+\tan\beta=-1+\tan\alpha\tan\beta$。
+		$(1-\tan\alpha)(1-\tan\beta)=1-(\tan\alpha+\tan\beta)+\tan\alpha\tan\beta=2$。
+		\item $\tan120^\circ=-\sqrt{3}$，分子 $=\sqrt{3}-\sqrt{3}\tan20^\circ\tan40^\circ-\sqrt{3}=-\sqrt{3}\tan20^\circ\tan40^\circ$，故原式 $=-\sqrt{3}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第13题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	化简：
+	\begin{enumerate}[(1)]
+		\item $\dfrac{1}{\sin10^\circ}-\dfrac{\sqrt{3}}{\cos10^\circ}$；\quad
+		\item $\sin40^\circ(\tan10^\circ-\sqrt{3})$；
+		\item $\tan70^\circ\cos10^\circ(\sqrt{3}\tan20^\circ-1)$；\quad
+		\item $\sin50^\circ(1+\sqrt{3}\tan10^\circ)$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 原式 $=\dfrac{\cos10^\circ-\sqrt{3}\sin10^\circ}{\sin10^\circ\cos10^\circ}=\dfrac{2\cos70^\circ}{\sin10^\circ\cos10^\circ}=\dfrac{2\sin20^\circ}{\sin10^\circ\cos10^\circ}=\dfrac{4\sin10^\circ\cos10^\circ}{\sin10^\circ\cos10^\circ}=4$。
+		\item 原式 $=\dfrac{\sin40^\circ(\sin10^\circ-\sqrt{3}\cos10^\circ)}{\cos10^\circ}=\dfrac{2\sin40^\circ\sin(-50^\circ)}{\cos10^\circ}=\dfrac{-2\sin40^\circ\cos40^\circ}{\cos10^\circ}=\dfrac{-\sin80^\circ}{\cos10^\circ}=-1$。
+		\item 原式 $=\dfrac{\cos20^\circ}{\sin20^\circ}\cdot\cos10^\circ\cdot\dfrac{\sqrt{3}\sin20^\circ-\cos20^\circ}{\cos20^\circ}=\dfrac{\cos10^\circ\cdot2\sin(20^\circ-30^\circ)}{\sin20^\circ}=\dfrac{-2\cos10^\circ\sin10^\circ}{\sin20^\circ}=-1$。
+		\item 原式 $=\dfrac{\sin50^\circ(\cos10^\circ+\sqrt{3}\sin10^\circ)}{\cos10^\circ}=\dfrac{2\sin50^\circ\cos(60^\circ-10^\circ)}{\cos10^\circ}=\dfrac{2\sin50^\circ\cos50^\circ}{\cos10^\circ}=\dfrac{\sin100^\circ}{\cos10^\circ}=1$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第14题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 已知 $\cos\theta=-\dfrac{3}{5}$，$\pi<\theta<\dfrac{3\pi}{2}$，求 $\left(\sin\dfrac{\theta}{2}-\cos\dfrac{\theta}{2}\right)^2$。
+		\item 已知 $\sin\dfrac{\alpha}{2}-\cos\dfrac{\alpha}{2}=\dfrac{1}{5}$，求 $\sin\alpha$。
+		\item 已知 $\sin^4\theta+\cos^4\theta=\dfrac{5}{9}$，求 $\sin2\theta$。
+		\item 已知 $\cos2\theta=\dfrac{3}{5}$，求 $\sin^4\theta+\cos^4\theta$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $\sin\theta=-\dfrac{4}{5}$。原式 $=1-\sin\theta=1+\dfrac{4}{5}=\dfrac{9}{5}$。
+		\item 两边平方：$1-\sin\alpha=\dfrac{1}{25}$，故 $\sin\alpha=\dfrac{24}{25}$。
+		\item $(\sin^2\theta+\cos^2\theta)^2=1=\sin^4\theta+\cos^4\theta+2\sin^2\theta\cos^2\theta=\dfrac{5}{9}+\dfrac{1}{2}\sin^2 2\theta$，
+		故 $\sin^2 2\theta=\dfrac{8}{9}$，$\sin2\theta=\pm\dfrac{2\sqrt{2}}{3}$。
+		\item $\sin^4\theta+\cos^4\theta=1-\dfrac{1}{2}\sin^2 2\theta=1-\dfrac{1}{2}(1-\cos^2 2\theta)=1-\dfrac{1}{2}\left(1-\dfrac{9}{25}\right)=\dfrac{17}{25}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第15题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	\begin{enumerate}[(1)]
+		\item 已知 $\cos(\alpha+\beta)=\dfrac{1}{5}$，$\cos(\alpha-\beta)=\dfrac{3}{5}$，求 $\tan\alpha\tan\beta$。
+		\item 已知 $\cos\alpha+\cos\beta=\dfrac{1}{2}$，$\sin\alpha+\sin\beta=\dfrac{1}{3}$，求 $\cos(\alpha-\beta)$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 展开：
+		\[
+		\cos\alpha\cos\beta-\sin\alpha\sin\beta=\frac{1}{5},\quad
+		\cos\alpha\cos\beta+\sin\alpha\sin\beta=\frac{3}{5}.
+		\]
+		解得 $\cos\alpha\cos\beta=\dfrac{2}{5}$，$\sin\alpha\sin\beta=\dfrac{1}{5}$，故 $\tan\alpha\tan\beta=\dfrac{1}{2}$。
+		\item 两式分别平方后相加：
+		\[
+		2+2\cos(\alpha-\beta)=\frac{1}{4}+\frac{1}{9}=\frac{13}{36},
+		\]
+		故 $\cos(\alpha-\beta)=\dfrac{\frac{13}{36}-2}{2}=-\dfrac{59}{72}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第16题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	证明：
+	\begin{enumerate}[(1)]
+		\item $\cos4\alpha+4\cos2\alpha+3=8\cos^4\alpha$；
+		\item $\dfrac{1+\sin2\alpha}{2\cos^2\alpha+\sin2\alpha}=\dfrac{1}{2}\tan\alpha+\dfrac{1}{2}$；
+		\item $\dfrac{\sin(2\alpha+\beta)}{\sin\alpha}-2\cos(\alpha+\beta)=\dfrac{\sin\beta}{\sin\alpha}$；
+		\item $\dfrac{3-4\cos2A+\cos4A}{3+4\cos2A+\cos4A}=\tan^4 A$。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 左边 $=2\cos^2 2\alpha-1+4\cos2\alpha+3=2(\cos2\alpha+1)^2=2(2\cos^2\alpha)^2=8\cos^4\alpha$。
+		\item 左边 $=\dfrac{(\sin\alpha+\cos\alpha)^2}{2\cos\alpha(\cos\alpha+\sin\alpha)}=\dfrac{\sin\alpha+\cos\alpha}{2\cos\alpha}=\dfrac{1}{2}\tan\alpha+\dfrac{1}{2}$。
+		\item 左边 $=\dfrac{\sin[(α+β)+α]-2\cos(α+β)\sinα}{\sinα}=\dfrac{\sin(α+β)\cosα-\cos(α+β)\sinα}{\sinα}=\dfrac{\sinβ}{\sinα}$。
+		\item 分子 $=2(\cos2A-1)^2=8\sin^4A$，分母 $=2(\cos2A+1)^2=8\cos^4A$，故原式 $=\tan^4A$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第17题 ===========
+\begin{frame}
+	\begin{Prob}
+	已知 $\sin\alpha-\cos\alpha=\dfrac{1}{5}$，$0\leqslant\alpha\leqslant\pi$，求 $\sin\left(2\alpha-\dfrac{\pi}{4}\right)$ 的值。
+	\end{Prob}
+	\begin{solve}
+	两边平方：$1-\sin2\alpha=\dfrac{1}{25}$，故 $\sin2\alpha=\dfrac{24}{25}$。
+	由 $\sin2\alpha>0$ 且 $0\leqslant\alpha\leqslant\pi$，知 $\alpha\in\left(0,\dfrac{\pi}{2}\right)$。
+	\[
+	(\sin\alpha+\cos\alpha)^2=1+\sin2\alpha=\frac{49}{25},\quad \sin\alpha+\cos\alpha=\frac{7}{5}.
+	\]
+	\[
+	\cos2\alpha=(\cos\alpha-\sin\alpha)(\cos\alpha+\sin\alpha)=-\frac{1}{5}\cdot\frac{7}{5}=-\frac{7}{25}.
+	\]
+	\[
+	\sin\left(2\alpha-\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}(\sin2\alpha-\cos2\alpha)=\frac{\sqrt{2}}{2}\left(\frac{24}{25}+\frac{7}{25}\right)=\frac{31\sqrt{2}}{50}.
+	\]
+	\end{solve}
+\end{frame}
+
+%=========== 第18题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知 $\cos\left(\dfrac{\pi}{4}+x\right)=\dfrac{3}{5}$，$\dfrac{17\pi}{12}<x<\dfrac{7\pi}{4}$，求 $\dfrac{\sin2x+2\sin^2 x}{1-\tan x}$ 的值。
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	令 $\theta=\dfrac{\pi}{4}+x$。由 $\dfrac{17\pi}{12}<x<\dfrac{7\pi}{4}$，得 $\dfrac{5\pi}{3}<\theta<2\pi$，故 $\sin\theta=-\dfrac{4}{5}$。
+	\[
+	\sin2x=\sin\left(2\theta-\frac{\pi}{2}\right)=-\cos2\theta=-(2\cos^2\theta-1)=\frac{7}{25}.
+	\]
+	\[
+	\cos2x=\cos\left(2\theta-\frac{\pi}{2}\right)=\sin2\theta=2\sin\theta\cos\theta=-\frac{24}{25}.
+	\]
+	\[
+	2\sin^2x=1-\cos2x=\frac{49}{25}.
+	\]
+	又 $\cos x-\sin x=\sqrt{2}\cos\theta=\dfrac{3\sqrt{2}}{5}$，$\cos x=\cos\left(\theta-\dfrac{\pi}{4}\right)=-\dfrac{\sqrt{2}}{10}$，故
+	\[
+	1-\tan x=\frac{\cos x-\sin x}{\cos x}=\frac{3\sqrt{2}/5}{-\sqrt{2}/10}=-6.
+	\]
+	\[
+	\text{原式}=\dfrac{\frac{7}{25}+\frac{49}{25}}{-6}=-\frac{28}{75}.
+	\]
+	\end{solve}
+\end{frame}
+
+%=========== 第19题 ===========
+\begin{frame}
+	\begin{Prob}
+	已知 $\sin\theta+\cos\theta=2\sin\alpha$，$\sin\theta\cos\theta=\sin^2\beta$，求证：$4\cos^2 2\alpha=\cos^2 2\beta$。
+	\end{Prob}
+	\begin{solve}
+	将第一式平方：
+	\[
+	1+2\sin\theta\cos\theta=4\sin^2\alpha.
+	\]
+	代入第二式：$1+2\sin^2\beta=4\sin^2\alpha$。
+	\[
+	2(1-\cos2\alpha)=1+(1-\cos2\beta)=2-\cos2\beta,
+	\]
+	即 $2-2\cos2\alpha=2-\cos2\beta$，故 $2\cos2\alpha=\cos2\beta$。
+	两边平方即得 $4\cos^2 2\alpha=\cos^2 2\beta$。
+	\end{solve}
+\end{frame}
+
+%=========== 第20题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知函数 $f(x)=\cos^4x-2\sin x\cos x-\sin^4x$。
+	\begin{enumerate}[(1)]
+		\item 求 $f(x)$ 的最小正周期；
+		\item 当 $x\in\left[0,\dfrac{\pi}{2}\right]$ 时，求 $f(x)$ 的最小值及取得最小值时 $x$ 的集合。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	化简：
+	\[
+	f(x)=(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)-\sin2x=\cos2x-\sin2x=\sqrt{2}\cos\left(2x+\frac{\pi}{4}\right).
+	\]
+	\begin{enumerate}[(1)]
+		\item 最小正周期 $T=\dfrac{2\pi}{2}=\pi$。
+		\item 当 $x\in\left[0,\dfrac{\pi}{2}\right]$ 时，$2x+\dfrac{\pi}{4}\in\left[\dfrac{\pi}{4},\dfrac{5\pi}{4}\right]$。
+		当 $2x+\dfrac{\pi}{4}=\pi$，即 $x=\dfrac{3\pi}{8}$ 时，$f(x)$ 取最小值 $-\sqrt{2}$。
+		此时 $x$ 的集合为 $\left\{\dfrac{3\pi}{8}\right\}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第21题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知函数 $f(x)=\sin\left(x+\dfrac{\pi}{6}\right)+\sin\left(x-\dfrac{\pi}{6}\right)+\cos x+a$ 的最大值为 $1$。
+	\begin{enumerate}[(1)]
+		\item 求常数 $a$；
+		\item 求 $f(x)$ 的单调递减区间；
+		\item 求使 $f(x)\geqslant0$ 成立的 $x$ 的取值集合。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	化简：$\sin\left(x+\dfrac{\pi}{6}\right)+\sin\left(x-\dfrac{\pi}{6}\right)=2\sin x\cos\dfrac{\pi}{6}=\sqrt{3}\sin x$，
+	故 $f(x)=\sqrt{3}\sin x+\cos x+a=2\sin\left(x+\dfrac{\pi}{6}\right)+a$。
+	\begin{enumerate}[(1)]
+		\item 最大值 $=2+a=1$，故 $a=-1$。
+		\item 令 $\dfrac{\pi}{2}+2k\pi\leqslant x+\dfrac{\pi}{6}\leqslant\dfrac{3\pi}{2}+2k\pi$，得单调递减区间为 $\left[\dfrac{\pi}{3}+2k\pi,\dfrac{4\pi}{3}+2k\pi\right]$，$k\in\mathbf{Z}$。
+		\item $2\sin\left(x+\dfrac{\pi}{6}\right)-1\geqslant0$，即 $\sin\left(x+\dfrac{\pi}{6}\right)\geqslant\dfrac{1}{2}$，
+		解得 $x\in\left[2k\pi,\dfrac{2\pi}{3}+2k\pi\right]$，$k\in\mathbf{Z}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第22题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知函数 $f(x)=\sqrt{3}\sin2x+2\cos^2x+m$ 在区间 $\left[0,\dfrac{\pi}{2}\right]$ 上的最大值为 $6$。
+	\begin{enumerate}[(1)]
+		\item 求常数 $m$；
+		\item 当 $x\in\mathbf{R}$ 时，求 $f(x)$ 的最小值及相应 $x$ 的集合。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	化简：$2\cos^2x=1+\cos2x$，
+	\[
+	f(x)=\sqrt{3}\sin2x+\cos2x+1+m=2\sin\left(2x+\frac{\pi}{6}\right)+1+m.
+	\]
+	\begin{enumerate}[(1)]
+		\item 当 $x\in\left[0,\dfrac{\pi}{2}\right]$，$2x+\dfrac{\pi}{6}\in\left[\dfrac{\pi}{6},\dfrac{7\pi}{6}\right]$，最大值在 $2x+\dfrac{\pi}{6}=\dfrac{\pi}{2}$ 时取得，$2+1+m=6$，故 $m=3$。
+		\item $f(x)=2\sin\left(2x+\dfrac{\pi}{6}\right)+4$。最小值为 $-2+4=2$，此时
+		$2x+\dfrac{\pi}{6}=-\dfrac{\pi}{2}+2k\pi$，即 $x=-\dfrac{\pi}{3}+k\pi$，$k\in\mathbf{Z}$。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第23题 ===========
+\begin{frame}
+	\begin{columns}
+	\column{0.55\textwidth}
+	\begin{Prob}\small
+	如图，正方形 $ABCD$ 的边长为 $1$，$P$，$Q$ 分别为边 $AB$，$DA$ 上的点。当 $\triangle APQ$ 的周长为 $2$ 时，求 $\angle PCQ$ 的大小。
+	\end{Prob}
+	\begin{solve}\small
+	设 $AP=x$，$AQ=y$，则 $x+y+\sqrt{x^2+y^2}=2$。
+	设 $\angle BCP=\alpha$，$\angle DCQ=\beta$，则 $\tan\alpha=1-x$，$\tan\beta=1-y$。
+	由条件平方得 $2x+2y-xy=2$，即 $x+y-xy=2-x-y$。
+	\[
+	\tan(\alpha+\beta)=\frac{(1-x)+(1-y)}{1-(1-x)(1-y)}=\frac{2-x-y}{x+y-xy}=1.
+	\]
+	故 $\alpha+\beta=\dfrac{\pi}{4}$，$\angle PCQ=\dfrac{\pi}{2}-\dfrac{\pi}{4}=\dfrac{\pi}{4}$。
+	\end{solve}
+	\column{0.35\textwidth}
+	\begin{tikzpicture}[scale=1.2]
+	\draw[thick] (0,0) rectangle (2,2);
+	\node[below left] at (0,0) {$A$};
+	\node[below right] at (2,0) {$B$};
+	\node[above right] at (2,2) {$C$};
+	\node[above left] at (0,2) {$D$};
+	\fill (0.7,0) circle (1.5pt);
+	\node[below] at (0.7,0) {$P$};
+	\fill (0,1.1) circle (1.5pt);
+	\node[left] at (0,1.1) {$Q$};
+	\draw[thick,blue] (0.7,0) -- (2,2);
+	\draw[thick,blue] (0,1.1) -- (2,2);
+	\draw[thick,blue] (0.7,0) -- (0,1.1);
+	\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+%=========== 第24题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	已知 $\sin\beta+\cos\beta=\dfrac{1}{5}$，$\beta\in(0,\pi)$。
+	\begin{enumerate}[(1)]
+		\item 求 $\tan\beta$ 的值；
+		\item 你能根据所给条件，自己构造出一些求值问题吗？
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 两边平方：$1+\sin2\beta=\dfrac{1}{25}$，故 $\sin2\beta=-\dfrac{24}{25}<0$。
+		由 $\beta\in(0,\pi)$ 知 $\beta\in\left(\dfrac{\pi}{2},\pi\right)$。
+		\[
+		(\sin\beta-\cos\beta)^2=1-\sin2\beta=\frac{49}{25},\quad \sin\beta-\cos\beta=\frac{7}{5}.
+		\]
+		联立解得 $\sin\beta=\dfrac{4}{5}$，$\cos\beta=-\dfrac{3}{5}$，故 $\tan\beta=-\dfrac{4}{3}$。
+		\item 例如可求 $\sin2\beta$，$\cos2\beta$，$\tan\dfrac{\beta}{2}$，$\sin\dfrac{\beta}{2}$ 等的值。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+%=========== 第25题 ===========
+\begin{frame}
+	\begin{columns}
+	\column{0.52\textwidth}
+	\begin{Prob}\small
+	如图，直线 $l_1\parallel l_2$，$A$ 是 $l_1,l_2$ 之间一定点，$A$ 到 $l_1,l_2$ 的距离分别为 $h_1,h_2$。$B$ 是 $l_2$ 上一动点，作 $AC\perp AB$ 交 $l_1$ 于 $C$。设 $\angle ABD=\alpha$。
+	\begin{enumerate}[(1)]
+		\item 写出 $\triangle ABC$ 面积 $S$ 关于 $\alpha$ 的解析式 $S(\alpha)$；
+		\item 画出上述函数图象；
+		\item 由图象求 $S(\alpha)$ 的最小值。
+	\end{enumerate}
+	\end{Prob}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item $AB=\dfrac{h_2}{\sin\alpha}$，$AC=\dfrac{h_1}{\cos\alpha}$，
+		\[
+		S(\alpha)=\frac{1}{2}AB\cdot AC=\frac{h_1h_2}{\sin2\alpha},\quad \alpha\in\left(0,\frac{\pi}{2}\right).
+		\]
+		\item 图象为 $S=\dfrac{h_1h_2}{\sin2\alpha}$ 在 $\left(0,\dfrac{\pi}{2}\right)$ 上的曲线。
+		\item 当 $\sin2\alpha=1$，即 $\alpha=\dfrac{\pi}{4}$ 时，$S_{\min}=h_1h_2$。
+	\end{enumerate}
+	\end{solve}
+	\column{0.4\textwidth}
+	\begin{tikzpicture}[scale=0.9]
+	\draw (-0.5,2) -- (4.5,2) node[right] {$l_1$};
+	\draw (-0.5,-1) -- (4.5,-1) node[right] {$l_2$};
+	\fill (1,0.5) circle (1.5pt) node[above left] {$A$};
+	\draw[thick,red] (1,0.5) -- (1,2) node[midway,left] {$h_1$};
+	\draw[thick,red] (1,0.5) -- (1,-1) node[midway,left] {$h_2$};
+	\node[below] at (1,-1) {$D$};
+	\fill (3.5,-1) circle (1.5pt) node[below right] {$B$};
+	\fill (2.5,2) circle (1.5pt) node[above] {$C$};
+	\draw[thick,blue] (1,0.5) -- (3.5,-1);
+	\draw[thick,blue] (1,0.5) -- (2.5,2);
+	\draw[<->] (2.8,-1) arc (180:140:0.7);
+	\node at (2.65,-0.75) {$\alpha$};
+	\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+%=========== 第26题 ===========
+\begin{frame}
+	\begin{Prob}\small
+	英国数学家泰勒给出公式：$\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$，$\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$。试用计算工具计算 $\cos 0.3$，并与用前三项计算的结果 $0.9553375$ 比较。
+	\end{Prob}
+	\begin{solve}\small
+	用计算器计算 $\cos 0.3\approx0.9553365$。
+	与泰勒公式前三项 $1-\dfrac{0.3^2}{2!}+\dfrac{0.3^4}{4!}=1-0.045+0.0003375=0.9553375$ 比较，
+	两者非常接近，误差仅约 $0.000001$，说明泰勒多项式具有很高的精确度。
+	\end{solve}
+\end{frame}
+
+%=========== 第27题 ===========
+\begin{frame}
+	\vspace{-1em}
+	\begin{Prob}\small
+	在地球公转过程中，太阳直射点的纬度随时间周而复始不断变化。设正午太阳高度角为 $\theta$，太阳直射点纬度为 $\delta$，当地纬度为 $\varphi$，满足 $\theta=90^\circ-|\varphi-\delta|$。以某年春分为初始时间，统计了连续 $400$ 天的数据。
+	\begin{enumerate}[(1)]
+		\item 由 $\theta=90^\circ-|\varphi-\delta|$ 求三处观测站在春分后第 $45$ 天的太阳直射点纬度 $\delta$ 及其平均值；
+		\item 推断 $y=A\sin wx$，$A\approx23.439291^\circ$，估计 $w$；
+		\item 求一个回归年对应的天数；
+		\item 估计每 $400$ 年中应设定多少个闰年。
+	\end{enumerate}
+	\end{Prob}
+	\vspace{-1em}
+	\begin{solve}\small
+	\begin{enumerate}[(1)]
+		\item 由 $\delta=\varphi-(90^\circ-\theta)$（春分后北移）：
+		A站 $\delta\approx40^\circ-23.613^\circ=16.387^\circ$；
+		B站 $\delta\approx23.4393^\circ-7.0536^\circ=16.3857^\circ$；
+		C站 $\delta\approx0^\circ-16.3859^\circ$（取北值）$\approx16.3859^\circ$。平均值约 $16.386^\circ$。
+		\item $16.386=23.4393\sin(45w)$，$\sin(45w)\approx0.6991$，$45w\approx0.7746$，$w\approx0.01721$。
+		\item 回归年 $=\dfrac{2\pi}{w}\approx\dfrac{6.2832}{0.01721}\approx365.25$ 天。
+		\item $400$ 年中闰年数 $=\dfrac{400}{4}-\dfrac{400}{100}+\dfrac{400}{400}=100-4+1=97$ 个。
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\end{document}

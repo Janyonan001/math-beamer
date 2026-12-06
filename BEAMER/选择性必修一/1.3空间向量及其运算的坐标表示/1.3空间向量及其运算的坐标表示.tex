@@ -1,0 +1,357 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[1.3空间向量及其运算的坐标表示]{1.3 空间向量及其运算的坐标表示}
+\author[]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{空间直角坐标系}
+% ============================================================
+
+\begin{frame}{从平面到空间}
+\begin{question}
+在平面向量中，我们以与 \(x\) 轴、\(y\) 轴方向相同的两个单位正交向量 \(\mathbf i,\mathbf j\) 为基底，建立了向量的坐标与点的坐标的一一对应，从而把平面向量的运算化归为数的运算。
+\vspace{1ex}
+
+类似地，为了把\textbf{空间向量}的运算化归为数的运算，能否利用空间向量基本定理和空间的单位正交基底，建立\textbf{空间直角坐标系}，进而建立空间向量的坐标与空间点的坐标的一一对应？
+\end{question}
+\end{frame}
+
+\begin{frame}{空间直角坐标系}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\begin{definition}{空间直角坐标系}
+在空间选定一点 \(O\) 和一个单位正交基底 \(\{\mathbf i,\mathbf j,\mathbf k\}\)。以 \(O\) 为原点，分别以 \(\mathbf i,\mathbf j,\mathbf k\) 的方向为正方向、以它们的长为单位长度建立三条数轴：\(x\) 轴、\(y\) 轴、\(z\) 轴，它们都叫做\textbf{坐标轴}。这时就建立了一个\textbf{空间直角坐标系 \(Oxyz\)}。
+\end{definition}
+\begin{itemize}
+  \item \(O\) 叫做\textbf{原点}，\(\mathbf i,\mathbf j,\mathbf k\) 都叫做\textbf{坐标向量}；
+  \item 通过每两条坐标轴的平面叫\textbf{坐标平面}：\(Oxy\) 平面、\(Oyz\) 平面、\(Ozx\) 平面；
+  \item 三个坐标平面把空间分成\textbf{八个部分}。
+\end{itemize}
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[x={(-0.75cm,-0.30cm)},y={(0.90cm,-0.05cm)},z={(0cm,1.0cm)},>=Stealth]
+\draw[->,thick] (0,0,0)--(2.3,0,0) node[below left]{$x$};
+\draw[->,thick] (0,0,0)--(0,2.3,0) node[below right]{$y$};
+\draw[->,thick] (0,0,0)--(0,0,2.3) node[above]{$z$};
+\node[below left] at (0,0,0) {$O$};
+\draw[->,xy_orange,very thick] (0,0,0)--(0.65,0,0) node[below left]{\small $\mathbf i$};
+\draw[->,xy_green,very thick]  (0,0,0)--(0,0.65,0) node[below right]{\small $\mathbf j$};
+\draw[->,xy_blue,very thick]   (0,0,0)--(0,0,0.65) node[left]{\small $\mathbf k$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{右手直角坐标系}
+\begin{definition}{右手直角坐标系}
+画空间直角坐标系 \(Oxyz\) 时，一般使 \(\angle xOy=135^\circ\)（或 \(45^\circ\)），\(\angle yOz=90^\circ\)。
+\vspace{1ex}
+
+在空间直角坐标系中，让\textbf{右手}拇指指向 \(x\) 轴的正方向，食指指向 \(y\) 轴的正方向，如果中指能指向 \(z\) 轴的正方向，则称这个坐标系为\textbf{右手直角坐标系}。
+\vspace{1ex}
+
+\textbf{说明：}本书建立的坐标系都是右手直角坐标系。
+\end{definition}
+\end{frame}
+
+% ============================================================
+\section{空间向量的坐标表示}
+% ============================================================
+
+\begin{frame}{点的坐标}
+\begin{columns}[c]
+\begin{column}{0.60\textwidth}
+\begin{definition}{点的坐标}
+在 \(Oxyz\) 中，对空间任一点 \(A\)，对应向量 \(\overrightarrow{OA}\)。由空间向量基本定理，存在唯一的有序实数组 \((x,y,z)\)，使
+\[
+\overrightarrow{OA}=x\mathbf i+y\mathbf j+z\mathbf k.
+\]
+有序实数组 \((x,y,z)\) 叫做点 \(A\) 在空间直角坐标系中的\textbf{坐标}，记作 \(A(x,y,z)\)。
+\end{definition}
+\begin{itemize}
+  \item \(x\) 叫做点 \(A\) 的\textbf{横坐标}；
+  \item \(y\) 叫做点 \(A\) 的\textbf{纵坐标}；
+  \item \(z\) 叫做点 \(A\) 的\textbf{竖坐标}。
+\end{itemize}
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[x={(-0.65cm,-0.26cm)},y={(0.80cm,-0.05cm)},z={(0cm,0.90cm)},>=Stealth]
+\draw[->,thick] (0,0,0)--(2.2,0,0) node[below left]{$x$};
+\draw[->,thick] (0,0,0)--(0,2.2,0) node[below right]{$y$};
+\draw[->,thick] (0,0,0)--(0,0,2.2) node[above]{$z$};
+\node[below left] at (0,0,0) {$O$};
+\coordinate (Ax)   at (1.3,0,0);
+\coordinate (Ay)   at (0,1.1,0);
+\coordinate (Az)   at (0,0,1.3);
+\coordinate (Axy)  at (1.3,1.1,0);
+\coordinate (Axz)  at (1.3,0,1.3);
+\coordinate (Ayz)  at (0,1.1,1.3);
+\coordinate (A)    at (1.3,1.1,1.3);
+\draw[dashed,gray] (Ax)--(Axy);
+\draw[dashed,gray] (Ay)--(Axy);
+\draw[dashed,gray] (Axy)--(A);
+\draw[dashed,gray] (Az)--(Axz);
+\draw[dashed,gray] (Az)--(Ayz);
+\draw[dashed,gray] (Axz)--(A);
+\draw[dashed,gray] (Ayz)--(A);
+\draw[->,xy_orange,very thick] (0,0,0)--(A) node[above right]{\small $A(x,y,z)$};
+\node[below] at (Ax) {\small $B$};
+\node[right] at (Ay) {\small $C$};
+\node[left] at (Az) {\small $D$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{向量的坐标}
+\begin{columns}[c]
+\begin{column}{0.60\textwidth}
+\begin{definition}{向量的坐标}
+在 \(Oxyz\) 中，给定向量 \(\mathbf a\)，作 \(\overrightarrow{OA}=\mathbf a\)。由空间向量基本定理，存在唯一的有序实数组 \((x,y,z)\)，使
+\[
+\mathbf a=x\mathbf i+y\mathbf j+z\mathbf k.
+\]
+有序实数组 \((x,y,z)\) 叫做 \(\mathbf a\) 在空间直角坐标系 \(Oxyz\) 中的坐标，上式可简记作
+\[
+\mathbf a=(x,y,z).
+\]
+这样，在空间直角坐标系中，空间中的点和向量都可以用三个有序实数表示。
+\end{definition}
+\textbf{注意：}符号 \((x,y,z)\) 具有双重意义——它既可以表示向量，也可以表示点，在表述时要注意区分。
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[x={(-0.65cm,-0.26cm)},y={(0.80cm,-0.05cm)},z={(0cm,0.90cm)},>=Stealth]
+\draw[->,thick] (0,0,0)--(2.2,0,0) node[below left]{$x$};
+\draw[->,thick] (0,0,0)--(0,2.2,0) node[below right]{$y$};
+\draw[->,thick] (0,0,0)--(0,0,2.2) node[above]{$z$};
+\node[below left] at (0,0,0) {$O$};
+\coordinate (Ax)   at (1.3,0,0);
+\coordinate (Ay)   at (0,1.1,0);
+\coordinate (Az)   at (0,0,1.3);
+\coordinate (Axy)  at (1.3,1.1,0);
+\coordinate (Axz)  at (1.3,0,1.3);
+\coordinate (Ayz)  at (0,1.1,1.3);
+\coordinate (A)    at (1.3,1.1,1.3);
+\draw[dashed,gray] (Ax)--(Axy);
+\draw[dashed,gray] (Ay)--(Axy);
+\draw[dashed,gray] (Axy)--(A);
+\draw[dashed,gray] (Az)--(Axz);
+\draw[dashed,gray] (Az)--(Ayz);
+\draw[dashed,gray] (Axz)--(A);
+\draw[dashed,gray] (Ayz)--(A);
+\draw[->,xy_orange,very thick] (0,0,0)--(A) node[above right]{\small $\mathbf a$};
+\draw[->,xy_blue,dashed] (0,0,0)--(Ax) node[below]{\small $x\mathbf i$};
+\draw[->,xy_green,dashed] (Ax)--(Axy);
+\draw[->,xy_blue,dashed] (Axy)--(A);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{例1：长方体中的点与向量坐标}
+\begin{example}
+在长方体 \(OABC-D'A'B'C'\) 中，\(OA=3,\ OC=4,\ OD'=2\)，以 \(\{\frac13\overrightarrow{OA},\frac14\overrightarrow{OC},\frac12\overrightarrow{OD'}\}\) 为单位正交基底，建立空间直角坐标系 \(Oxyz\)。
+\begin{enumerate}[(1)]
+  \item 写出 \(D',C,A',B'\) 四点的坐标；
+  \item 写出向量 \(\overrightarrow{A'B'},\overrightarrow{B'B},\overrightarrow{A'C'},\overrightarrow{AC'}\) 的坐标。
+\end{enumerate}
+\end{example}
+\begin{solve}<2->
+(1) \(D'\) 在 \(z\) 轴上，\(OD'=2\)，故 \(D'(0,0,2)\)；同理 \(C(0,4,0)\)。\\
+\(A'\) 在三轴上的射影分别为 \(A,O,D'\)，坐标为 \(3,0,2\)，故 \(A'(3,0,2)\)；\\
+\(B'\) 在三轴上的射影分别为 \(A,C,D'\)，坐标为 \(3,4,2\)，故 \(B'(3,4,2)\)。\\
+(2) \(\overrightarrow{A'B'}=\overrightarrow{OC}=(0,4,0)\)；\(\overrightarrow{B'B}=-\overrightarrow{OD'}=(0,0,-2)\)；\\
+\(\overrightarrow{A'C'}=\overrightarrow{A'D'}+\overrightarrow{D'C'}=(-3,4,0)\)；\\
+\(\overrightarrow{AC'}=\overrightarrow{AO}+\overrightarrow{OC}+\overrightarrow{CC'}=(-3,4,2)\)。
+\end{solve}
+\end{frame}
+
+% ============================================================
+\section{坐标运算法则}
+% ============================================================
+
+\begin{frame}{加法、减法与数乘}
+设 \(\mathbf a=(a_1,a_2,a_3)\)，\(\mathbf b=(b_1,b_2,b_3)\)。与平面向量运算的坐标表示一样，我们有：
+\begin{block}{坐标运算法则}
+\[
+\begin{aligned}
+\mathbf a+\mathbf b&=(a_1+b_1,\ a_2+b_2,\ a_3+b_3),\\
+\mathbf a-\mathbf b&=(a_1-b_1,\ a_2-b_2,\ a_3-b_3),\\
+\lambda\mathbf a&=(\lambda a_1,\ \lambda a_2,\ \lambda a_3),\qquad \lambda\in\mathbf R.
+\end{aligned}
+\]
+\end{block}
+一个空间向量的坐标等于表示此向量的有向线段的\textbf{终点坐标}减去\textbf{起点坐标}。
+\end{frame}
+
+\begin{frame}{数量积的坐标表示}
+\begin{block}{数量积坐标公式}
+\[
+\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3.
+\]
+\end{block}
+\vspace{-1ex}
+\begin{proof}[证明]
+设 \(\{\mathbf i,\mathbf j,\mathbf k\}\) 为单位正交基底，则
+\[
+\mathbf a=a_1\mathbf i+a_2\mathbf j+a_3\mathbf k,\qquad
+\mathbf b=b_1\mathbf i+b_2\mathbf j+b_3\mathbf k.
+\]
+利用数量积的分配律以及
+\[
+\mathbf i\!\cdot\!\mathbf i=\mathbf j\!\cdot\!\mathbf j=\mathbf k\!\cdot\!\mathbf k=1,\qquad
+\mathbf i\!\cdot\!\mathbf j=\mathbf j\!\cdot\!\mathbf k=\mathbf k\!\cdot\!\mathbf i=0,
+\]
+得 \(\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3\)。其他运算的坐标表示可类似证明。
+\end{proof}
+\end{frame}
+
+\begin{frame}{平行与垂直的坐标条件}
+\begin{block}{平行与垂直}
+当 \(\mathbf b\neq\mathbf 0\) 时，
+\[
+\mathbf a\parallel\mathbf b
+\Longleftrightarrow \mathbf a=\lambda\mathbf b
+\Longleftrightarrow a_1=\lambda b_1,\ a_2=\lambda b_2,\ a_3=\lambda b_3\ (\lambda\in\mathbf R);
+\]
+\vspace{1ex}
+\[
+\mathbf a\perp\mathbf b
+\Longleftrightarrow \mathbf a\cdot\mathbf b=0
+\Longleftrightarrow a_1b_1+a_2b_2+a_3b_3=0.
+\]
+\end{block}
+\end{frame}
+
+% ============================================================
+\section{模长、夹角与距离}
+% ============================================================
+
+\begin{frame}{向量的模长公式}
+\begin{block}{模长公式}
+\[
+|\mathbf a|=\sqrt{\mathbf a\cdot\mathbf a}=\sqrt{a_1^2+a_2^2+a_3^2}.
+\]
+\end{block}
+\vspace{1ex}
+即：空间向量的模等于它三个坐标的平方和的算术平方根。
+\end{frame}
+
+\begin{frame}{两点间的距离公式}
+\begin{columns}[c]
+\begin{column}{0.66\textwidth}
+设 \(P_1(x_1,y_1,z_1)\)，\(P_2(x_2,y_2,z_2)\) 是空间中任意两点，则
+\[
+\overrightarrow{P_1P_2}=\overrightarrow{OP_2}-\overrightarrow{OP_1}
+=(x_2-x_1,\ y_2-y_1,\ z_2-z_1).
+\]
+于是
+\[
+|\overrightarrow{P_1P_2}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.
+\]
+\begin{block}{空间两点间的距离公式}
+\[
+P_1P_2=|\overrightarrow{P_1P_2}|
+=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.
+\]
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[x={(-0.55cm,-0.22cm)},y={(0.65cm,-0.05cm)},z={(0cm,0.75cm)},>=Stealth]
+\draw[->] (0,0,0)--(1.8,0,0) node[below left]{\small $x$};
+\draw[->] (0,0,0)--(0,1.8,0) node[below right]{\small $y$};
+\draw[->] (0,0,0)--(0,0,1.8) node[above]{\small $z$};
+\node[below left] at (0,0,0) {\small $O$};
+\coordinate (P1) at (0.4,0.3,0.4);
+\coordinate (P2) at (1.4,1.1,1.2);
+\draw[->,xy_orange,very thick] (P1)--(P2);
+\fill (P1) circle (1.2pt);
+\fill (P2) circle (1.2pt);
+\node[below left] at (P1) {\small $P_1$};
+\node[above right] at (P2) {\small $P_2$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{夹角余弦公式}
+\begin{block}{夹角余弦}
+\[
+\cos\langle\mathbf a,\mathbf b\rangle
+=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a|\,|\mathbf b|}
+=\frac{a_1b_1+a_2b_2+a_3b_3}
+{\sqrt{a_1^2+a_2^2+a_3^2}\,\sqrt{b_1^2+b_2^2+b_3^2}}.
+\]
+\end{block}
+\vspace{1ex}
+将空间向量的运算与向量的坐标表示结合起来，不仅可以解决夹角和距离的计算问题，而且可以使一些问题的解决变得简单。
+\end{frame}
+
+\begin{frame}{例2：证明两直线垂直}
+\begin{example}
+在正方体 \(ABCD-A_1B_1C_1D_1\) 中，\(E,F\) 分别是 \(BB_1,D_1B_1\) 的中点。求证：\(EF\perp DA_1\)。
+\end{example}
+\begin{solve}<2->
+不妨设正方体棱长为 \(1\)，以 \(D\) 为原点建立 \(Oxyz\)，则
+\[
+E(1,1,\tfrac12),\qquad F(\tfrac12,\tfrac12,1),
+\]
+所以 \(\overrightarrow{EF}=(-\tfrac12,-\tfrac12,\tfrac12)\)。\\
+又 \(A_1(1,0,1)\)，\(D(0,0,0)\)，所以 \(\overrightarrow{DA_1}=(1,0,1)\)。
+\[
+\overrightarrow{EF}\cdot\overrightarrow{DA_1}
+=(-\tfrac12)\!\cdot\!1+(-\tfrac12)\!\cdot\!0+\tfrac12\!\cdot\!1=0.
+\]
+所以 \(\overrightarrow{EF}\perp\overrightarrow{DA_1}\)，即 \(EF\perp DA_1\)。
+\end{solve}
+\end{frame}
+
+\begin{frame}{例3：求长度与夹角余弦}
+\begin{example}
+在棱长为 \(1\) 的正方体 \(ABCD-A_1B_1C_1D_1\) 中，\(M\) 为 \(BC_1\) 的中点，\(E_1,F_1\) 分别在棱 \(A_1B_1,C_1D_1\) 上，\(B_1E_1=\frac14A_1B_1\)，\(D_1F_1=\frac14C_1D_1\)。
+(1) 求 \(AM\) 的长；\quad (2) 求 \(BE_1\) 与 \(DF_1\) 所成角的余弦值。
+\end{example}
+\begin{solve}<2->
+建立坐标系，\(A(1,0,0)\)，\(M(\tfrac12,1,\tfrac12)\)。
+\[
+AM=\sqrt{(\tfrac12-1)^2+(1-0)^2+(\tfrac12-0)^2}=\frac{\sqrt6}{2}.
+\]
+又 \(B(1,1,0),E_1(1,\tfrac34,1),D(0,0,0),F_1(0,\tfrac14,1)\)，
+\[
+\overrightarrow{BE_1}=(0,-\tfrac14,1),\quad
+\overrightarrow{DF_1}=(0,\tfrac14,1),\quad
+|\overrightarrow{BE_1}|=|\overrightarrow{DF_1}|=\frac{\sqrt{17}}{4}.
+\]
+\[
+\cos\langle\overrightarrow{BE_1},\overrightarrow{DF_1}\rangle
+=\frac{0+(-\tfrac14)(\tfrac14)+1}{\frac{\sqrt{17}}{4}\cdot\frac{\sqrt{17}}{4}}
+=\frac{15/16}{17/16}=\frac{15}{17}.
+\]
+\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+\begin{enumerate}
+  \item 教材 P22 \textbf{练习}：第 1、2、3、4、5 题；
+  \item 教材 P22--23 \textbf{习题 1.3}：复习巩固 第 1、2、3、4 题；
+  \item 预习教材 P23 ``阅读与思考：向量概念的推广与应用''。
+\end{enumerate}
+\end{frame}
+
+\end{document}

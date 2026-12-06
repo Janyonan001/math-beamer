@@ -1,0 +1,173 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[7.3 复数的三角表示]{第七章 复数 \ 7.3 复数的三角表示}
+\author[高二数学组]{}
+\institute{人教A版 必修第二册}
+\date{}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{复数的另一种表示：模与辐角}
+  \begin{columns}
+  \begin{column}{0.55\textwidth}
+    向量 $\overrightarrow{OZ}=(a,b)$ 可由其\textbf{大小}和\textbf{方向}唯一确定。
+    \begin{block}{辐角}
+      以 $x$ 轴非负半轴为始边、射线 $OZ$ 为终边的角 $\theta$，叫做复数 $z=a+bi$ 的\textbf{辐角}。
+    \end{block}
+    由三角函数定义：$a=r\cos\theta,\ b=r\sin\theta$，其中 $r=|z|=\sqrt{a^2+b^2}$。
+  \end{column}
+  \begin{column}{0.4\textwidth}
+    \begin{tikzpicture}[>=Stealth,scale=1.0]
+      \draw[->] (-0.5,0)--(3.6,0) node[below]{$x$};
+      \draw[->] (0,-0.5)--(0,3.2) node[left]{$y$};
+      \coordinate (Z) at (2.2,1.6);
+      \draw[->,thick,xy_orange] (0,0)--(Z) node[above right]{$Z(a,b)$};
+      \draw[dashed] (Z)--(2.2,0) node[below]{$a$};
+      \draw[dashed] (Z)--(0,1.6) node[left]{$b$};
+      \draw[->,thick,xy_green] (0.7,0) arc(0:36:0.7) node[midway,right]{$\theta$};
+      \draw[decorate,decoration={brace,raise=2pt}] (0,0)--(Z) node[midway,above left,xshift=-2pt]{$r$};
+      \fill (Z) circle (1.5pt);
+      \node[below left] at (0,0){$O$};
+    \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{复数的三角形式}
+  \begin{block}{三角表示式}
+    \[ z=a+bi=r(\cos\theta+i\sin\theta),\qquad r=\sqrt{a^2+b^2}.\]
+    $r(\cos\theta+i\sin\theta)$ 叫做复数的\textbf{三角形式}；$a+bi$ 叫\textbf{代数形式}。
+  \end{block}
+  \begin{itemize}
+    \item 非零复数的辐角有无限多个值，彼此相差 $2\pi$ 的整数倍；
+    \item 规定 $0\le\theta<2\pi$ 的辐角值为\textbf{辐角主值}，记作 $\arg z$；
+    \item 例：$\arg 1=0,\ \arg i=\dfrac{\pi}{2},\ \arg(-1)=\pi,\ \arg(-i)=\dfrac{3\pi}{2}$。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{代数形式 $\to$ 三角形式}
+  \begin{instance}
+    把下列复数表示成三角形式：(1) $\dfrac12+\dfrac{\sqrt3}{2}i$；\quad (2) $1-i$。
+  \end{instance}
+  \begin{solve}
+    (1) $r=\sqrt{\tfrac14+\tfrac34}=1$，点在第一象限，$\arg=\dfrac{\pi}{3}$，故
+    $\dfrac12+\dfrac{\sqrt3}{2}i=\cos\dfrac{\pi}{3}+i\sin\dfrac{\pi}{3}$。\\[4pt]
+    (2) $r=\sqrt{1+1}=\sqrt2$，点在第四象限，$\arg=\dfrac{7\pi}{4}$，故
+    $1-i=\sqrt2\left(\cos\dfrac{7\pi}{4}+i\sin\dfrac{7\pi}{4}\right)$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{三角形式 $\to$ 代数形式}
+  \begin{instance}
+    把 $6\left(\cos\dfrac{11\pi}{6}+i\sin\dfrac{11\pi}{6}\right)$ 化为代数形式。
+  \end{instance}
+  \begin{solve}
+    原式 $=6\cos\dfrac{11\pi}{6}+6\sin\dfrac{11\pi}{6}\,i
+    =6\cdot\dfrac{\sqrt3}{2}+6\cdot\left(-\dfrac12\right)i
+    =3\sqrt3-3i$。
+  \end{solve}
+  \begin{peroration}
+    两个非零复数相等 $\iff$ 模与辐角主值分别相等。
+  \end{peroration}
+\end{frame}
+
+\begin{frame}{复数乘法的三角表示}
+  \begin{block}{乘法法则（三角形式）}
+    设 $z_1=r_1(\cos\theta_1+i\sin\theta_1),\ z_2=r_2(\cos\theta_2+i\sin\theta_2)$，则
+    \[ z_1z_2=r_1r_2\left[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\right].\]
+  \end{block}
+  \begin{peroration}
+    积的模等于模的积，积的辐角等于辐角的和。
+  \end{peroration}
+  \begin{instance}
+    $z_1=\dfrac32\left(\cos\dfrac{\pi}{6}+i\sin\dfrac{\pi}{6}\right),\ z_2=2\left(\cos\dfrac{\pi}{3}+i\sin\dfrac{\pi}{3}\right)$，求 $z_1z_2$。
+  \end{instance}
+  \begin{solve}
+    $z_1z_2=3\left(\cos\dfrac{\pi}{2}+i\sin\dfrac{\pi}{2}\right)=3i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{复数乘法的几何意义}
+  \begin{columns}
+  \begin{column}{0.55\textwidth}
+    两个复数相乘：把向量 $\overrightarrow{OZ_1}$ 绕原点 $O$ 旋转角 $\theta_2$，再把模变为原来的 $r_2$ 倍，即得积对应的向量。
+    \begin{peroration}
+      乘法 = \textbf{旋转} + \textbf{伸缩}。
+    \end{peroration}
+    例：$i^2=-1$ 的几何意义是把向量绕原点逆时针旋转 $90^\circ$ 两次，即旋转 $180^\circ$。
+  \end{column}
+  \begin{column}{0.4\textwidth}
+    \begin{tikzpicture}[>=Stealth,scale=0.95]
+      \draw[->] (-0.5,0)--(3.4,0) node[below]{$x$};
+      \draw[->] (0,-0.5)--(0,3.2) node[left]{$y$};
+      \coordinate (Z1) at ({2*cos(30)},{2*sin(30)});
+      \coordinate (Z) at ({3*cos(90)},{3*sin(90)});
+      \draw[->,thick,xy_blue] (0,0)--(Z1) node[below right]{$Z_1$};
+      \draw[->,very thick,xy_orange] (0,0)--(Z) node[above right]{$Z_1Z_2$};
+      \draw[->,thick,xy_green] (0.6,0) arc(0:30:0.6) node[midway,right]{$\theta_1$};
+      \draw[->,thick,xy_green] (Z1) -- +(30:0.5) node[above right]{$\theta_2$};
+      \fill (Z1) circle (1.5pt); \fill (Z) circle (1.5pt);
+      \node[below left] at (0,0){$O$};
+    \end{tikzpicture}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{旋转问题举例}
+  \begin{instance}
+    向量 $\overrightarrow{OZ}$ 对应复数 $1+i$，把它绕 $O$ 逆时针旋转 $120^\circ$ 得到 $\overrightarrow{OZ'}$，求对应的复数。
+  \end{instance}
+  \begin{solve}
+    乘以模为 $1$、辐角为 $120^\circ$ 的复数：
+    \[ (1+i)\left(\cos120^\circ+i\sin120^\circ\right)
+    =(1+i)\left(-\dfrac12+\dfrac{\sqrt3}{2}i\right)
+    =\dfrac{-1-\sqrt3}{2}+\dfrac{\sqrt3-1}{2}\,i .\]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{复数除法的三角表示}
+  \begin{block}{除法法则（三角形式）}
+    \[ \frac{r_1(\cos\theta_1+i\sin\theta_1)}{r_2(\cos\theta_2+i\sin\theta_2)}
+    =\frac{r_1}{r_2}\left[\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\right].\]
+  \end{block}
+  \begin{peroration}
+    商的模等于模的商，商的辐角等于辐角的差。
+  \end{peroration}
+  \begin{instance}
+    计算 $4\left(\cos\dfrac{4\pi}{3}+i\sin\dfrac{4\pi}{3}\right)\div 2\left(\cos\dfrac{5\pi}{6}+i\sin\dfrac{5\pi}{6}\right)$。
+  \end{instance}
+  \begin{solve}
+    原式 $=2\left[\cos\left(\dfrac{4\pi}{3}-\dfrac{5\pi}{6}\right)+i\sin\left(\dfrac{4\pi}{3}-\dfrac{5\pi}{6}\right)\right]
+    =2\left(\cos\dfrac{\pi}{2}+i\sin\dfrac{\pi}{2}\right)=2i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习}
+  \begin{enumerate}
+    \item 把 $4$，$-i$，$2\sqrt3+2i$ 表示成三角形式。
+    \item 计算：$8\left(\cos\dfrac{\pi}{6}+i\sin\dfrac{\pi}{6}\right)\times 2\left(\cos\dfrac{\pi}{4}+i\sin\dfrac{\pi}{4}\right)$。
+    \item 把复数 $3-\sqrt3\,i$ 对应的向量绕原点顺时针旋转 $60^\circ$，求所得复数。
+  \end{enumerate}
+  \begin{solve}
+    (1) $4=4(\cos0+i\sin0)$；$-i=\cos\dfrac{3\pi}{2}+i\sin\dfrac{3\pi}{2}$；$2\sqrt3+2i=4\left(\cos\dfrac{\pi}{6}+i\sin\dfrac{\pi}{6}\right)$。\\
+    (2) $16\left(\cos\dfrac{5\pi}{12}+i\sin\dfrac{5\pi}{12}\right)$。\\
+    (3) 乘以 $\cos(-60^\circ)+i\sin(-60^\circ)$，得 $2\sqrt3-2i$。
+  \end{solve}
+\end{frame}
+
+\begin{frame}{本节小结}
+  \begin{summarybox}{7.3 复数的三角表示}
+  \begin{itemize}
+    \item 三角形式 $z=r(\cos\theta+i\sin\theta)$，$r=\sqrt{a^2+b^2}$，$\theta$ 为辐角。
+    \item 辐角主值 $0\le\arg z<2\pi$。
+    \item 乘法：模相乘、辐角相加；几何意义为旋转与伸缩。
+    \item 除法：模相除、辐角相减。
+    \item 三角形式使乘除运算（及旋转问题）更简便。
+  \end{itemize}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

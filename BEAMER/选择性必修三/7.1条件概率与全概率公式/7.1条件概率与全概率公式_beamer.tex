@@ -1,0 +1,849 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period,}
+
+\usepackage[,most]{tcolorbox}
+
+\usepackage{picinpar}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}
+\setbeamercolor{prooft body}{fg=red, bg=red!5}
+\setbeamerfont{prooft head}{series=\bfseries}
+\setbeamerfont{question body}{shape=\upshape}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+
+\title[7.1 条件概率与全概率公式]{7.1 条件概率与全概率公式}
+\subtitle{人教A版 · 选择性必修第三册}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{fit}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+%=================================================================
+\section{条件概率}
+%=================================================================
+
+\begin{frame}{情境引入}
+	在必修"概率"一章中，我们研究过同一试验中两个事件 \(A\) 与 \(B\) 同时发生（积事件 \(AB\)）的概率.
+
+	\vspace{1em}
+	当事件 \(A\) 与 \(B\) 相互独立时，有
+	\[
+		P(AB)=P(A)P(B).
+	\]
+	\pause
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{思考：}如果事件 \(A\) 与 \(B\) \textbf{不}相互独立，如何表示积事件 \(AB\) 的概率呢？
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{问题 1：班级选代表}
+	某个班级有 45 名学生，其中男生、女生的人数及团员的人数如下表：
+
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			 & 团员 & 非团员 & 合计 \\ \hline
+			男生 & 16 & 9 & 25 \\ \hline
+			女生 & 14 & 6 & 20 \\ \hline
+			合计 & 30 & 15 & 45 \\ \hline
+		\end{tabular}
+	\end{center}
+
+	在班级里随机选择一人做代表.
+	\begin{enumerate}[(1)]
+		\item 选到男生的概率是多少？
+		\item 如果已知选到的是团员，那么选到的是男生的概率是多少？
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{问题 1 解答}
+	设 \(A\) 表示事件"选到团员"，\(B\) 表示事件"选到男生"，则
+	\[
+		n(\Omega)=45,\quad n(A)=30,\quad n(B)=25,\quad n(AB)=16.
+	\]
+	\pause
+	(1) 根据古典概型：
+	\[
+		P(B)=\dfrac{n(B)}{n(\Omega)}=\dfrac{25}{45}=\dfrac{5}{9}.
+	\]
+	\pause
+	(2) "在选到团员的条件下，选到男生"的概率记为 \(P(B\mid A)\). 此时相当于以 \(A\) 为样本空间：
+	\[
+		P(B\mid A)=\dfrac{n(AB)}{n(A)}=\dfrac{16}{30}=\dfrac{8}{15}.
+	\]
+\end{frame}
+
+\begin{frame}{问题 2：两个小孩的家庭}
+	假定生男孩和生女孩是等可能的，现考虑有两个小孩的家庭. 随机选择一个家庭：
+	\begin{enumerate}[(1)]
+		\item 该家庭中两个小孩都是女孩的概率是多大？
+		\item 如果已经知道这个家庭有女孩，那么两个小孩都是女孩的概率又是多大？
+	\end{enumerate}
+
+	\pause
+	用 \(b\) 表示男孩，\(g\) 表示女孩，则
+	\[
+		\Omega=\{bb,\,bg,\,gb,\,gg\}.
+	\]
+	设 \(A=\)"选择的家庭中有女孩"\(=\{bg,gb,gg\}\)，\(B=\)"两个小孩都是女孩"\(=\{gg\}\).
+\end{frame}
+
+\begin{frame}{问题 2 解答}
+	(1) 由古典概型：
+	\[
+		P(B)=\dfrac{n(B)}{n(\Omega)}=\dfrac{1}{4}.
+	\]
+	\pause
+	(2) "在有女孩的条件下，两个小孩都是女孩"即 \(P(B\mid A)\). 此时 \(A\) 成为样本空间：
+	\[
+		P(B\mid A)=\dfrac{n(AB)}{n(A)}=\dfrac{1}{3}.
+	\]
+	\pause
+	\vspace{1em}
+	\begin{summarybox-answer}
+		在上面两个问题中，在事件 \(A\) 发生的条件下，事件 \(B\) 发生的概率都是
+		\[
+			P(B\mid A)=\dfrac{n(AB)}{n(A)}.
+		\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{条件概率的直观解释（韦恩图）}
+	\begin{columns}[c]
+		\column{0.55\textwidth}
+		\begin{tikzpicture}[scale=0.9]
+			% 样本空间矩形
+			\draw[thick, fill=gray!5] (0,0) rectangle (6,4);
+			\node[above right] at (6,4) {$\Omega$};
+			% 圆 A
+			\draw[thick, fill=blue!20] (2,2) circle (1.5);
+			\node[blue!60!black] at (1.3,2.5) {$A$};
+			% 圆 B
+			\draw[thick, fill=red!20] (4,2) circle (1.5);
+			\node[red!60!black] at (4.7,2.5) {$B$};
+			% AB 交叠标注
+			\node at (3,2) {$\color{purple}AB$};
+		\end{tikzpicture}
+
+		\column{0.42\textwidth}
+		若已知事件 \(A\) 发生，则 \(A\) 成为新的样本空间.
+
+		\vspace{0.5em}
+		此时事件 \(B\) 发生的概率是 \(AB\) 与 \(A\) 样本点数之比：
+		\[
+			P(B\mid A)=\dfrac{n(AB)}{n(A)}.
+		\]
+	\end{columns}
+\end{frame}
+
+\begin{frame}{条件概率的定义}
+	因为
+	\[
+		P(B\mid A)=\dfrac{n(AB)}{n(A)}=\dfrac{\dfrac{n(AB)}{n(\Omega)}}{\dfrac{n(A)}{n(\Omega)}}=\dfrac{P(AB)}{P(A)},
+	\]
+	\pause
+	\begin{peroration}
+	一般地，设 \(A,B\) 为两个随机事件，且 \(P(A)>0\)，我们称
+	\[
+		P(B\mid A)=\dfrac{P(AB)}{P(A)}
+	\]
+	为在事件 \(A\) 发生的条件下，事件 \(B\) 发生的\textbf{条件概率}（conditional probability）.
+	\end{peroration}
+\end{frame}
+
+\begin{frame}{条件概率与独立性}
+	在问题 1 和问题 2 中，都有 \(P(B\mid A)\neq P(B)\).
+
+	\vspace{1em}
+	\begin{exploration}
+		如果 \(P(B\mid A)\) 与 \(P(B)\) 相等，那么事件 \(A\) 与 \(B\) 应满足什么条件？
+	\end{exploration}
+
+	\pause
+	\textbf{事实上：}
+	\begin{itemize}
+		\item 若 \(A\) 与 \(B\) 相互独立，即 \(P(AB)=P(A)P(B)\)，且 \(P(A)>0\)，则
+		\[
+			P(B\mid A)=\dfrac{P(AB)}{P(A)}=\dfrac{P(A)P(B)}{P(A)}=P(B).
+		\]
+		\item 反之，若 \(P(B\mid A)=P(B)\)，且 \(P(A)>0\)，则
+		\[
+			P(B)=\dfrac{P(AB)}{P(A)}\;\Rightarrow\; P(AB)=P(A)P(B).
+		\]
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{独立性的等价刻画}
+	\begin{peroration}
+		当 \(P(A)>0\) 时，当且仅当事件 \(A\) 与 \(B\) 相互独立时，有
+		\[
+			P(B\mid A)=P(B).
+		\]
+	\end{peroration}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		直观上看，当事件 \(A\) 与 \(B\) 相互独立时，事件 \(A\) 发生与否\textbf{不影响}事件 \(B\) 发生的概率.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{乘法公式}
+	\begin{exploration}
+		对于任意两个事件 \(A\) 与 \(B\)，如果已知 \(P(A)\) 与 \(P(B\mid A)\)，如何计算 \(P(AB)\) 呢？
+	\end{exploration}
+
+	\pause
+	由条件概率的定义，对任意两个事件 \(A\) 与 \(B\)，若 \(P(A)>0\)，则
+	\[
+		P(AB)=P(A)P(B\mid A).
+	\]
+	\pause
+	\begin{peroration}
+		我们称上式为概率的\textbf{乘法公式}.
+	\end{peroration}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{0}
+	\begin{exam}
+		在 5 道试题中有 3 道代数题和 2 道几何题，每次从中随机抽出 1 道题，抽出的题不再放回. 求：
+		\begin{enumerate}[(1)]
+			\item 第 1 次抽到代数题且第 2 次抽到几何题的概率；
+			\item 在第 1 次抽到代数题的条件下，第 2 次抽到几何题的概率.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	设 \(A=\)"第 1 次抽到代数题"，\(B=\)"第 2 次抽到几何题"，则"第 1 次代数且第 2 次几何"就是事件 \(AB\).
+\end{frame}
+
+\begin{frame}{例 1 解：方法 1}
+	\begin{solve}
+		\textbf{方法 1}（基于样本空间 \(\Omega\)）
+
+		(1) 从 5 道题中不放回地抽取 2 道，样本空间 \(\Omega\) 包含 \(n(\Omega)=A_5^2=5\times 4=20\) 个等可能样本点.
+
+		因为 \(n(AB)=A_3^1\times A_2^1=3\times 2=6\)，所以
+		\[
+			P(AB)=\dfrac{n(AB)}{n(\Omega)}=\dfrac{6}{20}=\dfrac{3}{10}.
+		\]
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) 显然 \(P(A)=\dfrac{3}{5}\). 由条件概率公式：
+		\[
+			P(B\mid A)=\dfrac{P(AB)}{P(A)}=\dfrac{\dfrac{3}{10}}{\dfrac{3}{5}}=\dfrac{1}{2}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 1 解：方法 2}
+	\begin{solve}
+		\textbf{方法 2}（缩小样本空间）
+
+		因为 \(n(A)=3\times 4=12\)，\(n(AB)=3\times 2=6\)，所以
+		\[
+			P(B\mid A)=\dfrac{n(AB)}{n(A)}=\dfrac{6}{12}=\dfrac{1}{2}.
+		\]
+		又 \(P(A)=\dfrac{3}{5}\)，利用乘法公式：
+		\[
+			P(AB)=P(A)P(B\mid A)=\dfrac{3}{5}\times\dfrac{1}{2}=\dfrac{3}{10}.
+		\]
+	\end{solve}
+	\pause
+	\begin{summarybox-answer}
+		在例 1 中，已知第 1 次抽到代数题，还余下 4 道题（代数、几何各 2 道），故 \(P(B\mid A)=\dfrac{2}{4}=\dfrac{1}{2}\). 这种"缩小样本空间"的方法通常更便捷.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{条件概率的性质}
+	条件概率只是缩小了样本空间，因此条件概率同样具有概率的性质. 设 \(P(A)>0\)，则：
+
+	\vspace{1em}
+	\begin{enumerate}[(1)]
+		\item \(P(\Omega\mid A)=1\)；
+		\vspace{0.5em}
+		\item 如果 \(B\) 和 \(C\) 是两个互斥事件，则
+		\[
+			P(B\cup C\mid A)=P(B\mid A)+P(C\mid A);
+		\]
+		\vspace{0.5em}
+		\item 设 \(\bar{B}\) 和 \(B\) 互为对立事件，则
+		\[
+			P(\bar{B}\mid A)=1-P(B\mid A).
+		\]
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{1}
+	\begin{exam}
+		已知 3 张奖券中只有 1 张有奖，甲、乙、丙 3 名同学依次不放回地各随机抽取 1 张. 他们中奖的概率与抽奖的次序有关吗？
+	\end{exam}
+	\pause
+	\begin{solve}
+		用 \(A,B,C\) 分别表示甲、乙、丙中奖的事件，则
+		\[
+			B=\bar{A}B,\qquad C=\bar{A}\bar{B}.
+		\]
+		\[
+			P(A)=\dfrac{1}{3};
+		\]
+		\[
+			P(B)=P(\bar{A}B)=P(\bar{A})P(B\mid\bar{A})=\dfrac{2}{3}\times\dfrac{1}{2}=\dfrac{1}{3};
+		\]
+		\[
+			P(C)=P(\bar{A}\bar{B})=P(\bar{A})P(\bar{B}\mid\bar{A})=\dfrac{2}{3}\times\dfrac{1}{2}=\dfrac{1}{3}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 2 结论}
+	因为
+	\[
+		P(A)=P(B)=P(C)=\dfrac{1}{3},
+		\]
+	所以\textbf{中奖的概率与抽奖的次序无关}.
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		事实上，在抽奖问题中，无论是放回随机抽取还是不放回随机抽取，中奖的概率都与抽奖的次序\textbf{无关}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{2}
+	\begin{exam}
+		银行储蓄卡的密码由 6 位数字组成. 某人在自助取款机上取钱时，忘记了密码的最后 1 位数字. 求：
+		\begin{enumerate}[(1)]
+			\item 任意按最后 1 位数字，不超过 2 次就按对的概率；
+			\item 如果记得密码的最后 1 位是偶数，不超过 2 次就按对的概率.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\textbf{分析：}"不超过 2 次就按对" = "第 1 次按对" \(\cup\) "第 1 次按错但第 2 次按对".
+\end{frame}
+
+\begin{frame}{例 3 解}
+	设 \(A_i=\)"第 \(i\) 次按对密码"（\(i=1,2\)），则
+	\[
+		A=A_1\cup\bar{A}_1 A_2.
+	\]
+	\(A_1\) 与 \(\bar{A}_1 A_2\) 互斥，由加法公式及乘法公式：
+
+	\pause
+	(1)
+	\[
+		\begin{aligned}
+			P(A)&=P(A_1)+P(\bar{A}_1 A_2)\\
+			    &=P(A_1)+P(\bar{A}_1)P(A_2\mid\bar{A}_1)\\
+			    &=\dfrac{1}{10}+\dfrac{9}{10}\times\dfrac{1}{9}=\dfrac{1}{5}.
+		\end{aligned}
+	\]
+
+	\pause
+	(2) 设 \(D=\)"最后 1 位密码为偶数"，则
+	\[
+		P(A\mid D)=P(A_1\mid D)+P(\bar{A}_1 A_2\mid D)=\dfrac{1}{5}+\dfrac{4}{5}\times\dfrac{1}{4}=\dfrac{2}{5}.
+	\]
+\end{frame}
+
+\begin{frame}{课堂练习（教材 P48）}
+	\begin{enumerate}
+		\item 设 \(A\subset B\)，且 \(P(A)=0.3\)，\(P(B)=0.6\). 根据事件包含关系的意义及条件概率的意义，直接写出 \(P(B\mid A)\) 和 \(P(A\mid B)\) 的值，再由条件概率公式进行验证.
+		\vspace{0.5em}
+		\item 从一副不含大小王的 52 张扑克牌中，每次随机抽出 1 张，不放回. 已知第 1 次抽到 A 牌，求第 2 次抽到 A 牌的概率.
+		\vspace{0.5em}
+		\item 袋子中有 10 个大小相同的小球，其中 7 个白球，3 个黑球. 每次随机摸出 1 个球，不放回. 求：
+		\begin{enumerate}[(1)]
+			\item 在第 1 次摸到白球的条件下，第 2 次摸到白球的概率；
+			\item 两次都摸到白球的概率.
+		\end{enumerate}
+	\end{enumerate}
+\end{frame}
+
+%=================================================================
+\section{全概率公式}
+%=================================================================
+
+\begin{frame}{思考：第 2 次摸到红球的概率}
+	从有 \(a\) 个红球和 \(b\) 个蓝球的袋子中，每次随机摸出 1 个球，摸出的球不再放回.
+
+	\vspace{1em}
+	显然，第 1 次摸到红球的概率为 \(\dfrac{a}{a+b}\).
+
+	\pause
+	\vspace{1em}
+	\begin{summarybox}
+		那么\textbf{第 2 次}摸到红球的概率是多大？如何计算这个概率呢？
+	\end{summarybox}
+
+	\vspace{1em}
+	\pause
+	因为抽签具有公平性，所以第 2 次摸到红球的概率也应该是 \(\dfrac{a}{a+b}\). 但这个结果并不显然——因为第 2 次摸球的结果受第 1 次摸球结果的影响.
+\end{frame}
+
+\begin{frame}{树状图：两次摸球}
+	用 \(R_i\) 表示事件"第 \(i\) 次摸到红球"，\(B_i\) 表示事件"第 \(i\) 次摸到蓝球"，\(i=1,2\).
+
+	\begin{center}
+	\begin{tikzpicture}[
+		node distance=1.2cm and 1.8cm,
+		level 1/.style={sibling distance=3.2cm},
+		level 2/.style={sibling distance=2.0cm},
+		every node/.style={align=center},
+	]
+		% root
+		\node {开始}
+		child {node {$R_1$}
+			child {node {$R_2R_1$\\红,红}}
+			child {node {$B_2R_1$\\红,蓝}}
+		}
+		child {node {$B_1$}
+			child {node {$R_2B_1$\\蓝,红}}
+			child {node {$B_2B_1$\\蓝,蓝}}
+		};
+	\end{tikzpicture}
+	\end{center}
+
+	事件 \(R_2\) 可按第 1 次可能的摸球结果表示为两个互斥事件的并：
+	\[
+		R_2=R_1R_2\cup B_1R_2.
+	\]
+\end{frame}
+
+\begin{frame}{推导：第 2 次摸到红球的概率}
+	利用概率的加法公式和乘法公式：
+	\[
+		\begin{aligned}
+			P(R_2)&=P(R_1R_2\cup B_1R_2)\\
+			      &=P(R_1R_2)+P(B_1R_2)\\
+			      &=P(R_1)P(R_2\mid R_1)+P(B_1)P(R_2\mid B_1)\\
+			      &=\dfrac{a}{a+b}\cdot\dfrac{a-1}{a+b-1}+\dfrac{b}{a+b}\cdot\dfrac{a}{a+b-1}\\
+			      &=\dfrac{a(a-1)+ab}{(a+b)(a+b-1)}=\dfrac{a}{a+b}.
+		\end{aligned}
+	\]
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		上述方法：按某种标准将复杂事件表示为\textbf{两两互斥}事件的并，再由加法公式和乘法公式求概率.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{全概率公式}
+	\begin{peroration}
+		一般地，设 \(A_1,A_2,\ldots,A_n\) 是一组两两互斥的事件，
+		\[
+			A_1\cup A_2\cup\cdots\cup A_n=\Omega,
+		\]
+		且 \(P(A_i)>0\)，\(i=1,2,\ldots,n\)，则对任意事件 \(B\subset\Omega\)，有
+		\[
+			P(B)=\sum_{i=1}^{n}P(A_i)P(B\mid A_i).
+		\]
+		我们称上面的公式为\textbf{全概率公式}（total probability formula）.
+	\end{peroration}
+
+	\vspace{1em}
+	全概率公式是概率论中最基本的公式之一.
+\end{frame}
+
+\begin{frame}{全概率公式的韦恩图}
+	\begin{columns}[c]
+		\column{0.55\textwidth}
+		\begin{tikzpicture}[scale=0.9]
+			\draw[thick, fill=gray!5] (0,0) rectangle (6,4);
+			\node[above right] at (6,4) {$\Omega$};
+			% three slices A1, A2, A3
+			\draw[thick, fill=blue!20] (0,0) -- (0,4) arc(180:270:2) -- cycle;
+			\node at (0.8,1.2) {$A_1$};
+			\draw[thick, fill=green!20] (0,4) arc(180:90:2) -- (6,4) -- (6,2.5) arc(90:0:1.5) -- cycle;
+			\node at (3,3.2) {$A_2$};
+			\draw[thick, fill=orange!20] (6,2.5) arc(0:-90:1.5) -- (6,0) -- (0,0) -- cycle;
+			\node at (4.5,1) {$A_3$};
+			% B ellipse overlapping
+			\draw[thick, dashed, fill=red!15] (3,2) ellipse (1.6 and 1.2);
+			\node[red!60!black] at (3,2.3) {$B$};
+		\end{tikzpicture}
+
+		\column{0.42\textwidth}
+		\(A_1,A_2,A_3\) 两两互斥且覆盖 \(\Omega\)（称为\textbf{样本空间的一个划分}）.
+
+		\vspace{0.5em}
+		事件 \(B\) 被分割为：
+		\[
+			B=BA_1\cup BA_2\cup BA_3.
+		\]
+
+		\vspace{0.5em}
+		故
+		\[
+			P(B)=\sum_{i=1}^{3}P(A_i)P(B\mid A_i).
+		\]
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{3}
+	\begin{exam}
+		某学校有 \(A,B\) 两家餐厅，王同学第 1 天午餐时随机地选择一家餐厅用餐. 如果第 1 天去 \(A\) 餐厅，那么第 2 天去 \(A\) 餐厅的概率为 0.6；如果第 1 天去 \(B\) 餐厅，那么第 2 天去 \(A\) 餐厅的概率为 0.8. 计算王同学第 2 天去 \(A\) 餐厅用餐的概率.
+	\end{exam}
+	\pause
+	设 \(A_1=\)"第 1 天去 \(A\) 餐厅"，\(B_1=\)"第 1 天去 \(B\) 餐厅"，\(A_2=\)"第 2 天去 \(A\) 餐厅"，则
+	\[
+		\Omega=A_1\cup B_1,\quad A_1\text{ 与 }B_1\text{ 互斥}.
+	\]
+	由题意：
+	\[
+		P(A_1)=P(B_1)=0.5,\quad P(A_2\mid A_1)=0.6,\quad P(A_2\mid B_1)=0.8.
+	\]
+\end{frame}
+
+\begin{frame}{例 4 解}
+	\begin{solve}
+		由全概率公式：
+		\[
+			\begin{aligned}
+				P(A_2)&=P(A_1)P(A_2\mid A_1)+P(B_1)P(A_2\mid B_1)\\
+				      &=0.5\times 0.6+0.5\times 0.8\\
+				      &=0.7.
+			\end{aligned}
+		\]
+	\end{solve}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		因此，王同学第 2 天去 \(A\) 餐厅用餐的概率为 \(0.7\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{4}
+	\begin{exam}
+		有 3 台车床加工同一型号的零件，第 1 台加工的次品率为 \(6\%\)，第 2、3 台加工的次品率均为 \(5\%\)，加工出来的零件混放在一起. 已知第 1、2、3 台车床加工的零件数分别占总数的 \(25\%\)、\(30\%\)、\(45\%\).
+		\begin{enumerate}[(1)]
+			\item 任取一个零件，计算它是次品的概率；
+			\item 如果取到的零件是次品，计算它是第 \(i\)（\(i=1,2,3\)）台车床加工的概率.
+		\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例 5 分析与已知条件}
+	设 \(B=\)"任取一零件为次品"，\(A_i=\)"零件为第 \(i\) 台车床加工"（\(i=1,2,3\)），则
+	\[
+		\Omega=A_1\cup A_2\cup A_3,\quad A_1,A_2,A_3\text{ 两两互斥}.
+	\]
+
+	\vspace{1em}
+	由题意：
+	\[
+		\begin{aligned}
+			P(A_1)&=0.25,\quad P(A_2)=0.3,\quad P(A_3)=0.45,\\
+			P(B\mid A_1)&=0.06,\quad P(B\mid A_2)=P(B\mid A_3)=0.05.
+		\end{aligned}
+	\]
+\end{frame}
+
+\begin{frame}{例 5（1）解：全概率公式}
+	\begin{solve}
+		由全概率公式：
+		\[
+			\begin{aligned}
+				P(B)&=P(A_1)P(B\mid A_1)+P(A_2)P(B\mid A_2)+P(A_3)P(B\mid A_3)\\
+				    &=0.25\times 0.06+0.3\times 0.05+0.45\times 0.05\\
+				    &=0.015+0.015+0.0225\\
+				    &=0.0525.
+			\end{aligned}
+		\]
+	\end{solve}
+
+	\vspace{1em}
+	即任取一个零件为次品的概率为 \(0.0525\).
+\end{frame}
+
+\begin{frame}{例 5（2）解：后验概率}
+	"取到次品，求是第 \(i\) 台车床加工"即求 \(P(A_i\mid B)\).
+
+	\pause
+	\begin{solve}
+		\[
+			P(A_1\mid B)=\dfrac{P(A_1B)}{P(B)}=\dfrac{P(A_1)P(B\mid A_1)}{P(B)}=\dfrac{0.25\times 0.06}{0.0525}=\dfrac{2}{7}.
+		\]
+		类似地：
+		\[
+			P(A_2\mid B)=\dfrac{0.3\times 0.05}{0.0525}=\dfrac{2}{7},\qquad
+			P(A_3\mid B)=\dfrac{0.45\times 0.05}{0.0525}=\dfrac{3}{7}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{先验概率与后验概率}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[先验概率 \(P(A_i)\)]
+			试验之前就已知的概率，是第 \(i\) 台车床加工零件所占的比例.
+		\end{summarybox}
+
+		\column{0.48\textwidth}
+		\begin{summarybox}[后验概率 \(P(A_i\mid B)\)]
+			已知抽到次品（\(B\) 发生）后，这件次品来自第 \(i\) 台车床的可能性大小.
+		\end{summarybox}
+	\end{columns}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		如果对加工的次品要求操作员承担相应责任，那么 \(\dfrac{2}{7},\dfrac{2}{7},\dfrac{3}{7}\) 就分别是第 1、2、3 台车床操作员应承担的份额.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{贝叶斯公式（选学）}
+	将例 5 中的问题 (2) 一般化，得到贝叶斯公式.
+
+	\vspace{1em}
+	\begin{peroration}
+		\textbf{贝叶斯公式}（Bayes formula）：设 \(A_1,A_2,\ldots,A_n\) 是一组两两互斥的事件，
+		\[
+			A_1\cup A_2\cup\cdots\cup A_n=\Omega,
+		\]
+		且 \(P(A_i)>0\)，\(i=1,2,\ldots,n\)，则对任意事件 \(B\subset\Omega\)，\(P(B)>0\)，有
+		\[
+			P(A_i\mid B)=\dfrac{P(A_i)P(B\mid A_i)}{\displaystyle\sum_{k=1}^{n}P(A_k)P(B\mid A_k)},\quad i=1,2,\ldots,n.
+		\]
+	\end{peroration}
+\end{frame}
+
+\begin{frame}
+	\setcounter{exam}{5}
+	\begin{exam}
+		在数字通信中，信号由数字 0 和 1 组成的序列. 由于随机因素干扰，发送的信号 0 或 1 可能被错误接收为 1 或 0. 已知发送信号 0 时，接收为 0 和 1 的概率分别为 0.9 和 0.1；发送信号 1 时，接收为 1 和 0 的概率分别为 0.95 和 0.05. 假设发送信号 0 和 1 是等可能的.
+		\begin{enumerate}[(1)]
+			\item 分别求接收的信号为 0 和 1 的概率；
+			\item 已知接收的信号为 0，求发送的信号是 1 的概率.
+		\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例 6：通信模型树状图}
+	设 \(A=\)"发送信号为 0"，\(B=\)"接收信号为 0"，则 \(\bar{A}=\)"发送信号为 1"，\(\bar{B}=\)"接收信号为 1".
+
+	\begin{center}
+	\begin{tikzpicture}[
+		every node/.style={align=center},
+		level 1/.style={sibling distance=4cm},
+		level 2/.style={sibling distance=2.5cm},
+	]
+		\node {发送}
+		child {node {$A=0$\\$P(A)=0.5$}
+			child {node {$B=0$\\$P(B\mid A)=0.9$}}
+			child {node {$\bar{B}=1$\\$P(\bar{B}\mid A)=0.1$}}
+		}
+		child {node {$\bar{A}=1$\\$P(\bar{A})=0.5$}
+			child {node {$B=0$\\$P(B\mid\bar{A})=0.05$}}
+			child {node {$\bar{B}=1$\\$P(\bar{B}\mid\bar{A})=0.95$}}
+		};
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例 6 解}
+	\begin{solve}
+		(1) 由全概率公式：
+		\[
+			P(B)=P(A)P(B\mid A)+P(\bar{A})P(B\mid\bar{A})=0.5\times 0.9+0.5\times 0.05=0.475.
+		\]
+		\[
+			P(\bar{B})=1-P(B)=1-0.475=0.525.
+		\]
+	\end{solve}
+
+	\pause
+	\begin{solve}
+		(2) 由贝叶斯公式，已知接收为 0，发送为 1 的概率：
+		\[
+			P(\bar{A}\mid B)=\dfrac{P(\bar{A})P(B\mid\bar{A})}{P(B)}=\dfrac{0.5\times 0.05}{0.475}=\dfrac{1}{19}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习（教材 P52）}
+	\begin{enumerate}
+		\item 现有 12 道四选一的单选题，学生张君对其中 9 道题有思路，3 道题完全没有思路. 有思路的题做对的概率为 0.9，没有思路的题只好任意猜一个答案，猜对答案的概率为 0.25. 张君从这 12 道题中随机选择 1 题，求他做对该题的概率.
+		\vspace{0.5em}
+		\item 两批同种规格的产品，第一批占 \(40\%\)，次品率为 \(5\%\)；第二批占 \(60\%\)，次品率为 \(4\%\). 将两批产品混合，从混合产品中任取 1 件.
+		\begin{enumerate}[(1)]
+			\item 求这件产品是合格品的概率；
+			\item 已知取到的是合格品，求它取自第一批产品的概率.
+		\end{enumerate}
+	\end{enumerate}
+\end{frame}
+
+%=================================================================
+\section{课堂小结与作业}
+%=================================================================
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+
+	\vspace{1em}
+	\begin{enumerate}[(1)]
+		\item \textbf{条件概率}：\(\;P(B\mid A)=\dfrac{P(AB)}{P(A)}\)，其中 \(P(A)>0\).
+		\vspace{0.3em}
+		\item \textbf{乘法公式}：\(\;P(AB)=P(A)P(B\mid A)\).
+		\vspace{0.3em}
+		\item \textbf{全概率公式}：\(\;P(B)=\displaystyle\sum_{i=1}^{n}P(A_i)P(B\mid A_i)\).
+		\vspace{0.3em}
+		\item \textbf{贝叶斯公式}（选学）：\(\;P(A_i\mid B)=\dfrac{P(A_i)P(B\mid A_i)}{\sum_{k=1}^{n}P(A_k)P(B\mid A_k)}\).
+		\vspace{0.3em}
+		\item 条件概率的性质：\(P(\Omega\mid A)=1\)；互斥可加；对立互补.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P52 习题 7.1\quad 复习巩固：第 1、2、3、4、5、6 题
+			\item 教材 P53\quad 综合应用：第 7、8 题
+			\item 教材 P53\quad 拓广探索：第 9、10 题
+		\end{enumerate}
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{课外阅读：}阅读教材 P53--55"贝叶斯公式与人工智能"，了解贝叶斯方法在 AlphaGo 等学习型人工智能中的应用.
+	\end{summarybox-answer}
+\end{frame}
+
+\end{document}

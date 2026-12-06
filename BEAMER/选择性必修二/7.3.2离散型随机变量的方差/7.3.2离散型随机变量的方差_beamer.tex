@@ -1,0 +1,335 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.3.2 离散型随机变量的方差]{7.3.2 离散型随机变量的方差}
+\subtitle{方差、标准差的定义、意义与性质}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题引入}
+
+\begin{frame}{探究：哪位射手更稳定？}
+	甲、乙两名射手射击，命中环数 \(X,Y\) 的分布列如下：
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{c|ccc}
+			\(X\)（甲） & 8 & 9 & 10 \\ \hline
+			\(P\) & \(0.2\) & \(0.6\) & \(0.2\)
+		\end{tabular}
+		\qquad
+		\begin{tabular}{c|ccc}
+			\(Y\)（乙） & 8 & 9 & 10 \\ \hline
+			\(P\) & \(0.4\) & \(0.2\) & \(0.4\)
+		\end{tabular}
+	\end{center}
+	两人平均成绩：
+	\[
+		E(X)=E(Y)=9\ \text{环}.
+	\]
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		平均相同，但两人成绩的``波动''一样吗？谁更稳定？
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{直观分析}
+	\begin{columns}[t]
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				\begin{axis}[width=5.5cm,height=3.8cm,ybar,bar width=10pt,
+					xmin=7.5,xmax=10.5,ymin=0,ymax=0.7,
+					xtick={8,9,10},ytick={0.2,0.4,0.6},
+					axis lines=middle,xlabel={$X$},ylabel={$P$}]
+				\addplot[fill=cyan!60!blue,draw=cyan!60!blue] coordinates {(8,0.2)(9,0.6)(10,0.2)};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+		\column{0.5\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				\begin{axis}[width=5.5cm,height=3.8cm,ybar,bar width=10pt,
+					xmin=7.5,xmax=10.5,ymin=0,ymax=0.7,
+					xtick={8,9,10},ytick={0.2,0.4,0.6},
+					axis lines=middle,xlabel={$Y$},ylabel={$P$}]
+				\addplot[fill=xy_orange,draw=xy_orange] coordinates {(8,0.4)(9,0.2)(10,0.4)};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{columns}
+	乙的成绩更分散，波动更大. 需要一个量来度量这种\textbf{偏离平均的程度}.
+\end{frame}
+
+\section{方差的定义}
+
+\begin{frame}{方差与标准差}
+	\begin{summarybox}[方差]
+		设离散型随机变量 \(X\) 的均值为 \(E(X)\)，称
+		\[
+			D(X)=\sum_{i=1}^{n}\big[x_i-E(X)\big]^2\,p_i
+		\]
+		为随机变量 \(X\) 的\textbf{方差}（variance）. 称
+		\[
+			\sigma(X)=\sqrt{D(X)}
+		\]
+		为 \(X\) 的\textbf{标准差}（standard deviation）.
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\(D(X)\) 越小，说明 \(X\) 的取值越\textbf{集中}、越稳定；\(D(X)\) 越大，取值越\textbf{分散}、波动越大.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{比较两位射手}
+	\begin{solve}
+		甲：\(E(X)=9\)，
+		\[
+			D(X)=(8-9)^2\times0.2+(9-9)^2\times0.6+(10-9)^2\times0.2=0.4.
+		\]
+	\end{solve}
+	\begin{solve}
+		乙：\(E(Y)=9\)，
+		\[
+			D(Y)=(8-9)^2\times0.4+(9-9)^2\times0.2+(10-9)^2\times0.4=0.8.
+		\]
+	\end{solve}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		因为 \(D(X)=0.4 < D(Y)=0.8\)，所以甲的成绩比乙\textbf{更稳定}.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{方差的性质}
+
+\begin{frame}{方差的性质}
+	\begin{summarybox}[性质]
+		设 \(X\) 为随机变量，\(a,b\) 为常数，则
+		\[
+			D(aX+b)=a^2D(X).
+		\]
+		特别地：
+		\begin{itemize}
+			\item \(D(aX)=a^2D(X)\)（加减常数不影响波动）；
+			\item \(D(X+b)=D(X)\)；
+			\item 若 \(X\equiv C\)（常数），则 \(D(C)=0\).
+		\end{itemize}
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		方差常用计算公式：\(\;D(X)=E(X^2)-[E(X)]^2\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：求方差与标准差}
+	\begin{exam}
+		随机变量 \(X\) 的分布列为
+		\begin{center}
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{c|ccc}
+				\(X\) & \(0\) & \(1\) & \(2\) \\ \hline
+				\(P\) & \(0.3\) & \(0.5\) & \(0.2\)
+			\end{tabular}
+		\end{center}
+		求 \(E(X)\)、\(D(X)\) 与 \(\sigma(X)\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		\(E(X)=0\times0.3+1\times0.5+2\times0.2=0.9\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1解答}
+	\begin{solve}
+		\[
+			\begin{aligned}
+			D(X)&=(0-0.9)^2\times0.3+(1-0.9)^2\times0.5+(2-0.9)^2\times0.2\\
+			&=0.243+0.005+0.242=0.49.
+			\end{aligned}
+		\]
+		\[
+			\sigma(X)=\sqrt{0.49}=0.7.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：投资风险比较}
+	\begin{exam}
+		两种理财产品收益 \(X,Y\)（万元）满足 \(E(X)=E(Y)=2\)，\(D(X)=0.2\)，\(D(Y)=1.5\). 若你是稳健型投资者，应选哪种产品？
+	\end{exam}
+	\pause
+	\begin{solve}
+		两种产品平均收益相同，但 \(D(X)=0.2 < D(Y)=1.5\)，说明产品 \(X\) 收益波动小、风险低.
+	\end{solve}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		稳健型投资者应选择产品 \(X\)：平均收益相同而风险更小.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		已知 \(E(X)=3\)，\(D(X)=2\). 求 \(E(2X+3)\) 和 \(D(2X+3)\).
+	\end{question}
+	\pause
+	\begin{solve}
+		\[
+			E(2X+3)=2E(X)+3=2\times3+3=9.
+		\]
+		\[
+			D(2X+3)=2^2D(X)=4\times2=8.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 方差定义：\(\displaystyle D(X)=\sum_i[x_i-E(X)]^2p_i\)
+		\item 标准差：\(\sigma(X)=\sqrt{D(X)}\)
+		\item 意义：度量取值的波动（离散）程度，越小越稳定
+		\item 性质：\(D(aX+b)=a^2D(X)\)，\(D(X+b)=D(X)\)
+		\item 简化公式：\(D(X)=E(X^2)-[E(X)]^2\)
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P70 练习 1、2、3
+			\item 习题7.3\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,660 @@
+\documentclass[aspectratio=169,13pt,t]{beamer}
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period,}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\BeforeBeginEnvironment{peroration}{%
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+  \setbeamercolor{block title}{bg=xy_blue,fg=white}
+  \setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+  \setbeamercolor{block title}{bg=xy_orange,fg=white}
+  \setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+  \setbeamercolor{block title}{bg=xy_blue,fg=white}
+  \setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+  \setbeamercolor{block title}{bg=xy_orange,fg=white}
+  \setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+  \setbeamercolor{block title}{bg=xy_green,fg=white}
+  \setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+  \begingroup
+  \setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+  \setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+  \endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}
+\setbeamercolor{prooft body}{fg=red, bg=red!5}
+\setbeamerfont{prooft head}{series=\bfseries}
+\setbeamerfont{question body}{shape=\upshape}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+  colback=purple!10,
+  colframe=purple!70!black,
+  fonttitle=\bfseries,
+  title=#1,
+  arc=1mm,
+  boxrule=0pt,drop shadow,
+  left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+  width=0.9\textwidth,
+  colback=white,
+  blanker,
+  borderline west={2pt}{20pt}{cyan},
+  left=10mm, right=2mm, top=2mm, bottom=2mm,
+  }
+\title[8.2 一元线性回归模型及其应用]{8.2 一元线性回归模型及其应用}
+\subtitle{最小二乘法、经验回归方程与残差分析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{3pt}
+  \setlength{\belowdisplayskip}{3pt}
+  \setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+  \titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+  \tableofcontents
+\end{frame}
+
+\section{一元线性回归模型}
+
+\begin{frame}{问题情境：儿子身高与父亲身高}
+  生活经验告诉我们，儿子的身高与父亲的身高不仅线性相关，而且还是正相关。为了进一步研究两者之间的关系，有人调查了某所高校 14 名男大学生的身高及其父亲的身高，得到数据如表 8.2-1。
+  \vspace{-0.3em}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \small
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    编号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\ \hline
+    父亲身高/cm & 174 & 170 & 173 & 169 & 182 & 172 & 180 & 172 & 168 & 166 & 182 & 173 & 164 & 180 \\ \hline
+    儿子身高/cm & 176 & 176 & 170 & 170 & 185 & 176 & 178 & 174 & 170 & 168 & 178 & 172 & 165 & 182 \\ \hline
+  \end{tabular}
+  \end{center}
+  \vspace{-0.3em}
+  以横轴表示父亲身高、纵轴表示儿子身高建立直角坐标系，散点大致分布在一条从左下角到右上角的直线附近，表明儿子身高和父亲身高\textbf{线性相关}。样本相关系数 \(r\approx 0.886\)。
+\end{frame}
+
+\begin{frame}{散点图：儿子身高 vs 父亲身高}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=6cm,
+      xmin=162, xmax=186,
+      ymin=162, ymax=190,
+      xtick={165,170,175,180,185},
+      ytick={165,170,175,180,185},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={父亲身高/cm}, ylabel={儿子身高/cm},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.5pt, color=xy_blue] coordinates {
+      (174,176)(170,176)(173,170)(169,170)(182,185)(172,176)(180,178)
+      (172,174)(168,170)(166,168)(182,178)(173,172)(164,165)(180,182)
+    };
+    \end{axis}
+  \end{tikzpicture}
+  \captionof{figure}{儿子身高与父亲身高散点图}
+  \end{center}
+\end{frame}
+
+\begin{frame}{为什么不能用函数模型？}
+  \begin{summarybox-answer}
+    在表 8.2-1 的数据中，存在父亲身高相同而儿子身高不同的情况。例如，第 6 个和第 8 个观测的父亲身高均为 172\,cm，而对应的儿子身高分别为 176\,cm 和 174\,cm。
+  \end{summarybox-answer}
+  \vspace{0.5em}
+  \pause
+  \begin{summarybox}[结论]
+    儿子身高和父亲身高之间\textbf{不是函数关系}，不能用函数模型刻画。但二者有较强的线性相关关系，因此可以用一次函数来刻画父亲身高对儿子身高的影响，而把影响儿子身高的其他因素作为\textbf{随机误差}。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{一元线性回归模型}
+  用 \(x\) 表示父亲身高，\(Y\) 表示儿子身高，\(e\) 表示随机误差。假定随机误差 \(e\) 的均值为 0，方差为与父亲身高无关的定值 \(\sigma^2\)，则它们之间的关系可以表示为
+  \begin{definition}
+    \[
+      \begin{cases}
+        Y = bx + a + e,\\
+        E(e)=0,\ D(e)=\sigma^2.
+      \end{cases}
+    \]
+    称上式为 \(Y\) 关于 \(x\) 的\textbf{一元线性回归模型}。
+  \end{definition}
+  \vspace{0.3em}
+  \pause
+  \begin{columns}
+    \column{0.48\textwidth}
+    \begin{summarybox}[变量]
+      \(Y\)：因变量（响应变量）；\\
+      \(x\)：自变量（解释变量）。
+    \end{summarybox}
+    \column{0.48\textwidth}
+    \begin{summarybox}[参数]
+      \(a\)：截距参数；\\
+      \(b\)：斜率参数；\\
+      \(e\)：随机误差。
+    \end{summarybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{随机误差 \(e\) 的来源}
+  在研究儿子身高与父亲身高的关系时，产生随机误差 \(e\) 的原因有：
+  \begin{enumerate}
+    \item 除父亲身高外，其他可能影响儿子身高的因素，比如母亲身高、生活环境、饮食习惯和锻炼时间等；
+    \item 在测量儿子身高时，由于测量工具、测量精度所产生的测量误差；
+    \item 实际问题中，我们不知道儿子身高和父亲身高的相关关系是什么，可以利用一元线性回归模型来近似这种关系，这种近似也是产生随机误差 \(e\) 的原因。
+  \end{enumerate}
+\end{frame}
+
+\section{最小二乘法与经验回归方程}
+
+\begin{frame}{问题：如何找到"最佳"直线？}
+  在一元线性回归模型中，参数 \(a\) 和 \(b\) 未知，需要根据成对样本数据进行估计。
+  \vspace{0.5em}
+  \pause
+  \begin{summarybox-answer}
+    通过成对样本数据估计这两个参数，相当于寻找一条适当的直线，使表示成对样本数据的这些散点\textbf{在整体上与这条直线最接近}。
+  \end{summarybox-answer}
+  \vspace{0.5em}
+  \pause
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    \begin{axis}[width=7cm,height=4.5cm,axis lines=middle,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$Y$}]
+    \addplot[only marks,mark=*,mark size=2pt,color=xy_blue] coordinates {(1,2)(2,3)(3,2.5)(4,4)(5,4.5)(6,5)};
+    \addplot[color=xy_orange,line width=1.5pt,domain=0:7] {0.6*x+1.3};
+    \draw[->,>=Stealth,color=xy_green!70!black,thick] (2,3) -- (2,2.5);
+    \draw[->,>=Stealth,color=xy_green!70!black,thick] (4,4) -- (4,3.7);
+    \draw[->,>=Stealth,color=xy_green!70!black,thick] (6,5) -- (6,4.9);
+    \node[right,xy_green!70!black] at (6.2,4.5) {竖直距离};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{最小二乘法的思想}
+  设 \(n\) 对样本数据为 \((x_1,Y_1),(x_2,Y_2),\ldots,(x_n,Y_n)\)。由 \(Y_i=bx_i+a+e_i\)，得 \(e_i=Y_i-(bx_i+a)\)。
+  \vspace{0.3em}
+  用各散点到直线的\textbf{竖直距离的平方和}来刻画"整体接近程度"：
+  \begin{definition}
+    \[
+      Q = \sum_{i=1}^n \big(Y_i - bx_i - a\big)^2 = \sum_{i=1}^n e_i^2.
+    \]
+    取使 \(Q\) 达到最小的 \(a\)、\(b\) 的值，作为截距和斜率的估计值。这种方法叫做\textbf{最小二乘法}。
+  \end{definition}
+\end{frame}
+
+\begin{frame}{最小二乘估计公式}
+  记 \(\bar x=\dfrac{1}{n}\sum_{i=1}^n x_i\)，\(\bar Y=\dfrac{1}{n}\sum_{i=1}^n Y_i\)。将 \(Q(a,b)\) 展开并化简，可得当
+  \begin{definition}
+    \[
+      \begin{cases}
+        \hat b = \dfrac{\displaystyle\sum_{i=1}^n (x_i-\bar x)(Y_i-\bar Y)}
+                      {\displaystyle\sum_{i=1}^n (x_i-\bar x)^2},\\[1.2em]
+        \hat a = \bar Y - \hat b\,\bar x
+      \end{cases}
+    \]
+    时，\(Q\) 达到最小。称 \(\hat b\)、\(\hat a\) 为 \(b\)、\(a\) 的\textbf{最小二乘估计}。
+  \end{definition}
+  \vspace{0.3em}
+  \pause
+  \begin{summarybox-answer}
+    将 \(\hat Y=\hat b x+\hat a\) 称为 \(Y\) 关于 \(x\) 的\textbf{经验回归方程}，其图形称为\textbf{经验回归直线}。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{案例：儿子身高关于父亲身高的经验回归方程}
+  对于表 8.2-1 中的数据，利用公式计算得
+  \[
+    \hat b = 0.839,\quad \hat a = 28.957,
+  \]
+  得到儿子身高 \(Y\) 关于父亲身高 \(x\) 的经验回归方程为
+  \[
+    \hat Y = 0.839\,x + 28.957.
+  \]
+  \vspace{-0.5em}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=9cm, height=5.5cm,
+      xmin=162, xmax=186,
+      ymin=162, ymax=190,
+      xtick={165,170,175,180,185},
+      ytick={165,170,175,180,185},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={父亲身高/cm}, ylabel={儿子身高/cm},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_blue] coordinates {
+      (174,176)(170,176)(173,170)(169,170)(182,185)(172,176)(180,178)
+      (172,174)(168,170)(166,168)(182,178)(173,172)(164,165)(180,182)
+    };
+    \addplot[color=xy_orange, line width=1.5pt, domain=162:186] {0.839*x+28.957};
+    \node[above right, xy_orange] at (168,171) {$\hat Y=0.839x+28.957$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{回归系数的解释}
+  \begin{summarybox}[斜率 \(\hat b\) 的含义]
+    经验回归方程 \(\hat Y=0.839x+28.957\) 的斜率可以解释为：父亲身高每增加 \(1\,\text{cm}\)，其儿子身高\textbf{平均增加} \(0.839\,\text{cm}\)。
+  \end{summarybox}
+  \vspace{0.5em}
+  \pause
+  \begin{summarybox}[回归现象]
+    高个子父亲有生高个子儿子的趋势，但一群高个子父亲的儿子们的平均身高要\textbf{低于}父亲们的平均身高。例如：
+    \[
+      x=185\,\text{cm}\ \Rightarrow\ \hat Y=184.172\,\text{cm};
+    \]
+    矮个子父亲有生矮个子儿子的趋势，但一群矮个子父亲的儿子们的平均身高要\textbf{高于}父亲们的平均身高。例如：
+    \[
+      x=170\,\text{cm}\ \Rightarrow\ \hat Y=171.587\,\text{cm}.
+    \]
+  \end{summarybox}
+\end{frame}
+
+\section{残差分析与决定系数}
+
+\begin{frame}{残差与残差图}
+  对于响应变量 \(Y\)：
+  \begin{itemize}
+    \item 通过观测得到的数据称为\textbf{观测值} \(Y_i\)；
+    \item 通过经验回归方程得到的 \(\hat Y_i\) 称为\textbf{预测值}；
+    \item 观测值减去预测值称为\textbf{残差}：
+    \[
+      \hat e_i = Y_i - \hat Y_i.
+    \]
+  \end{itemize}
+  \vspace{0.3em}
+  \pause
+  例如，对于表 8.2-1 中的第 6 个观测（父亲身高 172\,cm）：
+  \[
+    Y_6=176,\quad \hat Y_6=0.839\times172+28.957=173.265,
+  \]
+  \[
+    \hat e_6 = 176-173.265 = 2.735\,\text{cm}.
+  \]
+\end{frame}
+
+\begin{frame}{残差图示例}
+  用父亲身高作为横坐标，残差作为纵坐标，可以画出残差图：
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=5cm,
+      xmin=162, xmax=186,
+      ymin=-5.5, ymax=5.5,
+      xtick={165,170,175,180,185},
+      ytick={-4,-2,0,2,4},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={父亲身高/cm}, ylabel={残差/cm},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_green!60!black] coordinates {
+      (174,1.057)(170,4.413)(173,-4.104)(169,-0.748)(182,3.345)
+      (172,2.735)(180,-1.977)(172,0.735)(168,0.091)(166,-0.231)
+      (182,-3.655)(173,-2.104)(164,-1.553)(180,2.023)
+    };
+    \addplot[gray,dashed,line width=0.5pt] coordinates {(162,0)(186,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \captionof{figure}{儿子身高数据的残差图}
+  \end{center}
+\end{frame}
+
+\begin{frame}{残差图的解读}
+  \begin{summarybox}[观察残差图]
+    残差有正有负，残差的绝对值最大是 \(4.413\,\text{cm}\)。残差比较\textbf{均匀地分布在横轴的两侧}，说明残差比较符合一元线性回归模型的假定，是均值为 0、方差为 \(\sigma^2\) 的随机变量的观测值。
+  \end{summarybox}
+  \vspace{0.5em}
+  \pause
+  \begin{summarybox}[残差图的类型]
+    \begin{enumerate}[(1)]
+      \item 残差与观测时间有线性关系 $\Rightarrow$ 应将时间变量纳入模型；
+      \item 残差与观测时间有非线性关系 $\Rightarrow$ 应加入时间的非线性函数部分；
+      \item 残差的方差随观测时间变大而变大 $\Rightarrow$ 方差非齐性；
+      \item 残差均匀分布在以 0 为对称轴的水平带状区域内 $\Rightarrow$ 满足模型假设。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{决定系数 \(R^2\)}
+  为了比较两个模型的拟合效果，可以用\textbf{决定系数} \(R^2\)：
+  \begin{definition}
+    \[
+      R^2 = 1 - \frac{\displaystyle\sum_{i=1}^n (Y_i-\hat Y_i)^2}
+                       {\displaystyle\sum_{i=1}^n (Y_i-\bar Y)^2}.
+    \]
+  \end{definition}
+  \vspace{0.3em}
+  \pause
+  \begin{peroration}
+    \(R^2\) 越大，表示残差平方和越小，即模型的\textbf{拟合效果越好}；\\
+    \(R^2\) 越小，表示残差平方和越大，即模型的\textbf{拟合效果越差}。
+  \end{peroration}
+\end{frame}
+
+\section{回归分析案例}
+
+\begin{frame}{例：树高关于胸径的经验回归方程}
+  \begin{exam}
+    一般树的胸径越大，树越高。由于测量树高比测量胸径困难，因此研究人员希望由胸径预测树高。某林场收集了某种树的 12 组数据，试建立树高关于胸径的经验回归方程。
+  \end{exam}
+  \vspace{-0.3em}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \small
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    编号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline
+    胸径/cm & 18.1 & 20.1 & 22.2 & 24.4 & 26.0 & 28.3 & 29.6 & 32.4 & 33.7 & 35.7 & 38.3 & 40.2 \\ \hline
+    树高/m & 18.8 & 19.2 & 21.0 & 21.0 & 22.1 & 22.1 & 22.4 & 22.6 & 23.0 & 24.3 & 23.9 & 24.7 \\ \hline
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{例：散点图与经验回归直线}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=5.5cm,
+      xmin=15, xmax=45,
+      ymin=16, ymax=26,
+      xtick={20,25,30,35,40},
+      ytick={18,20,22,24,26},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={胸径/cm}, ylabel={树高/m},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_blue] coordinates {
+      (18.1,18.8)(20.1,19.2)(22.2,21.0)(24.4,21.0)(26.0,22.1)(28.3,22.1)
+      (29.6,22.4)(32.4,22.6)(33.7,23.0)(35.7,24.3)(38.3,23.9)(40.2,24.7)
+    };
+    \addplot[color=xy_orange, line width=1.5pt, domain=15:45] {0.2493*x+14.84};
+    \node[above right, xy_orange] at (28,23.5) {$\hat h=0.2493d+14.84$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{solve}
+    散点大致分布在一条从左下角到右上角的直线附近，表明两个变量\textbf{线性正相关}。用 \(d\) 表示胸径，\(h\) 表示树高，根据最小二乘法，经验回归方程为
+    \[
+      \hat h = 0.2493\,d + 14.84.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{例：残差分析}
+  以胸径为横坐标，残差为纵坐标，作残差图：
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=4.5cm,
+      xmin=15, xmax=45,
+      ymin=-1.2, ymax=1.2,
+      xtick={20,25,30,35,40},
+      ytick={-1,-0.5,0,0.5,1},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={胸径/cm}, ylabel={残差/m},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_green!60!black] coordinates {
+      (18.1,-0.6)(20.1,-0.7)(22.2,0.6)(24.4,0.1)(26.0,0.8)(28.3,0.2)
+      (29.6,0.2)(32.4,-0.3)(33.7,-0.2)(35.7,0.6)(38.3,-0.5)(40.2,-0.2)
+    };
+    \addplot[gray,dashed,line width=0.5pt] coordinates {(15,0)(45,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{summarybox-answer}
+    残差的绝对值最大是 \(0.8\,\text{m}\)，所有残差分布在以横轴为对称轴、宽度小于 2 的带状区域内。可见经验回归方程\textbf{较好地刻画了}树高与胸径的关系，可以根据经验回归方程由胸径预测树高。
+  \end{summarybox-answer}
+\end{frame}
+
+\section{可线性化的非线性回归}
+
+\begin{frame}{问题：100\,m 世界纪录与年份}
+  \begin{exam}
+    表 8.2-5 给出了 1968 年之前男子短跑 100\,m 世界纪录产生的年份和世界纪录的数据。试依据这些成对数据，建立男子短跑 100\,m 世界纪录关于纪录产生年份的经验回归方程。
+  \end{exam}
+  \vspace{-0.3em}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \small
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+    \hline
+    编号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+    年份 & 1896 & 1912 & 1921 & 1930 & 1936 & 1956 & 1960 & 1968 \\ \hline
+    纪录/s & 11.80 & 10.60 & 10.40 & 10.30 & 10.20 & 10.10 & 10.00 & 9.95 \\ \hline
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{线性回归模型及其不足}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=5cm,
+      xmin=1890, xmax=1975,
+      ymin=9.5, ymax=12.0,
+      xtick={1890,1910,1930,1950,1970},
+      ytick={9.5,10,10.5,11,11.5,12},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={年份 \(t\)}, ylabel={\(Y\)/s},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_blue] coordinates {
+      (1896,11.80)(1912,10.60)(1921,10.40)(1930,10.30)(1936,10.20)(1956,10.10)(1960,10.00)(1968,9.95)
+    };
+    \addplot[color=red, line width=1.5pt, domain=1890:1975] {-0.02033743*x+49.76913031};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{summarybox}[问题]
+    第一个散点远离回归直线，前后两段散点在直线上方，中间段在直线下方，说明散点\textbf{不是随机分布}在回归直线周围，而是呈现出明显的\textbf{非线性相关}特征。
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}{可线性化的非线性回归}
+  观察散点图，散点更趋向于落在中间下凸且递减的某条曲线附近。回顾函数知识，函数 \(y=-\ln x\) 的图象具有类似的形状特征。
+  \vspace{0.3em}
+  \begin{summarybox}[变量代换]
+    令 \(x=\ln(t-1895)\)，则模型转化为
+    \[
+      Y = c_2 x + c_1 + u,
+    \]
+    这是关于 \(x\) 的一元线性回归模型！
+  \end{summarybox}
+  \vspace{0.3em}
+  \pause
+  \begin{solve}
+    通过最小二乘法，得到 \(x\) 与 \(Y\) 的经验回归方程：
+    \[
+      \hat Y_2 = -0.4264398\,x + 11.8012653.
+    \]
+    代回 \(x=\ln(t-1895)\)，得到
+    \[
+      \hat Y_2 = -0.4264398\ln(t-1895) + 11.8012653.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}{两个模型的比较}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=5cm,
+      xmin=1890, xmax=1975,
+      ymin=9.5, ymax=12.0,
+      xtick={1890,1910,1930,1950,1970},
+      ytick={9.5,10,10.5,11,11.5,12},
+      axis lines=middle,
+      axis line style={->},
+      xlabel={年份 \(t\)}, ylabel={\(Y\)/s},
+      xlabel style={below right},
+      ylabel style={above left},
+      tick label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=2.2pt, color=xy_blue] coordinates {
+      (1896,11.80)(1912,10.60)(1921,10.40)(1930,10.30)(1936,10.20)(1956,10.10)(1960,10.00)(1968,9.95)
+    };
+    \addplot[color=red, line width=1.2pt, domain=1890:1975] {-0.02033743*x+49.76913031};
+    \addplot[color=blue, line width=1.5pt, domain=1896:1975] {-0.4264398*ln(x-1895)+11.8012653};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{summarybox-answer}
+    散点图中各散点都非常靠近蓝色曲线（非线性模型），远离红色直线（线性模型）。\(R^2\) 分别约为 \(0.7325\) 和 \(0.9983\)，非线性模型的拟合效果\textbf{远远好于}线性模型。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{使用经验回归方程的注意事项}
+  \begin{enumerate}
+    \item 经验回归方程只适用于\textbf{所研究的样本的总体}。例如，根据我国父亲身高与儿子身高的数据建立的回归方程，不能用来描述美国父亲与儿子身高的关系。
+    \item 经验回归方程一般都有\textbf{时效性}。例如，根据 20 世纪 80 年代的数据建立的回归方程，不能用来描述现在的情况。
+    \item 解释变量的取值\textbf{不能离样本数据的范围太远}。超出范围越远，预报效果越差。
+    \item 不能期望经验回归方程得到的预报值就是响应变量的\textbf{精确值}。事实上，它是响应变量的可能取值的\textbf{平均值}。
+  \end{enumerate}
+\end{frame}
+
+\section{课堂练习与小结}
+
+\begin{frame}{课堂练习}
+  \begin{enumerate}
+    \item 说明函数模型与回归模型的区别，并分别举出两个应用函数模型和回归模型的例子。
+    \item 在一元线性回归模型中，参数 \(b\) 的含义是什么？
+    \item 假如女儿身高 \(Y\)（cm）关于父亲身高 \(x\)（cm）的经验回归方程为 \(\hat Y=0.81x+25.82\)。已知父亲身高为 175\,cm，请估计女儿的身高。
+    \item 根据 8.1.1 节表 8.1-1 中的数据，建立人体的脂肪含量关于年龄的经验回归方程，画出残差图，描述残差图的特点。
+    \item 计算表 8.2-2 中的所有残差之和，你能发现什么规律？
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{课堂小结}
+  本节课学习的内容：
+  \begin{enumerate}[(1)]
+    \item \textbf{一元线性回归模型}：\(Y=bx+a+e\)，其中 \(E(e)=0\)，\(D(e)=\sigma^2\)。
+    \item \textbf{最小二乘法}：使残差平方和 \(Q=\sum (Y_i-bx_i-a)^2\) 最小。
+    \item \textbf{经验回归方程}：
+      \[
+        \hat b = \frac{\sum (x_i-\bar x)(Y_i-\bar Y)}{\sum (x_i-\bar x)^2},\quad
+        \hat a = \bar Y - \hat b\bar x,\quad
+        \hat Y = \hat b x + \hat a.
+      \]
+    \item \textbf{残差与残差图}：\(\hat e_i=Y_i-\hat Y_i\)，用于判断模型拟合效果。
+    \item \textbf{决定系数}：\(R^2=1-\dfrac{\sum (Y_i-\hat Y_i)^2}{\sum (Y_i-\bar Y)^2}\)，越大拟合越好。
+    \item \textbf{可线性化的非线性回归}：通过变量代换（如对数变换）将非线性问题转化为线性回归问题。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+  \begin{summarybox}[课后作业]
+    \begin{enumerate}
+      \item 教材 P121 习题 8.2\quad 复习巩固 1、2、3
+      \item 习题 8.2\quad 综合运用 4、5
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\end{document}

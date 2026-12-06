@@ -1,0 +1,264 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+\usepackage{multirow}
+
+\title[10.3 频率与概率]{10.3 频率与概率}
+\subtitle{频率的稳定性、用频率估计概率、随机模拟}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{频率与概率的关系}
+
+\begin{frame}
+	\frametitle{问题引入}
+	在古典概型中，我们可以直接计算概率。但现实中很多试验\textbf{不满足等可能性}：
+	\begin{itemize}
+		\item 抛掷一枚\textbf{不均匀}的骰子；
+		\item 抛掷一枚\textbf{图钉}（钉尖朝上/钉帽朝上）；
+		\item 某射击运动员命中 10 环的概率。
+	\end{itemize}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		此时无法用古典概型公式计算概率，需要寻找\textbf{新的求概率方法}——通过\textbf{大量重复试验}，用\textbf{频率}估计概率。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{抛掷两枚硬币试验}
+	同时抛掷两枚均匀硬币，设 \(A=\)“一个正面朝上、一个反面朝上”。
+
+	\vspace{0.5em}
+	样本空间 \(\Omega=\{(1,1),(1,0),(0,1),(0,0)\}\)，\(A=\{(1,0),(0,1)\}\)，故
+	\[ P(A)=\frac{2}{4}=\frac12. \]
+
+	\vspace{0.5em}
+	\textbf{分组试验：}每人抛 25 次，4 人一组合计 100 次，统计 \(A\) 发生的次数 \(n_A\) 与频率
+	\[ f_n(A)=\frac{n_A}{n}. \]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		各小组结果一样吗？随着试验次数增加，频率有什么变化规律？
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{计算机模拟结果}
+	\begin{table}
+		\centering
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{|c|c c|c c|c c|}
+			\hline
+			\multirow{2}{*}{序号} & \multicolumn{2}{c|}{$n=20$} & \multicolumn{2}{c|}{$n=100$} & \multicolumn{2}{c|}{$n=500$} \\
+			\cline{2-7}
+			& 频数 & 频率 & 频数 & 频率 & 频数 & 频率 \\
+			\hline
+			1 & 12 & 0.60 & 56 & 0.56 & 261 & 0.522 \\
+			2 & 9 & 0.45 & 50 & 0.50 & 241 & 0.482 \\
+			3 & 13 & 0.65 & 48 & 0.48 & 250 & 0.500 \\
+			4 & 7 & 0.35 & 55 & 0.55 & 258 & 0.516 \\
+			5 & 12 & 0.60 & 52 & 0.52 & 253 & 0.506 \\
+			\hline
+		\end{tabular}
+	\end{table}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\(\bullet\) \(n\) 相同，频率\textbf{可能不同}——频率具有\textbf{随机性}；\\
+		\(\bullet\) 随 \(n\) 增大，频率在 \(0.5\) 附近\textbf{波动幅度减小}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{频率稳定性图示}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		% 坐标轴
+		\draw[->] (-0.3,0) -- (6.5,0) node[right] {$n$};
+		\draw[->] (0,-0.3) -- (0,3.2) node[above] {$f_n(A)$};
+		% 概率线 0.5
+		\draw[dashed, red, thick] (0,1.6) -- (6.2,1.6) node[right] {\small $P(A)=0.5$};
+		% 刻度
+		\foreach \x in {1,2,3,4,5,6} \draw (\x,0.05) -- (\x,-0.05) node[below] {\small \x};
+		\foreach \y in {0.5,1.6,2.7} \draw (-0.05,\y) -- (0.05,\y);
+		\node[left] at (0,0.5) {\small 0.3};
+		\node[left] at (0,1.6) {\small 0.5};
+		\node[left] at (0,2.7) {\small 0.7};
+		% 频率折线（n=20 波动大）
+		\draw[blue, thick] plot coordinates {(0.5,2.2)(1.0,1.0)(1.5,2.5)(2.0,0.7)(2.5,2.1)};
+		% n=100 波动中
+		\draw[green!60!black, thick] plot coordinates {(3.0,1.9)(3.5,1.5)(4.0,1.4)(4.5,1.8)(5.0,1.6)};
+		% n=500 波动小
+		\draw[orange!80!black, thick] plot coordinates {(5.3,1.65)(5.6,1.55)(5.9,1.62)(6.1,1.58)};
+		\node[below] at (1.5,-0.6) {\small $n=20$ 波动大};
+		\node[below] at (4.0,-0.6) {\small $n=100$ 波动中};
+		\node[below] at (5.7,-0.6) {\small $n=500$ 波动小};
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.3em}
+	\begin{summarybox}[频率的稳定性]
+		随着试验次数 \(n\) 的增大，事件 \(A\) 发生的频率 \(f_n(A)\) 会逐渐\textbf{稳定于}事件 \(A\) 发生的概率 \(P(A)\)。这个性质称为\textbf{频率的稳定性}。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{频率与概率的关系}
+	\begin{summarybox}[核心结论]
+		\(\bullet\) \textbf{频率} \(f_n(A)=\dfrac{n_A}{n}\) 是随机的，每次试验可能不同；\\
+		\(\bullet\) \textbf{概率} \(P(A)\) 是\textbf{确定的常数}，与每次试验无关；\\
+		\(\bullet\) 大量试验表明：随 \(n\) 增大，频率\textbf{逐渐稳定于概率}。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		因此，我们可以用\textbf{频率 \(f_n(A)\) 估计概率 \(P(A)\)}。这就是\textbf{大数定律}的直观含义（雅各布·伯努利）。\\
+		\textbf{注意：}试验次数越多，估计越\textbf{可靠}，但不保证某次试验的频率一定更接近概率。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例1：新生婴儿性别比}
+	\begin{exam}
+		我国 2014、2015 年出生婴儿性别比（每 100 名女婴对应的男婴数）分别为 \(115.88\) 和 \(113.51\)。
+		（1）估计这两年男婴的出生率；（2）“生男生女等可能”这个判断可靠吗？
+	\end{exam}
+	\begin{solve}
+		（1）2014 年男婴出生频率：
+		\[ \frac{115.88}{100+115.88}\approx0.537. \]
+		2015 年：
+		\[ \frac{113.51}{100+113.51}\approx0.532. \]
+		由频率稳定性，估计男婴出生率约为 \(0.537\)、\(0.532\)。\\
+		（2）样本量非常大，估计可信度高。两个估计值都明显大于 \(0.5\)，因此\textbf{有理由怀疑}“生男生女等可能”的结论。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2：游戏公平性判断}
+	\begin{exam}
+		游戏规定：\(A\) 发生甲胜，\(B\) 发生乙胜。玩 10 次时各胜 5 次；玩到 1000 次时，甲胜 300 次、乙胜 700 次。甲认为游戏不公平，乙认为公平。支持谁？
+	\end{exam}
+	\begin{solve}
+		10 次时频率都是 \(0.5\)；1000 次时甲胜频率 \(0.3\)，乙胜 \(0.7\)。\\
+		由频率稳定性：试验次数越多，频率偏离概率很大的可能性越小。1000 次时的频率比 10 次时更接近真实概率。\\
+		1000 次时甲乙获胜频率相差很大（\(0.3\) vs \(0.7\)），故\textbf{支持甲}，认为游戏不公平。
+	\end{solve}
+\end{frame}
+
+\section{随机模拟}
+
+\begin{frame}
+	\frametitle{随机数与伪随机数}
+	\begin{summarybox}[随机数]
+		利用计算器或计算机软件可以产生\textbf{随机数}。例如要产生 \(0\sim9\) 之间的随机整数，就像彩票摇奖：把 10 个相同号码球充分搅拌摇出一个，该球号码就是随机数。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox}[伪随机数]
+		计算器/计算机产生的随机数是按\textbf{确定算法}生成的，具有很长的周期性，具有类似随机数的性质，但\textbf{不是真正的随机数}，称为\textbf{伪随机数}。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\textbf{模拟思想：}用随机数代替实际试验，可快速完成大量重复试验，用频率估计概率。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{随机模拟举例}
+	\begin{summarybox}[模拟抛硬币]
+		产生 \(\{0,1\}\) 的随机数，用 \(0\) 表示反面，\(1\) 表示正面。不断产生 \(0,1\) 相当于不断抛硬币。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox}[模拟摸球]
+		袋中有 2 红 3 白，产生 \(\{1,2,3,4,5\}\) 的随机数，用 \(1,2\) 表示红球，\(3,4,5\) 表示白球。不断产生 \(1\sim5\) 的数相当于不断摸球。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox}[蒙特卡洛方法]
+		利用随机模拟解决问题的方法称为\textbf{蒙特卡洛（Monte Carlo）方法}，由冯·诺伊曼在二战期间奠基，广泛应用于物理、化学、生物、经济等领域。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例3：生日问题模拟}
+	\begin{exam}
+		从班级任意选 6 名同学，假设出生在 1--12 月等可能。设 \(A=\)“至少两人出生月份相同”。设计模拟试验，模拟 20 次估计 \(P(A)\)。
+	\end{exam}
+	\begin{solve}
+		\textbf{方法：}在袋子中放编号 \(1\sim12\) 的 12 个球，有放回摸 6 次，得到 6 个数代表 6 人的出生月份。若 6 个数中至少 2 个相同，则 \(A\) 发生。重复 20 次，统计 \(A\) 发生的频率。
+		\vspace{0.3em}
+		\textbf{计算机实现：}电子表格中用 \texttt{RANDBETWEEN(1,12)} 生成 6 个数，向下拖 20 行即完成 20 次模拟。
+		\vspace{0.3em}
+		教材中 20 次模拟 \(A\) 发生 14 次，估计 \(P(A)\approx0.70\)，与理论值约 \(0.78\) 相差不大。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例4：羽毛球冠军模拟}
+	\begin{exam}
+		甲、乙进行羽毛球决赛，每局甲胜概率 \(0.6\)，乙胜 \(0.4\)，三局两胜制。用计算机模拟估计甲获得冠军的概率。
+	\end{exam}
+	\begin{solve}
+		产生 \(1\sim5\) 的随机数，出现 \(1,2,3\) 表示甲胜该局（概率 \(0.6\)），出现 \(4,5\) 表示乙胜。每 3 个随机数一组，代表 3 局比赛。
+		\vspace{0.3em}
+		教材中 20 组模拟中，甲获得冠军 13 次，故
+		\[ P(\text{甲冠})\approx\frac{13}{20}=0.65. \]
+		理论精确值为 \(0.648\)，非常接近。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{课堂练习}
+	\begin{question}
+		判断下列说法是否正确，并说明理由：
+		（1）抛一枚硬币正面朝上概率为 \(0.5\)，则抛两次一定是一次正面一次反面；
+		（2）抛均匀硬币 10 次，4 次正面朝上，所以“正面朝上”的概率为 \(0.4\)；
+		（3）试验次数很大时，随机事件发生的频率接近其概率；
+		（4）一次试验中事件可能发生也可能不发生，所以发生和不发生的概率各是 \(0.5\)。
+	\end{question}
+	\begin{solve}
+		（1）×，概率 \(0.5\) 是大量试验下的规律，不保证两次一定一正一反；\\
+		（2）×，\(0.4\) 是 10 次试验的\textbf{频率}，不是概率，硬币均匀时概率仍为 \(0.5\)；\\
+		（3）√，这正是频率稳定性的含义；\\
+		（4）×，只有等可能时才是 \(0.5\)，一般事件概率不一定为 \(0.5\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节知识梳理}
+	\begin{summarybox}[知识结构]
+		\begin{itemize}
+			\item \textbf{频率} \(f_n(A)=n_A/n\)：随试验波动，具有随机性
+			\item \textbf{概率} \(P(A)\)：确定的常数，度量事件发生可能性
+			\item \textbf{频率稳定性：} \(n\) 增大时 \(f_n(A)\) 逐渐稳定于 \(P(A)\)
+			\item \textbf{用频率估计概率：}大量重复试验，用 \(f_n(A)\) 作为 \(P(A)\) 的估计
+			\item \textbf{随机模拟（蒙特卡洛方法）：}用计算机产生随机数模拟试验，快速估计概率
+			\item \textbf{注意：}频率 \(\ne\) 概率，频率是概率的\textbf{近似值}
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P261--262 习题 10.3：第 1，2，3，5 题
+			\item 实际操作：抛硬币 50 次，记录正面朝上的频率，与理论概率 \(0.5\) 比较
+			\item 本章复习：整理第十章知识框架
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

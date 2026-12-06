@@ -1,0 +1,285 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[10.2 事件的相互独立性]{10.2 事件的相互独立性}
+\subtitle{独立事件的定义、判定与应用}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{独立性的引入}
+
+\begin{frame}
+	\frametitle{问题情境}
+	\begin{exploration}
+		下面两个随机试验各定义了一对事件 \(A,B\)，事件 \(A\) 发生与否会影响事件 \(B\) 发生的概率吗？
+	\end{exploration}
+
+	\vspace{0.5em}
+	\begin{summarybox}[试验 1]
+		分别抛掷两枚均匀硬币。\\
+		\(A=\)“第一枚正面朝上”，\(B=\)“第二枚反面朝上”。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox}[试验 2]
+		袋中有标号 \(1,2,3,4\) 的 4 个球，\textbf{有放回}依次摸 2 次。\\
+		\(A=\)“第一次标号小于 3”，\(B=\)“第二次标号小于 3”。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		两个试验中，\(A\) 与 \(B\) 的发生都互不影响。计算 \(P(A),P(B),P(AB)\) 看看有什么发现？
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{试验 1 的计算}
+	用 \(1\) 表示正面，\(0\) 表示反面，则样本空间
+	\[ \Omega=\{(1,1),(1,0),(0,1),(0,0)\},\quad n(\Omega)=4. \]
+
+	\vspace{0.5em}
+	\[ A=\{(1,1),(1,0)\},\quad B=\{(1,0),(0,0)\},\quad AB=\{(1,0)\}. \]
+
+	\vspace{0.5em}
+	由古典概型：
+	\[ P(A)=\frac{2}{4}=\frac12,\quad P(B)=\frac{2}{4}=\frac12,\quad P(AB)=\frac{1}{4}. \]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\[ P(AB)=\frac14=\frac12\times\frac12=P(A)\cdot P(B). \]
+		积事件的概率恰好等于 \(P(A)\) 与 \(P(B)\) 的乘积！
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{试验 2 的计算}
+	有放回摸球：\(\Omega=\{(m,n)\mid m,n\in\{1,2,3,4\}\}\)，\(n(\Omega)=16\)。
+
+	\vspace{0.5em}
+	\[ A=\{(m,n)\mid m<3\},\quad n(A)=2\times4=8; \]
+	\[ B=\{(m,n)\mid n<3\},\quad n(B)=4\times2=8; \]
+	\[ AB=\{(m,n)\mid m<3,\ n<3\},\quad n(AB)=2\times2=4. \]
+
+	\vspace{0.5em}
+	故
+	\[ P(A)=\frac{8}{16}=\frac12,\quad P(B)=\frac{8}{16}=\frac12,\quad P(AB)=\frac{4}{16}=\frac14. \]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		同样有 \(P(AB)=P(A)P(B)\)。这两个试验的共性启发我们给出独立性的定义。
+	\end{summarybox-answer}
+\end{frame}
+
+\section{相互独立事件的定义}
+
+\begin{frame}
+	\frametitle{相互独立事件的定义}
+	\begin{summarybox}[相互独立]
+		对任意两个事件 \(A\) 与 \(B\)，如果
+		\[ \boxed{P(AB)=P(A)P(B)} \]
+		成立，则称事件 \(A\) 与事件 \(B\)\textbf{相互独立}，简称为\textbf{独立}。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\(\bullet\) 必然事件 \(\Omega\)、不可能事件 \(\varnothing\) 与任意事件都相互独立；\\
+		\(\bullet\) 独立事件的含义：一个事件是否发生\textbf{不影响}另一个事件发生的概率。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{独立事件的文氏图理解}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.95]
+		% 一般情况
+		\draw[thick] (0,0) rectangle (3.2,2.4);
+		\node[above right] at (3.2,2.4) {$\Omega$};
+		\draw[thick, fill=blue!15] (1.1,1.2) circle (0.8);
+		\draw[thick, fill=red!15] (2.2,1.2) circle (0.8);
+		\node at (0.7,1.2) {$A$};
+		\node at (2.6,1.2) {$B$};
+		\node[below] at (1.6,0) {$A,B$ 独立：$P(AB)=P(A)P(B)$};
+		\node[below, align=center] at (1.6,-0.5) {两圆可相交，但概率上\\互不影响};
+		% 对比：互斥
+		\begin{scope}[xshift=4.5cm]
+			\draw[thick] (0,0) rectangle (3.2,2.4);
+			\node[above right] at (3.2,2.4) {$\Omega$};
+			\draw[thick, fill=blue!15] (0.9,1.2) circle (0.7);
+			\draw[thick, fill=red!15] (2.4,1.2) circle (0.7);
+			\node at (0.9,1.2) {$A$};
+			\node at (2.4,1.2) {$B$};
+			\node[below, align=center] at (1.6,0) {互斥：$AB=\varnothing$，\\$P(AB)=0$};
+		\end{scope}
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		\textbf{注意：}独立事件 \(\ne\) 互斥事件。独立是“概率上互不影响”，互斥是“不能同时发生”，二者一般不能同时成立（当 \(P(A)>0,P(B)>0\) 时）。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{独立事件的性质：对立事件也独立}
+	\begin{summarybox}[重要结论]
+		若事件 \(A\) 与 \(B\) 相互独立，则下列各对事件也相互独立：
+		\[ A\text{ 与 }\bar B,\qquad \bar A\text{ 与 }B,\qquad \bar A\text{ 与 }\bar A. \]
+		准确地说：\(\bar A\) 与 \(\bar B\) 也相互独立。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\textbf{证明 \(A\) 与 \(\bar B\) 独立：}因为 \(A=AB\cup A\bar B\)，且 \(AB\) 与 \(A\bar B\) 互斥，
+	\[ P(A)=P(AB)+P(A\bar B)=P(A)P(B)+P(A\bar B), \]
+	故
+	\[ P(A\bar B)=P(A)-P(A)P(B)=P(A)\bigl(1-P(B)\bigr)=P(A)P(\bar B). \]
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		同理可证 \(\bar A\) 与 \(B\)、\(\bar A\) 与 \(\bar B\) 都相互独立。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例1：不放回摸球——独立性判定}
+	\begin{exam}
+		袋中有标号 \(1,2,3,4\) 的 4 个球，\textbf{不放回}摸球两次。设 \(A=\)“第一次标号小于 3”，\(B=\)“第二次标号小于 3”，判断 \(A\) 与 \(B\) 是否独立。
+	\end{exam}
+	\begin{solve}
+		样本空间 \(\Omega=\{(m,n)\mid m,n\in\{1,2,3,4\},\ m\ne n\}\)，\(n(\Omega)=12\)。\\
+		\(A=\{(1,2),(1,3),(1,4),(2,1),(2,3),(2,4)\}\)，\(n(A)=6\)；\\
+		\(B=\{(1,2),(2,1),(3,1),(3,2),(4,1),(4,2)\}\)，\(n(B)=6\)；\\
+		\(AB=\{(1,2),(2,1)\}\)，\(n(AB)=2\)。\\
+		故
+		\[ P(A)=P(B)=\frac{6}{12}=\frac12,\quad P(AB)=\frac{2}{12}=\frac16. \]
+		而 \(P(A)P(B)=\dfrac12\times\dfrac12=\dfrac14\ne\dfrac16=P(AB)\)，故 \(A\) 与 \(B\)\textbf{不独立}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{独立性判定方法小结}
+	\begin{summarybox}[如何判断独立]
+		\(\bullet\) \textbf{定义法：}验证 \(P(AB)=P(A)P(B)\) 是否成立；\\
+		\(\bullet\) \textbf{直观法：}若两个试验/过程互不影响（如抛两枚硬币、有放回摸球、两人独立射击），则相应事件相互独立；\\
+		\(\bullet\) \textbf{注意不放回：}不放回抽样时，前后两次的结果通常\textbf{不独立}（第一次结果会改变袋中球的组成）。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		若 \(A\) 与 \(B\) 独立，则可简化积事件概率：\(P(AB)=P(A)P(B)\)，无需再数样本点。
+	\end{summarybox-answer}
+\end{frame}
+
+\section{独立性的应用}
+
+\begin{frame}
+	\frametitle{例2：甲乙射击问题}
+	\begin{exam}
+		甲、乙两名射击运动员比赛，甲中靶概率 \(0.8\)，乙中靶概率 \(0.9\)，两人射击互不影响。求：（1）两人都中靶；（2）恰好一人中靶；（3）两人都脱靶；（4）至少一人中靶的概率。
+	\end{exam}
+	\begin{solve}
+		设 \(A=\)“甲中靶”，\(B=\)“乙中靶”，则 \(P(A)=0.8,\ P(B)=0.9,\ P(\bar A)=0.2,\ P(\bar B)=0.1\)，且 \(A\) 与 \(B\) 独立。\\
+		（1）两人都中靶：\(P(AB)=P(A)P(B)=0.8\times0.9=0.72\)；\\
+		（3）两人都脱靶：\(P(\bar A\bar B)=P(\bar A)P(\bar B)=0.2\times0.1=0.02\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2解答（续）}
+	\begin{solve}
+		（2）恰好一人中靶 \(=AB\bar B\cup\bar A B\)，且两部分互斥：
+		\[ P=P(A)P(\bar B)+P(\bar A)P(B)=0.8\times0.1+0.2\times0.9=0.26. \]
+		（4）至少一人中靶：用对立事件更简便。
+		\[ P=1-P(\bar A\bar B)=1-0.02=0.98. \]
+		（方法1：\(0.72+0.26=0.98\)，结果一致。）
+	\end{solve}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{关键：}独立事件同时发生用乘法 \(P(AB)=P(A)P(B)\)；互斥事件至少一个发生用加法；“至少”问题优先考虑对立事件。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例3：“星队”猜成语}
+	\begin{exam}
+		甲、乙组成“星队”参加猜成语，每轮甲猜对概率 \(\tfrac34\)，乙猜对概率 \(\tfrac23\)，各轮、各人结果互不影响。求两轮活动中“星队”共猜对 3 个成语的概率。
+	\end{exam}
+	\begin{solve}
+		设 \(A_1,A_2\) 为甲两轮猜对 1 个、2 个；\(B_1,B_2\) 为乙两轮猜对 1 个、2 个。\\
+		\[ P(A_1)=2\cdot\frac34\cdot\frac14=\frac{3}{8},\quad P(A_2)=\left(\frac34\right)^2=\frac{9}{16}; \]
+		\[ P(B_1)=2\cdot\frac23\cdot\frac13=\frac{4}{9},\quad P(B_2)=\left(\frac23\right)^2=\frac{4}{9}. \]
+		猜对 3 个 \(=A_1B_2\cup A_2B_1\)，两部分互斥，且 \(A_i\) 与 \(B_j\) 独立：
+		\[ P=\frac{3}{8}\cdot\frac{4}{9}+\frac{9}{16}\cdot\frac{4}{9}=\frac{1}{6}+\frac{1}{4}=\frac{5}{12}. \]
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{独立性应用流程图}
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth, node distance=1.2cm]
+		\node[draw, rounded corners, fill=blue!15, align=center] (start) {题目中事件\\是否相互独立？};
+		\node[draw, rounded corners, fill=green!15, below left=1.2cm and 0.5cm of start, align=center] (yes) {是独立：\\用乘法 \(P(AB)=P(A)P(B)\)};
+		\node[draw, rounded corners, fill=orange!15, below right=1.2cm and 0.5cm of start, align=center] (no) {不独立：\\用古典概型数样本点};
+		\node[draw, rounded corners, fill=purple!15, below=1.2cm of yes, align=center] (atleast) {“至少一个发生”：\\优先用对立事件 \(1-P(\bar A\bar B)\)};
+		\draw[->] (start) -- node[above, sloped] {是} (yes);
+		\draw[->] (start) -- node[above, sloped] {否} (no);
+		\draw[->] (yes) -- (atleast);
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		独立事件的积事件概率用乘法，互斥事件的和事件概率用加法，两者结合可解决大多数综合概率问题。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{课堂练习}
+	\begin{question}
+		天气预报：元旦假期甲地降雨概率 \(0.2\)，乙地降雨概率 \(0.3\)，两地是否降雨相互独立。求：
+		（1）甲乙两地都降雨；（2）甲乙两地都不降雨；（3）至少一个地方降雨的概率。
+	\end{question}
+	\begin{solve}
+		设 \(A=\)“甲降雨”，\(B=\)“乙降雨”，\(P(A)=0.2,P(B)=0.3\)，独立。\\
+		（1）\(P(AB)=P(A)P(B)=0.2\times0.3=0.06\)；\\
+		（2）\(P(\bar A\bar B)=P(\bar A)P(\bar B)=0.8\times0.7=0.56\)；\\
+		（3）\(P(A\cup B)=1-P(\bar A\bar B)=1-0.56=0.44\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节知识梳理}
+	\begin{summarybox}[知识结构]
+		\begin{itemize}
+			\item \textbf{定义：} \(A\) 与 \(B\) 独立 \(\iff P(AB)=P(A)P(B)\)
+			\item \textbf{含义：}一个事件是否发生不影响另一个事件发生的概率
+			\item \textbf{对立事件也独立：} \(A\) 与 \(B\) 独立 \(\Rightarrow A\) 与 \(\bar B\)、\(\bar A\) 与 \(B\)、\(\bar A\) 与 \(\bar B\) 独立
+			\item \textbf{必然/不可能事件}与任意事件独立
+			\item \textbf{独立 \(\ne\) 互斥：} \(P(A)>0,P(B)>0\) 时二者不能同时成立
+			\item \textbf{应用：}积事件用乘法，和事件用加法，“至少”问题用对立事件
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P253 习题 10.2：第 2，4，6 题
+			\item 证明：必然事件 \(\Omega\) 和不可能事件 \(\varnothing\) 与任意事件相互独立
+			\item 预习：10.3 频率与概率
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

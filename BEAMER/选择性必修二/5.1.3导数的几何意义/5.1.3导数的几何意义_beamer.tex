@@ -1,0 +1,342 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\tikzset{>=Stealth}
+
+\title[5.1.3 导数的几何意义]{5.1.3 导数的几何意义}
+\author{高中数学·选择性必修第二册}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \frametitle{本节内容}
+  \tableofcontents
+\end{frame}
+
+\section{导数的几何意义}
+
+\begin{frame}
+  \frametitle{割线逼近切线}
+  \begin{exploration}[思考]
+    设曲线 $y=f(x)$ 上一点 $P(x_0,f(x_0))$，当点 $Q(x_0+\Delta x,f(x_0+\Delta x))$ 沿着曲线无限趋近于点 $P$ 时，割线 $PQ$ 有什么变化趋势？
+  \end{exploration}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.75]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=0,xmax=6,ymin=0,ymax=8,
+      xtick={\empty},ytick={\empty},
+      width=9cm,height=5.5cm]
+      \addplot[blue,thick,domain=0.5:5.5,samples=100]
+        {0.4*(x-3)^2+1.5};
+      \coordinate (P) at (3,1.5);
+      \coordinate (Q1) at (1.5,2.4);
+      \coordinate (Q2) at (2,1.9);
+      \coordinate (Q3) at (2.5,1.6);
+      \addplot[red,dashed,thin] coordinates {(0.5,3.5) (5.5,-0.5)};
+      \addplot[red,dashed,thin] coordinates {(0.5,2.8) (5.5,0.2)};
+      \addplot[red,dashed,thin] coordinates {(0.5,2.2) (5.5,0.8)};
+      \addplot[red,very thick] coordinates {(0.5,3.3) (5.5,-0.3)};
+      \fill[red] (P) circle (2.5pt);
+      \fill[orange] (Q1) circle (2pt);
+      \fill[orange] (Q2) circle (2pt);
+      \fill[orange] (Q3) circle (2pt);
+      \node[red,below right] at (P) {$P$};
+      \node[orange,above left] at (Q1) {$Q_1$};
+      \node[orange,above left] at (Q2) {$Q_2$};
+      \node[orange,above left] at (Q3) {$Q_3$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{切线的定义}
+  \begin{summarybox}[导数的几何意义]
+    当点 $Q$ 沿着曲线无限趋近于点 $P$ 时，割线 $PQ$ 无限趋近于一条确定的直线 $PT$，我们称直线 $PT$ 为曲线 $y=f(x)$ 在点 $P$ 处的\textbf{切线}。
+
+    割线 $PQ$ 的斜率为
+    \[
+      k_{PQ}=\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x},
+    \]
+    当 $\Delta x\to 0$ 时，割线斜率无限趋近于切线斜率，即
+    \[
+      k_{\text{切线}}=f'(x_0)=\lim_{\Delta x\to 0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.
+    \]
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{切线方程}
+  \begin{peroration}[切线方程]
+    曲线 $y=f(x)$ 在点 $P(x_0,f(x_0))$ 处的切线方程为
+    \[
+      \boxed{\,y-f(x_0)=f'(x_0)(x-x_0)\,}
+    \]
+  \end{peroration}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=0,xmax=6,ymin=0,ymax=8,
+      xtick={3},xticklabels={$x_0$},ytick={\empty},
+      width=8.5cm,height=5cm]
+      \addplot[blue,thick,domain=0.5:5.5,samples=100]
+        {0.4*(x-3)^2+1.5};
+      \addplot[red,very thick,domain=0.5:5.5]
+        {0*(x-3)+1.5};
+      \fill[red] (3,1.5) circle (2.5pt);
+      \node[red,below right] at (3,1.5) {$P(x_0,f(x_0))$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}
+  \frametitle{例1：求切线方程}
+  \begin{instance}[例1]
+    求曲线 $y=x^2$ 在点 $(1,1)$ 处的切线方程。
+  \end{instance}
+  \begin{solve}
+    由 $f(x)=x^2$，得 $f'(x)=2x$，所以
+    \[
+      k=f'(1)=2.
+    \]
+    切线方程为
+    \[
+      y-1=2(x-1),
+    \]
+    即
+    \[
+      2x-y-1=0.
+    \]
+  \end{solve}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.55]
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$x$}, ylabel={$y$},
+      xmin=-1,xmax=3,ymin=-1,ymax=5,
+      xtick={1},xticklabels={$1$},ytick={1},yticklabels={$1$},
+      width=7cm,height=4.5cm]
+      \addplot[blue,thick,domain=-1:2.5,samples=100] {x^2};
+      \addplot[red,thick,domain=-0.5:2.5] {2*x-1};
+      \fill[red] (1,1) circle (2pt);
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例2：过曲线外一点的切线}
+  \begin{instance}[例2]
+    求曲线 $y=x^2$ 过点 $(0,-1)$ 的切线方程。
+  \end{instance}
+  \begin{solve}
+    设切点为 $(x_0,x_0^2)$，则切线斜率 $k=2x_0$，切线方程为
+    \[
+      y-x_0^2=2x_0(x-x_0).
+    \]
+    因为切线过点 $(0,-1)$，代入得
+    \[
+      -1-x_0^2=2x_0(0-x_0)\implies -1-x_0^2=-2x_0^2
+      \implies x_0^2=1 \implies x_0=\pm 1.
+    \]
+    所以切线方程为
+    \[
+      y=2x-1\quad\text{或}\quad y=-2x-1.
+    \]
+  \end{solve}
+\end{frame}
+
+\begin{frame}
+  \frametitle{例3：导数的实际意义}
+  \begin{instance}[例3]
+    车轮旋转时，旋转角 $\theta$（弧度）与时间 $t$（秒）的关系为 $\theta(t)=2t^2+3t$。求 $t=2$ 秒时车轮的角速度。
+  \end{instance}
+  \begin{solve}
+    角速度是旋转角对时间的导数：
+    \[
+      \Delta\theta=\theta(t+\Delta t)-\theta(t)
+      =2(t+\Delta t)^2+3(t+\Delta t)-(2t^2+3t)
+      =4t\Delta t+2(\Delta t)^2+3\Delta t.
+    \]
+    \[
+      \omega(t)=\theta'(t)=\lim_{\Delta t\to 0}\frac{\Delta\theta}{\Delta t}
+      =4t+3.
+    \]
+    所以 $t=2$ 时，$\omega(2)=4\times 2+3=11\ \mathrm{rad/s}$。
+  \end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}
+  \frametitle{练习}
+  \begin{enumerate}
+    \item 求曲线 $y=x^2$ 在点 $(2,4)$ 处的切线方程。
+    \item 求曲线 $y=\dfrac{1}{x}$ 在点 $(1,1)$ 处的切线方程。
+    \item 曲线 $y=x^2$ 在点 $P$ 处的切线斜率为 $4$，求点 $P$ 的坐标。
+  \end{enumerate}
+  \vfill
+  \begin{summarybox-answer}
+    参考答案：1.\ $4x-y-4=0$；\ 2.\ $x+y-2=0$；\ 3.\ $P(2,4)$。
+  \end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课堂小结}
+  \begin{summarybox}[本节要点]
+    \begin{enumerate}
+      \item 导数的几何意义：$f'(x_0)$ 是曲线 $y=f(x)$ 在点 $P(x_0,f(x_0))$ 处的\textbf{切线斜率}。
+      \item 切线方程：$y-f(x_0)=f'(x_0)(x-x_0)$。
+      \item 求切线方程的关键：先求导数得斜率，再用点斜式写方程。
+      \item 注意区分“在点 $P$ 处的切线”与“过点 $P$ 的切线”。
+    \end{enumerate}
+  \end{summarybox}
+\end{frame}
+
+\begin{frame}
+  \frametitle{课后作业}
+  \begin{enumerate}
+    \item 课本 $P_{12}$ 练习第 1、2、3 题。
+    \item 习题 5.1 第 7、8、9 题。
+    \item 预习：基本初等函数的导数公式。
+  \end{enumerate}
+\end{frame}
+
+\end{document}

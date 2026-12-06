@@ -1,0 +1,289 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.4.1 二项分布]{7.4.1 二项分布}
+\subtitle{n次独立重复试验与二项分布}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{n次独立重复试验}
+
+\begin{frame}{伯努利试验}
+	\begin{summarybox}[伯努利试验]
+		只包含\textbf{两个可能结果}（``成功''与``失败''）的随机试验，称为\textbf{伯努利试验}.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox}[n次独立重复试验]
+		在\textbf{相同条件}下，\textbf{重复地}、\textbf{各次相互独立}地进行的 \(n\) 次伯努利试验，称为\textbf{n次独立重复试验}（也称\(n\)重伯努利试验）.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{特点}
+	判断 \(n\) 次试验是否为独立重复试验，关键看：
+	\begin{enumerate}
+		\item 每次试验只有两个结果（成功/失败）；
+		\item 每次试验中``成功''的概率 \(p\) 保持不变；
+		\item 各次试验的结果\textbf{相互独立}.
+	\end{enumerate}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		例如：重复投篮、有放回地抽检产品、独立射击等.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{二项分布}
+
+\begin{frame}{二项分布的定义}
+	在 \(n\) 次独立重复试验中，设每次试验``成功''的概率为 \(p\)，用 \(X\) 表示\(n\)次试验中成功的次数，则
+	\begin{summarybox}[二项分布]
+		\[
+			P(X=k)=\mathrm{C}_{n}^{k}\,p^{k}\,(1-p)^{n-k},\quad k=0,1,2,\ldots,n.
+		\]
+		称 \(X\) 服从\textbf{二项分布}（binomial distribution），记作
+		\[
+			X\sim B(n,p).
+		\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		当 \(n=1\) 时，二项分布就是\textbf{两点分布}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{二项分布 \(B(10,0.5)\) 的图象}
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=10cm, height=5.5cm, ybar, bar width=12pt,
+				xmin=-0.5, xmax=10.5, ymin=0, ymax=0.28,
+				xtick={0,1,2,3,4,5,6,7,8,9,10},
+				ytick={0.05,0.10,0.15,0.20,0.25},
+				ymajorgrids=true, axis lines=middle,
+				xlabel={$k$}, ylabel={$P(X=k)$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[fill=cyan!60!blue, draw=cyan!60!blue] coordinates {
+				(0,0.001)(1,0.0098)(2,0.0439)(3,0.1172)(4,0.2051)(5,0.2461)(6,0.2051)(7,0.1172)(8,0.0439)(9,0.0098)(10,0.001)
+			};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	分布呈``中间高、两边低''，在 \(k=np\) 附近概率最大.
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：投篮问题}
+	\begin{exam}
+		某射手每次射击命中的概率为 \(0.8\)，各次射击结果相互独立. 求他射击 \(4\) 次恰好命中 \(3\) 次的概率.
+	\end{exam}
+	\pause
+	设 \(X\) 为命中次数，则 \(X\sim B(4,0.8)\).
+	\begin{solve}
+		\[
+			P(X=3)=\mathrm{C}_{4}^{3}\,(0.8)^3\,(0.2)^{1}
+			=4\times0.512\times0.2=0.4096.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：抽检产品}
+	\begin{exam}
+		一批产品的次品率为 \(0.1\)，有放回地随机抽取 \(5\) 件. 求其中：
+		\begin{enumerate}[(1)]
+			\item 恰有 \(1\) 件次品的概率；
+			\item 至少有 \(1\) 件次品的概率.
+		\end{enumerate}
+	\end{exam}
+	设 \(X\) 为次品件数，则 \(X\sim B(5,0.1)\).
+\end{frame}
+
+\begin{frame}{例2解答}
+	\begin{solve}
+		(1) \(P(X=1)=\mathrm{C}_{5}^{1}(0.1)^1(0.9)^4=5\times0.1\times0.6561\approx0.3281\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(2) ``至少1件次品''的对立事件是``全为正品''：
+		\[
+			P(X\ge1)=1-P(X=0)=1-(0.9)^5\approx1-0.5905=0.4095.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{二项分布的期望与方差}
+	\begin{summarybox}[结论]
+		若 \(X\sim B(n,p)\)，则
+		\[
+			E(X)=np,\qquad D(X)=np(1-p).
+		\]
+	\end{summarybox}
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		例如投篮 \(X\sim B(4,0.8)\)，则平均命中 \(E(X)=4\times0.8=3.2\) 次.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		某气象站预报天气的准确率为 \(0.9\)，各次预报相互独立. 求 \(5\) 次预报中恰有 \(4\) 次准确的概率.
+	\end{question}
+	\pause
+	\begin{solve}
+		设 \(X\sim B(5,0.9)\)，
+		\[
+			P(X=4)=\mathrm{C}_{5}^{4}(0.9)^4(0.1)^1=5\times0.6561\times0.1\approx0.3281.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item \(n\) 次独立重复试验：独立、重复、每次成功概率为 \(p\)
+		\item 二项分布：\(X\sim B(n,p)\)
+		\item 概率公式：\(P(X=k)=\mathrm{C}_{n}^{k}p^{k}(1-p)^{n-k}\)
+		\item 期望与方差：\(E(X)=np\)，\(D(X)=np(1-p)\)
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P75 练习 1、2、3
+			\item 习题7.4\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

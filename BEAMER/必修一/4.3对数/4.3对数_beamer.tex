@@ -1,0 +1,502 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[4.3对数]{4.3 对数}
+\subtitle{对数的概念、对数的运算性质与换底公式}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{对数的概念}
+
+\begin{frame}{问题引入}
+	在 4.2.1 的问题 1 中，由指数幂运算，我们能从 \(y=1.11^x\) 中求出经过 \(x\) 年后 B 地景区的游客人次为 2001 年的倍数 \(y\).
+
+	\vspace{1em}
+	反过来，如果要求经过多少年游客人次是 2001 年的 \(2\) 倍、\(3\) 倍、\(4\) 倍，即从
+	\[
+		2=1.11^x,\quad 3=1.11^x,\quad 4=1.11^x,\ \cdots
+	\]
+	中分别求出 \(x\)，该如何解决？
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		这就是\textbf{已知底数和幂的值，求指数}的问题，即本节要学习的\textbf{对数}.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数的定义}
+	\begin{summarybox}[对数的定义]
+		一般地，如果 \(a^x=N\)（\(a>0\)，且 \(a\neq 1\)），那么数 \(x\) 叫做以 \(a\) 为底 \(N\) 的\textbf{对数}（logarithm），记作
+		\[
+			x=\log_a N,
+		\]
+		其中 \(a\) 叫做对数的\textbf{底数}，\(N\) 叫做\textbf{真数}.
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		例如：\(4^2=16\)，所以以 \(4\) 为底 \(16\) 的对数是 \(2\)，记作 \(\log_4 16=2\).
+
+		``\textbf{log}'' 是 logarithm（对数）的缩写.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数与指数的互化关系}
+	由对数的定义，得到对数与指数间的关系：
+	\vspace{0.5em}
+	\begin{center}
+		\begin{summarybox}[对数式与指数式的互化]
+			当 \(a>0\)，\(a\neq 1\) 时，
+			\[
+				a^x=N \quad\Longleftrightarrow\quad x=\log_a N.
+			\]
+		\end{summarybox}
+	\end{center}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[指数式]
+			\(a^x=N\)\\
+			底数 \(a\)，指数 \(x\)，幂 \(N\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[对数式]
+			\(x=\log_a N\)\\
+			底数 \(a\)，对数 \(x\)，真数 \(N\).
+		\end{summarybox}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{常用对数与自然对数}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[常用对数]
+			以 \(10\) 为底的对数叫做\textbf{常用对数}（common logarithm）.
+
+			把 \(\log_{10}N\) 记为 \(\lg N\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[自然对数]
+			在科技、经济及社会生活中常使用以无理数 \(e=2.718\,28\cdots\) 为底的对数，称为\textbf{自然对数}（natural logarithm）.
+
+			把 \(\log_e N\) 记为 \(\ln N\).
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		例如：\(\log_{10}5\) 记作 \(\lg 5\)；\(\log_e 3\) 记作 \(\ln 3\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{两个重要结论}
+	由指数与对数的关系，可以得到：
+	\begin{summarybox}[关于对数的结论]
+		\begin{enumerate}[(1)]
+			\item \textbf{负数和 \(0\) 没有对数}；
+			\item \(\log_a 1=0\)；
+			\item \(\log_a a=1\).
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		证明：因为 \(a^0=1\)，所以 \(0=\log_a 1\)，即 \(\log_a 1=0\)；
+
+		因为 \(a^1=a\)，所以 \(1=\log_a a\)，即 \(\log_a a=1\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1：指数式与对数式互化}
+	\begin{exam}
+		把下列指数式化为对数式，对数式化为指数式：
+		\begin{enumerate}[(1)]
+			\item \(5^4=625\)；\quad
+			\item \(2^{-6}=\dfrac{1}{64}\)；\quad
+			\item \(\left(\dfrac{1}{3}\right)^m=5.73\)；
+			\item \(\log_{\frac12}16=-4\)；\quad
+			\item \(\lg 0.01=-2\)；\quad
+			\item \(\ln 10=2.303\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\log_5 625=4\)；\qquad (2) \(\log_2 \dfrac{1}{64}=-6\)；\qquad (3) \(\log_{\frac13}5.73=m\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1（续）}
+	\begin{solve}
+		(4) \(\left(\dfrac12\right)^{-4}=16\)；\qquad (5) \(10^{-2}=0.01\)；\qquad (6) \(e^{2.303}=10\).
+	\end{solve}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{方法要点：}利用 \(a^x=N \Leftrightarrow x=\log_a N\)，底数不变，指数与对数互相对调，幂与真数互相对调.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：求各式中 \(x\) 的值}
+	\begin{exam}
+		求下列各式中 \(x\) 的值：
+		\begin{enumerate}[(1)]
+			\item \(\log_{64}x=-\dfrac{2}{3}\)；\qquad
+			\item \(\log_x 8=6\)；
+			\item \(\lg 100=x\)；\qquad
+			\item \(-\ln e^2=x\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) 因为 \(\log_{64}x=-\dfrac{2}{3}\)，所以
+		\[
+			x=64^{-\frac23}=(4^3)^{-\frac23}=4^{-2}=\frac{1}{16}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2（续）}
+	\begin{solve}
+		(2) 因为 \(\log_x 8=6\)，所以 \(x^6=8\). 又 \(x>0\)，所以
+		\[
+			x=8^{\frac16}=(2^3)^{\frac16}=2^{\frac12}=\sqrt{2}.
+		\]
+		(3) 因为 \(\lg 100=x\)，所以 \(10^x=100=10^2\)，于是 \(x=2\).
+	\end{solve}
+	\vspace{0.5em}
+	\begin{solve}
+		(4) 因为 \(-\ln e^2=x\)，所以 \(\ln e^2=-x\)，\(e^2=e^{-x}\)，于是 \(x=-2\).
+	\end{solve}
+\end{frame}
+
+\section{对数的运算性质}
+
+\begin{frame}{探究：对数的运算性质}
+	\begin{exploration}
+		我们知道了对数与指数间的关系，能否利用指数幂运算性质得出相应的对数运算性质呢？
+	\end{exploration}
+	\vspace{0.5em}
+	设 \(M=a^m\)，\(N=a^n\). 因为 \(a^m a^n=a^{m+n}\)，所以 \(MN=a^{m+n}\).
+
+	根据对数与指数间的关系可得 \(\log_a M=m\)，\(\log_a N=n\)，\(\log_a(MN)=m+n\).
+
+	\pause
+	\begin{summarybox-answer}
+		于是得到 \(\log_a(MN)=\log_a M+\log_a N\).
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{对数的运算性质}
+	\begin{summarybox}[对数运算性质]
+		如果 \(a>0\)，且 \(a\neq 1\)，\(M>0\)，\(N>0\)，那么
+		\begin{enumerate}[(1)]
+			\item \(\log_a(MN)=\log_a M+\log_a N\)；
+			\item \(\log_a\dfrac{M}{N}=\log_a M-\log_a N\)；
+			\item \(\log_a M^n=n\log_a M\)（\(n\in\mathbf{R}\)）.
+		\end{enumerate}
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{口诀：}积的对数变加法，商的对数变减法，幂的乘方取对数提到前面作系数.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例3：求下列各式的值}
+	\begin{exam}
+		求下列各式的值：
+		\begin{enumerate}[(1)]
+			\item \(\lg \sqrt[5]{100}\)；\qquad
+			\item \(\log_2(4^7\times 2^5)\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(\lg \sqrt[5]{100}=\lg 100^{\frac15}=\dfrac15\lg 100=\dfrac15\times 2=\dfrac{2}{5}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3（续）}
+	\begin{solve}
+		(2)
+		\[
+		\begin{aligned}
+			\log_2(4^7\times 2^5)&=\log_2 4^7+\log_2 2^5\\
+				&=7\log_2 4+5\log_2 2\\
+				&=7\times 2+5\times 1=19.
+		\end{aligned}
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4：用 \(\ln x,\ln y,\ln z\) 表示}
+	\begin{exam}
+		用 \(\ln x\)，\(\ln y\)，\(\ln z\) 表示 \(\ln\dfrac{x^2\sqrt{y}}{\sqrt[3]{z}}\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		\[
+		\begin{aligned}
+			\ln\dfrac{x^2\sqrt{y}}{\sqrt[3]{z}}
+				&=\ln(x^2\sqrt{y})-\ln\sqrt[3]{z}\\
+				&=\ln x^2+\ln\sqrt{y}-\ln\sqrt[3]{z}\\
+				&=2\ln x+\dfrac12\ln y-\dfrac13\ln z.
+		\end{aligned}
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{换底公式}
+	利用计算工具求 \(\ln 2\)，\(\ln 3\) 的近似值后，怎样求 \(\log_2 3\) 的值？
+	\vspace{0.5em}
+
+	设 \(\log_a b=x\)，则 \(a^x=b\)，于是 \(\log_c a^x=\log_c b\).
+
+	由运算性质 (3) 得 \(x\log_c a=\log_c b\)，即
+	\vspace{0.5em}
+	\begin{center}
+		\begin{summarybox}[对数换底公式]
+			\[
+				\log_a b=\dfrac{\log_c b}{\log_c a}\quad (a>0,\,a\neq 1;\ b>0;\ c>0,\,c\neq 1).
+			\]
+		\end{summarybox}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例5：地震能量问题}
+	\begin{exam}
+		地震时释放出的能量 \(E\)（单位：焦耳）与地震里氏震级 \(M\) 之间的关系为
+		\[
+			\lg E=4.8+1.5M.
+		\]
+		2011 年 3 月 11 日日本东北部海域发生里氏 \(9.0\) 级地震，它所释放出来的能量是 2008 年 5 月 12 日汶川里氏 \(8.0\) 级地震的多少倍（精确到 1）？
+	\end{exam}
+	\pause
+	\begin{solve}
+		设里氏 \(9.0\) 级和 \(8.0\) 级地震的能量分别为 \(E_1\) 和 \(E_2\).
+		\[
+			\lg E_1=4.8+1.5\times 9.0,\qquad \lg E_2=4.8+1.5\times 8.0.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例5（续）}
+	\begin{solve}
+		于是
+		\[
+			\lg\frac{E_1}{E_2}=\lg E_1-\lg E_2=(4.8+13.5)-(4.8+12)=1.5.
+		\]
+		利用计算工具可得，\(\dfrac{E_1}{E_2}=10^{1.5}\approx 32\).
+	\end{solve}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		虽然里氏 \(9.0\) 级地震与里氏 \(8.0\) 级地震仅相差 \(1\) 级，但前者释放出来的能量却是后者的约 \(\mathbf{32}\) 倍.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1：指数式与对数式互化}
+	\begin{question}
+		把下列指数式写成对数式，对数式写成指数式：
+		\begin{enumerate}[(1)]
+			\item \(2^3=8\)；\quad
+			\item \(e^{\sqrt{3}}=m\)；\quad
+			\item \(27^{-\frac13}=\dfrac13\)；
+			\item \(\log_4 9=2\)；\quad
+			\item \(\lg n=2.3\)；\quad
+			\item \(\log_3\dfrac{1}{81}=-4\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\log_2 8=3\)；\,(2) \(\ln m=\sqrt{3}\)；\,(3) \(\log_{27}\frac13=-\frac13\)；\\
+		(4) \(4^2=9\) 应检验：实为 \(\log_4 9\) 对应 \(4^x=9\)；\,
+		(5) \(10^{2.3}=n\)；\,(6) \(3^{-4}=\frac{1}{81}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2：求下列各式的值}
+	\begin{question}
+		求下列各式的值：
+		\begin{enumerate}[(1)]
+			\item \(\log_5 25\)；\quad
+			\item \(\log_{0.4}1\)；\quad
+			\item \(\ln\dfrac{1}{e}\)；\quad
+			\item \(\lg 0.001\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\log_5 25=\log_5 5^2=2\)；\qquad (2) \(\log_{0.4}1=0\)；\\
+		(3) \(\ln\dfrac1e=\ln e^{-1}=-1\)；\qquad (4) \(\lg 0.001=\lg 10^{-3}=-3\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3：利用运算性质化简}
+	\begin{question}
+		化简下列各式：
+		\begin{enumerate}[(1)]
+			\item \(\log_2 3\times \log_3 4\times \log_4 5\times \log_5 2\)；
+			\item \(2(\log_3 3+\log_3 3)(\log_9 2+\log_3 2)\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{提示：}利用换底公式 \(\log_a b=\dfrac{\lg b}{\lg a}\)，相邻分子分母可约去.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P126 习题 4.3：复习巩固 1，3，4
+			\item 已知 \(\lg 2=a\)，\(\lg 3=b\)，求 \(\lg 6\)、\(\log_3 4\) 的值
+			\item 预习：4.4 对数函数的概念
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

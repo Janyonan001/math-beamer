@@ -1,0 +1,349 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[4.2.2 等差数列的前\(n\)项和]{4.2.2 等差数列的前\(n\)项和}
+\subtitle{倒序相加法与前\(n\)项和公式}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{故事引入}
+
+\begin{frame}{高斯的故事}
+	\begin{summarybox}[数学王子高斯]
+		200多年前，高斯的小学老师出了一道题：
+		\[
+			1 + 2 + 3 + \cdots + 100 =\,?
+		\]
+		当其他同学还在逐项相加时，高斯很快算出了答案：\(\boxed{5050}\).
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\textbf{高斯的方法}：
+	\[
+		(1+100) + (2+99) + (3+98) + \cdots + (50+51)
+		\]
+		\[
+		= 101 \times 50 = 5050
+	\]
+\end{frame}
+
+\section{前\(n\)项和公式的推导}
+
+\begin{frame}{倒序相加法}
+	设等差数列 \(\{a_n\}\) 的首项为 \(a_1\)，公差为 \(d\)，前\(n\)项和为 \(S_n\).
+	\vspace{0.5em}
+	\[
+		S_n = a_1 + a_2 + a_3 + \cdots + a_n
+	\]
+	\pause
+	将上式倒序写一遍：
+	\[
+		S_n = a_n + a_{n-1} + a_{n-2} + \cdots + a_1
+	\]
+	\pause
+	两式相加：
+	\[
+		2S_n = (a_1+a_n) + (a_2+a_{n-1}) + \cdots + (a_n+a_1)
+	\]
+	由等差数列性质：\(a_1+a_n = a_2+a_{n-1} = \cdots\)
+\end{frame}
+
+\begin{frame}{前\(n\)项和公式}
+	\begin{summarybox}[公式一]
+		\[
+			\boxed{S_n = \frac{n(a_1 + a_n)}{2}}
+		\]
+		即：前\(n\)项和等于首末两项之和与项数乘积的一半.
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	将 \(a_n = a_1 + (n-1)d\) 代入，得：
+	\begin{summarybox}[公式二]
+		\[
+			\boxed{S_n = na_1 + \frac{n(n-1)}{2}d}
+		\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{公式的结构特征}
+	\begin{summarybox-answer}
+		由公式二：
+		\[
+			S_n = \frac{d}{2}n^2 + \left(a_1 - \frac{d}{2}\right)n
+		\]
+		这是关于 \(n\) 的\textbf{二次函数}（缺常数项）.
+	\end{summarybox-answer}
+	\vspace{0.5em}
+	\begin{summarybox}[图象特征]
+		\(S_n\) 的图象是二次函数 \(y = \frac{d}{2}x^2 + \left(a_1-\frac{d}{2}\right)x\) 图象上一群孤立的点.
+	\end{summarybox}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：基本计算}
+	\begin{exam}
+		等差数列 \(\{a_n\}\) 中：
+		\begin{enumerate}
+			\item 已知 \(a_1 = 5,\ a_{10} = 95\)，求 \(S_{10}\)；
+			\item 已知 \(a_1 = 100,\ d = -2\)，求 \(S_{50}\).
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(S_{10} = \frac{10\times(5+95)}{2} = 500\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(S_{50} = 50\times 100 + \frac{50\times 49}{2}\times(-2) = 5000 - 2450 = 2550\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：实际应用——堆放钢管}
+	\begin{exam}
+		某屋顶钢结构的钢管堆放成如图形状，最上面一层有4根，往下每层多1根，共7层. 求总钢管数.
+	\end{exam}
+	\pause
+	\begin{solve}
+		这是首项 \(a_1 = 4\)，公差 \(d = 1\)，项数 \(n = 7\) 的等差数列.
+		\\[0.3em]
+		第7层：\(a_7 = 4 + 6\times 1 = 10\)（根）.
+		\\[0.3em]
+		总数：
+		\[
+			S_7 = \frac{7\times(4+10)}{2} = 49\ \text{根}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3：由 \(S_n\) 求 \(a_n\)}
+	\begin{exam}
+		已知数列 \(\{a_n\}\) 的前\(n\)项和 \(S_n = n^2 + 2n\)，求通项公式 \(a_n\).
+	\end{exam}
+	\pause
+	\begin{solve}
+		当 \(n = 1\) 时，\(a_1 = S_1 = 1 + 2 = 3\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		当 \(n \geqslant 2\) 时，
+		\[
+			a_n = S_n - S_{n-1} = (n^2+2n) - [(n-1)^2+2(n-1)] = 2n+1.
+		\]
+		\(n=1\) 时 \(2\times 1+1=3=a_1\)，故 \(a_n = 2n+1\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{\(S_n\) 的最大值问题}
+	\begin{exam}
+		在等差数列 \(\{a_n\}\) 中，\(a_1 = 20\)，\(d = -2\)，求前\(n\)项和 \(S_n\) 的最大值.
+	\end{exam}
+	\pause
+	\begin{solve}
+		\[
+			S_n = 20n + \frac{n(n-1)}{2}\times(-2) = -n^2 + 21n.
+		\]
+		这是开口向下的二次函数，对称轴 \(n = \frac{21}{2} = 10.5\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		故当 \(n = 10\) 或 \(n = 11\) 时，\(S_n\) 取最大值：
+		\[
+			S_{10} = -100 + 210 = 110.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{\(S_n\) 的图象}
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=16,
+				ymin=0, ymax=120,
+				xtick={2,4,6,8,10,12,14},
+				ytick={20,40,60,80,100},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$S_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2.5pt, color=magenta!70!purple] coordinates {
+				(1,20) (2,38) (3,54) (4,68) (5,80) (6,90) (7,98) (8,104) (9,108) (10,110) (11,110) (12,108) (13,104) (14,98) (15,90)
+			};
+			\addplot[dashed, color=cyan!70!blue, domain=0:16] {-x^2 + 21*x};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		根据下列条件，求相应等差数列 \(\{a_n\}\) 的前\(n\)项和 \(S_n\)：
+		\begin{enumerate}
+			\item \(a_1 = 5,\ a_n = 95,\ n = 10\)；
+			\item \(a_1 = 100,\ d = -2,\ n = 50\)；
+			\item \(a_1 = 14.5,\ d = 0.7,\ a_n = 32\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(S_{10} = \frac{10\times(5+95)}{2} = 500\).
+		\\
+		(2) \(S_{50} = 50\times 100 + \frac{50\times 49}{2}\times(-2) = 2550\).
+		\\
+		(3) \(n = \frac{32-14.5}{0.7}+1 = 26\)，\(S_{26} = \frac{26\times(14.5+32)}{2} = 604.5\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{enumerate}
+		\item \textbf{倒序相加法}：推导等差数列前\(n\)项和的核心方法
+		\item \textbf{公式一}：\(S_n = \dfrac{n(a_1+a_n)}{2}\)
+		\item \textbf{公式二}：\(S_n = na_1 + \dfrac{n(n-1)}{2}d\)
+		\item \(S_n\) 是关于 \(n\) 的缺常数项的二次函数
+		\item 注意 \(a_n = S_n - S_{n-1}\) 中 \(n=1\) 的检验
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P18 练习 1、2、3
+			\item 习题4.2\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

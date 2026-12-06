@@ -1,0 +1,371 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[1.4 空间向量的应用·位置关系]{1.4 空间向量的应用（一）\\——直线、平面位置关系的向量表示}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+% ============================================================
+\section{空间中点、直线、平面的向量表示}
+% ============================================================
+
+\begin{frame}{问题引入}
+	\begin{question}
+		我们已经把向量从平面推广到空间. \textbf{建立空间向量与几何要素的对应关系}，是利用空间向量解决立体几何问题的关键. 本节运用空间向量研究直线、平面的位置关系与度量问题.
+
+		\vspace{2mm}
+		如何用向量表示空间中的一个\textbf{点}？给定一点和一个方向，如何用向量表示一条\textbf{直线}？又怎样用向量确定一个\textbf{平面}？
+	\end{question}
+\end{frame}
+
+\begin{frame}{点的位置向量}
+	\begin{definition}[位置向量]
+		在空间中取一定点 $O$ 作为\textbf{基点}，那么空间中任意一点 $P$ 都可以用向量 $\overrightarrow{OP}$ 来表示. 我们把 $\overrightarrow{OP}$ 称为点 $P$ 的\textbf{位置向量}.
+	\end{definition}
+	\vspace{1mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[fill=blue!6,draw=blue!50] (-2.2,-0.4) -- (1.4,-0.4) -- (2.3,0.5) -- (-1.3,0.5) -- cycle;
+			\node at (-1.85,-0.15) {$\alpha$};
+			\coordinate (O) at (0.25,0.05);
+			\coordinate (P) at (1.15,1.7);
+			\fill (O) circle (1.2pt) node[below right=1pt] {$O$};
+			\fill (P) circle (1.2pt) node[above right=1pt] {$P$};
+			\draw[->,red!70!black,thick] (O)--(P) node[midway,right=1pt] {$\boldsymbol{p}=\overrightarrow{OP}$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{直线的方向向量与向量表示式}
+	\begin{definition}
+		在直线 $l$ 上取 $\overrightarrow{AB}=\boldsymbol{a}$，设 $P$ 是 $l$ 上任意一点. 由向量共线的条件，
+		\[
+		P\in l \iff \exists\,t\in\mathbf{R},\quad \overrightarrow{AP}=t\boldsymbol{a}=t\overrightarrow{AB}.
+		\]
+		取空间任意一点 $O$，则
+		\[
+		P\in l \iff \overrightarrow{OP}=\overrightarrow{OA}+t\boldsymbol{a}=\overrightarrow{OA}+t\overrightarrow{AB}.
+		\]
+		两式都称为\textbf{空间直线的向量表示式}. 空间任意直线由直线上一点及方向向量唯一确定.
+	\end{definition}
+	\vspace{-2mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[thick] (-0.6,-0.3) -- (3.2,1.3);
+			\node[above right] at (3.2,1.3) {$l$};
+			\coordinate (A) at (0.1,-0.02);
+			\coordinate (B) at (1.5,0.55);
+			\coordinate (P) at (2.6,1.02);
+			\fill (A) circle (1.1pt) node[below left=1pt] {$A$};
+			\fill (B) circle (1.1pt) node[below=1pt] {$B$};
+			\fill (P) circle (1.1pt) node[above right=1pt] {$P$};
+			\draw[->,red!70!black,thick] (0.4,0.62) -- (1.2,0.95) node[midway,above=1pt] {$\boldsymbol{a}$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{平面的向量表示}
+	\begin{definition}
+		平面 $\alpha$ 可由 $\alpha$ 内两条相交直线确定. 设两直线交于点 $O$，方向向量分别为 $\boldsymbol{a},\boldsymbol{b}$，$P$ 为 $\alpha$ 内任意一点，则由平面向量基本定理，存在唯一有序实数对 $(x,y)$：
+		\[
+		\overrightarrow{OP}=x\boldsymbol{a}+y\boldsymbol{b}.
+		\]
+		特别地，对平面 $ABC$，任一点 $P$ 满足
+		\[
+		\overrightarrow{OP}=\overrightarrow{OA}+x\overrightarrow{AB}+y\overrightarrow{AC}.
+		\]
+		空间中任意平面由空间一点及两个不共线向量唯一确定.
+	\end{definition}
+	\vspace{-2mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[fill=blue!6,draw=blue!50] (-2.2,-0.5) -- (1.6,-0.5) -- (2.5,0.5) -- (-1.3,0.5) -- cycle;
+			\node at (-1.9,-0.2) {$\alpha$};
+			\coordinate (O) at (-0.6,0.0);
+			\coordinate (a) at (1.2,0.0);
+			\coordinate (b) at (-0.1,0.35);
+			\coordinate (P) at (1.7,0.42);
+			\fill (O) circle (1.2pt) node[below left=1pt] {$O$};
+			\draw[->,red!70!black,thick] (O)--(a) node[midway,below=1pt] {$\boldsymbol{a}$};
+			\draw[->,blue!60!black,thick] (O)--(b) node[midway,left=1pt] {$\boldsymbol{b}$};
+			\fill (P) circle (1.2pt) node[above right=1pt] {$P$};
+			\draw[->,thick] (O)--(P) node[midway,right=1pt] {$\overrightarrow{OP}$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{平面的法向量}
+	\begin{definition}[法向量 normal vector]
+		若直线 $l\perp\alpha$，取直线 $l$ 的方向向量 $\boldsymbol{a}$，则称 $\boldsymbol{a}$ 为平面 $\alpha$ 的\textbf{法向量}. 给定一点 $A$ 与一个向量 $\boldsymbol{a}$，过点 $A$ 且以 $\boldsymbol{a}$ 为法向量的平面完全确定，可表示为集合
+		\[
+		\{\,P \mid \boldsymbol{a}\cdot\overrightarrow{AP}=0\,\}.
+		\]
+	\end{definition}
+	\vspace{1mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[fill=blue!6,draw=blue!50] (-2.0,-0.4) -- (1.6,-0.4) -- (2.5,0.5) -- (-1.1,0.5) -- cycle;
+			\node at (-1.7,-0.15) {$\alpha$};
+			\coordinate (A) at (-0.4,0.0);
+			\coordinate (P) at (1.1,0.1);
+			\coordinate (a) at (-0.4,2.1);
+			\fill (A) circle (1.2pt) node[below=1pt] {$A$};
+			\fill (P) circle (1.2pt) node[below right=1pt] {$P$};
+			\draw[->,red!70!black,very thick] (A)--(a) node[midway,left=1pt] {$\boldsymbol{a}$};
+			\draw[->,blue!60!black,thick] (A)--(P);
+			\draw[gray,dashed] (A)--(A|-0,0) ++(0,0);
+			\node[above left] at (-0.4,2.1) {$l$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例1：求平面的法向量}
+	\begin{exam}
+		如图，在长方体 $ABCD$-$A_1B_1C_1D_1$ 中，$AB=4,\ BC=3,\ CC_1=2$，$M$ 是 $AB$ 的中点. 以 $D$ 为原点，$DA,DC,DD_1$ 所在直线分别为 $x,y,z$ 轴建立空间直角坐标系.
+		\begin{enumerate}[(1)]
+			\item 求平面 $BCC_1B_1$ 的法向量；
+			\item 求平面 $MCA_1$ 的法向量.
+		\end{enumerate}
+	\end{exam}
+	\vspace{-2mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,scale=0.9]
+			% bottom face (hidden edges from D dashed)
+			\coordinate (D) at (0,0);
+			\coordinate (A) at (2.2,-0.6);
+			\coordinate (C) at (0.7,1.3);
+			\coordinate (B) at (2.9,0.7);
+			\coordinate (D1) at (0,2.3);
+			\coordinate (A1) at (2.2,1.7);
+			\coordinate (C1) at (0.7,3.6);
+			\coordinate (B1) at (2.9,3.0);
+			\coordinate (M) at ($(A)!0.5!(B)$);
+			\draw[dashed] (D)--(A); \draw[dashed] (D)--(C); \draw[dashed] (D)--(D1);
+			\draw[thick] (A)--(B)--(C);
+			\draw[thick] (A)--(A1); \draw[thick] (B)--(B1); \draw[thick] (C)--(C1);
+			\draw[thick] (D1)--(A1)--(B1)--(C1)--(D1);
+			\fill (M) circle (1.3pt) node[below right=1pt] {$M$};
+			\node[below left] at (D) {$D$};
+			\node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[above right] at (C) {$C$};
+			\node[above left] at (D1) {$D_1$};
+			\node[above left] at (A1) {$A_1$};
+			\node[above right] at (B1) {$B_1$};
+			\node[above right] at (C1) {$C_1$};
+			\draw[->,gray] (D)--(3.0,-0.85) node[below left]{$x$};
+			\draw[->,gray] (D)--(1.15,1.95) node[right]{$y$};
+			\draw[->,gray] (D)--(0,2.9) node[left]{$z$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例1：解}
+	\begin{solve}
+		(1) 因为 $y$ 轴垂直于平面 $BCC_1B_1$，所以 $\boldsymbol{n}_1=(0,1,0)$ 是该平面的一个法向量.
+
+		(2) $M,C,A_1$ 的坐标分别为 $(3,2,0),(0,4,0),(3,0,2)$，故
+		\[
+		\overrightarrow{MC}=(-3,2,0),\qquad \overrightarrow{MA_1}=(0,-2,2).
+		\]
+		设 $\boldsymbol{n}_2=(x,y,z)$，则 $\boldsymbol{n}_2\perp\overrightarrow{MC},\ \boldsymbol{n}_2\perp\overrightarrow{MA_1}$，即
+		\[
+		\begin{cases}
+			-3x+2y=0,\\
+			-2y+2z=0,
+		\end{cases}
+		\;\Rightarrow\;
+		\begin{cases}
+			x=\dfrac{2}{3}z,\\
+			y=z.
+		\end{cases}
+		\]
+		取 $z=3$，得 $x=2,\ y=3$. 于是 $\boldsymbol{n}_2=(2,3,3)$ 是平面 $MCA_1$ 的一个法向量.
+	\end{solve}
+\end{frame}
+
+% ============================================================
+\section{空间中直线、平面的平行}
+% ============================================================
+
+\begin{frame}{平行关系的向量刻画}
+	\begin{peroration}
+		设 $\boldsymbol{u}_1,\boldsymbol{u}_2$ 为直线 $l_1,l_2$ 的方向向量，$\boldsymbol{u}$ 为直线 $l$ 的方向向量，$\boldsymbol{n}$ 为平面 $\alpha$ 的法向量，$\boldsymbol{n}_1,\boldsymbol{n}_2$ 为平面 $\alpha,\beta$ 的法向量：
+		\[
+		l_1\parallel l_2 \iff \boldsymbol{u}_1\parallel\boldsymbol{u}_2 \iff \exists\,\lambda,\ \boldsymbol{u}_1=\lambda\boldsymbol{u}_2.
+		\]
+		\[
+		l\parallel\alpha\ (l\not\subset\alpha) \iff \boldsymbol{u}\perp\boldsymbol{n}\iff \boldsymbol{u}\cdot\boldsymbol{n}=0.
+		\]
+		\[
+		\alpha\parallel\beta \iff \boldsymbol{n}_1\parallel\boldsymbol{n}_2 \iff \exists\,\lambda,\ \boldsymbol{n}_1=\lambda\boldsymbol{n}_2.
+		\]
+	\end{peroration}
+	\vspace{-3mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[fill=blue!6,draw=blue!50] (-1.6,-0.3) -- (1.8,-0.3) -- (2.5,0.4) -- (-0.9,0.4) -- cycle;
+			\node at (-1.3,-0.05) {$\alpha$};
+			\coordinate (n) at (0.4,1.6);
+			\coordinate (u) at (0.4,0.05);
+			\draw[->,red!70!black,very thick] (u)--(n) node[midway,left=1pt]{$\boldsymbol{n}$};
+			\draw[->,blue!60!black,thick] (-0.6,0.05)--(1.3,0.05) node[midway,below=1pt]{$\boldsymbol{u}\subset l$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例2：证明平面与平面平行的判定定理}
+	\begin{exam}
+		求证：若一个平面内的两条相交直线与另一个平面平行，则这两个平面平行.
+	\end{exam}
+	已知：$a\subset\beta,\ b\subset\beta,\ a\cap b=P,\ a\parallel\alpha,\ b\parallel\alpha$. 求证：$\alpha\parallel\beta$.
+	\begin{prooft}
+		取平面 $\alpha$ 的法向量 $\boldsymbol{n}$，直线 $a,b$ 的方向向量分别为 $\boldsymbol{u},\boldsymbol{v}$. 由 $a\parallel\alpha,\ b\parallel\alpha$，得
+		\[
+		\boldsymbol{n}\cdot\boldsymbol{u}=0,\qquad \boldsymbol{n}\cdot\boldsymbol{v}=0.
+		\]
+		对任意 $Q\in\beta$，因 $\overrightarrow{PQ}=x\boldsymbol{u}+y\boldsymbol{v}$，故
+		\[
+		\boldsymbol{n}\cdot\overrightarrow{PQ}=x(\boldsymbol{n}\cdot\boldsymbol{u})+y(\boldsymbol{n}\cdot\boldsymbol{v})=0.
+		\]
+		即 $\boldsymbol{n}$ 垂直于平面 $\beta$ 内任意向量，$\boldsymbol{n}$ 也是 $\beta$ 的法向量. 所以 $\alpha\parallel\beta$.
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{例3：线段上是否存在点 $P$}
+	\begin{exam}
+		在长方体 $ABCD$-$A_1B_1C_1D_1$ 中，$AB=4,\ BC=3,\ CC_1=2$. 线段 $B_1C$ 上是否存在点 $P$，使得 $A_1P\parallel$ 平面 $ACD_1$？
+	\end{exam}
+	\vspace{-2mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth,scale=0.85]
+			\coordinate (D) at (0,0);
+			\coordinate (A) at (2.2,-0.6);
+			\coordinate (C) at (0.7,1.3);
+			\coordinate (B) at (2.9,0.7);
+			\coordinate (D1) at (0,2.3);
+			\coordinate (A1) at (2.2,1.7);
+			\coordinate (C1) at (0.7,3.6);
+			\coordinate (B1) at (2.9,3.0);
+			\coordinate (P) at ($(B1)!0.5!(C)$);
+			\draw[dashed] (D)--(A); \draw[dashed] (D)--(C); \draw[dashed] (D)--(D1);
+			\draw[thick] (A)--(B)--(C);
+			\draw[thick] (A)--(A1); \draw[thick] (B)--(B1); \draw[thick] (C)--(C1);
+			\draw[thick] (D1)--(A1)--(B1)--(C1)--(D1);
+			\draw[thick,dotted,red!70!black] (A1)--(P);
+			\draw[thick,dotted,red!70!black] (A)--(C); \draw[thick,dotted,red!70!black] (A)--(D1);
+			\fill (P) circle (1.4pt) node[right=1pt]{$P$};
+			\node[below left] at (D) {$D$}; \node[below left] at (A) {$A$};
+			\node[below right] at (B) {$B$}; \node[above right] at (C) {$C$};
+			\node[above left] at (D1) {$D_1$}; \node[above left] at (A1) {$A_1$};
+			\node[above right] at (B1) {$B_1$}; \node[above right] at (C1) {$C_1$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例3：解}
+	\begin{solve}
+		以 $D$ 为原点建系，$A,C,D_1$ 分别为 $(3,0,0),(0,4,0),(0,0,2)$. 设平面 $ACD_1$ 的法向量 $\boldsymbol{n}=(x,y,z)$，由 $\boldsymbol{n}\cdot\overrightarrow{AC}=0,\ \boldsymbol{n}\cdot\overrightarrow{AD_1}=0$：
+		\[
+		\begin{cases}-3x+4y=0,\\ -3x+2z=0.\end{cases}
+		\Rightarrow \boldsymbol{n}=(4,3,6).
+		\]
+		设 $\overrightarrow{B_1P}=\lambda\overrightarrow{B_1C}\ (0\le\lambda\le1)$，则
+		\[
+		\overrightarrow{A_1P}=\overrightarrow{A_1B_1}+\overrightarrow{B_1P}=(-3\lambda,\,4,\,-2\lambda).
+		\]
+		令 $\boldsymbol{n}\cdot\overrightarrow{A_1P}=0$，得 $-12\lambda+12-12\lambda=0$，解得 $\lambda=\dfrac12$.
+		此时 $A_1P\not\subset$ 平面 $ACD_1$，故这样的点 $P$ 存在：当 $P$ 为 $B_1C$ 的中点时，$A_1P\parallel$ 平面 $ACD_1$.
+	\end{solve}
+\end{frame}
+
+% ============================================================
+\section{空间中直线、平面的垂直}
+% ============================================================
+
+\begin{frame}{垂直关系的向量刻画}
+	\begin{peroration}
+		直线与直线垂直，即两方向向量垂直；直线与平面垂直，即直线方向向量与平面法向量平行；平面与平面垂直，即两平面法向量垂直.
+		\[
+		l_1\perp l_2 \iff \boldsymbol{u}_1\perp\boldsymbol{u}_2 \iff \boldsymbol{u}_1\cdot\boldsymbol{u}_2=0.
+		\]
+		\[
+		l\perp\alpha \iff \boldsymbol{u}\parallel\boldsymbol{n} \iff \exists\,\lambda,\ \boldsymbol{u}=\lambda\boldsymbol{n}.
+		\]
+		\[
+		\alpha\perp\beta \iff \boldsymbol{n}_1\perp\boldsymbol{n}_2 \iff \boldsymbol{n}_1\cdot\boldsymbol{n}_2=0.
+		\]
+	\end{peroration}
+	\vspace{-2mm}
+	\begin{center}
+		\begin{tikzpicture}[>=Stealth]
+			\draw[fill=blue!6,draw=blue!50] (-1.8,-0.3) -- (1.6,-0.3) -- (2.3,0.4) -- (-1.1,0.4) -- cycle;
+			\node at (-1.5,-0.05) {$\alpha$};
+			\coordinate (n) at (0.3,1.1);
+			\coordinate (u) at (0.3,-0.05);
+			\draw[->,red!70!black,very thick] (u)--(n) node[midway,left=1pt]{$\boldsymbol{n}$};
+			\draw[->,blue!60!black,very thick] (0.3,-0.35)--(0.3,1.9) node[right=1pt]{$\boldsymbol{u}\parallel\boldsymbol{n}$};
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例4：证明 $A_1C\perp$ 平面 $BDD_1B_1$}
+	\begin{exam}
+		在平行六面体 $ABCD$-$A_1B_1C_1D_1$ 中，$AB=AD=AA_1=1$，$\angle A_1AB=\angle A_1AD=\angle BAD=60^\circ$，求证：直线 $A_1C\perp$ 平面 $BDD_1B_1$.
+	\end{exam}
+	\begin{prooft}
+		设 $\overrightarrow{AB}=\boldsymbol{a},\ \overrightarrow{AD}=\boldsymbol{b},\ \overrightarrow{AA_1}=\boldsymbol{c}$，则
+		\[
+		\overrightarrow{A_1C}=\boldsymbol{a}+\boldsymbol{b}-\boldsymbol{c},\quad
+		\overrightarrow{BD}=\boldsymbol{b}-\boldsymbol{a},\quad
+		\overrightarrow{BB_1}=\boldsymbol{c}.
+		\]
+		由条件 $\boldsymbol{a}^2=\boldsymbol{b}^2=\boldsymbol{c}^2=1,\ \boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{c}=\boldsymbol{c}\cdot\boldsymbol{a}=\dfrac12$.
+
+		平面 $BDD_1B_1$ 上任一点 $P$ 满足 $\overrightarrow{BP}=\lambda\overrightarrow{BD}+\mu\overrightarrow{BB_1}$，于是
+		\[
+		\overrightarrow{A_1C}\cdot\overrightarrow{BP}
+		=\lambda(\boldsymbol{a}+\boldsymbol{b}-\boldsymbol{c})\cdot(\boldsymbol{b}-\boldsymbol{a})
+		+\mu(\boldsymbol{a}+\boldsymbol{b}-\boldsymbol{c})\cdot\boldsymbol{c}=0.
+		\]
+		所以 $\overrightarrow{A_1C}$ 是平面 $BDD_1B_1$ 的法向量，故 $A_1C\perp$ 平面 $BDD_1B_1$.
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{例5：证明平面与平面垂直的判定定理}
+	\begin{exam}
+		求证：若一个平面过另一个平面的垂线，则这两个平面垂直.
+	\end{exam}
+	已知：$l\perp\alpha,\ l\subset\beta$. 求证：$\alpha\perp\beta$.
+	\begin{prooft}
+		取直线 $l$ 的方向向量 $\boldsymbol{u}$，平面 $\beta$ 的法向量 $\boldsymbol{n}$.
+
+		因为 $l\perp\alpha$，所以 $\boldsymbol{u}$ 是平面 $\alpha$ 的法向量.
+
+		因为 $l\subset\beta$，而 $\boldsymbol{n}$ 是平面 $\beta$ 的法向量，所以 $\boldsymbol{u}\perp\boldsymbol{n}$.
+
+		即两平面法向量的数量积为 $0$，故 $\alpha\perp\beta$.
+	\end{prooft}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{itemize}
+		\item 课本 P29 练习：第 1、2、3 题（位置向量与法向量）；
+		\item 课本 P31 练习：第 1、2、3 题（平行关系）；
+		\item 课本 P33 练习：第 1、2、3 题（垂直关系）；
+		\item 思考：向量法与综合法证明线面平行、垂直各有什么优势？
+		\item 预习：1.4.2 用空间向量研究距离、夹角问题.
+	\end{itemize}
+\end{frame}
+
+\end{document}

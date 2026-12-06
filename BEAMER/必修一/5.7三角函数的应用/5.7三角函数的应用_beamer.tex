@@ -1,0 +1,384 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[5.7三角函数的应用]{5.7 三角函数的应用}
+\subtitle{简谐运动、交变电流、潮汐与气温等周期现象}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{简谐运动}
+
+\begin{frame}{问题1：弹簧振子}
+	\begin{question}
+	某弹簧振子在一次全振动过程中，时间 \(t\)（s）与位移 \(y\)（mm）的对应数据如下表. 试确定位移 \(y\) 关于时间 \(t\) 的函数解析式.
+	\end{question}
+	\begin{center}\scriptsize
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{c|ccccccccc}
+	\(t\) & 0.00 & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60 \\ \hline
+	\(y\) & $-20.0$ & $-10.1$ & $17.7$ & $20.0$ & $17.7$ & $0.1$ & $-20.0$ \\
+	\end{tabular}
+	\end{center}
+	\pause
+	\begin{solve}
+	振动周期为 \(0.6\) s，最大位移 \(20\) mm. 设 \(y=A\sin(\omega t+\varphi)\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{问题1：求解析式}
+	\begin{solve}
+	由最大值知振幅 \(A=20\)；由周期 \(0.6=\dfrac{2\pi}{\omega}\)，得 \(\omega=\dfrac{10\pi}{3}\).
+
+	初始状态 \(t=0\) 时 \(y=-20\)：
+	\[
+	20\sin\varphi=-20\ \Rightarrow\ \sin\varphi=-1\ \Rightarrow\ \varphi=-\frac\pi2 .
+	\]
+	\end{solve}
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+	振子位移关于时间的函数解析式为：
+	\[
+	y=20\sin\!\left(\frac{10\pi}{3}t-\frac\pi2\right),\quad t\in[0,+\infty).
+	\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{简谐运动曲线}
+\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+		width=11cm, height=5cm,
+		xmin=0, xmax=0.6,
+		ymin=-26, ymax=26,
+		xtick={0,0.15,0.3,0.45,0.6},
+		ytick={-20,0,20},
+		axis lines=middle, axis line style={->},
+		xlabel={$t/\text{s}$}, ylabel={$y/\text{mm}$},
+		xlabel style={below right}, ylabel style={above left},
+		tick label style={font=\scriptsize},
+		trig format=rad, domain=0:0.6, samples=300,
+	]
+	\addplot[pink!70!purple, line width=1.5pt] {20*sin(10*pi/3*x-pi/2)};
+	\node[pink!70!purple] at (0.42,15) {$y=20\sin(\frac{10\pi}{3}t-\frac\pi2)$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{描述简谐运动的物理量}
+	\begin{summarybox}[描述简谐运动的物理量]
+	对应函数 \(y=A\sin(\omega x+\varphi)\)（其中 \(A>0\)，\(\omega>0\)）：
+	\begin{description}
+		\item[振幅 \(A\)] 振动物体离开平衡位置的最大距离；
+		\item[周期 \(T\)] 往复运动一次所需时间，\(\displaystyle T=\frac{2\pi}{\omega}\)；
+		\item[频率 \(f\)] 单位时间往复次数，\(\displaystyle f=\frac1T=\frac{\omega}{2\pi}\)；
+		\item[相位] \(\omega x+\varphi\)；\(x=0\) 时的 \(\varphi\) 称为\textbf{初相}.
+	\end{description}
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	钟摆摆动、水中浮标上下浮动、琴弦振动等，都是简谐运动.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{交变电流}
+
+\begin{frame}{问题2：交变电流}
+	\begin{question}
+	某实验测得交变电流 \(i\)（A）随时间 \(t\)（s）变化：电流最大值 \(5\) A，周期 \(\dfrac1{50}\) s，\(t=0\) 时电流约为 \(4.33\) A.
+	\begin{enumerate}[(1)]
+		\item 求电流 \(i\) 随时间 \(t\) 变化的函数解析式；
+		\item 求 \(t=0,\ \dfrac1{600},\ \dfrac1{150}\) 时的电流.
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+	设 \(i=A\sin(\omega t+\varphi)\). \(A=5\)；由 \(\dfrac{\omega}{2\pi}=50\) 得 \(\omega=100\pi\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{问题2：解析式与求值}
+	\begin{solve}
+	由 \(t=0\) 时 \(i\approx4.33=\dfrac{5\sqrt3}{2}\)：
+	\[
+	5\sin\varphi=\frac{5\sqrt3}{2}\ \Rightarrow\ \sin\varphi=\frac{\sqrt3}{2}\ \Rightarrow\ \varphi=\frac\pi3 .
+	\]
+	\end{solve}
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+	\[
+	i=5\sin\!\left(100\pi t+\frac\pi3\right),\quad t\in[0,+\infty).
+	\]
+	代入得：\(t=0\) 时 \(i=\dfrac{5\sqrt3}{2}\)；\(t=\dfrac1{600}\) 时 \(i=5\)；\(t=\dfrac1{150}\) 时 \(i=0\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{实际问题中的三角函数模型}
+
+\begin{frame}{例1：一天的气温变化}
+	\begin{exam}
+	某地一天 \(6\sim14\) 时的温度变化曲线近似满足 \(y=A\sin(\omega x+\varphi)+b\). 已知 \(6\) 时温度 \(10^\circ\text{C}\)，\(14\) 时温度 \(30^\circ\text{C}\).
+	\begin{enumerate}[(1)]
+		\item 求这一天 \(6\sim14\) 时的最大温差；
+		\item 写出这段曲线的函数解析式.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) 最大温差 \(=30-10=20\,^\circ\text{C}\).
+
+	(2) 这是半个周期的图象：\(A=\dfrac12(30-10)=10\)，\(b=\dfrac12(30+10)=20\).
+	由 \(\dfrac12\cdot\dfrac{2\pi}{\omega}=14-6=8\)，得 \(\omega=\dfrac\pi8\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1：定初相}
+	\begin{solve}
+	将 \(A=10,\ b=20,\ \omega=\dfrac\pi8,\ x=6,\ y=10\) 代入 \(y=10\sin\!\left(\dfrac\pi8x+\varphi\right)+20\)：
+	\[
+	10=10\sin\!\left(\frac\pi8\times6+\varphi\right)+20
+	\ \Rightarrow\ \sin\!\left(\frac{3\pi}4+\varphi\right)=-1 .
+	\]
+	取 \(\dfrac{3\pi}4+\varphi=\dfrac{3\pi}2\)，得 \(\varphi=\dfrac{3\pi}4\).
+	\end{solve}
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+	\[
+	y=10\sin\!\left(\frac\pi8x+\frac{3\pi}4\right)+20,\quad x\in[6,14].
+	\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{气温变化曲线}
+\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+		width=11cm, height=5cm,
+		xmin=6, xmax=14,
+		ymin=5, ymax=35,
+		xtick={6,8,10,12,14},
+		ytick={10,20,30},
+		axis lines=middle, axis line style={->},
+		xlabel={$x/\text{时}$}, ylabel={$y/^\circ\text{C}$},
+		xlabel style={below right}, ylabel style={above left},
+		tick label style={font=\scriptsize},
+		trig format=rad, domain=6:14, samples=300,
+	]
+	\addplot[pink!70!purple, line width=1.5pt] {10*sin(pi/8*x+3*pi/4)+20};
+	\addplot[gray, dashed] coordinates {(6,10)(14,10)(14,30)(6,30)(6,10)};
+	\node[pink!70!purple] at (9.5,32) {$y=10\sin(\frac\pi8x+\frac{3\pi}4)+20$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例2：港口潮汐}
+	\begin{exam}
+	某港口某时刻的水深近似满足 \(y=A\sin(\omega x+\varphi)+h\). 由数据知最高水深 \(7.5\) m、最低 \(2.5\) m，两次高潮间隔 \(12.4\) h，取 \(\varphi=0\). 试用水深与时间近似关系描述该港口.
+	\end{exam}
+	\pause
+	\begin{solve}
+	\(A=\dfrac12(7.5-2.5)=2.5\)，\(h=\dfrac12(7.5+2.5)=5\)，周期 \(T=12.4\).
+	\[
+	\omega=\frac{2\pi}{12.4}=\frac{5\pi}{31}.
+	\]
+	\end{solve}
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+	水深与时间的关系近似为：
+	\[
+	y=2.5\sin\!\left(\frac{5\pi}{31}x\right)+5 .
+	\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{潮汐曲线}
+\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+		width=11cm, height=5cm,
+		xmin=0, xmax=24,
+		ymin=1, ymax=9,
+		xtick={0,3.1,6.2,9.3,12.4,15.5,18.6,21.7,24},
+		xticklabels={$0$,$3$,$6$,$9$,$12$,$15$,$18$,$21$,$24$},
+		ytick={2.5,5,7.5},
+		axis lines=middle, axis line style={->},
+		xlabel={$x/\text{时}$}, ylabel={$y/\text{m}$},
+		xlabel style={below right}, ylabel style={above left},
+		tick label style={font=\scriptsize},
+		trig format=rad, domain=0:24, samples=300,
+	]
+	\addplot[pink!70!purple, line width=1.5pt] {2.5*sin(5*pi/31*x)+5};
+	\addplot[gray, dashed] coordinates {(0,5)(24,5)};
+	\node[pink!70!purple] at (13,8) {$y=2.5\sin(\frac{5\pi}{31}x)+5$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\section{课堂练习与作业}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+	某简谐运动的图象中，位移最大值为 \(3\) cm，相邻最高点与最低点时间间隔 \(1.6\) s，且 \(t=0\) 时位移为 \(3\) cm. 求这个简谐运动的函数解析式.
+	\end{question}
+	\pause
+	\begin{summarybox-answer}
+	振幅 \(A=3\)，半周期 \(1.6\) s \(\Rightarrow T=3.2=\dfrac{2\pi}{\omega}\Rightarrow\omega=\dfrac{5\pi}8\).
+	\(t=0\) 时取最大值 \(3\)，即 \(\sin\varphi=1\)，取 \(\varphi=\dfrac\pi2\).
+	\[
+	y=3\cos\!\left(\frac{5\pi}{8}t\right) .
+	\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P154 习题 5.7：复习巩固 1，3
+		\item 一台发电机产生正弦式电流，最大值 \(311\) V、周期 \(0.02\) s，写出电压 \(U\) 关于时间 \(t\) 的解析式
+		\item 整理本章知识框图：从任意角到三角函数的实际应用
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

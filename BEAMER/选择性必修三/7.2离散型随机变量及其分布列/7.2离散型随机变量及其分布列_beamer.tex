@@ -1,0 +1,586 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period,}
+
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}
+\setbeamercolor{prooft body}{fg=red, bg=red!5}
+\setbeamerfont{prooft head}{series=\bfseries}
+\setbeamerfont{question body}{shape=\upshape}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[7.2 离散型随机变量及其分布列]{7.2 离散型随机变量及其分布列}
+\subtitle{随机变量、分布列、两点分布与超几何分布}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{随机变量的概念}
+
+\begin{frame}{为什么引入随机变量？}
+	求随机事件的概率时，我们往往需要为随机试验建立样本空间，并涉及样本点和随机事件的表示问题.
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		类似函数在数集与数集之间建立对应关系，如果我们在随机试验的样本空间与实数集之间建立某种对应，将不仅可以为一些随机事件的表示带来方便，而且能更好地利用数学工具研究随机试验.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{样本点与实数的对应}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\textbf{样本点本身就是数值}：
+		\begin{itemize}
+			\item 掷一枚骰子：用实数 \(m\)（\(m=1,2,\dots,6\)）表示“掷出的点数为 \(m\)”；
+			\item 掷两枚骰子：样本空间 \(\Omega=\{(x,y)\mid x,y=1,\dots,6\}\)，用 \(x+y\) 表示“两枚骰子的点数之和”.
+		\end{itemize}
+
+		\column{0.48\textwidth}
+		\textbf{样本点与数值无关，按需指定}：
+		\begin{itemize}
+			\item 抽取一件产品：“抽到次品”用 \(1\) 表示，“抽到正品”用 \(0\) 表示；
+			\item 掷一枚硬币：正面朝上 \(1\)，反面朝上 \(0\)；
+			\item 体育成绩：优、良、中、及格、不及格分别赋 \(5,4,3,2,1\).
+		\end{itemize}
+	\end{columns}
+
+	\vspace{1em}
+	\pause
+	\begin{summarybox}[随机变量]
+		对于任何一个随机试验，总可以把它的每个样本点与一个实数对应. 通过引入一个取值依赖于样本点的变量 \(X\)，来刻画样本点和实数的对应关系，实现样本点的数量化.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{探究：两个随机试验}
+	\begin{exploration}
+		\textbf{试验 1}：从 100 个电子元件（至少含 3 个以上次品）中随机抽取三个进行检验，变量 \(X\) 表示三个元件中的次品数.
+
+		\textbf{试验 2}：抛掷一枚硬币直到出现正面为止，变量 \(Y\) 表示需要的抛掷次数.
+
+		\vspace{0.3em}
+		这两个随机试验的样本空间各是什么？各个样本点与变量的值是如何对应的？变量 \(X,Y\) 有哪些共同的特征？
+	\end{exploration}
+\end{frame}
+
+\begin{frame}{试验 1 与试验 2 的样本空间}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\textbf{试验 1}（用 0 表正品，1 表次品）：
+		\[
+		\Omega_1=\{000,001,010,011,100,101,110,111\}.
+		\]
+		\[
+		\begin{aligned}
+		X:&\ 000\mapsto 0,\ 001,010,100\mapsto 1,\\
+		&\ 011,101,110\mapsto 2,\ 111\mapsto 3.
+		\end{aligned}
+		\]
+		\column{0.48\textwidth}
+		\textbf{试验 2}（\(h\) 正面，\(t\) 反面）：
+		\[
+		\Omega_2=\{h,th,tth,ttth,\dots\}.
+		\]
+		\[
+		\begin{aligned}
+		Y:&\ h\mapsto 1,\ th\mapsto 2,\ tth\mapsto 3,\\
+		&\ ttth\mapsto 4,\ \dots
+		\end{aligned}
+		\]
+	\end{columns}
+
+	\vspace{1em}
+	\begin{summarybox-answer}
+		共同特征：
+		\begin{enumerate}[(1)]
+			\item 取值依赖于样本点；
+			\item 所有可能取值是明确的.
+		\end{enumerate}
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{随机变量的定义}
+	\begin{peroration}[随机变量]
+		一般地，对于随机试验样本空间 \(\Omega\) 中的每个样本点 \(\omega\)，都有唯一的实数 \(X(\omega)\) 与之对应，我们称 \(X\) 为\textbf{随机变量}（random variable）.
+	\end{peroration}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{与函数的类比}：
+		\begin{itemize}
+			\item 样本点 \(\omega\) 相当于函数定义中的\textbf{自变量}；
+			\item 样本空间 \(\Omega\) 相当于函数的\textbf{定义域}；
+			\item 不同之处在于 \(\Omega\) 不一定是数集.
+		\end{itemize}
+		通常用大写字母 \(X,Y,Z\) 表示随机变量，用小写字母 \(x,y,z\) 表示取值.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{离散型随机变量}
+
+\begin{frame}{离散型随机变量}
+	\begin{peroration}[离散型随机变量]
+		可能取值为有限个或可以一一列举的随机变量，称为\textbf{离散型随机变量}（discrete random variable）.
+	\end{peroration}
+
+	\vspace{0.5em}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\textbf{离散型的例子}：
+		\begin{itemize}
+			\item 射击一次命中的环数 \(X\in\{0,1,\dots,10\}\)；
+			\item 某网页 24\,h 内被浏览的次数 \(Y\in\{0,1,2,\dots\}\).
+		\end{itemize}
+		\column{0.48\textwidth}
+		\textbf{非离散型的例子}：
+		\begin{itemize}
+			\item 种子含水量的测量误差 \(X_1\)；
+			\item 电视机的使用寿命 \(X_2\)；
+			\item 测量零件长度的误差 \(X_3\).
+		\end{itemize}
+		取值充满某个区间，不能一一列举.
+	\end{columns}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		本节我们只研究取有限个值的离散型随机变量.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{用随机变量表示随机事件}
+	掷一枚质地均匀的骰子，\(X\) 表示掷出的点数，则：
+	\begin{itemize}
+		\item “掷出 \(m\) 点” \(\Longleftrightarrow \{X=m\}\)，\(m=1,2,\dots,6\)；
+		\item “掷出的点数不大于 2” \(\Longleftrightarrow \{X\le 2\}\)；
+		\item “掷出偶数点” \(\Longleftrightarrow \{X=2\}\cup\{X=4\}\cup\{X=6\}\).
+	\end{itemize}
+
+	\vspace{0.5em}
+	由等可能性：
+	\[
+	P(X=m)=\frac{1}{6},\quad m=1,2,\dots,6.
+	\]
+
+	\vspace{0.5em}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|c|c|c|}
+		\hline
+		\(X\) & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+		\(P\) & \(\frac16\) & \(\frac16\) & \(\frac16\) & \(\frac16\) & \(\frac16\) & \(\frac16\) \\ \hline
+	\end{tabular}
+	\end{center}
+\end{frame}
+
+\section{分布列及其性质}
+
+\begin{frame}{概率分布列}
+	\begin{peroration}[分布列]
+		一般地，设离散型随机变量 \(X\) 的可能取值为 \(x_1,x_2,\dots,x_n\)，我们称
+		\[
+		P(X=x_i)=p_i,\quad i=1,2,\dots,n
+		\]
+		为 \(X\) 的\textbf{概率分布列}，简称\textbf{分布列}.
+	\end{peroration}
+
+	\vspace{0.5em}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		\(X\) & \(x_1\) & \(x_2\) & \(\dots\) & \(x_n\) \\ \hline
+		\(P\) & \(p_1\) & \(p_2\) & \(\dots\) & \(p_n\) \\ \hline
+	\end{tabular}
+	\end{center}
+
+	分布列还可以用\textbf{图形}表示（概率分布图）.
+\end{frame}
+
+\begin{frame}{骰子点数 \(X\) 的概率分布图}
+	\begin{center}
+	\begin{tikzpicture}[baseline=3cm]
+		\begin{axis}[
+			width=9cm, height=5.5cm,
+			ybar,
+			bar width=18pt,
+			xmin=0.3, xmax=6.7,
+			ymin=0, ymax=0.22,
+			xtick={1,2,3,4,5,6},
+			ytick={0,0.05,0.10,0.15,0.20},
+			ymajorgrids=true,
+			grid style=dashed,
+			axis lines=middle,
+			xlabel={$X$}, ylabel={$P$},
+			xlabel style={below right},
+			ylabel style={above left},
+			tick label style={font=\small},
+			nodes near coords,
+			nodes near coords align={vertical},
+			every node near coord/.append style={font=\scriptsize,/pgf/number format/fixed},
+		]
+		\addplot[fill=cyan!60!blue, draw=cyan!60!blue] coordinates {
+			(1,0.1667) (2,0.1667) (3,0.1667) (4,0.1667) (5,0.1667) (6,0.1667)
+		};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{分布列的性质}
+	\begin{peroration}[分布列的性质]
+		根据概率的性质，离散型随机变量的分布列具有下述两个性质：
+		\begin{enumerate}[(1)]
+			\item \(p_i\ge 0,\quad i=1,2,\dots,n\)；
+			\item \(p_1+p_2+\dots+p_n=1\).
+		\end{enumerate}
+	\end{peroration}
+
+	\vspace{0.5em}
+	\textbf{应用举例}（掷骰子）：
+	\[
+	P(X\le 2)=P(X=1)+P(X=2)=\frac16+\frac16=\frac13.
+	\]
+	\[
+	P(\text{偶数点})=P(X=2)+P(X=4)+P(X=6)=\frac12.
+	\]
+\end{frame}
+
+\section{两点分布}
+
+\begin{frame}{例 1：次品率}
+	\setcounter{exam}{0}
+	\begin{exam}
+	一批产品中次品率为 \(5\%\)，随机抽取 1 件，定义
+	\[
+	X=\begin{cases} 1, & \text{抽到次品},\\ 0, & \text{抽到正品}. \end{cases}
+	\]
+	求 \(X\) 的分布列.
+	\end{exam}
+
+	\pause
+	\begin{solve}
+		根据 \(X\) 的定义，\(\{X=1\}=\)“抽到次品”，\(\{X=0\}=\)“抽到正品”，故
+		\[
+		P(X=0)=0.95,\qquad P(X=1)=0.05.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{两点分布（0--1 分布）}
+	对于只有两个可能结果的随机试验，用 \(A\) 表示“成功”，\(\bar A\) 表示“失败”，定义
+	\[
+	X=\begin{cases} 1, & A\text{ 发生},\\ 0, & \bar A\text{ 发生}. \end{cases}
+	\]
+	若 \(P(A)=p\)，则 \(P(\bar A)=1-p\)，分布列为：
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		\(X\) & 0 & 1 \\ \hline
+		\(P\) & \(1-p\) & \(p\) \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\begin{peroration}[两点分布]
+		称 \(X\) 服从\textbf{两点分布}（two-point distribution）或\textbf{0--1 分布}. \(X\) 为一次试验中成功的次数（0 或 1）.
+	\end{peroration}
+	购买彩券是否中奖、新生婴儿性别、投篮是否命中等，都可用两点分布描述.
+\end{frame}
+
+\section{例 2：体育测试成绩}
+
+\begin{frame}{例 2：体育综合测试成绩}
+	\setcounter{exam}{1}
+	\begin{exam}
+	某学校高二年级有 200 名学生，体育综合测试成绩分 5 个等级，每个等级对应的分数和人数如下表. 从这 200 名学生中任意选取 1 人，求所选同学分数 \(X\) 的分布列，以及 \(P(X\ge 4)\).
+	\end{exam}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		等级 & 不及格 & 及格 & 中等 & 良 & 优 \\ \hline
+		分数 & 1 & 2 & 3 & 4 & 5 \\ \hline
+		人数 & 20 & 50 & 60 & 40 & 30 \\ \hline
+	\end{tabular}
+	\end{center}
+\end{frame}
+
+\begin{frame}{例 2 解答}
+	\begin{solve}
+		\(X\) 的可能取值为 \(1,2,3,4,5\)，且
+		\[
+		\{X=1\}=\text{不及格},\ \dots,\ \{X=5\}=\text{优}.
+		\]
+		由古典概型，\(X\) 的分布列为：
+	\end{solve}
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		\(X\) & 1 & 2 & 3 & 4 & 5 \\ \hline
+		\(P\) & \(\frac{1}{10}\) & \(\frac14\) & \(\frac{3}{10}\) & \(\frac15\) & \(\frac{3}{20}\) \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\[
+	P(X\ge 4)=P(X=4)+P(X=5)=\frac15+\frac{3}{20}=\frac{7}{20}.
+	\]
+\end{frame}
+
+\section{例 3：超几何分布}
+
+\begin{frame}{例 3：A、B 品牌笔记本电脑}
+	\setcounter{exam}{2}
+	\begin{exam}
+	一批笔记本电脑共有 10 台，其中 \(A\) 品牌 3 台，\(B\) 品牌 7 台. 如果从中随机挑选 2 台，求这 2 台电脑中 \(A\) 品牌台数 \(X\) 的分布列.
+	\end{exam}
+
+	\pause
+	\begin{solve}
+		设挑选的 2 台中 \(A\) 品牌的台数为 \(X\)，则 \(X\) 的可能取值为 \(0,1,2\). 由古典概型：
+		\[
+		P(X=0)=\frac{\mathrm{C}_3^0\mathrm{C}_7^2}{\mathrm{C}_{10}^2}=\frac{7}{15},
+		\]
+		\[
+		P(X=1)=\frac{\mathrm{C}_3^1\mathrm{C}_7^1}{\mathrm{C}_{10}^2}=\frac{7}{15},
+		\qquad
+		P(X=2)=\frac{\mathrm{C}_3^2\mathrm{C}_7^0}{\mathrm{C}_{10}^2}=\frac{1}{15}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 3 分布列与图示}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\(X\) & 0 & 1 & 2 \\ \hline
+		\(P\) & \(\frac{7}{15}\) & \(\frac{7}{15}\) & \(\frac{1}{15}\) \\ \hline
+	\end{tabular}
+	\end{center}
+
+	\begin{center}
+	\begin{tikzpicture}[baseline=2.5cm]
+		\begin{axis}[
+			width=8cm, height=4.5cm,
+			ybar, bar width=20pt,
+			xmin=-0.5, xmax=2.5,
+			ymin=0, ymax=0.55,
+			xtick={0,1,2},
+			ytick={0,0.2,0.4},
+			ymajorgrids=true, grid style=dashed,
+			axis lines=middle,
+			xlabel={$X$}, ylabel={$P$},
+			xlabel style={below right},
+			ylabel style={above left},
+			nodes near coords,
+			nodes near coords align={vertical},
+			every node near coord/.append style={font=\small,/pgf/number format/fixed},
+		]
+		\addplot[fill=xy_orange!80, draw=xy_orange!80] coordinates {
+			(0,0.4667) (1,0.4667) (2,0.0667)
+		};
+		\end{axis}
+	\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{超几何分布（拓展）}
+	\begin{summarybox}[超几何分布]
+		一般地，设有 \(N\) 件产品，其中含有 \(M\) 件次品. 从中不放回地抽取 \(n\) 件，用 \(X\) 表示取到的次品数，则
+		\[
+		P(X=k)=\frac{\mathrm{C}_M^k\mathrm{C}_{N-M}^{n-k}}{\mathrm{C}_N^n},\quad k=0,1,2,\dots,m,
+		\]
+		其中 \(m=\min\{n,M\}\). 称 \(X\) 服从\textbf{超几何分布}.
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		例 3 中，\(N=10,\ M=3,\ n=2\)，\(X\) 服从超几何分布.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习}
+	\begin{enumerate}
+		\item 举出两个离散型随机变量的例子.
+		\item 下列随机试验的结果能否用离散型随机变量表示？若能，写出各随机变量可能的取值：
+		\begin{enumerate}[(1)]
+			\item 抛掷 2 枚骰子，所得点数之和；
+			\item 某足球队在 5 次点球中射进的球数；
+			\item 任意抽取一瓶标有 1500\,mL 的饮料，其实际含量与规定含量之差.
+		\end{enumerate}
+		\item 篮球比赛中每次罚球命中得 1 分，不中得 0 分. 已知某运动员罚球命中的概率为 0.7，求他一次罚球得分 \(X\) 的分布列.
+		\item 抛掷一枚质地均匀的硬币 2 次，写出正面向上次数 \(X\) 的分布列.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{练习解答要点}
+	\begin{summarybox-answer}
+		\textbf{练习 3}：\(X\) 服从两点分布，
+		\[
+		P(X=0)=0.3,\quad P(X=1)=0.7.
+		\]
+	\end{summarybox-answer}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{练习 4}：抛掷 2 次硬币，正面向上次数 \(X\in\{0,1,2\}\)，
+		\[
+		P(X=0)=\frac14,\quad P(X=1)=\frac12,\quad P(X=2)=\frac14.
+		\]
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的内容：
+	\begin{enumerate}[(1)]
+		\item \textbf{随机变量}：样本空间 \(\Omega\to\mathbf{R}\) 的对应，把样本点数量化；
+		\item \textbf{离散型随机变量}：可能取值有限个或可一一列举；
+		\item \textbf{分布列}：\(P(X=x_i)=p_i\)，性质 \(p_i\ge 0\) 且 \(\sum p_i=1\)；
+		\item \textbf{两点分布}：\(X\in\{0,1\}\)，\(P(X=1)=p\)；
+		\item \textbf{超几何分布}：不放回抽样中次品数的分布.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P61 练习 1--4
+			\item 习题 7.2\quad 1、2、3、4（复习巩固）
+			\item 习题 7.2\quad 5、6（综合应用）
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

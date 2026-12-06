@@ -1,0 +1,285 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[8.2.2一元线性回归模型的应用]{8.2.2 一元线性回归模型的应用}
+\subtitle{预测、残差分析、决定系数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{经验回归方程的应用}
+
+\begin{frame}{利用回归方程进行预测}
+	建立经验回归方程后，可以对总体进行\textbf{预测}.
+	
+	\begin{summarybox}[预测]
+		对于给定的 \(x = x_0\)，代入回归方程
+		\[
+			\hat{y}_0 = \hat{b}x_0 + \hat{a},
+		\]
+		就得到 \(y\) 在 \(x=x_0\) 处的预测值 \(\hat{y}_0\).
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		注意：预测值 \(\hat{y}_0\) 不等于真实值 \(y_0\)，二者之间存在误差. 回归方程只适用于样本数据所覆盖的范围，不能随意外延.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例1：热饮销售预测}
+	\begin{exam}
+		沿用上节课的数据，已经求得经验回归方程
+		\[
+			\hat{y} = -4.155\,x + 157.85.
+		\]
+		如果某天气温为 \(10^\circ\text{C}\)，预测这天能卖出多少杯热饮？
+	\end{exam}
+	\pause
+	\begin{solve}
+		将 \(x=10\) 代入回归方程：
+		\[
+			\hat{y} = -4.155\times 10 + 157.85 = 116.3 \approx 116.
+		\]
+		所以预测大约能卖出 \(116\) 杯热饮.
+	\end{solve}
+\end{frame}
+
+\section{残差分析}
+
+\begin{frame}{残差的概念}
+	\begin{definition}
+		\textbf{残差}：对于样本点 \((x_i, y_i)\)，称
+		\[
+			\hat{e}_i = y_i - \hat{y}_i = y_i - \hat{b}x_i - \hat{a}
+		\]
+		为相应于 \(x_i\) 的\textbf{残差}（或残差项）.
+	\end{definition}
+	\vspace{0.5em}
+	残差反映了用回归方程预测时的误差大小. 我们可以通过\textbf{残差图}来分析模型的拟合效果.
+\end{frame}
+
+\begin{frame}{残差图}
+	以横坐标为 \(x_i\)，纵坐标为残差 \(\hat{e}_i\) 作出的图形称为\textbf{残差图}.
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.52\textwidth}
+		\begin{tikzpicture}[baseline=3cm]
+			\begin{axis}[
+				width=7cm, height=4.2cm,
+				xmin=-6, xmax=16, ymin=-10, ymax=10,
+				xtick={-5,0,4,7,12,15},
+				ytick={-5,0,5},
+				axis lines=middle, axis line style={->},
+				xlabel={$x_i$}, ylabel={$\hat{e}_i$},
+				xlabel style={below right}, ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=2pt, color=red!70!black] coordinates {
+				(-5,-1.0) (0,4.0) (4,-1.2) (7,0.3) (12,2.0) (15,-4.1)
+			};
+			\addplot[color=gray!60, dashed, line width=0.8pt] coordinates {(-6,0)(16,0)};
+			\end{axis}
+		\end{tikzpicture}
+		\column{0.45\textwidth}
+		\begin{summarybox-answer}
+			如果残差点比较均匀地落在\textbf{以0为中心的水平带状区域}中，说明选用的线性模型比较合适. 带状区域越窄，模型拟合精度越高.
+		\end{summarybox-answer}
+	\end{columns}
+	\captionof{figure}{残差图}
+\end{frame}
+
+\section{决定系数}
+
+\begin{frame}{决定系数 \(R^2\)}
+	除了残差图，我们还可以用\textbf{决定系数}来刻画回归方程的拟合效果.
+	\[
+		R^2 = 1 - \frac{\displaystyle\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}{\displaystyle\sum_{i=1}^{n}(y_i-\bar{y})^2}.
+	\]
+	\vspace{-0.5em}
+	\begin{summarybox}[\(R^2\) 的意义]
+		\begin{itemize}
+			\item \(R^2\) 越接近 \(1\)，表示残差平方和越小，模型的拟合效果越好；
+			\item \(R^2\) 越接近 \(0\)，表示模型的拟合效果越差；
+			\item 通常用 \(R^2\) 来衡量回归直线对样本数据的\textbf{拟合程度}.
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{例2：计算 \(R^2\)}
+	\begin{exam}
+		在例1的热饮销售问题中，已知各残差 \(\hat{e}_i\) 的平方和约为 \(40.1\)，且
+		\[
+			\sum_{i=1}^{6}(y_i-\bar{y})^2 = 1056.
+		\]
+		求 \(R^2\)，并说明模型的拟合效果.
+	\end{exam}
+	\pause
+	\begin{solve}
+		\[
+			R^2 = 1 - \frac{40.1}{1056} \approx 1 - 0.038 = 0.962.
+		\]
+		\(R^2 \approx 0.962\)，非常接近1，说明气温对热饮销售量的\textbf{解释程度很高}，线性回归模型拟合效果很好.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{建立回归模型的基本步骤}
+	\begin{summarybox}[用回归模型解决实际问题的步骤]
+		\begin{enumerate}[(1)]
+			\item 确定解释变量 \(x\) 和响应变量 \(y\)；
+			\item 画散点图，观察是否存在线性相关关系；
+			\item 用最小二乘法求回归方程；
+			\item 用残差图和 \(R^2\) 分析模型的拟合效果；
+			\item 利用回归方程进行预测；
+			\item 对结果进行解释和应用.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		已知变量 \(x, y\) 的回归方程为 \(\hat{y}=2x+1\)，样本数据为 \((0,1),(1,3),(2,5),(3,7),(4,9)\).
+		\begin{enumerate}[(1)]
+			\item 求各残差；
+			\item 求 \(R^2\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\hat{y}_i=1,3,5,7,9\)，与 \(y_i\) 完全相等，故各残差均为 \(0\).
+		\[
+			R^2 = 1 - \frac{0}{\sum(y_i-\bar{y})^2} = 1.
+		\]
+		数据完全落在回归直线上，\(R^2=1\)，拟合效果完美.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节要点]
+		\begin{enumerate}[(1)]
+			\item 利用回归方程 \(\hat{y}=\hat{b}x+\hat{a}\) 进行预测；
+			\item 残差 \(\hat{e}_i=y_i-\hat{y}_i\)，残差图中残差点均匀分布在0附近的水平带状区域时模型合适；
+			\item 决定系数 \(R^2=1-\frac{\sum(y_i-\hat{y}_i)^2}{\sum(y_i-\bar{y})^2}\)，越接近1拟合效果越好.
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P114 练习 第1、2题
+			\item 习题8.2\quad 综合运用 第4、5题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

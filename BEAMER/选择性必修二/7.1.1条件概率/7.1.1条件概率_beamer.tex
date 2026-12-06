@@ -1,0 +1,334 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.1.1 条件概率]{7.1.1 条件概率}
+\subtitle{条件概率的定义、计算公式与乘法公式}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题引入}
+
+\begin{frame}{探究：掷骰子试验}
+	掷一枚均匀骰子，观察向上的点数. 设
+	\begin{itemize}
+		\item \(A=\)``点数大于 \(3\)''；
+		\item \(B=\)``点数为偶数''.
+	\end{itemize}
+	\vspace{0.5em}
+	求：
+	\begin{enumerate}[(1)]
+		\item \(P(A)\)，\(P(B)\)，\(P(AB)\)；
+		\item 已知事件 \(B\) 发生，求事件 \(A\) 发生的概率.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{分析}
+	样本空间 \(\Omega=\{1,2,3,4,5,6\}\).
+	\vspace{0.3em}
+	\[
+		A=\{4,5,6\},\quad B=\{2,4,6\},\quad AB=\{4,6\}.
+	\]
+	\begin{solve}
+		(1) \(P(A)=\dfrac{3}{6}=\dfrac{1}{2}\)，\(P(B)=\dfrac{3}{6}=\dfrac{1}{2}\)，\(P(AB)=\dfrac{2}{6}=\dfrac{1}{3}\).
+	\end{solve}
+	\vspace{0.3em}
+	\pause
+	\begin{solve}
+		(2) 已知 \(B\) 发生，则样本空间缩小为 \(B=\{2,4,6\}\)，其中满足 \(A\) 的只有 \(\{4,6\}\).
+	\end{solve}
+	\[
+		P(A\mid B)=\frac{2}{3}.
+	\]
+\end{frame}
+
+\begin{frame}{对比发现}
+	注意到：
+	\[
+		P(A\mid B)=\frac{2}{3}=\dfrac{\dfrac{2}{6}}{\dfrac{3}{6}}=\frac{P(AB)}{P(B)}.
+	\]
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		在事件 \(B\) 发生的条件下，事件 \(A\) 发生的概率，称为\textbf{条件概率}，记作 \(P(A\mid B)\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{条件概率的定义}
+
+\begin{frame}{条件概率的定义}
+	\begin{summarybox}[条件概率]
+		一般地，设 \(A,B\) 为两个随机事件，且 \(P(A)>0\)，我们称
+		\[
+			P(B\mid A)=\frac{P(AB)}{P(A)}
+		\]
+		为在事件 \(A\) 发生的条件下，事件 \(B\) 发生的\textbf{条件概率}（conditional probability）.
+	\end{summarybox}
+	\vspace{0.5em}
+	同理，当 \(P(B)>0\) 时，
+	\[
+		P(A\mid B)=\frac{P(AB)}{P(B)}.
+	\]
+\end{frame}
+
+\begin{frame}{条件概率的性质}
+	条件概率是概率的一种，它满足概率的基本性质：
+	\begin{enumerate}
+		\item \(0\le P(B\mid A)\le 1\)；
+		\item \(P(\Omega\mid A)=1\)，\(P(\varnothing\mid A)=0\)；
+		\item 若 \(B_1,B_2,\ldots\) 两两互斥，则
+		\[
+			P\big((B_1\cup B_2\cup\cdots)\mid A\big)=P(B_1\mid A)+P(B_2\mid A)+\cdots.
+		\]
+	\end{enumerate}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		计算条件概率有两种思路：\\
+		① 缩小样本空间法（古典概型）；\\
+		② 公式法 \(P(B\mid A)=\dfrac{P(AB)}{P(A)}\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{乘法公式}
+
+\begin{frame}{乘法公式}
+	由条件概率的定义，当 \(P(A)>0\) 时，
+	\[
+		P(AB)=P(A)\,P(B\mid A).
+	\]
+	\vspace{0.3em}
+	同理，当 \(P(B)>0\) 时，
+	\[
+		P(AB)=P(B)\,P(A\mid B).
+	\]
+	\vspace{0.5em}
+	\begin{summarybox}[乘法公式]
+		\[
+			P(AB)=P(A)P(B\mid A)=P(B)P(A\mid B).
+		\]
+		它适用于求\textbf{两个事件同时发生}的概率.
+	\end{summarybox}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：摸球问题}
+	\begin{exam}
+		一个袋中有 \(3\) 个红球、\(2\) 个白球，共 \(5\) 个球，这些球除颜色外完全相同. 从袋中不放回地依次摸出 \(2\) 个球.
+		求：
+		\begin{enumerate}[(1)]
+			\item 第一次摸到红球的概率；
+			\item 第一次摸到红球、第二次摸到白球的概率.
+		\end{enumerate}
+	\end{exam}
+\end{frame}
+
+\begin{frame}{例1解答}
+	设 \(A=\)``第一次摸到红球''，\(B=\)``第二次摸到白球''.
+	\begin{solve}
+		(1) \(P(A)=\dfrac{3}{5}\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(2) 在第一次摸到红球的条件下，袋中还剩 \(2\) 红、\(2\) 白共 \(4\) 个球，故 \(P(B\mid A)=\dfrac{2}{4}=\dfrac{1}{2}\).
+	\end{solve}
+	\vspace{0.3em}
+	由乘法公式：
+	\[
+		P(AB)=P(A)P(B\mid A)=\frac{3}{5}\times\frac{1}{2}=\frac{3}{10}.
+	\]
+\end{frame}
+
+\begin{frame}{例2：产品抽检}
+	\begin{exam}
+		某工厂生产的产品中，次品率为 \(5\%\). 现从一批产品中任取一件检查，不放回，连续取两次.
+		求：
+		\begin{enumerate}[(1)]
+			\item 两次都取到正品的概率；
+			\item 第一次取到正品、第二次取到次品的概率.
+		\end{enumerate}
+		（把这批产品看作数量很大，抽取一件对总体影响可忽略）
+	\end{exam}
+	\pause
+	\begin{solve}
+		设 \(A_i=\)``第 \(i\) 次取到正品''（\(i=1,2\)），则 \(P(A_1)=0.95\)，\(P(A_2\mid A_1)\approx0.95\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2解答}
+	\begin{solve}
+		(1) \(P(A_1A_2)=P(A_1)P(A_2\mid A_1)=0.95\times0.95=0.9025\).
+	\end{solve}
+	\vspace{0.3em}
+	\begin{solve}
+		(2) \(P(A_1\overline{A_2})=P(A_1)P(\overline{A_2}\mid A_1)=0.95\times0.05=0.0475\).
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		当总体数量很大时，不放回抽取可近似看作有放回抽取，各次结果近似独立.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		一个盒子中有 \(4\) 个产品，其中 \(2\) 个正品、\(2\) 个次品. 从中不放回地依次取 \(2\) 件.
+		求：
+		\begin{enumerate}[(1)]
+			\item 第一次取到次品的概率；
+			\item 已知第一次取到次品，第二次取到正品的概率；
+			\item 两次都取到次品的概率.
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(\frac{2}{4}=\frac{1}{2}\)；\quad (2) 剩 \(2\) 正 \(1\) 次，故 \(\frac{2}{3}\)；\quad (3) \(\frac{2}{4}\times\frac{1}{3}=\frac{1}{6}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 条件概率的定义：\(P(B\mid A)=\dfrac{P(AB)}{P(A)}\) \((P(A)>0)\)
+		\item 条件概率的性质：\(0\le P(B\mid A)\le1\)，可加性
+		\item 乘法公式：\(P(AB)=P(A)P(B\mid A)=P(B)P(A\mid B)\)
+		\item 两种计算方法：缩小样本空间法、公式法
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P48 练习 1、2、3
+			\item 习题7.1\quad 第1、2、3题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

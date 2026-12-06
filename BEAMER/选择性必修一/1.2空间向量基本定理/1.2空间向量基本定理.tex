@@ -1,0 +1,235 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[1.2空间向量基本定理]{1.2 空间向量基本定理}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题情景}
+
+\begin{frame}{问题情景}
+	\begin{question}
+	我们知道，平面内的任意一个向量 $\mathbf p$ 都可以用两个不共线的向量 $\mathbf a,\mathbf b$ 来表示（平面向量基本定理）.
+
+	~
+
+	类似地，任意一个空间向量能否用任意三个不共面的向量 $\mathbf a,\mathbf b,\mathbf c$ 来表示呢？
+	\end{question}
+\end{frame}
+
+\begin{frame}{问题情景：从特殊情况入手}
+	我们先从空间中三个不共面的向量两两垂直这一特殊情况开始讨论.
+
+	设 $\mathbf i,\mathbf j,\mathbf k$ 是空间中三个两两垂直的向量，且有公共起点 $O$. 对任意一个空间向量 $\mathbf p=\overrightarrow{OP}$，设 $\overrightarrow{OQ}$ 为 $\overrightarrow{OP}$ 在 $\mathbf i,\mathbf j$ 所确定平面上的投影向量，则
+	\[
+	\overrightarrow{OP}=\overrightarrow{OQ}+\overrightarrow{QP}.
+	\]
+	又 $\overrightarrow{QP}$ 与 $\mathbf k$ 共线，存在唯一实数 $z$，使 $\overrightarrow{QP}=z\mathbf k$；在 $\mathbf i,\mathbf j$ 所确定的平面上，由平面向量基本定理，存在唯一有序实数对 $(x,y)$，使 $\overrightarrow{OQ}=x\mathbf i+y\mathbf j$. 于是
+	\[
+	\mathbf p=\overrightarrow{OP}=x\mathbf i+y\mathbf j+z\mathbf k.
+	\]
+\end{frame}
+
+\begin{frame}{问题情景：正交分解示意}
+\begin{columns}
+\begin{column}{0.58\textwidth}
+	如果 $\mathbf i,\mathbf j,\mathbf k$ 是空间三个两两垂直的向量，那么对任意一个空间向量 $\mathbf p$，存在唯一的有序实数组 $(x,y,z)$，使得
+	\[
+	\mathbf p=x\mathbf i+y\mathbf j+z\mathbf k.
+	\]
+	我们称 $x\mathbf i,\ y\mathbf j,\ z\mathbf k$ 分别为向量 $\mathbf p$ 在 $\mathbf i,\mathbf j,\mathbf k$ 上的\textbf{分向量}.
+\end{column}
+\begin{column}{0.40\textwidth}
+	\centering
+	\begin{tikzpicture}[>=stealth, scale=1.0, every node/.style={font=\small}]
+		\coordinate (O) at (0,0);
+		\coordinate (Ii) at (2.2,0);
+		\coordinate (Jj) at (0.9,-0.55);
+		\coordinate (Kk) at (0,2.1);
+		\coordinate (D)  at (3.1,-0.55);
+		\coordinate (Q)  at (2.0,-0.4);
+		\coordinate (P)  at (2.0,1.7);
+		\draw[gray!40] (O) -- (Ii) -- (D) -- (Jj) -- cycle;
+		\draw[->,red!70!black,thick] (O)--(Ii) node[below] {$\mathbf i$};
+		\draw[->,red!70!black,thick] (O)--(Jj) node[below] {$\mathbf j$};
+		\draw[->,violet!80!black,thick] (O)--(Kk) node[left] {$\mathbf k$};
+		\draw[->,xy_blue!80!black,thick] (O)--(Q);
+		\draw[->,dashed] (Q)--(P) node[right] {$z\mathbf k$};
+		\draw[->,xy_orange!80!black,very thick] (O)--(P) node[above right] {$\mathbf p$};
+		\node[below left] at (O) {$O$};
+		\node[below] at (Q) {$Q$};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{空间向量基本定理}
+
+\begin{frame}{空间向量基本定理}
+	\begin{definition}[空间向量基本定理]
+	如果三个向量 $\mathbf a,\mathbf b,\mathbf c$ 不共面，那么对任意一个空间向量 $\mathbf p$，存在唯一的有序实数组 $(x,y,z)$，使得
+	\[
+	\mathbf p=x\mathbf a+y\mathbf b+z\mathbf c.
+	\]
+	\end{definition}
+
+	\begin{exploration}
+	在空间中，如果用任意三个不共面的向量 $\mathbf a,\mathbf b,\mathbf c$ 代替两两垂直的向量 $\mathbf i,\mathbf j,\mathbf k$，可以得到同样的结论.
+	\end{exploration}
+\end{frame}
+
+\begin{frame}{定理的几何意义：平行六面体分解}
+\begin{columns}
+\begin{column}{0.55\textwidth}
+	任取不共面向量 $\mathbf a,\mathbf b,\mathbf c$ 为从同一点 $O$ 出发的三条棱，向量 $\mathbf p=x\mathbf a+y\mathbf b+z\mathbf c$ 恰好是以它们为邻边的平行六面体的一条对角线.
+
+	这说明：空间任一向量都可以沿三个不共面的方向唯一地分解.
+\end{column}
+\begin{column}{0.43\textwidth}
+	\centering
+	\begin{tikzpicture}[>=stealth, scale=0.95, every node/.style={font=\small}]
+		\coordinate (O) at (0,0);
+		\coordinate (A) at (2.3,0);
+		\coordinate (B) at (0.9,1.1);
+		\coordinate (C) at (0,2.1);
+		\coordinate (D) at (3.2,1.1);
+		\coordinate (E) at (2.3,2.1);
+		\coordinate (F) at (0.9,3.2);
+		\coordinate (P) at (3.2,3.2);
+		\draw[dashed,gray!55] (B)--(F);
+		\draw[dashed,gray!55] (B)--(D);
+		\draw[gray!60] (O)--(A)--(D);
+		\draw[gray!60] (O)--(B);
+		\draw[gray!60] (C)--(E)--(P)--(F)--cycle;
+		\draw[gray!60] (A)--(E);
+		\draw[gray!60] (D)--(P);
+		\draw[gray!60] (C)--(F);
+		\draw[gray!60] (O)--(C);
+		\draw[->,xy_blue!80!black,very thick] (O)--(A) node[below] {$\mathbf a$};
+		\draw[->,xy_green!70!black,very thick] (O)--(B) node[left] {$\mathbf b$};
+		\draw[->,violet!80!black,very thick] (O)--(C) node[left] {$\mathbf c$};
+		\draw[->,xy_orange!80!black,very thick] (O)--(P) node[above right] {$\mathbf p$};
+		\node[below left] at (O) {$O$};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{基底与基向量}
+
+\begin{frame}{基底与基向量}
+	\begin{definition}[基底]
+	如果三个向量 $\mathbf a,\mathbf b,\mathbf c$ 不共面，那么所有空间向量组成的集合就是
+	\[
+	\{\,\mathbf p\mid \mathbf p=x\mathbf a+y\mathbf b+z\mathbf c,\ x,y,z\in\mathbf R\,\}.
+	\]
+	这个集合可看作由向量 $\mathbf a,\mathbf b,\mathbf c$ 生成的. 我们把 $\{\mathbf a,\mathbf b,\mathbf c\}$ 叫做空间的一个\textbf{基底}（base），$\mathbf a,\mathbf b,\mathbf c$ 都叫做\textbf{基向量}（base vectors）.
+	\end{definition}
+
+	空间任意三个不共面的向量都可以构成空间的一个基底.
+\end{frame}
+
+\begin{frame}{单位正交基底与正交分解}
+	\begin{block}{单位正交基底}
+	如果空间的一个基底中的三个基向量两两垂直，且长度都为 $1$，那么这个基底叫做\textbf{单位正交基底}，常用 $\{\mathbf i,\mathbf j,\mathbf k\}$ 表示.
+	\end{block}
+
+	由空间向量基本定理，对空间中的任意向量 $\mathbf a$，均可分解为三个向量 $x\mathbf i,\ y\mathbf j,\ z\mathbf k$，使
+	\[
+	\mathbf a=x\mathbf i+y\mathbf j+z\mathbf k.
+	\]
+	像这样，把一个空间向量分解为三个两两垂直的向量，叫做把空间向量进行\textbf{正交分解}.
+
+	~
+
+	所有空间向量间的运算都可以转化为基向量间的运算，这为解决问题带来了方便.
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例 1}
+\begin{columns}
+\begin{column}{0.66\textwidth}
+	\begin{block}{例 1}
+	如图，$M$ 是四面体 $OABC$ 的棱 $BC$ 的中点，点 $N$ 在线段 $OM$ 上，点 $P$ 在线段 $AN$ 上，且 $MN=\dfrac12 ON$，$AP=\dfrac34 AN$. 用向量 $\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$ 表示 $\overrightarrow{OP}$.
+	\end{block}
+
+	分析：$\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}$ 是三个不共面的向量，它们构成空间的一个基底 $\{\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}\}$，$\overrightarrow{OP}$ 可以用该基底表示出来.
+\end{column}
+\begin{column}{0.32\textwidth}
+	\centering
+	\begin{tikzpicture}[>=stealth, scale=0.9, every node/.style={font=\small}]
+		\coordinate (O) at (2.0,2.4);
+		\coordinate (A) at (0,0);
+		\coordinate (B) at (1.1,-1.1);
+		\coordinate (Cc) at (3.3,-0.4);
+		\coordinate (M) at (2.2,-0.75);
+		\coordinate (N) at (2.13,0.30);
+		\coordinate (P) at (1.6,0.25);
+		\draw (O)--(A);
+		\draw (O)--(B);
+		\draw (O)--(Cc);
+		\draw[dashed,gray!60] (A)--(Cc);
+		\draw (A)--(B);
+		\draw (B)--(Cc);
+		\draw[->,gray!60] (O)--(M);
+		\draw[->,xy_orange!80!black,thick] (A)--(N);
+		\draw[->,xy_blue!80!black,very thick] (O)--(P);
+		\node[above] at (O) {$O$};
+		\node[left] at (A) {$A$};
+		\node[below] at (B) {$B$};
+		\node[right] at (Cc) {$C$};
+		\node[below] at (M) {$M$};
+		\node[right] at (N) {$N$};
+		\node[above left] at (P) {$P$};
+	\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{例 1 解}
+	\begin{solve}
+	\[
+	\begin{aligned}
+	\overrightarrow{OP}
+	&=\overrightarrow{OA}+\overrightarrow{AP}
+	=\overrightarrow{OA}+\frac34\overrightarrow{AN} \\
+	&=\overrightarrow{OA}+\frac34(\overrightarrow{ON}-\overrightarrow{OA})
+	=\overrightarrow{OA}+\frac34\overrightarrow{ON}-\frac34\overrightarrow{OA} \\
+	&=\frac14\overrightarrow{OA}+\frac34\overrightarrow{ON}.
+	\end{aligned}
+	\]
+	因为 $M$ 为 $BC$ 的中点，且 $MN=\dfrac12 ON$，所以 $ON=\dfrac23 OM=\dfrac23\cdot\dfrac12(\overrightarrow{OB}+\overrightarrow{OC})=\dfrac13\overrightarrow{OB}+\dfrac13\overrightarrow{OC}$.
+
+	~
+
+	故
+	\[
+	\overrightarrow{OP}
+	=\frac14\overrightarrow{OA}+\frac34\left(\frac13\overrightarrow{OB}+\frac13\overrightarrow{OC}\right)
+	=\frac14\overrightarrow{OA}+\frac14\overrightarrow{OB}+\frac14\overrightarrow{OC}.
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{block}{教材练习（P12）}
+		第 1、2、3 题.
+	\end{block}
+
+	\begin{block}{习题 1.2　复习巩固}
+		第 1、2、3 题.
+	\end{block}
+\end{frame}
+
+\end{document}

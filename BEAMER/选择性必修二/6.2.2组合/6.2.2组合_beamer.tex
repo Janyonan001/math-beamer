@@ -1,0 +1,499 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{instance}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[6.2.2 组合]{6.2.2 组合}
+\subtitle{组合的概念、组合数公式及性质}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,intersections,positioning,trees}
+\tikzset{>=Stealth}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{组合的概念}
+
+\begin{frame}{问题引入}
+	\begin{exploration}
+	从甲、乙、丙 3 名同学中选出 2 名去参加一项活动，有多少种不同的选法？
+	\end{exploration}
+	\vspace{1em}
+	\pause
+	\begin{solve}
+		从 3 人中选 2 人：
+		\begin{itemize}
+			\item 甲乙、甲丙、乙丙
+		\end{itemize}
+		共有 3 种不同的选法.
+	\end{solve}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{对比排列问题：}\\
+		排列问题：选 2 人分别参加上午和下午的活动，有 $\mathrm{A}_{3}^{2} = 6$ 种.\\
+		组合问题：选 2 人参加同一项活动，有 3 种.\\[0.5em]
+		\textbf{区别：}排列与顺序有关，组合与顺序无关.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{组合的定义}
+	\begin{summarybox}[组合的定义]
+	一般地，从 $n$ 个不同元素中取出 $m$（$m \leqslant n$）个元素合成一组，叫做从 $n$ 个不同元素中取出 $m$ 个元素的一个\textbf{组合}.
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{组合的特征：}\\
+		① \textbf{元素不能重复}（从不同元素中选取）；\\
+		② \textbf{与顺序无关}（只关心选了哪些元素，不关心顺序）；\\
+		③ 两个组合相同，当且仅当它们的元素完全相同.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{排列与组合的区别}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{summarybox}[排列]
+			从 $n$ 个不同元素中取出 $m$ 个元素，\textbf{按照一定的顺序}排成一列.\\[0.5em]
+			\textbf{关键词：}有序\\[0.5em]
+			例如：从 3 人中选 2 人排队，\\
+			(甲,乙) 和 (乙,甲) 是不同的排列.
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[组合]
+			从 $n$ 个不同元素中取出 $m$ 个元素\textbf{合成一组}.\\[0.5em]
+			\textbf{关键词：}无序\\[0.5em]
+			例如：从 3 人中选 2 人参加活动，\\
+			{甲,乙} 和 {乙,甲} 是同一个组合.
+		\end{summarybox}
+	\end{columns}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{判断方法：}交换两个元素的位置，如果结果变了就是排列，如果结果不变就是组合.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{组合数公式}
+
+\begin{frame}{组合数的定义}
+	\begin{summarybox}[组合数]
+	从 $n$ 个不同元素中取出 $m$（$m \leqslant n$）个元素的所有不同组合的个数，叫做从 $n$ 个不同元素中取出 $m$ 个元素的组合数，用符号 $\mathrm{C}_{n}^{m}$ 表示.
+	\end{summarybox}
+	\vspace{1em}
+	\pause
+	\begin{summarybox-answer}
+		\textbf{注意区分：}\\
+		\textbf{组合}是指一个具体的组，不是数；\\
+		\textbf{组合数}是指所有组合的个数，是一个数.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{组合数公式的推导}
+	\begin{solve}
+		我们以从 3 个元素中取 2 个为例：\\
+		排列数 $\mathrm{A}_{3}^{2} = 6$，即 (甲乙)、(甲丙)、(乙甲)、(乙丙)、(丙甲)、(丙乙).\\
+		组合数 $\mathrm{C}_{3}^{2} = 3$，即 {甲乙}、{甲丙}、{乙丙}.\\[0.5em]
+		观察发现：每个组合对应 $\mathrm{A}_{2}^{2} = 2! = 2$ 个排列.\\
+		所以：
+		\[
+			\mathrm{A}_{3}^{2} = \mathrm{C}_{3}^{2} \times \mathrm{A}_{2}^{2}
+		\]
+		即：
+		\[
+			\mathrm{C}_{3}^{2} = \frac{\mathrm{A}_{3}^{2}}{\mathrm{A}_{2}^{2}} = \frac{3 \times 2}{2 \times 1} = 3
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{组合数公式}
+	\begin{summarybox}[组合数公式]
+	一般地，从 $n$ 个不同元素中取出 $m$ 个元素的排列数，可以分两步完成：
+	\begin{enumerate}
+		\item 从 $n$ 个元素中选出 $m$ 个元素合成一组，有 $\mathrm{C}_{n}^{m}$ 种方法；
+		\item 将选出的 $m$ 个元素全排列，有 $\mathrm{A}_{m}^{m} = m!$ 种方法.
+	\end{enumerate}
+	由分步乘法计数原理：
+	\[
+		\mathrm{A}_{n}^{m} = \mathrm{C}_{n}^{m} \times \mathrm{A}_{m}^{m}
+	\]
+	所以：
+	\[
+		\mathrm{C}_{n}^{m} = \frac{\mathrm{A}_{n}^{m}}{\mathrm{A}_{m}^{m}} = \frac{n(n-1)\cdots(n-m+1)}{m!} = \frac{n!}{m!(n-m)!}
+	\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{组合数公式说明}
+	\begin{summarybox}[组合数公式]
+	\[
+		\mathrm{C}_{n}^{m} = \frac{n!}{m!(n-m)!}
+	\]
+	其中 $n, m \in \mathbf{N}^{*}$，且 $m \leqslant n$.
+	\end{summarybox}
+	\vspace{1em}
+	\begin{summarybox-answer}
+		\textbf{规定：}$\mathrm{C}_{n}^{0} = 1$，$\mathrm{C}_{n}^{n} = 1$.\\[0.5em]
+		\textbf{排列与组合的关系：}
+		\[
+			\mathrm{A}_{n}^{m} = \mathrm{C}_{n}^{m} \times \mathrm{A}_{m}^{m}
+		\]
+		即：排列 = 组合 $\times$ 全排列.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{组合数的性质}
+
+\begin{frame}{组合数的两个性质}
+	\begin{summarybox}[性质1]
+	\[
+		\mathrm{C}_{n}^{m} = \mathrm{C}_{n}^{n-m}
+	\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{solve}
+		\textbf{证明：}由组合数公式：
+		\[
+			\mathrm{C}_{n}^{n-m} = \frac{n!}{(n-m)![n-(n-m)]!} = \frac{n!}{(n-m)!m!} = \mathrm{C}_{n}^{m}
+		\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{理解：}从 $n$ 个元素中选出 $m$ 个，等价于从 $n$ 个元素中剩下 $n-m$ 个. 选 $m$ 个 = 留 $n-m$ 个.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{组合数的性质2}
+	\begin{summarybox}[性质2]
+	\[
+		\mathrm{C}_{n+1}^{m} = \mathrm{C}_{n}^{m} + \mathrm{C}_{n}^{m-1}
+	\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{solve}
+		\textbf{证明：}从 $n+1$ 个元素中取 $m$ 个，可分为两类：
+		\begin{enumerate}
+			\item 不取某特定元素：从剩下 $n$ 个中取 $m$ 个，有 $\mathrm{C}_{n}^{m}$ 种；
+			\item 取某特定元素：从剩下 $n$ 个中再取 $m-1$ 个，有 $\mathrm{C}_{n}^{m-1}$ 种.
+		\end{enumerate}
+		由分类加法计数原理：$\mathrm{C}_{n+1}^{m} = \mathrm{C}_{n}^{m} + \mathrm{C}_{n}^{m-1}$.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		这个性质也叫\textbf{帕斯卡法则}，是杨辉三角的基本递推关系.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：计算组合数}
+	\begin{exam}
+	计算：
+	\begin{enumerate}[(1)]
+		\item $\mathrm{C}_{7}^{3}$；
+		\item $\mathrm{C}_{8}^{5}$；
+		\item $\mathrm{C}_{10}^{4} - 2\mathrm{C}_{10}^{3}$.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) $\mathrm{C}_{7}^{3} = \dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$；\\[0.5em]
+	(2) $\mathrm{C}_{8}^{5} = \mathrm{C}_{8}^{3} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$；\\[0.5em]
+	(3) $\mathrm{C}_{10}^{4} - 2\mathrm{C}_{10}^{3} = 210 - 2 \times 120 = 210 - 240 = -30$.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		注意：$\mathrm{C}_{8}^{5} = \mathrm{C}_{8}^{3}$，利用性质 1 简化计算.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：抽样问题}
+	\begin{exam}
+	一个口袋内装有大小相同的 7 个白球和 1 个黑球.
+	\begin{enumerate}[(1)]
+		\item 从口袋内取出 3 个球，共有多少种取法？
+		\item 从口袋内取出 3 个球，使其中含有 1 个黑球，有多少种取法？
+		\item 从口袋内取出 3 个球，使其中不含黑球，有多少种取法？
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) 从 8 个球中取 3 个：$\mathrm{C}_{8}^{3} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$ 种.\\[0.3em]
+	(2) 必须取黑球，再从 7 个白球中取 2 个：$\mathrm{C}_{7}^{2} = \dfrac{7 \times 6}{2 \times 1} = 21$ 种.\\[0.3em]
+	(3) 不含黑球，即从 7 个白球中取 3 个：$\mathrm{C}_{7}^{3} = 35$ 种.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2验证}
+	\begin{summarybox-answer}
+		验证：(2) + (3) = 21 + 35 = 56 = (1).\\[0.5em]
+		这正好验证了组合数的性质 2：
+		\[
+			\mathrm{C}_{8}^{3} = \mathrm{C}_{7}^{3} + \mathrm{C}_{7}^{2}
+		\]
+		即 $\mathrm{C}_{n+1}^{m} = \mathrm{C}_{n}^{m} + \mathrm{C}_{n}^{m-1}$.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例3：几何问题}
+	\begin{exam}
+	平面内有 12 个点，任何 3 个点不共线，以每 3 个点为顶点画一个三角形，一共可以画多少个三角形？
+	\end{exam}
+	\pause
+	\begin{solve}
+		因为任何 3 个点不共线，所以任何 3 个点都能构成一个三角形. 又因为三角形与三个点的顺序无关，所以是组合问题：
+		\[
+			\mathrm{C}_{12}^{3} = \frac{12 \times 11 \times 10}{3 \times 2 \times 1} = 220
+		\]
+		一共可以画 220 个三角形.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{思考：}如果问"一共可以画多少条线段呢？"\\
+		答：$\mathrm{C}_{12}^{2} = 66$ 条.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例4：分组问题}
+	\begin{exam}
+	6 本不同的书，按下列要求各有多少种不同的分法：
+	\begin{enumerate}[(1)]
+		\item 分给甲、乙、丙三人，每人 2 本；
+		\item 分为三份，每份 2 本.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) 分给甲、乙、丙三人，每人 2 本：\\
+	先选 2 本给甲：$\mathrm{C}_{6}^{2}$；\\
+	再选 2 本给乙：$\mathrm{C}_{4}^{2}$；\\
+	剩下 2 本给丙：$\mathrm{C}_{2}^{2}$.\\
+	\[
+		N = \mathrm{C}_{6}^{2} \times \mathrm{C}_{4}^{2} \times \mathrm{C}_{2}^{2} = 15 \times 6 \times 1 = 90
+	\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4（2）解答}
+	\begin{solve}
+	(2) 分为三份，每份 2 本：\\
+	如果先选 2 本，再选 2 本，最后 2 本：$\mathrm{C}_{6}^{2} \times \mathrm{C}_{4}^{2} \times \mathrm{C}_{2}^{2} = 90$.\\
+	但因为三份之间没有顺序区别（不区分分给谁），所以要除以三份的排列数 $\mathrm{A}_{3}^{3} = 6$：
+	\[
+		N = \frac{\mathrm{C}_{6}^{2} \times \mathrm{C}_{4}^{2} \times \mathrm{C}_{2}^{2}}{\mathrm{A}_{3}^{3}} = \frac{90}{6} = 15
+	\]
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{注意：}平均分组问题中，分成的各组数量相同，要除以组数的全排列，以消除重复计数.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1}
+	\begin{question}
+	计算：
+	\begin{enumerate}[(1)]
+		\item $\mathrm{C}_{6}^{2}$；
+		\item $\mathrm{C}_{8}^{3}$；
+		\item $\mathrm{C}_{12}^{7}$.
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+	(1) $\mathrm{C}_{6}^{2} = \dfrac{6 \times 5}{2 \times 1} = 15$；\\
+	(2) $\mathrm{C}_{8}^{3} = \dfrac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$；\\
+	(3) $\mathrm{C}_{12}^{7} = \mathrm{C}_{12}^{5} = \dfrac{12 \times 11 \times 10 \times 9 \times 8}{5 \times 4 \times 3 \times 2 \times 1} = 792$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2}
+	\begin{question}
+	学校开设 6 门任意选修课，要求每位学生从中选学 3 门，共有多少种不同的选法？
+	\end{question}
+	\pause
+	\begin{solve}
+		这是组合问题（选课与顺序无关）：
+		\[
+			\mathrm{C}_{6}^{3} = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20
+		\]
+		共有 20 种不同的选法.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 3}
+	\begin{question}
+	10 名同学分成人数相等的两组进行拔河比赛，有多少种不同的分法？
+	\end{question}
+	\pause
+	\begin{solve}
+		从 10 人中选 5 人一组，剩下 5 人一组：
+		\[
+			\frac{\mathrm{C}_{10}^{5}}{\mathrm{A}_{2}^{2}} = \frac{252}{2} = 126
+		\]
+		共有 126 种不同的分法.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{注意：}因为两组没有区别（不区分甲组乙组），所以要除以 $\mathrm{A}_{2}^{2} = 2$.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节课要点]
+	\begin{enumerate}
+		\item \textbf{组合的定义}：从 $n$ 个不同元素中取出 $m$ 个合成一组，与顺序无关.
+		\item \textbf{组合数公式}：$\mathrm{C}_{n}^{m} = \dfrac{n!}{m!(n-m)!}$.
+		\item \textbf{两个性质}：
+		\begin{itemize}
+			\item $\mathrm{C}_{n}^{m} = \mathrm{C}_{n}^{n-m}$
+			\item $\mathrm{C}_{n+1}^{m} = \mathrm{C}_{n}^{m} + \mathrm{C}_{n}^{m-1}$
+		\end{itemize}
+		\item \textbf{排列与组合的关系}：$\mathrm{A}_{n}^{m} = \mathrm{C}_{n}^{m} \cdot \mathrm{A}_{m}^{m}$.
+		\item \textbf{关键区别}：排列有序，组合无序.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P23 练习 第 1、2、3 题
+		\item 习题 6.2\quad 复习巩固 第 5、6、7 题
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,264 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[7.4.2 超几何分布]{7.4.2 超几何分布}
+\subtitle{超几何分布的定义与应用}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{问题引入}
+
+\begin{frame}{探究：不放回抽检}
+	已知 \(N\) 件产品中有 \(M\) 件次品. 现从中\textbf{不放回}地抽取 \(n\) 件，设其中次品件数为 \(X\).
+	\vspace{0.3em}
+	求 \(X\) 的分布列.
+	\vspace{0.8em}
+	\begin{summarybox-answer}
+		这是``不放回抽样''问题. 抽取过程中总体结构在变化，各次抽取\textbf{不独立}，因此不能用二项分布，而要用\textbf{超几何分布}.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{超几何分布}
+
+\begin{frame}{超几何分布的定义}
+	\begin{summarybox}[超几何分布]
+		设有 \(N\) 件产品，其中含有 \(M\) 件次品. 从中\textbf{不放回}地任取 \(n\) 件，用 \(X\) 表示取出的 \(n\) 件产品中次品的件数，则
+		\[
+			P(X=k)=\frac{\mathrm{C}_{M}^{k}\,\mathrm{C}_{N-M}^{\,n-k}}{\mathrm{C}_{N}^{n}},
+			\]
+		其中 \(k\) 取满足 \(k\le M\) 且 \(n-k\le N-M\) 的非负整数. 称 \(X\) 服从\textbf{超几何分布}.
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}
+	\frametitle{两个关键对比}
+	\begin{columns}[t]
+		\column{0.48\textwidth}
+		\begin{summarybox}[超几何分布]
+			\textbf{不放回}抽样；\\
+			总体 \(N\)、次品 \(M\)、抽 \(n\) 件；\\
+			概率含组合 \(\mathrm{C}_M^k\mathrm{C}_{N-M}^{n-k}/\mathrm{C}_N^n\).
+		\end{summarybox}
+		\column{0.48\textwidth}
+		\begin{summarybox}[二项分布]
+			\textbf{有放回}抽样（独立重复）；\\
+			每次成功概率 \(p\) 不变；\\
+			概率 \(\mathrm{C}_n^k p^k(1-p)^{n-k}\).
+		\end{summarybox}
+	\end{columns}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		当总体数量 \(N\) 很大而抽取量 \(n\) 相对较小时，不放回抽样可近似看作有放回，超几何分布近似于二项分布.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：产品抽检}
+	\begin{exam}
+		一批产品共 \(20\) 件，其中 \(5\) 件次品. 从中不放回任取 \(3\) 件. 求其中次品件数 \(X\) 的分布列，并求取到次品数不超过 \(1\) 的概率.
+	\end{exam}
+	\pause
+	这里 \(N=20\)，\(M=5\)，\(n=3\). \(X\) 可能取值为 \(0,1,2,3\).
+	\begin{solve}
+		\[
+			P(X=k)=\frac{\mathrm{C}_{5}^{k}\,\mathrm{C}_{15}^{3-k}}{\mathrm{C}_{20}^{3}}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1解答}
+	\begin{solve}
+		\(\mathrm{C}_{20}^{3}=1140\).
+		\[
+			P(X=0)=\frac{\mathrm{C}_{5}^{0}\mathrm{C}_{15}^{3}}{1140}=\frac{455}{1140}\approx0.3991,
+		\]
+		\[
+			P(X=1)=\frac{\mathrm{C}_{5}^{1}\mathrm{C}_{15}^{2}}{1140}=\frac{525}{1140}\approx0.4605,
+		\]
+		\[
+			P(X=2)=\frac{\mathrm{C}_{5}^{2}\mathrm{C}_{15}^{1}}{1140}=\frac{150}{1140}\approx0.1316,
+			\quad P(X=3)=\frac{10}{1140}\approx0.0088.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1：分布列与概率}
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{c|cccc}
+			\(X\) & 0 & 1 & 2 & 3 \\ \hline
+			\(P\) & \(0.3991\) & \(0.4605\) & \(0.1316\) & \(0.0088\)
+		\end{tabular}
+	\end{center}
+	\vspace{0.5em}
+	\begin{solve}
+		``次品数不超过 \(1\)''：
+		\[
+			P(X\le1)=P(X=0)+P(X=1)\approx0.3991+0.4605=0.8596.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		一个口袋中有 \(3\) 个红球、\(7\) 个白球，共 \(10\) 个球. 从中不放回任取 \(4\) 个，求取到红球数 \(X=2\) 的概率.
+	\end{question}
+	\pause
+	\begin{solve}
+		\[
+			P(X=2)=\frac{\mathrm{C}_{3}^{2}\,\mathrm{C}_{7}^{2}}{\mathrm{C}_{10}^{4}}
+			=\frac{3\times21}{210}=\frac{63}{210}=0.3.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	本节课学习的主要内容：
+	\begin{enumerate}
+		\item 超几何分布：不放回抽样中次品（成功）数的分布
+		\item 公式：\(\displaystyle P(X=k)=\frac{\mathrm{C}_{M}^{k}\mathrm{C}_{N-M}^{n-k}}{\mathrm{C}_{N}^{n}}\)
+		\item 与二项分布的区别：不放回 vs 有放回
+		\item 大总体小样本时，超几何分布近似二项分布
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P79 练习 1、2
+			\item 习题7.4\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

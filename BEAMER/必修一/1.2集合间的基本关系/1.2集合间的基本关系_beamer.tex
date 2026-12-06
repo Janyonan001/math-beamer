@@ -1,0 +1,353 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% Choose how your presentation looks.
+%
+% For more themes, color themes and font themes, see:
+% http://deic.uab.es/~iblanes/beamer_gallery/index_by_theme.html
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}      % or try Darmstadt, Madrid, Warsaw, ...
+  \usecolortheme{beaver} % or try albatross, beaver, crane, ...
+  \usefonttheme{serif}  % or try serif, structurebold, ...
+%  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+} 
+
+\usepackage[,UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage[,most]{tcolorbox}
+\usepackage{picinpar}
+
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}%控制球的颜色
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold} %设置列表项颜色
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:} 
+\newtheorem{instance}{例}   % 解：独立计数器
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%解：
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%解：
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}       % 标题颜色
+\setbeamercolor{prooft body}{fg=red, bg=red!5}  % 内容块背景
+\setbeamerfont{prooft head}{series=\bfseries}       % 标题字体
+\setbeamerfont{question body}{shape=\upshape}         % 内容字体
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+\title[1.2集合间的基本关系]{1.2 集合间的基本关系}
+\subtitle{子集、真子集、集合相等与空集}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+%\setbeamertemplate{theorems}[numbered]
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{子集与Venn图}
+
+\begin{frame}{观察：两个集合之间的关系}
+	我们知道，两个实数之间有相等关系、大小关系，如 $5=5$，$5<7$，$5>3$. 两个集合之间是否也有类似关系？
+	\vspace{0.5em}
+	观察下面的例子：
+	\begin{enumerate}[(1)]
+		\item $A=\{1,2,3\}$，$B=\{1,2,3,4,5\}$；
+		\item $C$ 为某班全体女生组成的集合，$D$ 为该班全体学生组成的集合；
+		\item $E=\{x\mid x\text{ 是有两条边相等的三角形}\}$，$F=\{x\mid x\text{ 是等腰三角形}\}$.
+	\end{enumerate}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox-answer}
+	在 (1) 中，集合 $A$ 的\textbf{任何一个}元素都是集合 $B$ 的元素.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{子集的定义}
+	\begin{summarybox}[子集（subset）]
+	一般地，对于两个集合 $A,B$，如果集合 $A$ 中\textbf{任意一个元素}都是集合 $B$ 中的元素，就称集合 $A$ 为集合 $B$ 的\textbf{子集}，记作
+	\[
+		A\subseteq B\ (\text{或 } B\supseteq A),
+	\]
+	读作``$A$ 包含于 $B$''（或``$B$ 包含 $A$''）.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{summarybox-answer}
+		用\textbf{平面上封闭曲线的内部}代表集合，这种图称为 \textbf{Venn 图}. 上图即 $A\subseteq B$.
+		\end{summarybox-answer}
+		\column{0.4\textwidth}
+		\begin{tikzpicture}
+			\draw[fill=xy_blue!25, draw=xy_blue!70!black, thick] (0,0) ellipse (1.5cm and 1.1cm);
+			\draw[fill=xy_orange!35, draw=xy_orange!80!black, thick] (-0.35,-0.1) ellipse (0.7cm and 0.55cm);
+			\node at (0.85,0.55) {$B$};
+			\node at (-0.35,-0.1) {$A$};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\section{集合相等与真子集}
+
+\begin{frame}{集合相等}
+	在观察例 (3) 中，$E$、$F$ 都是所有等腰三角形组成的集合：$E$ 的任一元素都是 $F$ 的元素，同时 $F$ 的任一元素也都是 $E$ 的元素.
+	\vspace{0.5em}
+	\begin{summarybox}[集合相等]
+	一般地，如果集合 $A$ 的任何一个元素都是集合 $B$ 的元素，同时集合 $B$ 的任何一个元素都是集合 $A$ 的元素，那么集合 $A$ 与集合 $B$ \textbf{相等}，记作
+	\[
+		A=B.
+	\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	也就是说，若 $A\subseteq B$ 且 $B\subseteq A$，则 $A=B$.（类比 ``若 $a\geqslant b$ 且 $b\geqslant a$，则 $a=b$''）
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{真子集}
+	\begin{summarybox}[真子集（proper subset）]
+	如果集合 $A\subseteq B$，但存在元素 $x\in B$，且 $x\notin A$，就称集合 $A$ 是集合 $B$ 的\textbf{真子集}，记作
+	\[
+		A\subsetneqq B\ (\text{或 } B\supsetneqq A),
+	\]
+	读作``$A$ 真包含于 $B$''（或``$B$ 真包含 $A$''）.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	在观察例 (1) 中，$A=\{1,2,3\}\subseteq B=\{1,2,3,4,5\}$，但 $4\in B$ 且 $4\notin A$，所以集合 $A$ 是集合 $B$ 的真子集.
+	\end{summarybox-answer}
+\end{frame}
+
+\section{空集}
+
+\begin{frame}{空集}
+	方程 $x^2+1=0$ 没有实数根，所以它的实数根组成的集合中\textbf{没有元素}.
+	\vspace{0.5em}
+	\begin{summarybox}[空集（empty set）]
+	一般地，我们把\textbf{不含任何元素}的集合叫做\textbf{空集}，记为 $\varnothing$，并规定：\textbf{空集是任何集合的子集}.
+	\end{summarybox}
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\begin{summarybox-answer}
+		包含关系 $\{a\}\subseteq A$ 与属于关系 $a\in A$ 的区别：前者是\textbf{集合与集合}之间的关系，后者是\textbf{元素与集合}之间的关系.
+		\end{summarybox-answer}
+		\column{0.4\textwidth}
+		\begin{tikzpicture}
+			\draw[fill=xy_blue!20, draw=xy_blue!70!black, thick] (0,0) ellipse (1.4cm and 1.0cm);
+			\node at (0.9,0.5) {$A$};
+			\node at (-0.6,-0.1) {\small $\varnothing\subseteq A$};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{子集的两条性质}
+	由集合之间的基本关系，可以得到下列结论：
+	\vspace{0.5em}
+	\begin{summarybox}[子集的性质]
+	\begin{enumerate}[(1)]
+		\item 任何一个集合是它本身的子集，即 $A\subseteq A$；
+		\item 对于集合 $A,B,C$，如果 $A\subseteq B$，且 $B\subseteq C$，那么 $A\subseteq C$（传递性）.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\section{例题}
+
+\begin{frame}{例1：写出集合 $\{a,b\}$ 的所有子集}
+	\begin{exam}
+	写出集合 $\{a,b\}$ 的所有子集，并指出哪些是它的真子集.
+	\end{exam}
+	\pause
+	\begin{solve}
+	集合 $\{a,b\}$ 的所有子集为 $\varnothing,\ \{a\},\ \{b\},\ \{a,b\}$.
+	\end{solve}
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	其中\textbf{真子集}为 $\varnothing,\ \{a\},\ \{b\}$（集合本身 $\{a,b\}$ 不是真子集）.
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{例2：判断 $A$ 是否为 $B$ 的子集}
+	\begin{exam}
+	判断下列各题中集合 $A$ 是否为集合 $B$ 的子集，并说明理由：
+	\begin{enumerate}[(1)]
+		\item $A=\{1,2,3\}$，$B=\{x\mid x\text{ 是 }8\text{ 的约数}\}$；
+		\item $A=\{x\mid x\text{ 是长方形}\}$，$B=\{x\mid x\text{ 是两条对角线相等的平行四边形}\}$.
+	\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+	(1) $B=\{1,2,4,8\}$. 因为 $3\notin B$（$3$ 不是 $8$ 的约数），所以集合 $A$ \textbf{不是}集合 $B$ 的子集.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：解答}
+	\begin{solve}
+	\begin{enumerate}[(1)]
+		\item $B=\{x\mid x\text{ 是 }8\text{ 的约数}\}=\{1,2,4,8\}$. 因为 $3\in A$ 但 $3\notin B$（$3$ 不是 $8$ 的约数），所以集合 $A$ \textbf{不是}集合 $B$ 的子集.
+		\item 因为若 $x$ 是长方形，则 $x$ 一定是两条对角线相等的平行四边形，即 $A$ 中任一元素都属于 $B$，所以集合 $A$ \textbf{是}集合 $B$ 的子集.
+	\end{enumerate}
+	\end{solve}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习1：写出 $\{a,b,c\}$ 的所有子集}
+	\begin{question}
+	写出集合 $\{a,b,c\}$ 的所有子集.
+	\end{question}
+	\pause
+	\begin{solve}
+	其子集为：$\varnothing$，$\{a\}$，$\{b\}$，$\{c\}$，$\{a,b\}$，$\{a,c\}$，$\{b,c\}$，$\{a,b,c\}$，共 $2^3=8$ 个.\\
+	其中真子集为除 $\{a,b,c\}$ 外的其余 $7$ 个.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习2：用适当的符号填空}
+	\begin{question}
+	用适当的符号（$\in$、$\notin$、$\subseteq$、$\subsetneqq$、$=$）填空：
+	\[
+	a\ \underline{\ \ }\ \{a,b,c\};\qquad 0\ \underline{\ \ }\ \{x\mid x^2=0\};
+	\]
+	\[
+	\varnothing\ \underline{\ \ }\ \{x\in\mathbf{R}\mid x^2+1=0\};\qquad \{0,1\}\ \underline{\ \ }\ \mathbf{N}.
+	\]
+	\end{question}
+	\pause
+	\begin{solve}
+	$a\in\{a,b,c\}$；\ $0\in\{x\mid x^2=0\}$；\\
+	$\{x\in\mathbf{R}\mid x^2+1=0\}=\varnothing$，故 $\varnothing\subseteq$（$=$）该集合；\ $\{0,1\}\subsetneqq\mathbf{N}$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习3：判断两个集合的关系}
+	\begin{question}
+	判断下列两个集合之间的关系：
+	\begin{enumerate}[(1)]
+		\item $A=\{x\mid x<0\}$，$B=\{x\mid x<1\}$；
+		\item $A=\{x\mid x=3k,\ k\in\mathbf{N}\}$，$B=\{x\mid x=6z,\ z\in\mathbf{N}\}$.
+	\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+	(1) 小于 $0$ 的数必小于 $1$，故 $A\subsetneqq B$.\\
+	(2) $B$ 中元素是 $6$ 的倍数，也是 $3$ 的倍数，故 $B\subseteq A$；但 $3\in A$ 而 $3\notin B$，故 $B\subsetneqq A$.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P9 习题 1.2：复习巩固 1，2.
+		\item 综合运用：4（平面直角坐标系中两集合的关系）.
+		\item 拓广探索：5（已知 $B\subseteq A$ 求参数范围）.
+		\item 预习：1.3 集合的基本运算.
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

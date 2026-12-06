@@ -1,0 +1,404 @@
+\documentclass[aspectratio=169,13pt,fleqn,t] {beamer}
+
+\mode<presentation>
+{
+	\usetheme{Madrid}
+	\usecolortheme{beaver}
+	\usefonttheme{serif}
+	\setbeamertemplate{items}[default]
+	\setbeamertemplate{sections/subsections in toc}[ball]
+	\setbeamertemplate{caption}[numbered]
+}
+
+\usepackage{array,booktabs}
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins}
+\captionsetup[figure]{name=图,labelsep=period}
+\usepackage{pdfpages}
+\usepackage{tabularx,array}
+\usetikzlibrary{arrows.meta,intersections,positioning}
+\captionsetup[figure]{,aboveskip=-5pt}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem*{prooft}{证明：}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem*{definate}{定义：}
+\newtheorem{practice}{练习}
+\newtheorem{exercise}{习题}
+\newtheorem{Prob}{}
+
+\setbeamercolor{theorem}{fg=black,bg=blue!10}
+\setbeamercolor{solution}{fg=black,bg=green!10}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\BeforeBeginEnvironment{instance}{%
+	\begingroup
+   	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+   	\setbeamercolor{block body}{bg=xy_gold!10}
+   }
+\AfterEndEnvironment{instance}{
+	\endgroup
+   }
+\BeforeBeginEnvironment{practice}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{practice}{
+	\endgroup
+}
+\BeforeBeginEnvironment{exercise}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exercise}{
+	\endgroup
+}
+\BeforeBeginEnvironment{Prob}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{Prob}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[复习参考题4]{第四章 数列 复习参考题}
+\subtitle{数列、等差数列、等比数列、数学归纳法}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}{第1题}
+	\begin{Prob}
+		写出数列的一个通项公式，使它的前4项分别是下列各数：
+		\begin{enumerate}
+			\item \(\frac{2^2-1}{2},\ \frac{3^2-1}{3},\ \frac{4^2-1}{4},\ \frac{5^2-1}{5}\)；
+			\item \(-\frac{1}{1\times 2},\ \frac{1}{2\times 3},\ -\frac{1}{3\times 4},\ \frac{1}{4\times 5}\).
+		\end{enumerate}
+	\end{Prob}
+	\pause
+	\begin{solve}
+		(1) \(a_n = \dfrac{(n+1)^2-1}{n+1} = \dfrac{n(n+2)}{n+1}\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(a_n = (-1)^n \cdot \dfrac{1}{n(n+1)}\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第2题}
+	\begin{Prob}
+		根据数列的通项公式填表：
+		\\[0.5em]
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			\(n\) & 1 & 2 & \ldots & \(n\) & \ldots & 10 \\ \hline
+			\(a_n = 2n-1\) & 1 & 3 & \ldots & ? & \ldots & ? \\ \hline
+		\end{tabular}
+	\end{Prob}
+	\pause
+	\begin{solve}
+		\(a_n = 2n-1\) 时：
+		\\
+		第 \(n\) 项为 \(2n-1\)，第10项为 \(2\times 10 - 1 = 19\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第3题}
+	\begin{Prob}
+		在等差数列 \(\{a_n\}\) 中：
+		\begin{enumerate}
+			\item 已知 \(a_1 = 2,\ d = 3\)，求 \(a_{10}\)；
+			\item 已知 \(a_5 = 11,\ a_8 = 5\)，求 \(a_1\) 和 \(d\)；
+			\item 已知 \(a_1 = 12,\ a_n = 27,\ d = 3\)，求 \(n\).
+		\end{enumerate}
+	\end{Prob}
+	\pause
+	\begin{solve}
+		(1) \(a_{10} = 2 + 9\times 3 = 29\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(d = \frac{5-11}{8-5} = -2\)，\(a_1 = 11 - 4\times(-2) = 19\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(3) \(27 = 12 + 3(n-1)\)，解得 \(n = 6\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第4题}
+	\begin{Prob}
+		在等比数列 \(\{a_n\}\) 中：
+		\begin{enumerate}
+			\item 已知 \(a_1 = -1.5,\ a_4 = 96\)，求 \(q\) 和 \(S_4\)；
+			\item 已知 \(a_1 = 2,\ S_3 = 26\)，求 \(q\).
+		\end{enumerate}
+	\end{Prob}
+	\pause
+	\begin{solve}
+		(1) \(a_4 = a_1 q^3 \Rightarrow 96 = -1.5 q^3 \Rightarrow q^3 = -64 \Rightarrow q = -4\).
+		\\
+		\(S_4 = \frac{-1.5\times[1-(-4)^4]}{1-(-4)} = \frac{-1.5\times(1-256)}{5} = 76.5\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(S_3 = \frac{2(1-q^3)}{1-q} = 2(1+q+q^2) = 26\).
+		\\
+		\(q^2+q-12=0\)，解得 \(q=3\) 或 \(q=-4\).
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}{第5题}
+	\begin{Prob}
+		已知数列 \(\{a_n\}\) 的前\(n\)项和 \(S_n = 3n^2 - 2n\)，求通项公式 \(a_n\)，并判断是不是等差数列.
+	\end{Prob}
+	\pause
+	\begin{solve}
+		当 \(n=1\) 时，\(a_1 = S_1 = 3-2 = 1\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		当 \(n\geqslant 2\) 时，
+		\[
+			a_n = S_n - S_{n-1} = (3n^2-2n) - [3(n-1)^2-2(n-1)] = 6n-5.
+		\]
+		\(n=1\) 时 \(6\times 1-5=1=a_1\)，故 \(a_n = 6n-5\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		\(a_{n+1}-a_n = 6(n+1)-5-(6n-5) = 6\)（常数）.
+		\\
+		$\therefore$ \(\{a_n\}\) 是首项为1、公差为6的等差数列.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第6题}
+	\begin{Prob}
+		某企业去年的产值是100万元，计划今后3年内每年比上一年增长10\%. 求这3年的总产值（精确到万元）.
+	\end{Prob}
+	\pause
+	\begin{solve}
+		每年的产值构成等比数列：
+		\\
+		\(a_1 = 100\times 1.1 = 110\) 万，公比 \(q=1.1\)，\(n=3\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		\[
+			S_3 = \frac{110\times(1-1.1^3)}{1-1.1} = 1100\times(1.331-1) = 364.1 \approx 364\ \text{万元}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第7题}
+	\begin{Prob}
+		用数学归纳法证明：
+		\[
+			1\times 2 + 2\times 3 + 3\times 4 + \cdots + n(n+1) = \frac{n(n+1)(n+2)}{3}.
+		\]
+	\end{Prob}
+	\pause
+	\begin{solve}
+		\textbf{① \(n=1\)}：左边 \(=1\times 2=2\)，右边 \(=\frac{1\times 2\times 3}{3}=2\)，成立.
+	\end{solve}
+	\pause
+	\begin{solve}
+		\textbf{② 假设 \(n=k\) 成立}：
+		\[
+			\sum_{i=1}^k i(i+1) = \frac{k(k+1)(k+2)}{3}.
+		\]
+		当 \(n=k+1\) 时：
+		\[
+			\sum_{i=1}^{k+1} i(i+1) = \frac{k(k+1)(k+2)}{3} + (k+1)(k+2)
+		\]
+		\[
+			= (k+1)(k+2)\cdot\frac{k+3}{3} = \frac{(k+1)(k+2)(k+3)}{3}.
+		\]
+		成立.
+	\end{solve}
+\end{frame}
+
+\section{拓广探索}
+
+\begin{frame}{第8题}
+	\begin{Prob}
+		已知等差数列 \(\{a_n\}\) 的前\(n\)项和为 \(S_n\)，求证：
+		\\
+		(1) \(S_n,\ S_{2n}-S_n,\ S_{3n}-S_{2n}\) 成等差数列；
+		\\
+		(2) 若 \(S_n = a,\ S_{2n} = b\)，求 \(S_{3n}\).
+	\end{Prob}
+	\pause
+	\begin{solve}
+		(1) 设公差为 \(d\)：
+		\\
+		\(S_{2n}-S_n = a_{n+1}+\cdots+a_{2n}\)，
+		\\
+		\(S_{3n}-S_{2n} = a_{2n+1}+\cdots+a_{3n}\).
+		\\
+		每组 \(n\) 项，后一组比前一组每项多 \(nd\)，故每组和差 \(n^2d\) 为常数.
+		\\
+		$\therefore\) 三者成等差数列.
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) 由(1)：\(2(S_{2n}-S_n) = S_n + (S_{3n}-S_{2n})\).
+		\\
+		\(2(b-a) = a + S_{3n} - b\).
+		\\
+		解得 \(S_{3n} = 3(b-a)\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第9题}
+	\begin{Prob}
+		一个等比数列的前\(n\)项和为 \(S_n = 48\)，前\(2n\)项和为 \(S_{2n} = 60\)，求前\(3n\)项和 \(S_{3n}\).
+	\end{Prob}
+	\pause
+	\begin{solve}
+		等比数列中，\(S_n,\ S_{2n}-S_n,\ S_{3n}-S_{2n}\) 也成等比数列.
+	\end{solve}
+	\pause
+	\begin{solve}
+		设 \(A = S_n = 48\)，\(B = S_{2n}-S_n = 60-48 = 12\).
+		\\
+		公比为 \(\frac{B}{A} = \frac{12}{48} = \frac{1}{4}\).
+		\\
+		第三组和为 \(12\times\frac{1}{4} = 3\).
+		\\
+		$\therefore S_{3n} = 60 + 3 = 63\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{第10题}
+	\begin{Prob}
+		已知数列 \(\{a_n\}\) 满足 \(a_1 = 1\)，\(a_{n+1} = 2a_n + 1\).
+		\\
+		(1) 求证：\(\{a_n+1\}\) 是等比数列；
+		\\
+		(2) 求通项公式 \(a_n\).
+	\end{Prob}
+	\pause
+	\begin{solve}
+		(1) 由 \(a_{n+1} = 2a_n+1\)：
+		\[
+			a_{n+1}+1 = 2a_n+2 = 2(a_n+1).
+		\]
+		\(\therefore \dfrac{a_{n+1}+1}{a_n+1} = 2\)（常数）.
+		\\
+		又 \(a_1+1 = 2\neq 0\).
+		\\
+		$\therefore \{a_n+1\}\) 是首项为2、公比为2的等比数列.
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(a_n+1 = 2\times 2^{n-1} = 2^n\).
+		\\
+		$\therefore a_n = 2^n - 1\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习参考题小结}
+	\begin{summarybox}[本章知识结构]
+		\begin{enumerate}
+			\item \textbf{数列概念}：定义、通项公式、递推公式
+			\item \textbf{等差数列}：定义、通项 \(a_n=a_1+(n-1)d\)、前\(n\)项和 \(S_n=\frac{n(a_1+a_n)}{2}\)
+			\item \textbf{等比数列}：定义、通项 \(a_n=a_1 q^{n-1}\)、前\(n\)项和 \(S_n=\frac{a_1(1-q^n)}{1-q}\)
+			\item \textbf{数学归纳法}：归纳奠基 + 归纳递推
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

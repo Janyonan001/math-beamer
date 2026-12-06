@@ -1,0 +1,340 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[2.5 直线与圆、圆与圆的位置关系]{2.5 直线与圆、圆与圆的位置关系}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{直线与圆位置判定}
+
+\begin{frame}{直线与圆的三种位置关系}
+	直线 \(l\) 与圆 \(C\) 有三种位置关系：
+	\begin{enumerate}
+		\item 直线与圆\textbf{相交}，有两个公共点；
+		\item 直线与圆\textbf{相切}，只有一个公共点；
+		\item 直线与圆\textbf{相离}，没有公共点.
+	\end{enumerate}
+	\vspace{1em}
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,>=stealth]
+			\begin{scope}[shift={(-3.8,0)}]
+				\draw[xy_blue,very thick] (0,0) circle (1);
+				\draw[xy_orange,very thick] (-1.4,-0.6) -- (1.4,0.6);
+				\node[below,font=\small] at (0,-1.25) {相交};
+			\end{scope}
+			\begin{scope}
+				\draw[xy_blue,very thick] (0,0) circle (1);
+				\draw[xy_orange,very thick] (-1.4,1) -- (1.4,1);
+				\node[below,font=\small] at (0,-1.25) {相切};
+			\end{scope}
+			\begin{scope}[shift={(3.8,0)}]
+				\draw[xy_blue,very thick] (0,0) circle (1);
+				\draw[xy_orange,very thick] (-1.4,1.7) -- (1.4,1.7);
+				\node[below,font=\small] at (0,-1.25) {相离};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{直线与圆位置关系的判定}
+	设直线 \(l:Ax+By+C=0\)，圆 \(C:(x-a)^2+(y-b)^2=r^2\)，圆心 \(C(a,b)\) 到直线 \(l\) 的距离
+	\[d=\dfrac{|Aa+Bb+C|}{\sqrt{A^2+B^2}}.\]
+	\begin{columns}
+		\column{0.5\textwidth}
+		\textbf{几何法}（比较 \(d\) 与 \(r\)）：
+		\begin{itemize}
+			\item \(d<r\) \(\Leftrightarrow\) 相交；
+			\item \(d=r\) \(\Leftrightarrow\) 相切；
+			\item \(d>r\) \(\Leftrightarrow\) 相离.
+		\end{itemize}
+		\column{0.5\textwidth}
+		\textbf{代数法}（联立方程组）：
+		\[\begin{cases}Ax+By+C=0,\\(x-a)^2+(y-b)^2=r^2\end{cases}\]
+		消元得一元二次方程，判别式 \(\Delta\)：
+		\begin{itemize}
+			\item \(\Delta>0\) \(\Leftrightarrow\) 相交；
+			\item \(\Delta=0\) \(\Leftrightarrow\) 相切；
+			\item \(\Delta<0\) \(\Leftrightarrow\) 相离.
+		\end{itemize}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例1}
+	\begin{exampleblock}{例1}
+		已知直线 \(l:3x+y-6=0\) 和圆心为 \(C\) 的圆 \(x^2+y^2-2y-4=0\)，判断直线 \(l\) 与圆 \(C\) 的位置关系；如果相交，求直线 \(l\) 被圆 \(C\) 所截得的弦长.
+	\end{exampleblock}
+	\vspace{-0.5em}
+	\begin{columns}
+		\column{0.55\textwidth}
+		\textbf{思路1（代数法）}：联立方程，判断方程组有无实数解、有几个实数解；若相交，由两交点坐标利用两点间距离公式求弦长.
+		\column{0.45\textwidth}
+		\textbf{思路2（几何法）}：依据圆心到直线的距离与半径的关系判断位置关系；若相交，利用勾股定理求弦长.
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例1（解法1：代数法）}
+	\begin{solve}
+		联立直线 \(l\) 与圆 \(C\) 的方程，得
+		\[\begin{cases}3x+y-6=0,\\x^2+y^2-2y-4=0.\end{cases}\]
+		消去 \(y\)，得 \(x^2-3x+2=0\)，解得 \(x_1=2,\ x_2=1\)，所以直线 \(l\) 与圆 \(C\) 相交，有两个公共点.
+
+		把 \(x_1=2,\ x_2=1\) 分别代入直线方程，得 \(y_1=0,\ y_2=3\)，即两交点为 \(A(2,0),\ B(1,3)\). 因此
+		\[|AB|=\sqrt{(1-2)^2+(3-0)^2}=\sqrt{10}.\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例1（解法2：几何法）}
+	\begin{columns}
+		\column{0.62\textwidth}
+		\begin{solve}
+			圆 \(C\) 的方程化为 \(x^2+(y-1)^2=5\)，所以圆心 \(C(0,1)\)，半径 \(r=\sqrt5\). 圆心 \(C\) 到直线 \(l\) 的距离
+			\[d=\dfrac{|3\times0+1-6|}{\sqrt{3^2+1^2}}=\dfrac{5}{\sqrt{10}}<\sqrt5,\]
+			所以直线 \(l\) 与圆 \(C\) 相交，有两个公共点. 由垂径定理，弦长
+			\[|AB|=2\sqrt{r^2-d^2}=\sqrt{10}.\]
+		\end{solve}
+		\column{0.38\textwidth}
+		\begin{tikzpicture}[>=stealth,scale=1.1]
+			\draw[->] (-1.5,0) -- (1.9,0) node[below left]{\scriptsize$x$};
+			\draw[->] (-0.35,-1.2) -- (-0.35,1.7) node[below left]{\scriptsize$y$};
+			\coordinate (C) at (-0.35,0.45);
+			\draw[xy_blue,very thick] (C) circle (0.95);
+			\draw[xy_orange,very thick] (-1.45,1.55) -- (1.35,-0.95);
+			\coordinate (H) at (0.0,0.12);
+			\coordinate (Bp) at (0.55,1.18);
+			\draw[xy_gold,dashed,thick] (C) -- (H);
+			\draw[xy_green,very thick] (C) -- (Bp);
+			\draw pic[draw,angle radius=0.12] {right angle=C--H--Bp};
+			\node[left] at (C){\scriptsize$C$};
+			\node[above right] at (Bp){\scriptsize$B$};
+			\node[below right] at (0.85,-0.62){\scriptsize$A$};
+			\node[right] at (-0.18,0.28){\scriptsize$d$};
+			\node[right] at (0.1,0.85){\scriptsize$r$};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{弦长公式}
+	\begin{peroration}
+		若直线与圆相交，设圆心到直线的距离为 \(d\)、半径为 \(r\)，则所截得的弦长
+		\[|AB|=2\sqrt{r^2-d^2}.\]
+	\end{peroration}
+	\pause
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+		\textbf{推导}：由垂径定理，半弦长、弦心距 \(d\)、半径 \(r\) 构成直角三角形，
+		\[\left(\dfrac{|AB|}{2}\right)^2+d^2=r^2\quad\Rightarrow\quad |AB|=2\sqrt{r^2-d^2}.\]
+		代数法：若联立消元后所得方程两根为 \(x_1,x_2\)，直线斜率为 \(k\)，则 \(|AB|=\sqrt{1+k^2}\,|x_1-x_2|\).
+	\end{summarybox-answer}
+\end{frame}
+
+\section{切线与弦长的应用}
+
+\begin{frame}{例2：过圆外一点作切线}
+	\begin{exampleblock}{例2}
+		过点 \(P(2,1)\) 作圆 \(O:x^2+y^2=1\) 的切线 \(l\)，求切线 \(l\) 的方程.
+	\end{exampleblock}
+	\begin{columns}
+		\column{0.58\textwidth}
+		点 \(P(2,1)\) 在圆 \(O\) 外，过圆外一点有两条直线与圆相切. 设切线方程为 \(y-1=k(x-2)\)，\(k\) 为斜率，由直线与圆相切（圆心到直线的距离等于半径）求出 \(k\).
+		\column{0.42\textwidth}
+		\begin{tikzpicture}[>=stealth,scale=1.0]
+			\draw[->] (-1.5,0) -- (2.6,0) node[below left]{\scriptsize$x$};
+			\draw[->] (-0.3,-1.2) -- (-0.3,2.1) node[below left]{\scriptsize$y$};
+			\draw[xy_blue,very thick] (-0.3,0.45) circle (0.8);
+			\draw[xy_orange,very thick] (-1.5,1.25) -- (2.6,1.25);
+			\draw[xy_orange,very thick] (-0.9,-1.0) -- (2.45,1.42);
+			\coordinate (P) at (1.35,0.9);
+			\fill (P) circle (1.2pt);
+			\node[above right,font=\scriptsize] at (P) {$P(2,1)$};
+		\end{tikzpicture}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{例2（解法）}
+	\begin{solve}
+		设切线 \(l\) 的斜率为 \(k\)，则 \(l:y-1=k(x-2)\)，即 \(kx-y+1-2k=0\). 由圆心 \((0,0)\) 到切线 \(l\) 的距离等于圆的半径 \(1\)，得
+		\[\dfrac{|1-2k|}{\sqrt{k^2+1}}=1,\]
+		解得 \(k=0\) 或 \(k=\dfrac43\).
+
+		因此所求切线 \(l\) 的方程为
+		\[y=1\quad\text{或}\quad 4x-3y-5=0.\]
+	\end{solve}
+	\vspace{-0.5em}
+	{\small 代数法：联立 \(\begin{cases}y-1=k(x-2),\\x^2+y^2=1,\end{cases}\) 消元得 \((k^2+1)x^2+(2k-4k^2)x+4k^2-4k=0\)，由 \(\Delta=0\) 同样解得 \(k=0\) 或 \(\frac43\).}
+\end{frame}
+
+\begin{frame}{例3：圆拱桥问题}
+	\begin{exampleblock}{例3}
+		图 2.5-3 是某圆拱桥一孔圆拱的示意图. 圆拱跨度 \(AB=20\,\mathrm m\)，拱高 \(OP=4\,\mathrm m\)，建造时每间隔 \(4\,\mathrm m\) 需要用一根支柱支撑，求支柱 \(A_2P_2\) 的高度（精确到 \(0.01\,\mathrm m\)）.
+	\end{exampleblock}
+	分析：建立如图所示的直角坐标系，使 \(AB\) 所在直线为 \(x\) 轴、\(O\) 为原点，圆心在 \(y\) 轴上. 要求支柱 \(A_2P_2\) 的高度，只需求出点 \(P_2\) 的纵坐标.
+\end{frame}
+
+\begin{frame}{例3（解法）}
+	\begin{solve}
+		由题意，点 \(P,B\) 的坐标分别为 \((0,4),(10,0)\). 设圆心 \((0,b)\)、半径 \(r\)，圆的方程为
+		\[x^2+(y-b)^2=r^2.\]
+		因为 \(P,B\) 都在圆上，代入得
+		\[\begin{cases}0^2+(4-b)^2=r^2,\\10^2+(0-b)^2=r^2,\end{cases}\]
+		解得 \(b=-10.5,\ r^2=14.5^2\)，所以圆的方程为
+		\[x^2+(y+10.5)^2=14.5^2.\]
+		点 \(P_2\) 的横坐标为 \(x=-2\)，代入得（\(P_2\) 的纵坐标 \(y>0\)）
+		\[y=\sqrt{14.5^2-(-2)^2}-10.5\approx14.36-10.5=3.86\,\mathrm m.\]
+		答：支柱 \(A_2P_2\) 的高度约为 \(3.86\,\mathrm m\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例4：轮船是否触礁}
+	\begin{exampleblock}{例4}
+		一个小岛的周围有环岛暗礁，暗礁分布在以小岛中心为圆心、半径为 \(20\,\mathrm{km}\) 的圆形区域内. 已知小岛中心位于轮船正西 \(40\,\mathrm{km}\) 处，港口位于小岛中心正北 \(30\,\mathrm{km}\) 处. 如果轮船沿直线返港，那么它是否会有触礁危险？
+	\end{exampleblock}
+	分析：先画示意图，了解小岛中心、轮船、港口的方位和距离；建立适当坐标系，求出暗礁边缘圆的方程与轮船返港直线的方程，利用直线与圆的位置关系判断.
+\end{frame}
+
+\begin{frame}{例4（解法）}
+	\begin{solve}
+		以小岛中心为原点 \(O\)，东西方向为 \(x\) 轴，取 \(10\,\mathrm{km}\) 为单位长度. 则港口 \((0,3)\)、轮船 \((4,0)\)，暗礁边缘圆的方程为
+		\[x^2+y^2=4,\]
+		航线 \(l:\dfrac{x}{4}+\dfrac{y}{3}=1\)，即 \(3x+4y-12=0\).
+
+		联立 \(\begin{cases}3x+4y-12=0,\\x^2+y^2=4,\end{cases}\) 消去 \(y\)，得
+		\[25x^2-72x+80=0.\]
+		由 \(\Delta=(-72)^2-4\times25\times80<0\)，方程组无实数解，所以直线 \(l\) 与圆 \(O\) 相离，轮船沿直线返港\textbf{不会有触礁危险}.
+	\end{solve}
+	\vspace{-0.5em}
+	\begin{summarybox}[坐标法"三步曲"]
+		第一步：建系，用坐标和方程表示几何要素，把平面几何问题转化为代数问题；\quad
+		第二步：通过代数运算解决代数问题；\quad
+		第三步：把代数运算结果"翻译"成几何结论.
+	\end{summarybox}
+\end{frame}
+
+\section{圆与圆位置判定}
+
+\begin{frame}{圆与圆的五种位置关系}
+	两圆之间有三种（五种细分）位置关系：
+	\begin{center}
+		\begin{tikzpicture}[scale=0.75,>=stealth,every node/.style={font=\small}]
+			\begin{scope}[shift={(-5.6,1.3)}]
+				\draw[xy_blue,very thick] (0,0) circle (0.7);
+				\draw[xy_orange,very thick] (2.0,0) circle (0.45);
+				\node[below] at (1.0,-1.15) {外离};
+			\end{scope}
+			\begin{scope}[shift={(-2.1,1.3)}]
+				\draw[xy_blue,very thick] (0,0) circle (0.7);
+				\draw[xy_orange,very thick] (1.15,0) circle (0.45);
+				\node[below] at (0.575,-1.15) {外切};
+			\end{scope}
+			\begin{scope}[shift={(1.7,1.3)}]
+				\draw[xy_blue,very thick] (0,0) circle (0.7);
+				\draw[xy_orange,very thick] (0.75,0) circle (0.45);
+				\node[below] at (0.375,-1.15) {相交};
+			\end{scope}
+			\begin{scope}[shift={(-1.9,-1.6)}]
+				\draw[xy_blue,very thick] (0,0) circle (0.7);
+				\draw[xy_orange,very thick] (0.25,0) circle (0.45);
+				\node[below] at (0.35,-1.15) {内切};
+			\end{scope}
+			\begin{scope}[shift={(2.0,-1.6)}]
+				\draw[xy_blue,very thick] (0,0) circle (0.7);
+				\draw[xy_orange,very thick] (0,0) circle (0.45);
+				\node[below] at (0,-1.15) {内含};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\small 相交（2个公共点）；相切（外切与内切，1个公共点）；相离（外离与内含，0个公共点）.
+\end{frame}
+
+\begin{frame}{圆与圆位置关系的判定}
+	设两圆半径为 \(R,r\)（\(R\ge r\)），两圆圆心距为 \(d\)，则：
+	\begin{center}
+		\small
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabular}{c|c|c}
+			位置关系 & 公共点个数 & \(d\) 与 \(R,r\) 的关系\\
+			\hline
+			外离 & 0 & \(d>R+r\)\\
+			外切 & 1 & \(d=R+r\)\\
+			相交 & 2 & \(R-r<d<R+r\)\\
+			内切 & 1 & \(d=R-r\)\\
+			内含 & 0 & \(0\le d<R-r\)（\(d=0\) 时为同心圆）
+		\end{tabular}
+	\end{center}
+	\pause
+	\small 代数法：联立两圆方程消元后得一元二次方程，\(\Delta>0\) 相交，\(\Delta=0\) 相切，\(\Delta<0\) 相离；其中外切与内切还需结合圆心距进一步区分.
+\end{frame}
+
+\begin{frame}{例5}
+	\begin{exampleblock}{例5}
+		已知圆 \(C_1:x^2+y^2+2x+8y-8=0\)，圆 \(C_2:x^2+y^2-4x-4y-2=0\)，试判断圆 \(C_1\) 与圆 \(C_2\) 的位置关系.
+	\end{exampleblock}
+	\textbf{思路1}：两圆的位置关系由公共点个数确定，而公共点个数由两圆方程所成方程组的实数解组数确定；\\
+	\textbf{思路2}：借助图形，依据圆心距与两半径之和 \(r_1+r_2\)、两半径之差的绝对值 \(|r_1-r_2|\) 的大小关系判断.
+\end{frame}
+
+\begin{frame}{例5（解法1：代数法）}
+	\begin{solve}
+		联立两圆方程：
+		\[\begin{cases}x^2+y^2+2x+8y-8=0,\\x^2+y^2-4x-4y-2=0.\end{cases}\]
+		两式相减，得公共弦所在直线
+		\[x+2y-1=0,\quad\text{即 }y=\dfrac{1-x}{2}.\]
+		代入第一个方程并整理，得
+		\[x^2-2x-3=0.\]
+		其判别式
+		\[\Delta=(-2)^2-4\times1\times(-3)=16>0,\]
+		所以方程有两个不相等的实数根，两圆有两个公共点，因此圆 \(C_1\) 与圆 \(C_2\) 相交.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例5（解法2：几何法）}
+	\begin{solve}
+		配方得
+		\[C_1:(x+1)^2+(y+4)^2=25,\quad \text{圆心 }(-1,-4),\ r_1=5;\]
+		\[C_2:(x-2)^2+(y-2)^2=10,\quad \text{圆心 }(2,2),\ r_2=\sqrt{10}.\]
+		两圆的圆心距
+		\[d=\sqrt{(-1-2)^2+(-4-2)^2}=3\sqrt5.\]
+		又 \(r_1+r_2=5+\sqrt{10}\)，\(r_1-r_2=5-\sqrt{10}\)，因为
+		\[5-\sqrt{10}<3\sqrt5<5+\sqrt{10},\]
+		即 \(r_1-r_2<d<r_1+r_2\)，所以圆 \(C_1\) 与圆 \(C_2\) 相交，有两个公共点.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例6：探究动点的轨迹}
+	\begin{exampleblock}{例6}
+		已知圆 \(O\) 的直径 \(AB=4\)，动点 \(M\) 与点 \(A\) 的距离是它与点 \(B\) 的距离的 \(\sqrt2\) 倍. 试探究点 \(M\) 的轨迹，并判断该轨迹与圆 \(O\) 的位置关系.
+	\end{exampleblock}
+	分析：建立适当坐标系，求得满足条件的动点 \(M\) 的轨迹方程，从而得到轨迹；再研究轨迹方程与圆 \(O\) 方程的关系，判断该轨迹与圆 \(O\) 的位置关系.
+\end{frame}
+
+\begin{frame}{例6（解法）}
+	\begin{solve}
+		以线段 \(AB\) 的中点 \(O\) 为原点、\(AB\) 所在直线为 \(x\) 轴建系. 由 \(AB=4\)，得 \(A(-2,0),B(2,0)\). 设 \(M(x,y)\)，由 \(|MA|=\sqrt2\,|MB|\)，
+		\[\sqrt{(x+2)^2+y^2}=\sqrt2\,\sqrt{(x-2)^2+y^2},\]
+		化简得 \(x^2-12x+y^2+4=0\)，即
+		\[(x-6)^2+y^2=32.\]
+		所以点 \(M\) 的轨迹是以 \(P(6,0)\) 为圆心、\(4\sqrt2\) 为半径的一个圆.
+
+		两圆圆心距 \(|PO|=6\)，半径分别为 \(r_1=2,\ r_2=4\sqrt2\)，又 \(r_2-r_1<|PO|<r_1+r_2\)，所以点 \(M\) 的轨迹与圆 \(O\) 相交.
+	\end{solve}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{enumerate}
+		\item 教材 P93 练习：第 1，2，3 题；
+		\item 教材 P95 练习：第 1，2，3 题；
+		\item 教材 P98 练习：第 1，2 题；
+		\item 习题 2.5（复习巩固）：第 1\(\sim\)5 题.
+	\end{enumerate}
+\end{frame}
+
+\end{document}

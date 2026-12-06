@@ -1,0 +1,536 @@
+\input{D:/BEAMER/必修二/preamble_lesson.tex}
+
+\title[8.4 空间点、直线、平面之间的位置关系]{8.4 空间点、直线、平面之间的位置关系}
+\subtitle{平面的基本性质与空间位置关系}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{平面及其基本性质}
+
+\begin{frame}
+	\frametitle{平面的概念}
+	几何里所说的\textbf{平面（plane）}是从课桌面、黑板面、平静的水面等物体中抽象出来的。类似于直线向两端无限延伸，平面是\textbf{向四周无限延展}的。
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{center}
+		\begin{tikzpicture}
+			% 水平放置的平面（平行四边形）
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\node at (1.65,0.35) {$\alpha$};
+			\node[below] at (1.65,-0.15) {平面水平放置};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.45\textwidth}
+		\begin{center}
+		\begin{tikzpicture}
+			% 竖直放置的平面
+			\draw[thick] (0,0) -- (0,1.8) -- (0.7,2.3) -- (0.7,0.5) -- cycle;
+			\node at (0.35,1.15) {$\beta$};
+			\node[below] at (0.35,-0.15) {平面竖直放置};
+		\end{tikzpicture}
+		\end{center}
+	\end{columns}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		常用希腊字母 \(\alpha,\beta,\gamma\) 表示平面；也可用平行四边形顶点字母表示，如平面 \(ABCD\)、平面 \(AC\)。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{基本事实1：不共线三点确定一个平面}
+	自行车用一个脚架和两个车轮着地就能“站稳”，三脚架可支撑照相机——由这些事实得到：
+
+	\vspace{0.5em}
+	\begin{summarybox}[基本事实1]
+		过\textbf{不在一条直线上}的三个点，\textbf{有且只有一个}平面。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) -- (3,0) -- (3.8,0.8) -- (0.8,0.8) -- cycle;
+			\filldraw (1.0,0.25) circle (1.2pt) node[below=2pt] {$B$};
+			\filldraw (2.6,0.2) circle (1.2pt) node[below=2pt] {$C$};
+			\filldraw (1.9,0.6) circle (1.2pt) node[above=2pt] {$A$};
+			\node at (3.4,0.55) {$\alpha$};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.45\textwidth}
+		\begin{summarybox-answer}
+			基本事实1给出了\textbf{确定一个平面的依据}，也可说成“不共线的三点确定一个平面”。
+
+			点 \(A\) 在平面 \(\alpha\) 内记作 \(A\in\alpha\)；点 \(P\) 在平面 \(\alpha\) 外记作 \(P\notin\alpha\)。
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{基本事实2：直线在平面内}
+	如果一根直尺边缘上的任意两点在桌面上，那么直尺的整个边缘就落在桌面上。
+
+	\vspace{0.5em}
+	\begin{summarybox}[基本事实2]
+		如果一条直线上的\textbf{两个点}在一个平面内，那么这条直线\textbf{在这个平面内}。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.5\textwidth}
+		\begin{center}
+		\begin{tikzpicture}
+			\draw[thick] (0,0) -- (3,0) -- (3.8,0.8) -- (0.8,0.8) -- cycle;
+			\draw[thick, red] (0.6,0.25) -- (3.2,0.45);
+			\filldraw (1.3,0.30) circle (1.2pt) node[below=2pt] {$A$};
+			\filldraw (2.6,0.39) circle (1.2pt) node[below=2pt] {$B$};
+			\node[right] at (3.3,0.5) {$l$};
+			\node at (3.5,0.6) {$\alpha$};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.45\textwidth}
+		\begin{summarybox-answer}
+			符号表示：
+
+			\(\begin{aligned}
+				A\in l,\ B\in l,\ A\in\alpha,\ B\in\alpha
+			\end{aligned}\)
+
+			\(\Longrightarrow\ l\subset\alpha\)。
+
+			直线在平面内记作 \(l\subset\alpha\)；否则记作 \(l\not\subset\alpha\)。
+		\end{summarybox-answer}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{基本事实3：两个平面相交于一条直线}
+	把三角尺的一个角立在桌面上，想象三角尺所在平面无限延展去“穿透”桌面：两个平面相交于一条直线。
+
+	\vspace{0.5em}
+	\begin{summarybox}[基本事实3]
+		如果两个\textbf{不重合}的平面有一个公共点，那么它们\textbf{有且只有一条}过该点的公共直线。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		% 水平平面 alpha
+		\draw[thick] (0,0) -- (3.6,0) -- (4.4,0.8) -- (0.8,0.8) -- cycle;
+		\node at (0.35,0.3) {$\alpha$};
+		% 竖直平面 beta，交线 l 过 P
+		\draw[thick] (1.6,0.4) -- (1.6,2.6) -- (4.0,3.1) -- (4.0,0.9);
+		\draw[thick] (1.6,2.6) -- (4.0,3.1);
+		\draw[thick, dashed] (4.0,0.9) -- (4.4,0.8);
+		\node at (3.4,2.6) {$\beta$};
+		\draw[thick, red] (1.6,0.4) -- (4.0,0.9);
+		\node[below right] at (2.9,0.55) {$l$};
+		\filldraw (2.6,0.64) circle (1.4pt) node[below=3pt] {$P$};
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+		平面 \(\alpha\) 与 \(\beta\) 相交于直线 \(l\)，记作 \(\alpha\cap\beta=l\)。两平面相交时，被挡住部分画成虚线以增强立体感。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{由基本事实1、2得到的三个推论}
+	利用基本事实1和基本事实2，结合“两点确定一条直线”，可得：
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.75]
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\draw[thick, red] (0.4,0.2) -- (2.9,0.3);
+			\filldraw (1.7,0.55) circle (1.2pt) node[above=1pt] {$P$};
+			\node at (3.0,0.55) {$\alpha$};
+		\end{tikzpicture}
+		\end{center}
+		\begin{summarybox}[推论1]
+			经过\textbf{一条直线和这条直线外一点}，有且只有一个平面。
+		\end{summarybox}
+
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.75]
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\draw[thick, red] (0.5,0.55) -- (2.9,0.15);
+			\draw[thick, blue] (0.5,0.15) -- (2.9,0.55);
+			\filldraw (1.7,0.35) circle (1.2pt);
+			\node at (3.0,0.55) {$\alpha$};
+		\end{tikzpicture}
+		\end{center}
+		\begin{summarybox}[推论2]
+			经过\textbf{两条相交直线}，有且只有一个平面。
+		\end{summarybox}
+
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.75]
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\draw[thick, red] (0.5,0.2) -- (2.9,0.3);
+			\draw[thick, blue] (0.5,0.5) -- (2.9,0.6);
+			\node at (3.0,0.55) {$\alpha$};
+		\end{tikzpicture}
+		\end{center}
+		\begin{summarybox}[推论3]
+			经过\textbf{两条平行直线}，有且只有一个平面。
+		\end{summarybox}
+	\end{columns}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		不共线三点、直线与直线外一点、两条相交直线、两条平行直线，都能\textbf{唯一确定一个平面}。
+	\end{summarybox-answer}
+\end{frame}
+
+\section{空间点、直线、平面之间的位置关系}
+
+\begin{frame}
+	\frametitle{借助长方体研究位置关系}
+	长方体 \(ABCD\!-\!A'B'C'D'\) 有 \(8\) 个顶点、\(12\) 条棱、\(6\) 个面。以此为模型研究点、直线、平面之间的位置关系。
+
+	\vspace{0.3em}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		% 底面 ABCD：A(0,0) B(3,0) C(3.8,0.6) D(0.8,0.6)
+		% 顶面 A'B'C'D'：A'(0,2) B'(3,2) C'(3.8,2.6) D'(0.8,2.6)
+		% 可见棱
+		\draw[thick] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;          % 前面 ABB'A'
+		\draw[thick] (3,0) -- (3.8,0.6);                                 % BC
+		\draw[thick] (3,2) -- (3.8,2.6);                                 % B'C'
+		\draw[thick] (3.8,0.6) -- (3.8,2.6);                             % CC'
+		\draw[thick] (0,2) -- (0.8,2.6) -- (3.8,2.6);                    % A'D', D'C'
+		% 被遮挡的棱（虚线）
+		\draw[thick, dashed] (0,0) -- (0.8,0.6);                         % AD
+		\draw[thick, dashed] (0.8,0.6) -- (3.8,0.6);                      % DC
+		\draw[thick, dashed] (0.8,0.6) -- (0.8,2.6);                      % DD'
+		% 标注
+		\node[below left] at (0,0) {$A$};
+		\node[below right] at (3,0) {$B$};
+		\node[right] at (3.8,0.6) {$C$};
+		\node[left] at (0.8,0.6) {$D$};
+		\node[above left] at (0,2) {$A'$};
+		\node[above right] at (3,2) {$B'$};
+		\node[right] at (3.8,2.6) {$C'$};
+		\node[above left] at (0.8,2.6) {$D'$};
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+		点与直线：点在直线上 / 点在直线外；点与平面：点在平面内 / 点在平面外。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{空间中直线与直线的位置关系}
+	在长方体中，直线 \(AB\) 与 \(DC\) 平行；\(AB\) 与 \(BC\) 相交于 \(B\)；\(AB\) 与 \(CC'\)\textbf{不同在任何一个平面内}。
+
+	\vspace{0.3em}
+	\begin{summarybox}[异面直线]
+		我们把\textbf{不同在任何一个平面内}的两条直线叫做\textbf{异面直线}。
+	\end{summarybox}
+
+	\vspace{0.3em}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+		\draw[thick] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+		\draw[thick] (3,0) -- (3.8,0.6);
+		\draw[thick] (3,2) -- (3.8,2.6);
+		\draw[thick] (3.8,0.6) -- (3.8,2.6);
+		\draw[thick] (0,2) -- (0.8,2.6) -- (3.8,2.6);
+		\draw[thick, dashed] (0,0) -- (0.8,0.6) -- (3.8,0.6);
+		\draw[thick, dashed] (0.8,0.6) -- (0.8,2.6);
+		\node[below left] at (0,0) {$A$};
+		\node[below right] at (3,0) {$B$};
+		\node[right] at (3.8,0.6) {$C$};
+		\node[left] at (0.8,0.6) {$D$};
+		\node[above left] at (0,2) {$A'$};
+		\node[above right] at (3,2) {$B'$};
+		\node[right] at (3.8,2.6) {$C'$};
+		\node[above left] at (0.8,2.6) {$D'$};
+		% 高亮 AB 与 CC'
+		\draw[very thick, red] (0,0) -- (3,0);
+		\draw[very thick, blue] (3.8,0.6) -- (3.8,2.6);
+	\end{tikzpicture}
+	\end{center}
+
+	\vspace{-0.5em}
+	\begin{summarybox-answer}
+		空间两条直线的位置关系：\textbf{共面直线}（相交——有且只有一个公共点；平行——没有公共点）与\textbf{异面直线}（不同在任何平面内，没有公共点）。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{异面直线的画法}
+	为了表示异面直线\textbf{不共面}的特点，作图时通常用一个或两个平面衬托。
+
+	\vspace{0.5em}
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.85]
+			% 平面 alpha
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			% 直线 a 在 alpha 内
+			\draw[thick, red] (0.5,0.25) -- (2.9,0.4);
+			\node[right] at (2.95,0.42) {$a$};
+			% 直线 b 穿过平面
+			\draw[thick, blue] (1.8,-0.4) -- (2.4,1.4);
+			\node[above right] at (2.4,1.4) {$b$};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.45\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.85]
+			% 平面 alpha
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			% 平面 beta
+			\draw[thick] (1.2,0.35) -- (1.2,1.7) -- (3.0,2.1) -- (3.0,0.75);
+			\node at (2.6,1.7) {$\beta$};
+			% 直线 a
+			\draw[thick, red] (0.5,0.25) -- (2.9,0.4);
+			\node[right] at (2.95,0.42) {$a$};
+			% 直线 b
+			\draw[thick, blue] (1.3,0.4) -- (2.9,1.9);
+			\node[above right] at (2.9,1.9) {$b$};
+		\end{tikzpicture}
+		\end{center}
+	\end{columns}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		关键特征：异面直线\textbf{既不平行，也不相交}，因此它们\textbf{没有公共点}，且无法落在同一个平面内。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{空间中直线与平面的位置关系}
+	在长方体中，\(AB\subset\) 平面 \(ABCD\)；\(AA'\) 与平面 \(ABCD\) 相交于 \(A\)；\(A'B'\) 与平面 \(ABCD\) 没有公共点。
+
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[thick] (0,0) -- (2.4,0) -- (3.0,0.6) -- (0.6,0.6) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[very thick, red] (0.5,0.2) -- (2.6,0.35);
+			\node[right] at (2.65,0.36) {$a$};
+		\end{tikzpicture}
+		直线在平面内\\（无数个公共点）
+		\end{center}
+
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[thick] (0,0) -- (2.4,0) -- (3.0,0.6) -- (0.6,0.6) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[very thick, red] (1.5,-0.4) -- (1.9,1.2);
+			\filldraw (1.7,0.3) circle (1pt) node[right=1pt] {$A$};
+		\end{tikzpicture}
+		直线与平面相交\\（一个公共点）
+		\end{center}
+
+		\column{0.32\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[thick] (0,0) -- (2.4,0) -- (3.0,0.6) -- (0.6,0.6) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[very thick, red] (0.4,1.2) -- (2.8,1.4);
+			\node[right] at (2.85,1.42) {$a$};
+		\end{tikzpicture}
+		直线与平面平行\\（没有公共点）
+		\end{center}
+	\end{columns}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		直线与平面相交或平行，统称直线在平面\textbf{外}。记作 \(a\cap\alpha=A\)，\(a\parallel\alpha\)。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{空间中平面与平面的位置关系}
+	在长方体中，平面 \(ABCD\) 与平面 \(A'B'C'D'\) 没有公共点；平面 \(ABCD\) 与平面 \(BCC'B'\) 有一条公共直线 \(BC\)。
+
+	\vspace{0.3em}
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] (0,0) -- (2.4,0) -- (3.0,0.6) -- (0.6,0.6) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[thick] (0,1.3) -- (2.4,1.3) -- (3.0,1.9) -- (0.6,1.9) -- cycle;
+			\node at (0.3,1.6) {$\beta$};
+		\end{tikzpicture}
+		\end{center}
+		\begin{center}两个平面平行（没有公共点）\quad \(\alpha\parallel\beta\)\end{center}
+
+		\column{0.48\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.85]
+			\draw[thick] (0,0) -- (2.4,0) -- (3.0,0.6) -- (0.6,0.6) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[thick] (1.0,0.3) -- (1.0,1.7) -- (2.8,2.1) -- (2.8,0.7);
+			\draw[thick] (1.0,1.7) -- (2.8,2.1);
+			\node at (2.4,1.7) {$\beta$};
+			\draw[thick, red] (1.0,0.3) -- (2.8,0.7);
+		\end{tikzpicture}
+		\end{center}
+		\begin{center}两个平面相交（一条公共直线）\quad \(\alpha\cap\beta=l\)\end{center}
+	\end{columns}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		画两个平行平面时，要使表示平面的两个平行四边形的\textbf{对应边平行}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例1：用符号表示位置关系}
+	\begin{exam}
+		如图，用符号表示下列图形中直线、平面之间的位置关系。
+	\end{exam}
+
+	\begin{columns}
+		\column{0.48\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[thick] (1.2,0.35) -- (1.2,1.6) -- (3.0,1.9) -- (3.0,0.65);
+			\node at (2.6,1.5) {$\beta$};
+			\draw[thick, red] (1.2,0.35) -- (3.0,0.75);
+			\node[below] at (2.1,0.45) {$l$};
+			\draw[very thick, blue] (0.6,-0.2) -- (1.6,1.3);
+			\filldraw (1.0,0.2) circle (1pt) node[below left] {$A$};
+			\filldraw (1.4,0.95) circle (1pt) node[right] {$B$};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.48\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[thick] (0,0) -- (2.6,0) -- (3.3,0.7) -- (0.7,0.7) -- cycle;
+			\node at (0.3,0.3) {$\alpha$};
+			\draw[thick] (1.2,0.35) -- (1.2,1.6) -- (3.0,1.9) -- (3.0,0.65);
+			\node at (2.6,1.5) {$\beta$};
+			\draw[thick, red] (1.2,0.35) -- (3.0,0.75);
+			\node[below] at (2.1,0.45) {$l$};
+			\draw[very thick, blue] (0.6,0.2) -- (2.8,0.45);
+			\draw[very thick, green!60!black] (1.6,0.5) -- (2.4,1.5);
+			\filldraw (1.9,0.42) circle (1.2pt) node[above right] {$P$};
+			\node[right] at (2.85,0.46) {$a$};
+			\node[above right] at (2.45,1.5) {$b$};
+		\end{tikzpicture}
+		\end{center}
+	\end{columns}
+
+	\vspace{0.3em}
+	\begin{solve}
+		（1）\(\alpha\cap\beta=l,\ a\cap\alpha=A,\ a\cap\beta=B\)。
+
+		（2）\(\alpha\cap\beta=l,\ a\subset\alpha,\ b\subset\beta,\ a\cap l=P,\ b\cap l=P,\ a\cap b=P\)。
+	\end{solve}
+\end{frame}
+
+\begin{frame}
+	\frametitle{例2：判断异面直线}
+	\begin{exam}
+		如图，\(AB\cap\alpha=B\)，\(A\notin\alpha\)，\(a\subset\alpha\)，\(B\notin a\)。直线 \(AB\) 与 \(a\) 具有怎样的位置关系？为什么？
+	\end{exam}
+
+	\begin{columns}
+		\column{0.45\textwidth}
+		\begin{center}
+		\begin{tikzpicture}[scale=0.9]
+			\draw[thick] (0,0) -- (2.8,0) -- (3.5,0.7) -- (0.7,0.7) -- cycle;
+			\node at (0.35,0.3) {$\alpha$};
+			\draw[very thick, red] (0.6,0.25) -- (3.0,0.4);
+			\node[right] at (3.05,0.42) {$a$};
+			\draw[very thick, blue] (1.9,-0.6) -- (2.1,1.4);
+			\filldraw (2.0,0.35) circle (1.2pt) node[below right] {$B$};
+			\filldraw (2.1,1.35) circle (1.2pt) node[above right] {$A$};
+		\end{tikzpicture}
+		\end{center}
+
+		\column{0.52\textwidth}
+		\begin{prooft}
+			直线 \(AB\) 与 \(a\) 是\textbf{异面直线}。
+
+			若 \(AB\) 与 \(a\) 不是异面直线，则它们相交或平行，设它们确定的平面为 \(\beta\)，则 \(B\in\beta,\ a\subset\beta\)。
+
+			由于经过点 \(B\) 与直线 \(a\) 有且仅有一个平面 \(\alpha\)，故 \(\alpha\) 与 \(\beta\) 重合，从而 \(AB\subset\alpha\)，进而 \(A\in\alpha\)，这与 \(A\notin\alpha\) 矛盾。
+		\end{prooft}
+	\end{columns}
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+		判断方法：与一个平面相交的直线，和这个平面内\textbf{不经过交点}的直线是异面直线。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{课堂练习}
+	\begin{question}
+		判断下列命题是否正确（正确打“√”，错误打“×”）。
+	\end{question}
+
+	\begin{enumerate}
+		\item 书桌面是平面。（\(\times\)）
+		\item 平面 \(\alpha\) 与平面 \(\beta\) 相交，它们只有有限个公共点。（\(\times\)）
+		\item 如果两个平面有三个不共线的公共点，那么这两个平面重合。（\(\checkmark\)）
+		\item 若直线 \(l\) 上有无数个点不在平面 \(\alpha\) 内，则 \(l\parallel\alpha\)。（\(\times\)）
+		\item 若直线 \(l\parallel\alpha\)，则 \(l\) 与平面 \(\alpha\) 内的任意一条直线都没有公共点。（\(\checkmark\)）
+	\end{enumerate}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+		\textbf{辨析：}平面是无限延展的，书桌面只是平面的一部分；两平面相交于\textbf{一条直线}，有无数个公共点；直线 \(l\) 可能与 \(\alpha\) 相交，此时仍有无数个点在 \(\alpha\) 外。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}
+	\frametitle{本节小结}
+	\begin{summarybox}[知识结构]
+		\begin{itemize}
+			\item \textbf{平面基本性质}：基本事实1（不共线三点定面）、基本事实2（两点在面内\(\Rightarrow\)线在面内）、基本事实3（两面相交于一直线）；推论1、2、3。
+			\item \textbf{线线位置关系}：相交、平行（共面）；异面（不同在任何平面）。
+			\item \textbf{线面位置关系}：线在面内、线面相交、线面平行。
+			\item \textbf{面面位置关系}：面面平行、面面相交。
+		\end{itemize}
+	\end{summarybox}
+
+	\vspace{1em}
+	\begin{summarybox}[课后作业]
+		教材 P131 习题 8.4：1，2，4；预习 8.5 空间直线、平面的平行。
+	\end{summarybox}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[tikz]{standalone}
+
+
+
+
+\begin{document}
+\begin{tikzpicture}
+	\ifnum\thepage<2\relax % this is only relevant for the first page
+	\useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+	
+	% crop path for the title image
+	\coordinate(f0) at (12.8,5);
+	\coordinate(f1) at (11.7,3.9);
+	\coordinate(f2) at (8.475,4.3);
+	\coordinate(f3) at (6.4,7.55);
+	\coordinate(f4) at (8.1,9);
+	\coordinate(f5) at (10.4,\the\paperheight);
+	
+	% include the title image and crop it
+	\node[anchor=north east, inner sep = 0pt] at (\the\paperwidth,\the\paperheight)
+	{\includegraphics[height=.5\paperwidth]{abb/upbBackground.png}};
+	\fill[white] (0,0)--(\the\paperwidth,0)--(f0)--(f1)--(f2)--(f3)--(f4)
+	--(f5) -- (0,\the\paperheight) -- (0,0);
+	
+	% draw the network
+	\definecolor{netcol}{gray}{.9}
+	\coordinate (0) at (2.5,0);
+	\node[color=netcol] (1) at (6.2,0.6) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (2) at (7.4,0.9) {\LARGE \(\bullet\)};
+	\coordinate (3) at (7.5,-.3);
+	\node[color=netcol,inner sep=0pt] (4) at (8.45,0.55) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (5) at (11.2,1.65) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (6) at (9.45,2.3) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (7) at (12.8,1.4) {\LARGE \(\bullet\)};
+	
+	\node[color=netcol,inner sep=0pt] (8) at (.475,7.2) {\LARGE \(\bullet\)};
+	\coordinate (9) at (0,7);
+	\coordinate (10) at (0,8.3);
+	\node[color=netcol,inner sep=0pt] (11) at (2.1,6.8) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (12) at (4.8,6.7) {\LARGE \(\bullet\)};
+	\coordinate (13) at (8.1,4.82);
+	\node[color=netcol,inner sep=0pt] (14) at (5.65,8.3) {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] (15) at (2.7,9.2) {\LARGE \(\bullet\)};
+	\coordinate (16) at (7.3,10);
+	\node[color=netcol,inner sep=0pt] (17) at (3.2,9.6) {\LARGE \(\bullet\)};
+	\coordinate (18) at (2.475,9.7);
+	
+	
+	\node[color=netcol,inner sep=0pt] at (f1)  {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] at (f2)  {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] at (f3)  {\LARGE \(\bullet\)};
+	\node[color=netcol,inner sep=0pt] at (f4)  {\LARGE \(\bullet\)};
+	
+	\draw[dashed, color = netcol] (0)--(1)--(2)--(3);
+	\draw[dashed, color = netcol] (2)--(4)--(5)--(6)--(2);
+	\draw[dashed, color = netcol] (7)--(5)--(f1);
+	\draw[dashed, color = netcol] (6)--(4)--(3);
+	\draw[dashed, color = netcol] (5)--(f2)--(1);
+	\draw[dashed, color = netcol] (9)--(8);
+	\draw[dashed, color = netcol] (10)--(8)--(11)--(12)--(13);
+	\draw[dashed, color = netcol] (12)--(f3)--(14)--(12);
+	\draw[dashed, color = netcol] (11)--(14)--(f4)--(16)--(14)--(17)--(15)--(18);
+	
+	
+	
+	%add the UPB-Logo
+	\node[anchor=north west,inner sep = 0pt,yshift=-.6cm] at (.65,\the\paperheight)
+	{\includegraphics[height=1cm]{{abb/upbLogoEN.png}}};
+	
+	\fi
+	
+\end{tikzpicture}
+\end{document}

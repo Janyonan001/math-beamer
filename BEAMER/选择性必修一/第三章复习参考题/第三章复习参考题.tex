@@ -1,0 +1,196 @@
+\input{D:/BEAMER/选择性必修一/_template/preamble.tex}
+
+\title[第三章复习参考题]{第三章 圆锥曲线的方程\\复习参考题}
+\author{}
+\institute{}
+\date{2026.10.13}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{复习巩固}
+
+\begin{frame}{复习巩固\quad 题1（椭圆的应用·卫星轨道）}
+	\begin{Prob}[第1题]
+		我国第一颗人造地球卫星的运行轨道是以地心 $F_2$ 为一个焦点的椭圆。近地点 $A$ 距地面 $439\,\text{km}$，远地点 $B$ 距地面 $2\,384\,\text{km}$，且 $F_2,A,B$ 共线，地球半径约 $6\,371\,\text{km}$。求：(1) 卫星运行的轨道方程（精确到 $1\,\text{km}$）；(2) 卫星轨道的离心率。
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,scale=0.9]
+		\draw[->] (-2.6,0)--(2.6,0) node[right] {$x$};
+		\draw[->] (0,-1.6)--(0,1.6) node[above] {$y$};
+		\draw[blue!70,thick] (0,0) ellipse (2.2 and 1.4);
+		\draw[red!70,thick] (0,0) circle (0.55);
+		\filldraw (1.45,0) circle (1.3pt) node[below right] {$F_2$};
+		\filldraw (2.2,0) circle (1.3pt) node[above right] {$A$};
+		\filldraw (-2.2,0) circle (1.3pt) node[above left] {$B$};
+		\node[below left] at (0,0) {$O$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		近地点距焦点 $a-c=6371+439=6810$，远地点 $a+c=6371+2384=8755$。
+		\[
+		2a=15565\Rightarrow a\approx7783\,\text{km},\quad c=\frac{8755-6810}{2}\approx973\,\text{km}.
+		\]
+		\[
+		b^2=a^2-c^2=(a-c)(a+c)=6810\times8755\approx5.96\times10^7,\ b\approx7722\,\text{km}.
+		\]
+		\par (1) 轨道方程 $\dfrac{x^2}{7783^2}+\dfrac{y^2}{7722^2}=1$（单位：km）。
+		\par (2) $e=\dfrac ca=\dfrac{973}{7783}\approx0.125$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题2（椭圆与双曲线概念·选择）}
+	\begin{Prob}[第2题　选择]
+		(1) 椭圆 $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$ 与椭圆 $\dfrac{x^2}{25-k}+\dfrac{y^2}{9-k}=1\ (k<9)$ 的（　）。
+		\par (A) 长轴长相等　(B) 短轴长相等　(C) 离心率相等　(D) 焦距相等
+		\par\smallskip
+		(2) 与圆 $x^2+y^2=1$ 及圆 $x^2+y^2-8x+12=0$ 都外切的圆的圆心在（　）。
+		\par (A) 椭圆上　(B) 双曲线的一支上　(C) 抛物线上　(D) 圆上
+	\end{Prob}
+	\begin{solve}
+		(1) 前者 $c^2=25-9=16$；后者 $c'^2=(25-k)-(9-k)=16$，焦距均为 $2c=8$，选 \textbf{(D)}。
+		\par (2) 两已知圆圆心 $O(0,0)$、$C(4,0)$，半径 $1,2$。动圆圆心 $P$、半径 $R$：$PO=R+1$，$PC=R+2$，相减 $PC-PO=1$（常数 $<4$），符合双曲线一支，选 \textbf{(B)}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{复习巩固\quad 题4（直线与双曲线无交点）}
+	\begin{Prob}[第4题]
+		已知直线 $y=kx-1$ 与双曲线 $x^2-y^2=4$ 没有公共点，求 $k$ 的取值范围。
+	\end{Prob}
+	\begin{solve}
+		代入：$x^2-(kx-1)^2=4$，整理得
+		\[
+		(1-k^2)x^2+2kx-5=0.
+		\]
+		无公共点即方程无实根。
+		\par 当 $1-k^2=0$（$k=\pm1$）时为一次方程，有解，不合题意。
+		\par 当 $1-k^2\ne0$ 时，$\Delta=4k^2+20(1-k^2)=20-16k^2<0$，解得 $k^2>\dfrac54$。
+		\[
+		\textbf{故 }k\in\Big(-\infty,-\tfrac{\sqrt5}{2}\Big)\cup\Big(\tfrac{\sqrt5}{2},+\infty\Big).
+		\]
+	\end{solve}
+\end{frame}
+
+\section{综合运用}
+
+\begin{frame}{综合运用\quad 题7（椭圆焦点三角形面积）}
+	\begin{Prob}[第7题]
+		已知 $P$ 是椭圆 $16x^2+25y^2=1600$ 上一点且在 $x$ 轴上方，$F_1,F_2$ 分别为左、右焦点，直线 $PF_2$ 的斜率为 $-4\sqrt3$，求 $\triangle PF_1F_2$ 的面积。
+	\end{Prob}
+	\begin{solve}
+		化为 $\dfrac{x^2}{100}+\dfrac{y^2}{64}=1$，$a=10,b=8,c=6$，$F_1(-6,0)$，$F_2(6,0)$。
+		\par $PF_2$：$y=-4\sqrt3(x-6)$，代入椭圆：
+		\[
+		19x^2-225x+650=0\Rightarrow x=5\ \text{或}\ \tfrac{130}{19}.
+		\]
+		取 $P$ 在 $x$ 轴上方者 $P(5,4\sqrt3)$。
+		\[
+		S_{\triangle PF_1F_2}=\tfrac12\cdot|F_1F_2|\cdot y_P=\tfrac12\times12\times4\sqrt3=24\sqrt3.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题9（斜率之和为定值·求轨迹）}
+	\begin{Prob}[第9题]
+		已知 $A(-1,0)$，$B(1,0)$。直线 $AM$，$BM$ 相交于点 $M$，且它们的斜率之和为 $2$，求点 $M$ 的轨迹方程。
+	\end{Prob}
+	\begin{solve}
+		设 $M(x,y)$（$x\ne\pm1$），则
+		\[
+		k_{AM}=\frac{y}{x+1},\qquad k_{BM}=\frac{y}{x-1}.
+		\]
+		由题意 $\dfrac{y}{x+1}+\dfrac{y}{x-1}=2$，即
+		\[
+		\frac{2xy}{x^2-1}=2\ \Rightarrow\ x^2-xy-1=0.
+		\]
+		\par\textbf{轨迹方程为 }$x^2-xy-1=0$\textbf{（除去 }$x=\pm1$\textbf{ 的点）}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题10（抛物线中 $OA\perp OB$）}
+	\begin{Prob}[第10题]
+		直线与抛物线 $y^2=2px\ (p>0)$ 交于 $A,B$ 两点，且 $OA\perp OB$，$OD\perp AB$ 交 $AB$ 于 $D$，点 $D$ 的坐标为 $(2,1)$，求 $p$ 的值。
+	\end{Prob}
+	\begin{solve}
+		$OD$ 方向为 $(2,1)$，$AB\perp OD$，故 $AB$ 法向量平行 $(2,1)$，又 $AB$ 过 $D(2,1)$：
+		\[
+		AB:\ 2(x-2)+(y-1)=0,\ \text{即}\ 2x+y-5=0.
+		\]
+		\par 对 $y^2=2px$，若 $OA\perp OB$，则弦 $AB$ 恒过定点 $(2p,0)$。令 $y=0$ 得 $x=\dfrac52$，故 $2p=\dfrac52$。
+		\[
+		\textbf{得 }p=\tfrac54.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题11（斜率之积为定值·求轨迹）}
+	\begin{Prob}[第11题]
+		$\triangle ABC$ 的两个顶点 $A(-5,0)$，$B(5,0)$，且 $AC,BC$ 所在直线的斜率之积等于 $m\ (m\ne0)$，求顶点 $C$ 的轨迹。
+	\end{Prob}
+	\begin{solve}
+		设 $C(x,y)$（$x\ne\pm5$），由 $k_{AC}\cdot k_{BC}=m$：
+		\[
+		\frac{y}{x+5}\cdot\frac{y}{x-5}=m\ \Rightarrow\ \frac{x^2}{25}-\frac{y^2}{25m}=1.
+		\]
+		\par 当 $m>0$ 时，轨迹为以 $A,B$ 为焦点的\textbf{双曲线}（去掉两顶点）；
+		\par 当 $m<0$ 时，轨迹为\textbf{椭圆}（去掉与 $x$ 轴的交点）。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{综合运用\quad 题14（抛物线的应用·隧道限高）}
+	\begin{Prob}[第14题]
+		隧道截面由一个长方形和抛物线构成。行车道总宽 $|AB|=6\,\text{m}$，要求车辆平顶与隧道顶部在竖直方向高度差至少 $0.5\,\text{m}$。截面总宽 $8\,\text{m}$，长方形高 $2\,\text{m}$，抛物线顶点距长方形上沿 $6\,\text{m}$。求车辆通过隧道的限制高度（精确到 $0.1\,\text{m}$）。
+	\end{Prob}
+	\begin{center}
+	\begin{tikzpicture}[>=Stealth,scale=0.85]
+		\draw[thick] (-2,0)--(2,0);
+		\draw[thick] (-2,0)--(-2,2) (2,0)--(2,2);
+		\draw[blue!70,thick] plot[domain=-2:2,samples=50] (\x,{2+6*(1-\x*\x/4)});
+		\draw[red!70,dashed] (-1.5,0)--(-1.5,{2+6*(1-2.25/4)});
+		\draw[red!70,dashed] (1.5,0)--(1.5,{2+6*(1-2.25/4)});
+		\node[below] at (-1.5,0) {$A$}; \node[below] at (1.5,0) {$B$};
+		\node[left] at (-2,1) {$2\,\text{m}$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{solve}
+		以长方形上沿中点为原点，抛物线 $x^2=-2p(y-6)$，过 $(4,0)$：$16=12p\Rightarrow p=\tfrac43$，即 $x^2=-\tfrac83(y-6)$。
+		\par 车道边缘 $x=3$ 处隧道高（距长方形上沿）：$y=6-\dfrac{27}{8}=\dfrac{21}{8}=2.625\,\text{m}$。
+		\par 距地面总高 $=2+2.625=4.625\,\text{m}$。再留 $0.5\,\text{m}$：
+		\[
+		h_{\max}\le 4.625-0.5=4.125\approx4.1\,\text{m}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{拓广探索\quad 题16（焦点弦为直径的圆与准线）}
+	\begin{Prob}[第16题]
+		过抛物线 $y^2=2px\ (p>0)$ 的焦点 $F$ 作直线交抛物线于 $A,B$ 两点，以 $AB$ 为直径画圆，观察它与准线 $l$ 的关系。对椭圆、双曲线结论又如何？证明你的结论。
+	\end{Prob}
+	\begin{solve}
+		设 $AB$ 中点（圆心）为 $M$，半径 $r=\tfrac{|AB|}{2}$。由圆锥曲线统一定义：点到焦点距离 $=e\times$ 到相应准线距离。
+		\par \textbf{抛物线（$e=1$）}：$A,B$ 到准线距离 $=|AF|,|BF|$，$M$ 到准线距离 $=\dfrac{|AF|+|BF|}{2}=\dfrac{|AB|}{2}=r$，故圆\textbf{与准线相切}。
+		\par \textbf{椭圆（$0<e<1$）}：$M$ 到准线距离 $=\dfrac{|AF|+|BF|}{2e}=\dfrac{r}{e}>r$，圆与准线\textbf{相离}。
+		\par \textbf{双曲线（$e>1$）}：$M$ 到准线距离 $=\dfrac{r}{e}<r$，圆与准线\textbf{相交}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{小结}
+	\begin{summarybox}[本章复习要点]
+		\begin{itemize}
+			\item 椭圆：$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$，$c^2=a^2-b^2$，$e=\dfrac ca$。
+			\item 双曲线：$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$，$c^2=a^2+b^2$。
+			\item 抛物线 $y^2=2px$：焦点 $(\tfrac p2,0)$，准线 $x=-\tfrac p2$。
+			\item 直线与曲线联立，用判别式判交点；焦点三角形面积常用 $S=\tfrac12\cdot 2c\cdot|y_P|$。
+			\item 斜率之积/之和为定值 $\to$ 代入化简得轨迹方程，注意剔除无意义点。
+		\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

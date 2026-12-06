@@ -1,0 +1,339 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+  \setbeamertemplate{sections/subsections in toc}[ball]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{picinpar}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\newtheorem{peroration}{结论：}
+\newtheorem{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\theoremstyle{definition}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{exploration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{exam}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_gold!40,fg=white}
+	\setbeamercolor{block body}{bg=xy_gold!10}
+}
+\AfterEndEnvironment{exam}{
+	\endgroup
+}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+}
+
+\title[4.3.2 等比数列的前\(n\)项和]{4.3.2 等比数列的前\(n\)项和}
+\subtitle{错位相减法与前\(n\)项和公式}
+\author{}
+\institute{}
+\date{2026.10.14}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\tikzset{>=Stealth}
+
+\begin{document}
+
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{故事引入}
+
+\begin{frame}{国际象棋的故事}
+	\begin{summarybox}[传说]
+		古印度国王想奖赏国际象棋的发明者，问他要什么.
+		\\
+		发明者说：``请在棋盘的第1格放1颗麦粒，第2格放2颗，第3格放4颗，第4格放8颗，依此类推，直到第64格.''
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	国王觉得这很容易满足，但结果却大吃一惊：
+	\[
+		S_{64} = 1 + 2 + 4 + 8 + \cdots + 2^{63} =\,?
+	\]
+	\pause
+	\begin{summarybox-answer}
+		答案是 \(2^{64} - 1 = 18446744073709551615\) 粒，约等于全世界2000年的小麦产量！
+	\end{summarybox-answer}
+\end{frame}
+
+\section{前\(n\)项和公式的推导}
+
+\begin{frame}{错位相减法}
+	设等比数列 \(\{a_n\}\) 的首项为 \(a_1\)，公比为 \(q\)，前\(n\)项和为 \(S_n\).
+	\vspace{0.5em}
+	\[
+		S_n = a_1 + a_1 q + a_1 q^2 + \cdots + a_1 q^{n-1} \quad \text{(1)}
+	\]
+	\pause
+	两边同乘 \(q\)：
+	\[
+		qS_n = a_1 q + a_1 q^2 + a_1 q^3 + \cdots + a_1 q^{n} \quad \text{(2)}
+	\]
+	\pause
+	(1) $-$ (2)：
+	\[
+		(1-q)S_n = a_1 - a_1 q^n
+	\]
+\end{frame}
+
+\begin{frame}{前\(n\)项和公式}
+	当 \(q \neq 1\) 时：
+	\begin{summarybox}[前\(n\)项和公式]
+		\[
+			\boxed{S_n = \frac{a_1(1-q^n)}{1-q}}
+		\]
+		或等价地：
+		\[
+			S_n = \frac{a_1 - a_n q}{1-q} \quad (q \neq 1)
+		\]
+	\end{summarybox}
+	\vspace{0.5em}
+	\pause
+	\begin{summarybox}[特殊情况]
+		当 \(q = 1\) 时，数列为常数列：
+		\[
+			S_n = n a_1
+		\]
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{公式应用注意事项}
+	\begin{summarybox-answer}
+		使用等比数列前\(n\)项和公式时，必须先判断\textbf{公比 \(q\) 是否等于1}：
+		\begin{enumerate}
+			\item 若 \(q = 1\)，用 \(S_n = n a_1\)；
+			\item 若 \(q \neq 1\)，用 \(S_n = \dfrac{a_1(1-q^n)}{1-q}\).
+		\end{enumerate}
+	\end{summarybox-answer}
+	\vspace{0.5em}
+	\begin{summarybox}[函数观点]
+		当 \(q \neq 1\) 时：
+		\[
+			S_n = \frac{a_1}{1-q} - \frac{a_1}{1-q}q^n = A(1 - q^n)
+		\]
+		其中 \(A = \dfrac{a_1}{1-q}\).
+	\end{summarybox}
+\end{frame}
+
+\section{例题讲解}
+
+\begin{frame}{例1：基本计算}
+	\begin{exam}
+		求下列等比数列前\(n\)项的和：
+		\begin{enumerate}
+			\item \(1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots\) 前10项的和；
+			\item \(1, -2, 4, -8, \ldots\) 前8项的和.
+		\end{enumerate}
+	\end{exam}
+	\pause
+	\begin{solve}
+		(1) \(a_1 = 1,\ q = \frac{1}{2},\ n = 10\)：
+		\[
+			S_{10} = \frac{1\times\left[1-\left(\frac{1}{2}\right)^{10}\right]}{1-\frac{1}{2}} = 2\left(1-\frac{1}{1024}\right) = \frac{1023}{512}.
+		\]
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(a_1 = 1,\ q = -2,\ n = 8\)：
+		\[
+			S_8 = \frac{1\times[1-(-2)^8]}{1-(-2)} = \frac{1-256}{3} = -85.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例2：已知 \(S_n\) 求项}
+	\begin{exam}
+		等比数列 \(\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \ldots\) 的前多少项的和是 \(\frac{31}{32}\)？
+	\end{exam}
+	\pause
+	\begin{solve}
+		\(a_1 = \frac{1}{2},\ q = \frac{1}{2}\)，设前\(n\)项和为 \(\frac{31}{32}\)：
+		\[
+			S_n = \frac{\frac{1}{2}\left[1-\left(\frac{1}{2}\right)^n\right]}{1-\frac{1}{2}} = 1 - \left(\frac{1}{2}\right)^n.
+		\]
+		令 \(1 - \left(\frac{1}{2}\right)^n = \frac{31}{32}\)，
+		\\
+		得 \(\left(\frac{1}{2}\right)^n = \frac{1}{32} = \left(\frac{1}{2}\right)^5\)，故 \(n = 5\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例3：实际应用——计算机病毒感染}
+	\begin{exam}
+		计算机病毒传播，第一轮感染1台，第二轮每台感染2台，第三轮再每台感染2台，\ldots，问经过5轮感染后共有多少台电脑被感染？
+	\end{exam}
+	\pause
+	\begin{solve}
+		每轮感染的电脑数构成等比数列：
+		\\
+		第1轮：1台，第2轮：2台，第3轮：4台，\ldots
+		\\
+		公比 \(q = 2\)，求前5轮总数：
+		\[
+			S_5 = \frac{1\times(1-2^5)}{1-2} = 31\ \text{台}.
+		\]
+	\end{solve}
+\end{frame}
+
+\begin{frame}{\(S_n\) 的图象特征}
+	等比数列 \(a_n = 2^{n-1}\) 的前\(n\)项和 \(S_n = 2^n - 1\)：
+	\begin{center}
+		\begin{tikzpicture}[baseline={(0,5)}]
+			\begin{axis}[
+				width=8cm, height=5.5cm,
+				xmin=0, xmax=7,
+				ymin=0, ymax=130,
+				xtick={1,2,3,4,5,6},
+				ytick={20,40,60,80,100,120},
+				axis lines=middle,
+				axis line style={->},
+				xlabel={$n$}, ylabel={$S_n$},
+				xlabel style={below right},
+				ylabel style={above left},
+				tick label style={font=\small},
+			]
+			\addplot[only marks, mark=*, mark size=3pt, color=magenta!70!purple] coordinates {
+				(1,1) (2,3) (3,7) (4,15) (5,31) (6,63)
+			};
+			\addplot[dashed, color=cyan!70!blue, domain=1:6] {2^x - 1};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+
+\begin{frame}{课堂练习}
+	\begin{question}
+		求下列等比数列的前\(n\)项和：
+		\begin{enumerate}
+			\item \(a_1 = 3,\ q = 2,\ n = 6\)；
+			\item \(a_1 = 2.7,\ q = -\frac{1}{3},\ n = 6\).
+		\end{enumerate}
+	\end{question}
+	\pause
+	\begin{solve}
+		(1) \(S_6 = \frac{3\times(1-2^6)}{1-2} = 3\times 63 = 189\).
+	\end{solve}
+	\pause
+	\begin{solve}
+		(2) \(S_6 = \frac{2.7\times\left[1-\left(-\frac{1}{3}\right)^6\right]}{1-(-\frac{1}{3})} = \frac{2.7\times(1-\frac{1}{729})}{\frac{4}{3}} \approx 2.025\).
+	\end{solve}
+\end{frame}
+
+\begin{frame}{课堂小结}
+	\begin{enumerate}
+		\item \textbf{错位相减法}：推导等比数列前\(n\)项和的核心方法
+		\item \textbf{公式}：\(S_n = \dfrac{a_1(1-q^n)}{1-q}\)（\(q\neq 1\)）
+		\item \textbf{特殊情况}：\(q=1\) 时，\(S_n = n a_1\)
+		\item 注意：使用公式前先判断 \(q\) 是否等于1
+		\item \(S_n = A(1-q^n)\) 的函数形式
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+		\begin{enumerate}
+			\item 教材 P29 练习 1、2、3
+			\item 习题4.3\quad 第4、5、6题
+		\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}

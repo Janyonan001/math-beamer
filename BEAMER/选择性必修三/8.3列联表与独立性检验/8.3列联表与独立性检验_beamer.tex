@@ -1,0 +1,604 @@
+\documentclass[aspectratio=169,13pt,t] {beamer}
+%
+% 8.3 列联表与独立性检验
+%
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{beaver}
+  \usefonttheme{serif}
+  \setbeamertemplate{caption}[numbered]
+  \setbeamertemplate{items}[default]
+}
+
+\usepackage[UTF8,linespread=1.2]{ctex}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+\usepackage{xcolor}
+\definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
+\definecolor{xy_orange}{cmyk}{0.0,0.7,1.0,0.0}
+\definecolor{xy_green}{cmyk}{0.2,0.0,1.0,0.15}
+\xdefinecolor{xy_gold}{RGB}{135,103,79}
+\xdefinecolor{xy2_gold}{cmyk}{0,0.35,0.75,0.05}
+
+\setbeamercolor{section number projected}{fg=red,bg=red!20}
+\setbeamercolor{subsection number projected}{fg=blue,bg=blue!40}
+\setbeamercolor{item}{fg=xy_gold}
+
+\usepackage{amsthm}
+\newtheorem{peroration}{结论：}
+\newtheorem*{exploration}{探究：}
+\newtheorem{prooft}{证明：}
+\newtheorem{question}{问题}
+\newtheorem*{solve}{解:}
+\newtheorem{instance}{例}
+\newtheorem{exam}{例}
+
+\BeforeBeginEnvironment{peroration}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{exploration}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{peroration}{
+	\setbeamercolor{block title}{bg=xy_blue,fg=white}
+	\setbeamercolor{block body}{bg=xy_blue!10}
+}
+\BeforeBeginEnvironment{solution}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{solution}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{prooft}{%
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\AfterEndEnvironment{prooft}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{question}{%
+	\setbeamercolor{block title}{bg=xy_orange,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{question}{
+	\setbeamercolor{block title}{bg=xy_green,fg=white}
+	\setbeamercolor{block body}{bg=xy_green!10}
+}
+\BeforeBeginEnvironment{solve}{%
+	\begingroup
+	\setbeamercolor{block title}{bg=xy_orange!60,fg=white}
+	\setbeamercolor{block body}{bg=xy_orange!10}
+}
+\AfterEndEnvironment{solve}{%
+	\endgroup
+}
+
+\setbeamercolor{prooft}{fg=red, bg=green!10}
+\setbeamercolor{prooft body}{fg=red, bg=red!5}
+\setbeamerfont{prooft head}{series=\bfseries}
+\setbeamerfont{question body}{shape=\upshape}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\newtcolorbox{summarybox}[1][]{
+	colback=purple!10,
+	colframe=purple!70!black,
+	fonttitle=\bfseries,
+	title=#1,
+	arc=1mm,
+	boxrule=0pt,drop shadow,
+	left=2mm, right=2mm, top=2mm, bottom=2mm,
+}
+\newtcolorbox{summarybox-answer}{
+	width=0.9\textwidth,
+	colback=white,
+	blanker,
+	borderline west={2pt}{20pt}{cyan},
+	left=10mm, right=2mm, top=2mm, bottom=2mm,
+	}
+
+\title[8.3 列联表与独立性检验]{8.3 列联表与独立性检验}
+\subtitle{分类变量的关联性分析}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026.10.14}
+
+\theoremstyle{definition}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{本节主要内容}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+\AtBeginDocument{
+	\setlength{\abovedisplayskip}{3pt}
+	\setlength{\belowdisplayskip}{3pt}
+	\setbeamertemplate{theorems}[numbered]
+}
+
+\begin{document}
+\begin{frame}{}
+	\titlepage
+\end{frame}
+
+\begin{frame}{内容概览}
+	\tableofcontents
+\end{frame}
+
+\section{分类变量与列联表}
+
+\begin{frame}{分类变量}
+	前面讨论的身高、胸径、短跑成绩等都是\textbf{数值变量}，其取值为实数，大小和运算都有实际含义。
+
+	\vspace{0.5em}
+	在现实中，我们常需要判断两种现象或性质之间是否有关联，例如：
+	\begin{itemize}
+		\item 就读不同学校是否影响学生成绩；
+		\item 不同班级学生体育锻炼时间是否有差别；
+		\item 吸烟是否会增加患肺癌的风险。
+	\end{itemize}
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	为区别不同现象或性质，引入一种特殊的随机变量——\textbf{分类变量}。其取值可用实数表示（如男生$=1$、女生$=0$），但数值通常只作编号，没有大小和运算意义。本节主要讨论取值于 $\{0,1\}$ 的分类变量的关联性。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{问题：性别与体育锻炼}
+	\begin{question}
+	某中学普查全校学生体育锻炼情况：$523$ 名女生中有 $331$ 名经常锻炼；$601$ 名男生中有 $473$ 名经常锻炼。能否说明该校女生和男生在体育锻炼的经常性方面是否存在差异？
+	\end{question}
+	\pause
+	\begin{solve}
+	比较经常锻炼的比率：
+	\[
+		f_0=\frac{331}{523}\approx 0.633,\qquad f_1=\frac{473}{601}\approx 0.787.
+	\]
+	\[
+		f_1-f_0\approx 0.787-0.633=0.154.
+	\]
+	男生经常锻炼的比率比女生高出约 $15.4$ 个百分点，故男生更经常锻炼。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{用条件概率语言描述}
+	设 $\Omega$ 为全体学生，定义分类变量
+	\[
+		X=\begin{cases}0,&\text{女生},\\1,&\text{男生},\end{cases}\qquad
+		Y=\begin{cases}0,&\text{不经常锻炼},\\1,&\text{经常锻炼}.\end{cases}
+	\]
+	\begin{itemize}
+		\item ``性别对锻炼经常性无影响'' $\Longleftrightarrow$
+		\[
+			P(Y=1\mid X=0)=P(Y=1\mid X=1);
+		\]
+		\item ``有影响'' $\Longleftrightarrow$ 二者不相等。
+	\end{itemize}
+
+	\vspace{0.5em}
+	\begin{summarybox}[2×2列联表]
+	将成对分类变量的样本观测数据交叉分类计数所得的表格，称为 \textbf{$2\times2$ 列联表}（contingency table）。
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{表 8.3-1：性别与锻炼列联表（单位：人）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{性别} & \multicolumn{2}{c|}{锻炼} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 不经常（$Y=0$） & 经常（$Y=1$） & \\
+		\hline
+		女生（$X=0$） & 192 & 331 & 523 \\
+		\hline
+		男生（$X=1$） & 128 & 473 & 601 \\
+		\hline
+		合计 & 320 & 804 & 1124 \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	\vspace{0.5em}
+	由古典概型：
+	\[
+		P(Y=1\mid X=0)=\frac{331}{523}\approx 0.633,\qquad
+		P(Y=1\mid X=1)=\frac{473}{601}\approx 0.787.
+	\]
+	故性别对锻炼经常性\textbf{有影响}。
+\end{frame}
+
+\begin{frame}{例 1：甲、乙两校数学成绩优秀率}
+	\setcounter{exam}{0}
+	\begin{exam}
+	为比较甲、乙两校学生的数学水平，随机抽取 $88$ 名学生：甲校 $43$ 人中有 $10$ 人优秀；乙校 $45$ 人中有 $7$ 人优秀。试分析两校数学成绩优秀率是否存在差异。
+	\end{exam}
+	\pause
+	\begin{solve}
+	设 $X=0$ 表示甲校、$X=1$ 表示乙校；$Y=0$ 不优秀、$Y=1$ 优秀。列联表如下：
+	\end{solve}
+\end{frame}
+
+\begin{frame}{表 8.3-2：例 1 列联表（单位：人）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{学校} & \multicolumn{2}{c|}{数学成绩} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 不优秀（$Y=0$） & 优秀（$Y=1$） & \\
+		\hline
+		甲校（$X=0$） & 33 & 10 & 43 \\
+		\hline
+		乙校（$X=1$） & 38 & 7 & 45 \\
+		\hline
+		合计 & 71 & 17 & 88 \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	\vspace{0.3em}
+	甲校优秀频率 $\dfrac{10}{43}\approx 0.2326$；乙校优秀频率 $\dfrac{7}{45}\approx 0.1556$。
+
+	\vspace{0.3em}
+	\begin{summarybox-answer}
+	依据频率稳定于概率原理，可推断 $P(Y=1\mid X=0)>P(Y=1\mid X=1)$，即甲校优秀率高于乙校。\textbf{但样本随机性可能导致此结论出错}。
+	\end{summarybox-answer}
+\end{frame}
+
+\section{独立性检验的基本思想}
+
+\begin{frame}{零假设 $H_0$}
+	对于随机样本，频率具有随机性，直接比较两个频率可能犯错。需要更合理、可控制犯错概率的方法。
+
+	\vspace{0.5em}
+	\begin{summarybox}[零假设（原假设）]
+	设分类变量 $X,Y$ 取值于 $\{0,1\}$，提出
+	\[
+		H_0:\ P(Y=1\mid X=0)=P(Y=1\mid X=1).
+	\]
+	由条件概率可推得 $H_0$ 等价于 $\{X=1\}$ 与 $\{Y=1\}$ \textbf{独立}。
+	\end{summarybox}
+
+	\vspace{0.5em}
+	进一步，$X$ 与 $Y$ 独立等价于下面四个等式同时成立：
+	\[
+	\begin{aligned}
+		P(X=i,Y=j)&=P(X=i)P(Y=j), && i,j\in\{0,1\}.
+	\end{aligned}
+	\]
+	即 $H_0$：\textbf{分类变量 $X$ 与 $Y$ 独立}。
+\end{frame}
+
+\begin{frame}{$2\times2$ 列联表的一般结构（表 8.3-3）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{$X$} & \multicolumn{2}{c|}{$Y$} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & $Y=0$ & $Y=1$ & \\
+		\hline
+		$X=0$ & $a$ & $b$ & $a+b$ \\
+		\hline
+		$X=1$ & $c$ & $d$ & $c+d$ \\
+		\hline
+		合计 & $a+c$ & $b+d$ & $n=a+b+c+d$ \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	若 $H_0$ 成立，则事件 $\{X=0,Y=0\}$ 的期望频数约为
+	\[
+		\frac{(a+b)(a+c)}{n},
+	\]
+	观测频数 $a$ 应与之接近。四个格子的观测值与期望值之差都不应太大。
+\end{frame}
+
+\begin{frame}{$\chi^2$ 统计量}
+	为平衡期望值大小的影响，将四个差平方后除以期望值再求和：
+	\[
+		\chi^2=\sum\frac{(\text{观测值}-\text{期望值})^2}{\text{期望值}}.
+	\]
+	经过代数化简，得到简洁公式：
+	\[
+		\boxed{\chi^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}}
+	\]
+	其中 $n=a+b+c+d$。
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	$\chi^2$ 越大，说明观测数据与 ``$X,Y$ 独立'' 的偏差越大，越有理由推断 $H_0$ 不成立。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{小概率原理与临界值}
+	在 $H_0$ 成立且 $n$ 充分大时，统计学家给出 $\chi^2$ 的近似分布。对任意小概率值 $\alpha$，存在临界值 $x_\alpha$，使
+	\[
+		P(\chi^2\geqslant x_\alpha)=\alpha.
+	\]
+
+	\begin{summarybox}[检验规则]
+	\begin{itemize}
+		\item 若 $\chi^2\geqslant x_\alpha$，推断 $H_0$ 不成立（即 $X$ 与 $Y$ 不独立），此推断犯错误的概率不超过 $\alpha$；
+		\item 若 $\chi^2<x_\alpha$，没有充分证据推断 $H_0$ 不成立，可认为 $X$ 与 $Y$ 独立。
+	\end{itemize}
+	\end{summarybox}
+
+	这种利用 $\chi^2$ 推断分类变量是否独立的方法，称为 \textbf{$\chi^2$ 独立性检验}（卡方独立性检验）。
+\end{frame}
+
+\begin{frame}{常用临界值表（表 8.3-4）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		$\alpha$ & 0.1 & 0.05 & 0.01 & 0.005 & 0.001 \\
+		\hline
+		$x_\alpha$ & 2.706 & 3.841 & 6.635 & 7.879 & 10.828 \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	\vspace{1em}
+	例如 $\alpha=0.05$ 时：
+	\begin{itemize}
+		\item $\chi^2\geqslant 3.841$：约有 $95\%$ 把握认为两变量有关联；
+		\item $\chi^2\geqslant 6.635$（$\alpha=0.01$）：约有 $99\%$ 把握认为有关联；
+		\item $\chi^2\geqslant 10.828$（$\alpha=0.001$）：约有 $99.9\%$ 把握认为有关联。
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{例 2：用独立性检验分析例 1}
+	\setcounter{exam}{1}
+	\begin{exam}
+	依据小概率值 $\alpha=0.1$ 的 $\chi^2$ 独立性检验，分析例 1 抽样数据能否推断两校数学成绩优秀率有差异。
+	\end{exam}
+	\pause
+	\begin{solve}
+	$H_0$：分类变量 $X$ 与 $Y$ 相互独立，即两校优秀率无差异。
+
+	由表 8.3-2：$a=33,b=10,c=38,d=7,n=88$，
+	\[
+		\chi^2=\frac{88(33\times 7-10\times 38)^2}{43\times 45\times 71\times 17}
+		=\frac{88\times(-149)^2}{43\times 45\times 71\times 17}\approx 0.837.
+	\]
+	因为 $0.837<2.706=x_{0.1}$，没有充分证据推断 $H_0$ 不成立，故\textbf{可以认为两校优秀率没有差异}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 1 与例 2 结论为何不同？}
+	\begin{summarybox-answer}
+	例 1 仅根据两个频率之差下结论，没有考虑样本随机性；例 2 用 $\chi^2$ 检验后发现 $\chi^2\approx0.837<2.706$，说明频率差异很可能由抽样随机性造成。
+	\end{summarybox-answer}
+
+	\vspace{1em}
+	\begin{summarybox}[说明]
+	\begin{itemize}
+		\item 接受 $H_0$ 时也可能犯错，但不知道犯错概率 $p$ 的大小；$\alpha$ 越大，$p$ 越小。
+		\item $\chi^2$ 独立性检验比直接比较频率更理性、更全面，理论依据更充分。
+	\end{itemize}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{例 3：两种疗法治疗小儿消化不良}
+	\setcounter{exam}{2}
+	\begin{exam}
+	抽到甲疗法患儿 $67$ 名：未愈 $15$、治愈 $52$；乙疗法患儿 $69$ 名：未愈 $6$、治愈 $63$。依据 $\alpha=0.005$ 的独立性检验，分析乙疗法效果是否比甲疗法好。
+	\end{exam}
+	\pause
+	\begin{solve}
+	$H_0$：疗法与疗效独立，即两种疗法效果没有差异。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{表 8.3-5：疗法列联表（单位：人）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{疗法} & \multicolumn{2}{c|}{疗效} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 未治愈 & 治愈 & \\
+		\hline
+		甲 & 15 & 52 & 67 \\
+		\hline
+		乙 & 6 & 63 & 69 \\
+		\hline
+		合计 & 21 & 115 & 136 \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	\vspace{0.5em}
+	\begin{solve}
+	\[
+		\chi^2=\frac{136(15\times 63-52\times 6)^2}{67\times 69\times 21\times 115}
+		=\frac{136\times 633^2}{67\times 69\times 21\times 115}\approx 4.881.
+	\]
+	因为 $4.881<7.879=x_{0.005}$，没有充分证据推断 $H_0$ 不成立，\textbf{可以认为两种疗法效果没有差异}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 4：吸烟与患肺癌}
+	\setcounter{exam}{3}
+	\begin{exam}
+	某肿瘤研究所有放回随机调查 $9965$ 人，依据 $\alpha=0.001$ 的独立性检验，分析吸烟是否会增加患肺癌风险。
+	\end{exam}
+\end{frame}
+
+\begin{frame}{表 8.3-6：吸烟与肺癌列联表（单位：人）}
+	\begin{center}
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{吸烟} & \multicolumn{2}{c|}{肺癌} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 非肺癌患者 & 肺癌患者 & \\
+		\hline
+		非吸烟者 & 7775 & 42 & 7817 \\
+		\hline
+		吸烟者 & 2099 & 49 & 2148 \\
+		\hline
+		合计 & 9874 & 91 & 9965 \\
+		\hline
+	\end{tabular}
+	\end{center}
+
+	\begin{solve}
+	$H_0$：吸烟与患肺癌之间无关联。
+	\[
+		\chi^2=\frac{9965(7775\times 49-42\times 2099)^2}{7817\times 2148\times 9874\times 91}\approx 56.632.
+	\]
+	因为 $56.632>10.828=x_{0.001}$，\textbf{推断 $H_0$ 不成立}，即吸烟与患肺癌有关联，犯错误概率不超过 $0.001$。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{例 4 续：频率比较}
+	不吸烟者中：
+	\[
+		\frac{7775}{7817}\approx 0.9946,\qquad \frac{42}{7817}\approx 0.0054.
+	\]
+	吸烟者中：
+	\[
+		\frac{2099}{2148}\approx 0.9772,\qquad \frac{49}{2148}\approx 0.0228.
+	\]
+	\[
+		\frac{0.0228}{0.0054}\approx 4.2.
+	\]
+
+	\vspace{0.5em}
+	\begin{summarybox-answer}
+	吸烟者患肺癌的频率约为不吸烟者的 $4.2$ 倍。由频率稳定于概率原理，可认为吸烟者患肺癌的概率明显大于不吸烟者，即\textbf{吸烟更容易引发肺癌}。
+	\end{summarybox-answer}
+\end{frame}
+
+\begin{frame}{独立性检验的步骤}
+	\begin{enumerate}
+		\item 提出零假设 $H_0$：$X$ 与 $Y$ 相互独立，并结合实际问题解释；
+		\item 根据抽样数据整理 $2\times2$ 列联表，计算 $\chi^2=\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}$；
+		\item 将 $\chi^2$ 与临界值 $x_\alpha$ 比较，按检验规则得出推断结论；
+		\item 若 $X,Y$ 不独立，再通过比较相应频率，分析二者影响规律。
+	\end{enumerate}
+
+	\vspace{1em}
+	\begin{summarybox}[与反证法的异同]
+	反证法：在 $H_0$ 下推出\textbf{矛盾}，从而证明 $H_0$ 不成立，不会犯错；独立性检验：在 $H_0$ 下出现\textbf{小概率事件}就推断 $H_0$ 不成立，但可能犯随机性错误（概率不超过 $\alpha$）。
+	\end{summarybox}
+\end{frame}
+
+\section{课堂练习}
+
+\begin{frame}{练习 1：药物 A 预防疾病 B}
+	\begin{question}
+	为考察药物 A 对预防疾病 B 的效果，对 $105$ 个有放回随机样本得到列联表（单位：只）。依据 $\alpha=0.05$ 的独立性检验，分析药物 A 是否有效。
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{药物 A} & \multicolumn{2}{c|}{疾病 B} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 未患病 & 患病 & \\
+		\hline
+		未服用 & 29 & 15 & 44 \\
+		\hline
+		服用 & 47 & 14 & 61 \\
+		\hline
+		合计 & 76 & 29 & 105 \\
+		\hline
+	\end{tabular}
+	\end{center}
+	\end{question}
+\end{frame}
+
+\begin{frame}{练习 1 解答}
+	\begin{solve}
+	$H_0$：药物 A 与患病独立，即药物 A 无效。
+	\[
+		\chi^2=\frac{105(29\times 14-15\times 47)^2}{44\times 61\times 76\times 29}
+		=\frac{105\times(-309)^2}{44\times 61\times 76\times 29}\approx 1.636.
+	\]
+	因为 $1.636<3.841=x_{0.05}$，没有充分证据推断 $H_0$ 不成立，\textbf{可以认为药物 A 对预防疾病 B 没有明显效果}。
+	\end{solve}
+\end{frame}
+
+\begin{frame}{练习 2：数学与语文成绩}
+	\begin{question}
+	从某学校抽取容量为 $400$ 的有放回随机样本，数学与语文成绩列联表如下（单位：人）。依据 $\alpha=0.05$ 的独立性检验，能否认为数学成绩与语文成绩有关联？
+
+	\begin{center}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\multirow{2}{*}{数学} & \multicolumn{2}{c|}{语文} & \multirow{2}{*}{合计} \\
+		\cline{2-3}
+		 & 不优秀 & 优秀 & \\
+		\hline
+		不优秀 & 212 & 61 & 273 \\
+		\hline
+		优秀 & 54 & 73 & 127 \\
+		\hline
+		合计 & 266 & 134 & 400 \\
+		\hline
+	\end{tabular}
+	\end{center}
+	\end{question}
+\end{frame}
+
+\begin{frame}{练习 2 解答}
+	\begin{solve}
+	$H_0$：数学成绩与语文成绩独立。
+	\[
+		\chi^2=\frac{400(212\times 73-61\times 54)^2}{273\times 127\times 266\times 134}
+		=\frac{400\times 12140^2}{273\times 127\times 266\times 134}\approx 40.37.
+	\]
+	因为 $40.37>3.841=x_{0.05}$，\textbf{推断 $H_0$ 不成立}，即有 $95\%$ 以上把握认为数学成绩与语文成绩有关联。
+	\end{solve}
+\end{frame}
+
+\section{小结与作业}
+
+\begin{frame}{课堂小结}
+	\begin{summarybox}[本节要点]
+	\begin{enumerate}
+		\item \textbf{分类变量}：取值为编号，无数值运算意义；
+		\item \textbf{$2\times2$ 列联表}：成对分类变量的交叉频数表；
+		\item \textbf{零假设} $H_0$：两个分类变量独立；
+		\item \textbf{$\chi^2$ 统计量}：$\chi^2=\dfrac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}$；
+		\item \textbf{检验规则}：与临界值 $x_\alpha$ 比较，小概率原理下作出推断；
+		\item 应用步骤：提出 $H_0$ → 列联表计算 $\chi^2$ → 比较临界值 → 下结论并解释。
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{summarybox}[课后作业]
+	\begin{enumerate}
+		\item 教材 P135 习题 8.3\quad 第 1、2、3、4 题（复习巩固）；
+		\item 教材 P135--136 习题 8.3\quad 第 5、7、8 题；
+		\item 思考题：第 9 题（数据扩大 10 倍后结论是否改变？为什么？）。
+	\end{enumerate}
+	\end{summarybox}
+\end{frame}
+
+\end{document}
