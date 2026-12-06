@@ -1,0 +1,334 @@
+%% =====================================================================
+%%  4.5.3 函数模型的应用（一）—— 例3、例4 与练习1
+%%  编译：xelatex（两遍），模板：D:\beamer-math\mybeamertemplate.sty
+%%  说明：以第一处“练习”为分割点，本文件止于练习1；
+%%        例5、例6 与第二处练习见课件2。
+%% =====================================================================
+\documentclass[10pt,aspectratio=169,serif]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+}{%
+  \setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+  \setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
+}
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\captionsetup[table]{name=表,labelsep=period}
+
+\setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\renewcommand{\arraystretch}{1.2}
+
+\newtcolorbox{solbox}{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{解析},fonttitle=\bfseries,boxrule=0.7pt,arc=2pt}
+\newtcolorbox{thinkbox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{思考},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{keybox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{建模要点},fonttitle=\bfseries,boxrule=0.7pt,arc=2pt}
+
+\title[4.5.3 函数模型的应用（一）]{4.5.3\ \ 函数模型的应用（一）}
+\subtitle{人口增长模型与碳十四测年}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-06}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \tableofcontents
+\end{frame}
+
+% ============================ 导入 ============================
+\section{建模引入}
+\begin{frame}[t]{从实际问题到函数模型}
+\begin{itemize}
+  \item 函数是描述客观世界变化规律的数学模型；不同的变化规律，需要选择不同类型的函数模型。
+  \item 面临实际问题时，应先分析数据呈现的\alert{增长方式}：是线性增长、指数增长，还是对数型增长？
+  \item 再把实际问题化归为数学问题，求出函数模型，并用模型解释、预测实际现象。
+\end{itemize}
+\vspace{0.4em}
+\begin{keybox}
+\centering
+实际问题 $\xrightarrow{\text{化简、抽象}}$ 函数模型 $\xrightarrow{\text{运算、推理}}$ 函数模型的解
+$\xrightarrow{\text{解释说明}}$ 实际问题的解
+\end{keybox}
+\end{frame}
+
+% ============================ 例3 ============================
+\section{例3：人口增长模型}
+\begin{frame}[t]{例3：马尔萨斯人口增长模型}
+\textbf{例3.} 人口问题是当今世界各国普遍关注的问题。早在1798年，英国经济学家马尔萨斯（T.~R.~Malthus，1766---1834）就提出了自然状态下的人口增长模型
+\[
+  y=y_0\mathrm{e}^{rt},
+\]
+其中 $t$ 表示经过的时间，$y_0$ 表示 $t=0$ 时的人口数，$r$ 表示人口的增长率。
+
+\vspace{0.3em}
+\begin{enumerate}
+  \item 根据国家统计局公布的数据，我国1950年末、1959年末的人口总数分别为55\,196万和67\,207万。根据这些数据，建立我国在1950\textasciitilde1959年期间的具体人口增长模型；
+  \item 利用（1）中的模型计算1951\textasciitilde1958年各年末的人口总数，并与实际人口数据比较；
+  \item 以（1）中的模型作预测，大约在什么时候我国人口总数达到13亿？
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{例3 解析（1）：确定参数 $y_0$ 与 $r$}
+\begin{solbox}
+由题意知 $y_0=55\,196$（万）。设1950\textasciitilde1959年间人口的年平均增长率为 $r$，则
+\[
+  67\,207=55\,196\,\mathrm{e}^{9r}.
+\]
+所以
+\[
+  r=\frac{1}{9}\ln\frac{67\,207}{55\,196}\approx 0.021\,876.
+\]
+因此，1950\textasciitilde1959年间我国人口增长模型为
+\[
+  \boxed{\,y=55\,196\,\mathrm{e}^{0.021\,876t}\,},\qquad t\in[0,9],
+\]
+其中 $t=0$ 对应1950年末，$y$ 的单位为万。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例3 解析（2）：计算值与实际值比较}
+\footnotesize
+\begin{center}
+\begin{tabular}{c|cccccccc}
+\toprule
+年份 & 1951 & 1952 & 1953 & 1954 & 1955 & 1956 & 1957 & 1958 \\
+\midrule
+计算人口总数/万 & 56\,417 & 57\,665 & 58\,940 & 60\,243 & 61\,576 & 62\,938 & 64\,330 & 65\,753 \\
+实际人口总数/万 & 56\,300 & 57\,482 & 58\,796 & 60\,266 & 61\,465 & 62\,828 & 64\,563 & 65\,994 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.4em}
+\begin{itemize}
+  \item 分别取 $t=1,2,\ldots,8$，代入 $y=55\,196\mathrm{e}^{0.021\,876t}$，即得表中计算值。
+  \item 计算值与实际值\alert{比较接近}：模型基本刻画了1950\textasciitilde1959年间我国人口的变化趋势。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{例3 解析（2）：散点图与指数曲线}
+\centering
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+  width=12.5cm,height=6.2cm,
+  axis lines=middle,
+  xlabel={$t$（年）},ylabel={人口总数/万},
+  xmin=0,xmax=9.6,ymin=50000,ymax=70000,
+  xtick={0,1,2,3,4,5,6,7,8,9},
+  ytick={50000,55000,60000,65000,70000},
+  yticklabels={50\,000,55\,000,60\,000,65\,000,70\,000},
+  grid=major,grid style={gray!22},
+  legend pos=north west,legend cell align=left,
+  legend style={font=\footnotesize},
+  xlabel style={below right},ylabel style={above right},
+]
+\addplot[very thick,xyyg,domain=0:9,samples=100]{55196*exp(0.021876*x)};
+\addlegendentry{$y=55\,196\mathrm{e}^{0.021876t}$}
+\addplot[only marks,mark=*,mark size=2.6pt,xyyg_blue]
+  coordinates {(0,55196)(1,56300)(2,57482)(3,58796)(4,60266)
+               (5,61465)(6,62828)(7,64563)(8,65994)(9,67207)};
+\addlegendentry{实际人口数据}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{例3 解析（3）：预测达到13亿的时间}
+\begin{solbox}
+令 $y=130\,000$（万），代入模型：
+\[
+  130\,000=55\,196\,\mathrm{e}^{0.021876t}.
+\]
+由计算工具得
+\[
+  t=\frac{1}{0.021876}\ln\frac{130\,000}{55\,196}\approx 39.15.
+\]
+所以，如果人口按该模型增长，那么大约在1950年后的第40年（即\alert{1990年}），我国人口总数达到13亿。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{模型为何“失准”？}
+\begin{itemize}
+  \item 马尔萨斯模型假定\alert{人口增长率恒定}，适合短时期、条件相对稳定的预测。
+  \item 我国人口基数大、增长过快，与经济发展水平产生矛盾；自20世纪70年代起逐步实施计划生育政策，人口增长条件发生了明显变化。
+  \item 这一阶段的实际人口增长条件不再符合马尔萨斯模型的前提，长期外推必然出现偏差。
+\end{itemize}
+\vspace{0.3em}
+\begin{keybox}
+用已知函数模型刻画实际问题时，必须关注\alert{模型的适用条件}；条件改变后应重新选择或修正模型。
+\end{keybox}
+\end{frame}
+
+% ============================ 例4 ============================
+\section{例4：碳十四测年}
+\begin{frame}[t]{例4：良渚水坝的建造年代}
+\textbf{例4.} 2010年，考古学家对良渚古城水利系统中一条水坝的建筑材料（草裹泥）上提取的草茎遗存进行碳14年代学检测，检测出碳14的残留量约为初始量的\alert{55.2\%}，能否以此推断此水坝大概是什么年代建成的？
+
+\vspace{0.5em}
+\begin{thinkbox}
+碳14在生物死亡后按确定的衰减率衰减，属于\alert{指数衰减}。应以 $y=k(1-p)^x$（$k\neq0,\ a>0,\ a\neq1$）建立模型。
+\end{thinkbox}
+\end{frame}
+
+\begin{frame}[t]{例4 解析（1）：由半衰期确定模型}
+\begin{solbox}
+设样本中碳14的初始量为 $k$，衰减率为 $p$（$0<p<1$），经过 $x$ 年后的残留量为 $y$，则
+\[
+  y=k(1-p)^x.
+\]
+碳14的半衰期为5730年，故
+\[
+  k(1-p)^{5730}=\frac12 k
+  \quad\Longrightarrow\quad
+  1-p=\sqrt[5730]{\frac12}.
+\]
+所以衰减模型为
+\[
+  y=k\left(\sqrt[5730]{\frac12}\right)^x.
+\]
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例4 解析（2）：由残留量求年代}
+\begin{solbox}
+由样本中碳14的残留量约为初始量的 $55.2\%$ 得
+\[
+  k\left(\sqrt[5730]{\frac12}\right)^x=0.552\,k
+  \quad\Longrightarrow\quad
+  \left(\sqrt[5730]{\frac12}\right)^x=0.552.
+\]
+因此
+\[
+  x=\log_{\sqrt[5730]{1/2}}0.552
+   =\frac{5730\ln 0.552}{\ln(1/2)}
+   \approx 4912\text{（年）}.
+\]
+因为2010年之前的4912年是公元前约2903年，所以推断\alert{此水坝大概是公元前2903年建成的}。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例4 解析（3）：碳十四衰减曲线}
+\centering
+\begin{tikzpicture}[scale=0.78]
+\begin{axis}[
+  width=11.5cm,height=5.3cm,
+  axis lines=middle,
+  xlabel={$x$（年）},ylabel={残留比例 $y/k$},
+  xmin=0,xmax=6000,ymin=0,ymax=1.05,
+  xtick={0,1000,2000,3000,4000,4912,5730},
+  xticklabels={$0$,1000,2000,3000,4000,4912,5730},
+  ytick={0,0.25,0.5,0.552,0.75,1},
+  grid=major,grid style={gray!22},
+  legend style={font=\footnotesize},legend pos=south west,
+]
+\addplot[very thick,xyyg_blue,domain=0:6000,samples=120]{(1/2)^(x/5730)};
+\addlegendentry{$y/k=(1/2)^{x/5730}$}
+\addplot[only marks,mark=*,mark size=2.6pt,accent]
+  coordinates {(4912,0.552)(5730,0.5)};
+\node[above right,font=\footnotesize,accent] at (axis cs:4912,0.552) {$55.2\%$};
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+% ============================ 练习1 ============================
+\section{练习1}
+\begin{frame}[t]{练习1：题目}
+\small
+\begin{enumerate}
+  \item 已知1650年世界人口为5亿，当时人口的年增长率为$0.3\%$；1970年世界人口为36亿，当时人口的年增长率为$2.1\%$。
+  \begin{enumerate}
+    \item 用马尔萨斯人口模型计算，什么时候世界人口是1650年的2倍？什么时候世界人口是1970年的2倍？
+    \item 实际上，1850年以前世界人口就超过了10亿；而2004年世界人口还没有达到72亿。你对同样的模型得出的两个结果有何看法？
+  \end{enumerate}
+  \item 在一段时间内，某地的野兔快速繁殖，野兔总数的倍增期为21个月，那么1万只野兔增长到1亿只野兔大约需要多少年？
+  \item 1959年，考古学家在河南洛阳偃师区二里头村发掘出一批古建筑群，从其中的某样本中检测出碳14的残留量约为初始量的$62.76\%$，能否以此推断二里头遗址大概是什么年代的？
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{练习1 第1题 解析（1）}
+\begin{solbox}
+马尔萨斯人口模型为 $y=y_0\mathrm{e}^{rt}$。人口翻一番即 $y=2y_0$，故
+\[
+  \mathrm{e}^{rt}=2\quad\Longrightarrow\quad t=\frac{\ln 2}{r}.
+\]
+\vspace{0.2em}
+\begin{itemize}
+  \item 按1650年的增长率 $r=0.003$：
+        $t=\dfrac{\ln2}{0.003}\approx231$（年），
+        即约在\alert{1881年}世界人口为1650年的2倍。
+  \item 按1970年的增长率 $r=0.021$：
+        $t=\dfrac{\ln2}{0.021}\approx33$（年），
+        即约在\alert{2003年}世界人口为1970年的2倍。
+\end{itemize}
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习1 第1题 解析（2）}
+\begin{solbox}
+模型给出“1881年达到10亿”，而实际上1850年以前世界人口已超过10亿；
+模型给出“2003年达到72亿”，而实际上2004年世界人口仍未达到72亿。
+
+\vspace{0.3em}
+两个结果一早一晚，说明：\alert{指数增长模型只在增长率近似不变的较短时期内有效}。
+1650年到1970年之间，世界人口的年增长率发生了很大变化；把某一时刻的增长率当作恒定值长期外推，会产生明显偏差。使用模型时必须检验其适用条件。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习1 第2题 解析}
+\begin{solbox}
+设经过 $t$ 个月后野兔数量由1万只增长到1亿只。倍增期为21个月，故
+\[
+  10^4\cdot 2^{t/21}=10^8
+  \quad\Longrightarrow\quad
+  2^{t/21}=10^4.
+\]
+于是
+\[
+  t=21\log_2 10^4
+   =\frac{21\ln 10^4}{\ln 2}
+   \approx 279\text{（个月）}
+   \approx 23.3\text{（年）}.
+\]
+所以，1万只野兔增长到1亿只大约需要\alert{23年（约279个月）}。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习1 第3题 解析}
+\begin{solbox}
+沿用碳14衰减模型 $y=k(1/2)^{x/5730}$。由残留量约为初始量的 $62.76\%$ 得
+\[
+  \left(\frac12\right)^{x/5730}=0.6276.
+\]
+所以
+\[
+  x=\frac{5730\ln 0.6276}{\ln(1/2)}\approx 3851\text{（年）}.
+\]
+$1959-3851\approx-1892$，即样本距今约3851年，据此可推断二里头遗址\alert{大约为公元前1892年}（约公元前19世纪）的遗存。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{本部分小结}
+\begin{itemize}
+  \item 指数型模型 $y=y_0\mathrm{e}^{rt}$ 适合描述\alert{增长率恒定}的增长过程；
+        $y=k(1-p)^x$ 适合描述按固定比例衰减的过程。
+  \item 建模步骤：分析变化规律 $\to$ 选择函数类型 $\to$ 由已知数据定参数 $\to$ 检验与解释。
+  \item 模型不是事实本身：预测结果必须结合\alert{适用条件}和实际背景来判断。
+\end{itemize}
+\vspace{0.3em}
+\begin{keybox}
+下一部分将继续比较“常数增长、线性增长、指数增长”三种模型，并学习如何用函数模型方案决策。
+\end{keybox}
+\end{frame}
+
+\end{document}

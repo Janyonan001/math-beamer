@@ -1,0 +1,486 @@
+%% =====================================================================
+%%  4.5.3 函数模型的应用（二）—— 例5、例6 与练习2
+%%  编译：xelatex（两遍），模板：D:\beamer-math\mybeamertemplate.sty
+%%  说明：以第一处“练习”为分割点，本文件从例5开始，止于第二处练习。
+%%        例3、例4 与练习1见课件1。
+%% =====================================================================
+\documentclass[10pt,aspectratio=169,serif]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+}{%
+  \setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+  \setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
+}
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\captionsetup[figure]{name=图,labelsep=period}
+\captionsetup[table]{name=表,labelsep=period}
+
+\setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newtcolorbox{solbox}{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{解析},fonttitle=\bfseries,boxrule=0.7pt,arc=2pt}
+\newtcolorbox{thinkbox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{思考},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{keybox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{建模要点},fonttitle=\bfseries,boxrule=0.7pt,arc=2pt}
+\newtcolorbox{notebox}{colback=xyyg_orange!10,colframe=xyyg_orange,
+  title=\textbf{注意},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
+
+\title[4.5.3 函数模型的应用（二）]{4.5.3\ \ 函数模型的应用（二）}
+\subtitle{增长模型比较与奖励方案设计}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-06}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+  \tableofcontents
+\end{frame}
+
+% ============================ 例5 ============================
+\section{例5：投资方案的选择}
+\begin{frame}[t]{例5：三种投资方案}
+\textbf{例5.} 假设你有一笔资金用于投资，现有三种投资方案供你选择，这三种方案的回报如下：
+\begin{itemize}
+  \item \textbf{方案一：}每天回报40元；
+  \item \textbf{方案二：}第一天回报10元，以后每天比前一天多回报10元；
+  \item \textbf{方案三：}第一天回报0.4元，以后每天的回报比前一天翻一番。
+\end{itemize}
+\vspace{0.3em}
+\textbf{问题：}你会选择哪种投资方案？
+\begin{thinkbox}
+先建立三种方案对应的函数模型，再通过比较它们的增长情况，为选择投资方案提供依据。
+\end{thinkbox}
+\end{frame}
+
+\begin{frame}[t]{例5 解析（1）：建立函数模型}
+\begin{solbox}
+设第 $x$ 天所得回报为 $y$ 元，$x\in\mathbb{N}^{*}$，则
+\[
+  \text{方案一：}\ y=40;\qquad
+  \text{方案二：}\ y=10x;\qquad
+  \text{方案三：}\ y=0.4\times 2^{x-1}.
+\]
+\vspace{0.2em}
+三个模型中，第一个是\alert{常数函数}，后两个都是增函数：方案二是\alert{直线上升}，方案三是\alert{指数增长}。
+要作出选择，就要对它们的增长情况进行分析。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例5 解析（2）：每天回报数据}
+\scriptsize
+\begin{center}
+\begin{tabular}{c|cc|cc|cc}
+\toprule
+\multirow{2}{*}{$x$} & \multicolumn{2}{c|}{方案一} & \multicolumn{2}{c|}{方案二} & \multicolumn{2}{c}{方案三} \\
+\cline{2-7}
+ & $y$ & 增加量/元 & $y$ & 增加量/元 & $y$ & 增加量/元 \\
+\midrule
+1  & 40 & --  & 10 & --  & 0.4   & -- \\
+2  & 40 & 0   & 20 & 10  & 0.8   & 0.4 \\
+3  & 40 & 0   & 30 & 10  & 1.6   & 0.8 \\
+4  & 40 & 0   & 40 & 10  & 3.2   & 1.6 \\
+5  & 40 & 0   & 50 & 10  & 6.4   & 3.2 \\
+6  & 40 & 0   & 60 & 10  & 12.8  & 6.4 \\
+7  & 40 & 0   & 70 & 10  & 25.6  & 12.8 \\
+8  & 40 & 0   & 80 & 10  & 51.2  & 25.6 \\
+9  & 40 & 0   & 90 & 10  & 102.4 & 51.2 \\
+10 & 40 & 0   & 100& 10  & 204.8 & 102.4 \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+30 & 40 & 0   & 300& 10  & 214\,748\,364.8 & 107\,374\,182.4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2em}
+\small 方案一的增加量恒为0，方案二的增加量恒为10，方案三的增加量\alert{成倍增加}。
+\end{frame}
+
+\begin{frame}[t]{例5 解析（2）：每天回报图象}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\begin{axis}[
+  width=12cm,height=5.8cm,
+  axis lines=middle,
+  xlabel={$x$（天）},ylabel={每天回报/元},
+  xmin=0,xmax=12.6,ymin=0,ymax=220,
+  xtick={0,2,4,6,8,10,12},
+  ytick={0,40,80,120,160,200},
+  grid=major,grid style={gray!22},
+  legend pos=north west,legend style={font=\footnotesize},
+  xlabel style={below right},ylabel style={above right},
+]
+\addplot[very thick,black,dashed,mark=diamond*,mark size=2.4pt]
+  coordinates {(1,40)(2,40)(3,40)(4,40)(5,40)(6,40)(7,40)(8,40)(9,40)(10,40)(11,40)(12,40)};
+\addlegendentry{方案一：$y=40$}
+\addplot[very thick,xyyg_blue,dashed,mark=square*,mark size=2.2pt]
+  coordinates {(1,10)(2,20)(3,30)(4,40)(5,50)(6,60)(7,70)(8,80)(9,90)(10,100)(11,110)(12,120)};
+\addlegendentry{方案二：$y=10x$}
+\addplot[very thick,dotpink,dashed,mark=triangle*,mark size=2.4pt]
+  coordinates {(1,0.4)(2,0.8)(3,1.6)(4,3.2)(5,6.4)(6,12.8)(7,25.6)(8,51.2)(9,102.4)(10,204.8)};
+\addlegendentry{方案三：$y=0.4\times2^{x-1}$}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{例5 解析（3）：累计回报与决策}
+\footnotesize
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+\toprule
+天数 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+\midrule
+方案一 & 40 & 80 & 120 & 160 & 200 & 240 & 280 & 320 & 360 & 400 & 440 \\
+方案二 & 10 & 30 & 60 & 100 & 150 & 210 & 280 & 360 & 450 & 550 & 660 \\
+方案三 & 0.4 & 1.2 & 2.8 & 6 & 12.4 & 25.2 & 50.8 & 102 & 204.4 & 409.2 & 818.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3em}
+\begin{solbox}
+\small
+\begin{itemize}
+  \item 投资\textbf{1\textasciitilde6天}：选择\alert{方案一}；
+  \item 投资\textbf{7天}：选择\alert{方案一或方案二}（累计回报相同）；
+  \item 投资\textbf{8\textasciitilde10天}：选择\alert{方案二}；
+  \item 投资\textbf{11天及以上}：选择\alert{方案三}。
+\end{itemize}
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例5 小结：不同增长方式的差异}
+\begin{itemize}
+  \item 方案一：常数增长，每天回报不变，累计回报呈直线上升，但增长量恒为0。
+  \item 方案二：线性增长，增长量固定为10元，累计回报增长越来越快，但增速稳定。
+  \item 方案三：指数增长，增长量也成倍增加；前期很少，第7天以后日回报迅速超过另外两种方案，第30天已超过2亿元。
+\end{itemize}
+\vspace{0.3em}
+\begin{keybox}
+选择方案不能只看“第一天回报的多少”，还要看\alert{投资期限}与\alert{增长方式}；不同函数模型的长期表现差别巨大。
+\end{keybox}
+\end{frame}
+
+% ============================ 例6 ============================
+\section{例6：奖励模型的选择}
+\begin{frame}[t]{例6：激励销售人员的奖励方案}
+\textbf{例6.} 某公司为了实现1\,000万元利润的目标，准备制定一个激励销售人员的奖励方案：在销售利润达到10万元时，按销售利润进行奖励，且奖金 $y$（单位：万元）随销售利润 $x$（单位：万元）的增加而增加，但奖金总数不超过5万元，同时奖金不超过利润的25\%。现有三个奖励模型：
+\[
+  y=0.25x,\qquad y=\log_7 x+1,\qquad y=1.002^x,
+\]
+其中哪个模型能符合公司的要求？
+
+\vspace{0.2em}
+\small 由于总利润目标为1\,000万元，销售利润 $x$ 一般不超过1\,000万元，只需在区间 $[10,1\,000]$ 上检验两个条件：$y\le5$ 且 $y\le0.25x$。
+\end{frame}
+
+\begin{frame}[t]{例6 解析（1）：图象观察}
+\centering
+\begin{tikzpicture}[scale=0.82]
+\begin{axis}[
+  width=11.8cm,height=5.8cm,
+  axis lines=middle,
+  xlabel={$x$（万元）},ylabel={奖金 $y$（万元）},
+  xmin=0,xmax=1050,ymin=0,ymax=8,
+  xtick={0,200,400,600,800,1000},
+  ytick={0,1,2,3,4,5,6,7},
+  grid=major,grid style={gray!22},
+  legend style={at={(0.97,0.04)},anchor=south east,font=\footnotesize},
+  xlabel style={below right},ylabel style={above right},
+]
+\addplot[very thick,gray,domain=10:1000,samples=2]{5};
+\addlegendentry{$y=5$}
+\addplot[very thick,accent,domain=10:32,samples=2]{0.25*x};
+\addlegendentry{$y=0.25x$}
+\addplot[very thick,xyyg_green,domain=10:1000,samples=120]{ln(x)/ln(7)+1};
+\addlegendentry{$y=\log_7x+1$}
+\addplot[very thick,xyyg_blue,domain=10:1000,samples=120]{1.002^x};
+\addlegendentry{$y=1.002^x$}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{例6 解析（2）：检验奖金是否超过5万元}
+\begin{solbox}
+\begin{itemize}
+  \item 模型 $y=0.25x$ 在 $[10,1\,000]$ 上单调递增，且 $x=20$ 时 $y=5$；当 $x>20$ 时 $y>5$，\alert{不符合}要求。
+  \item 模型 $y=1.002^x$ 单调递增。由 $1.002^{x}=5$ 得
+        $x_0=\dfrac{\ln5}{\ln1.002}\approx805.5$，即 $x_0\in(805,806)$；当 $x>x_0$ 时 $y>5$，\alert{不符合}要求。
+  \item 模型 $y=\log_7x+1$ 在 $[10,1\,000]$ 上单调递增，且
+        \[
+          y\le \log_7 1000+1\approx4.55<5,
+        \]
+        满足奖金总数不超过5万元的要求。
+\end{itemize}
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例6 解析（3）：检验奖金是否超过利润的25\%}
+\begin{solbox}
+对模型 $y=\log_7x+1$，还需检验在 $[10,1\,000]$ 上是否满足 $y\le0.25x$。令
+\[
+  f(x)=\log_7x+1-0.25x,\qquad x\in[10,1\,000].
+\]
+由图象（或计算工具）可知 $f(x)$ 在 $[10,1\,000]$ 上单调递减，且
+\[
+  f(10)=\log_7 10+1-2.5\approx-0.317<0.
+\]
+所以 $f(x)\le f(10)<0$，即
+\[
+  \log_7x+1<0.25x.
+\]
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{例6 结论}
+\begin{solbox}
+在 $[10,1\,000]$ 上，只有模型
+\[
+  \boxed{\,y=\log_7 x+1\,}
+\]
+同时满足“奖金不超过5万元”和“奖金不超过利润的25\%”两个条件。
+
+\vspace{0.3em}
+因此，按模型 $y=\log_7x+1$ 奖励，奖金既不会超过5万元，也不会超过利润的25\%，\alert{该模型符合公司要求}。
+\end{solbox}
+\end{frame}
+
+% ============================ 练习2 ============================
+\section{练习2}
+\begin{frame}[t]{练习2 第1题：传染病人数模型}
+\textbf{练习2（1）} 某地今年1月，2月，3月患某种传染病的人数分别为52，61，68。为了预测以后各月的患病人数，甲选择了模型 $y=ax^2+bx+c$，乙选择了模型 $y=pq^x+r$，其中 $y$ 为患病人数，$x$ 为月份数，$a,b,c,p,q,r$ 都是常数。结果4月，5月，6月份的患病人数分别为74，78，83，你认为谁选择的模型更符合实际？
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题：肉鸡产量数据}
+\textbf{练习2（2）} 由于提高了养殖技术并扩大了养殖规模，某地的肉鸡产量不断增加。2008\textasciitilde2018年的11年，上市的肉鸡数量如下：
+\footnotesize
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+\toprule
+年份 & 2008 & 2009 & 2010 & 2011 & 2012 & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 \\
+\midrule
+肉鸡数量/吨 & 7\,690 & 7\,850 & 8\,000 & 8\,150 & 8\,310 & 8\,460 & 8\,620 & 8\,770 & 8\,920 & 9\,080 & 9\,230 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题：人口数据与问题}
+同期该地的人口数如下：
+\footnotesize
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+\toprule
+年份 & 2008 & 2009 & 2010 & 2011 & 2012 & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 \\
+\midrule
+人口数/万 & 100.0 & 101.2 & 102.4 & 103.6 & 104.9 & 106.1 & 107.4 & 108.7 & 110.0 & 111.3 & 112.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\small
+\begin{enumerate}
+  \item 分别求出能近似地反映上述两组数据变化规律的函数；
+  \item 如果2017年该地上市的肉鸡基本能满足本地的需求，那么2018年是否能满足市场的需求？
+  \item 按上述两表的变化趋势，你对该地2018年后肉鸡市场的发展有何建议？
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{练习2 第1题 解析：求两个模型}
+\begin{solbox}
+\footnotesize
+甲模型过前三点 $(1,52),(2,61),(3,68)$：
+\[
+  \begin{cases}
+    a+b+c=52,\\
+    4a+2b+c=61,\\
+    9a+3b+c=68
+  \end{cases}
+  \Longrightarrow a=-1,\ b=12,\ c=41.
+\]
+故 $y_{\text{甲}}=-x^2+12x+41$。
+
+\vspace{0.2em}
+乙模型 $y=pq^x+r$ 过前三点：
+\[
+  q=\frac{61-52}{68-61}=\frac79,\qquad
+  p=-\frac{729}{14},\qquad r=\frac{185}{2},
+\]
+故 $y_{\text{乙}}=-\dfrac{729}{14}\left(\dfrac79\right)^x+\dfrac{185}{2}$。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习2 第1题 解析：比较4\textasciitilde6月数据}
+\begin{solbox}
+\footnotesize
+\begin{center}
+\begin{tabular}{c|ccc|c}
+\toprule
+月份 $x$ & 4 & 5 & 6 & 误差平方和 \\
+\midrule
+实际人数 & 74 & 78 & 83 & -- \\
+甲模型 $y=-x^2+12x+41$ & 73 & 76 & 77 & 41 \\
+乙模型 $y=-\frac{729}{14}(\frac79)^x+\frac{185}{2}$ & 73.44 & 77.68 & 80.97 & 4.52 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2em}
+乙模型在4\textasciitilde6月的预测值更接近实际人数（误差平方和更小），因此\alert{乙选择的模型更符合实际}。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习2 第1题 解析：拟合图象}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\begin{axis}[
+  width=12cm,height=5.8cm,
+  axis lines=middle,
+  xlabel={月份 $x$},ylabel={患病人数/人},
+  xmin=0.5,xmax=6.5,ymin=45,ymax=90,
+  xtick={1,2,3,4,5,6},ytick={50,55,60,65,70,75,80,85},
+  grid=major,grid style={gray!22},
+  legend pos=north west,legend style={font=\footnotesize},
+]
+\addplot[only marks,mark=*,mark size=3pt,xyyg]
+  coordinates {(1,52)(2,61)(3,68)(4,74)(5,78)(6,83)};
+\addlegendentry{实际数据}
+\addplot[thick,xyyg_blue,dashed,domain=1:6,samples=60]{-x^2+12*x+41};
+\addlegendentry{甲：二次模型}
+\addplot[thick,xyyg_green,dashed,domain=1:6,samples=60]{-(729/14)*(7/9)^x+185/2};
+\addlegendentry{乙：指数型模型}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题 解析（1）：建立近似函数}
+\begin{solbox}
+\small
+以2008年为起点，设年份为 $x$。
+
+\vspace{0.2em}
+\textbf{肉鸡数量：}数据每年约增加154吨，可作线性模型
+\[
+  M(x)=154(x-2008)+7690\quad(\text{吨}),\qquad 2008\le x\le2018.
+\]
+例如 $M(2018)=154\times10+7690=9230$，与表中数据一致。
+
+\vspace{0.2em}
+\textbf{人口数：}每年约比上一年增长1.2\%，可作指数模型
+\[
+  P(x)=100\times1.012^{\,x-2008}\quad(\text{万}),\qquad 2008\le x\le2018.
+\]
+例如 $P(2018)=100\times1.012^{10}\approx112.7$，与表中数据一致。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题 解析（1）：拟合图象}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\begin{axis}[
+  width=6cm,height=4.8cm,
+  axis lines=middle,
+  xlabel={年份},ylabel={肉鸡/吨},
+  xmin=2007,xmax=2019,ymin=7500,ymax=9400,
+  xtick={2008,2013,2018},
+  ytick={7700,8100,8500,8900,9300},
+  grid=major,grid style={gray!22},
+  legend style={font=\scriptsize},legend pos=north west,
+]
+\addplot[only marks,mark=*,mark size=2pt,xyyg]
+  coordinates {(2008,7690)(2009,7850)(2010,8000)(2011,8150)(2012,8310)
+               (2013,8460)(2014,8620)(2015,8770)(2016,8920)(2017,9080)(2018,9230)};
+\addlegendentry{实际}
+\addplot[thick,xyyg_blue,domain=2008:2018,samples=2]{154*(x-2008)+7690};
+\addlegendentry{线性拟合}
+\end{axis}
+\end{tikzpicture}
+
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\begin{axis}[
+  width=6cm,height=4.8cm,
+  axis lines=middle,
+  xlabel={年份},ylabel={人口/万},
+  xmin=2007,xmax=2019,ymin=98,ymax=114,
+  xtick={2008,2013,2018},
+  ytick={100,104,108,112},
+  grid=major,grid style={gray!22},
+  legend style={font=\scriptsize},legend pos=north west,
+]
+\addplot[only marks,mark=*,mark size=2pt,xyyg]
+  coordinates {(2008,100.0)(2009,101.2)(2010,102.4)(2011,103.6)(2012,104.9)
+               (2013,106.1)(2014,107.4)(2015,108.7)(2016,110.0)(2017,111.3)(2018,112.7)};
+\addlegendentry{实际}
+\addplot[thick,xyyg_blue,domain=2008:2018,samples=60]{100*1.012^(x-2008)};
+\addlegendentry{指数拟合}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题 解析（2）：2018年能否满足需求}
+\begin{solbox}
+由2017年数据，人均肉鸡占有量约为
+\[
+  \frac{9080}{111.3\times10^4}\approx 0.00816\ \text{吨/人}=8.16\ \text{kg/人}.
+\]
+若2018年仍按这一人均水平需求，则112.7万人约需
+\[
+  0.00816\times112.7\times10^4\approx 9194\ \text{吨}.
+\]
+而2018年上市肉鸡为9230吨，$9230>9194$，略有盈余（约36吨），所以\alert{2018年基本能满足市场需求}。
+\end{solbox}
+\end{frame}
+
+\begin{frame}[t]{练习2 第2题 解析（3）：发展建议}
+\begin{solbox}
+\begin{itemize}
+  \item 肉鸡产量近似\alert{线性增长}，人口近似\alert{指数增长}；人均占有量仍在缓慢增加，但需求总量会持续扩大。
+  \item 建议继续提高养殖技术和管理水平，稳定供给；同时建立基于人口与消费变化的\alert{供需预测}机制，避免盲目扩产。
+  \item 可发展深加工、冷链物流和品牌经营，提高产品附加值；关注疫病防控与环保要求，实现可持续发展。
+\end{itemize}
+\end{solbox}
+\end{frame}
+
+% ============================ 归纳 ============================
+\section{归纳}
+\begin{frame}[t]{用函数模型解决实际问题的基本过程}
+\begin{keybox}
+\centering
+\begin{tikzpicture}[node distance=1.6cm,>=Stealth]
+\node[draw=xyyg_blue,fill=xyyg_blue!8,rounded corners,align=center] (a) {实际问题};
+\node[draw=xyyg,fill=xyyg!8,rounded corners,align=center,right=of a] (b) {函数模型};
+\node[draw=xyyg,fill=xyyg!8,rounded corners,align=center,below=of b] (c) {函数模型的解};
+\node[draw=xyyg_blue,fill=xyyg_blue!8,rounded corners,align=center,left=of c] (d) {实际问题的解};
+\draw[->,thick,xyyg_blue] (a) -- node[above,font=\scriptsize]{化简} (b);
+\draw[->,thick,xyyg] (b) -- node[right,font=\scriptsize]{运算、推理} (c);
+\draw[->,thick,xyyg] (c) -- node[below,font=\scriptsize]{解释说明} (d);
+\end{tikzpicture}
+\end{keybox}
+\vspace{0.3em}
+\begin{itemize}
+  \item 分析实际问题的增长情况（“直线上升”“指数爆炸”“对数增长”），据此选择函数类型构建模型。
+  \item 通过运算、推理求解模型；用得到的函数模型描述实际问题的变化规律，解决有关问题。
+  \item 过程中常需利用信息技术帮助\alert{画图、运算}；同时必须检验模型结论是否符合实际约束。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[c]
+\centering
+{\Huge\calligra Thanks!}
+\end{frame}
+
+\end{document}
