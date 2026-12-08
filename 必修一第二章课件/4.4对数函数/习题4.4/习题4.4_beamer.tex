@@ -1,4 +1,4 @@
-\documentclass[10pt,aspectratio=169,serif,fleqn]{beamer}
+\documentclass[10pt,aspectratio=169,serif,fleqn,usepdftitle=false]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -18,14 +18,22 @@
 \captionsetup[figure]{name=图,labelsep=period}
 \usepackage{exam-zh-choices}
 \usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={习题4.4 对数函数},
+	pdfsubject={高一数学习题解答},
+	colorlinks=true
+	}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{0pt plus 2pt minus 2pt}
 
 \title[习题4.4]{习题4.4 对数函数}
 \subtitle{复习巩固 \& 综合运用 \& 拓广探索}
-\author[好好学习，努力向上]{}
-\institute{}
+\author[好好学习，努力向上]{金永权}
+\institute{夏邑一高}
 \date{2026-12-4}
 
 \begin{document}
@@ -103,16 +111,16 @@ v = 2000\ln\left(1+\frac{M}{m}\right).
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 令 $v=12$：
 \[
-2000\ln\left(1+\frac{M}{m}\right) = 12 \;\Longrightarrow\; \ln\left(1+\frac{M}{m}\right) = 0.006.
+2000\ln\left(1+\frac{M}{m}\right) = 12000 \;\Longrightarrow\; \ln\left(1+\frac{M}{m}\right) = 6.
 \]
 所以：
 \[
-1+\frac{M}{m} = e^{0.006} \approx 1.00602.
+1+\frac{M}{m} = e^{6} \approx 403.
 \]
 \[
-\frac{M}{m} \approx 0.00602 \approx 0.6\%.
+\frac{M}{m} \approx 402.
 \]
-即当燃料质量约是火箭质量的 $\alert{0.6\%}$ 时，火箭最大速度可达 $12$ km/s。
+即当燃料质量约是火箭质量的 $\alert{402}$ 倍时，火箭最大速度可达 $12$ km/s。
 \end{tcolorbox}
 \end{frame}
 

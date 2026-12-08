@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169,13pt,t] {beamer}
+\documentclass[aspectratio=169,13pt,t,usepdftitle=false] {beamer}
 %
 % Choose how your presentation looks.
 %
@@ -22,6 +22,15 @@
 \usepackage[,most]{tcolorbox}
 \usepackage{picinpar}
 \usepackage{tkz-euclide}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={对数函数的图象与性质},
+	pdfsubject={对数函数的图象与性质},
+	colorlinks=true
+}
+
 
 \usepackage{xcolor}
 \definecolor{xy_blue}{cmyk}{0.6,0.35,0.0,0.4}
