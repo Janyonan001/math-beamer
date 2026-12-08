@@ -139,9 +139,9 @@ v = 2000\ln\left(1+\frac{M}{m}\right).
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 (1) 当 $x>1$ 时，底数越小，对数值越大（$\log_a x = \dfrac{\lg x}{\lg a}$，$0<\lg a<1$，$a$ 越小则 $\lg a$ 越小）。
 
-\hspace{2em}所以 $\log_2 x > \lg x > \log_5 x$（$x>1$ 时）。
+\hspace{2em}所以 $\log_2 x > \log_5 x > \lg x$（$x>1$ 时）。
 
-\hspace{2em}图中③最高，②次之，①最低，故：$\alert{③=\log_2 x,\;②=\lg x,\;①=\log_5 x}$。
+\hspace{2em}图中(3)最高，(2)次之，(1)最低，故：$\alert{③=\log_2 x,\;②=\log_5 x,\;①=\lg x}$。
 
 (2) 因为 $\log_{1/a} x = -\log_a x$，所以它们的图象分别与(1)中对应图象关于 $x$ 轴对称。
 
@@ -152,20 +152,21 @@ v = 2000\ln\left(1+\frac{M}{m}\right).
 \begin{frame}[t]{第4题 图象}
 \begin{center}
 \begin{tikzpicture}[scale=0.75]
-\begin{axis}[
-    width=10cm, height=6cm,
+\begin{axis}[clip=false,
+    width=10cm, height=8cm,
     axis lines=middle,
     xlabel=$x$, ylabel=$y$,
-    xmin=0, xmax=10, ymin=-3, ymax=3,
+    xmin=0, xmax=10, ymin=-3.5, ymax=3.5,
     xtick={1,5,10}, ytick={-2,-1,1,2},
-    grid=major, grid style={gray!20},
+%    grid=major, grid style={gray!20},
 ]
-\addplot[thick,red,domain=0.05:10,samples=100] {ln(x)/ln(2)};
-\node[red] at (axis cs:6,2) {③ $\log_2 x$};
-\addplot[thick,blue,domain=0.05:10,samples=100] {ln(x)/ln(10)};
-\node[blue] at (axis cs:6,1) {② $\lg x$};
-\addplot[thick,green!60!black,domain=0.05:10,samples=100] {ln(x)/ln(5)};
-\node[green!60!black] at (axis cs:6,0.5) {① $\log_5 x$};
+\addplot[thick,red,domain=0.05:8,samples=100] {ln(x)/ln(2)}node[red,right]  {(3)};
+\addplot[thick,blue,domain=0.05:8,samples=100] {ln(x)/ln(5)}node[blue,right]  {(2)};
+\addplot[thick,green!60!black,domain=0.05:8,samples=100]{ln(x)/ln(10)}node[green!60!black,right]  {(1)};
+
+\addplot[thick,red,domain=0.05:8,samples=100] {ln(x)/ln(1/2)}node[red,right]  {(3')};
+\addplot[thick,blue,domain=0.05:8,samples=100] {ln(x)/ln(1/5)}node[blue,right]  {(2')};
+\addplot[thick,green!60!black,domain=0.05:8,samples=100]{ln(x)/ln(1/10)}node[green!60!black,right]  {(1')};
 \end{axis}
 \end{tikzpicture}
 \end{center}
