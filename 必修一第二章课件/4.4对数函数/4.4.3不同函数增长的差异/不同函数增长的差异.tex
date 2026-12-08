@@ -1,0 +1,559 @@
+%% =====================================================================
+%%  4.4.3 不同函数增长的差异  ——  人教A版 · 必修第一册 教学课件
+%%  文档类：ctexbeamer；宏包：mybeamertemplate.sty（与本文件同目录）
+%%  编译：XeLaTeX（编译两遍以生成导航条与页码）
+%% =====================================================================
+\documentclass[10pt,aspectratio=169,t]{ctexbeamer}
+
+\usepackage{mybeamertemplate}
+\usepackage{tkz-euclide}
+\usepackage{caption}
+%--------------------- 间距微调 ---------------------
+\renewcommand{\arraystretch}{1.25}
+\setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+
+\title[4.4.3不同函数增长的差异]{4.4.3 不同函数增长的差异}
+\subtitle{人教A版 · 必修第一册}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-07}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==================== 一、情境引入 ====================
+\section{情境引入}
+
+\begin{frame}[t]{情境引入}
+  在前面的学习中我们看到，一次函数与指数函数的增长方式存在很大差异。事实上，这种差异正是不同类型现实问题具有不同增长规律的反映。
+
+  \vspace{0.6em}
+  因此，如果把握了不同函数增长方式的差异，就可以根据现实问题的增长情况，选择合适的函数模型刻画其变化规律。
+
+  \vspace{0.6em}
+  本节我们就来研究\alert{一次函数、指数函数、对数函数}增长方式的差异。
+\end{frame}
+
+% ==================== 二、探究一：指数函数与一次函数 ====================
+\section{探究一：指数函数与一次函数}
+
+\begin{frame}[t]{探究：指数函数与一次函数的增长差异}
+  \begin{tcolorbox}[colback=xyyg_green!12,colframe=xyyg_green!60,title=\textbf{探究}]
+    选取适当的指数函数与一次函数，探索它们在区间 $[0,+\infty)$ 上的增长差异，你能描述一下指数函数增长的特点吗？
+  \end{tcolorbox}
+
+  \vspace{0.8em}
+  不妨以函数 $y=2^x$ 和 $y=2x$ 为例。利用信息技术，列出两个函数自变量与函数值的对应值表，并在同一直角坐标系中画出它们的图象。
+\end{frame}
+
+\begin{frame}[t]{小范围观察：$y=2^x$ 与 $y=2x$}
+  \begin{columns}
+    \column{0.42\textwidth}
+    \small
+    表 4.4-3
+    \begin{center}
+    \begin{tabular}{c|cc}
+      \toprule
+      $x$ & $y=2^x$ & $y=2x$ \\
+      \midrule
+      0   & 1      & 0 \\
+      0.5 & 1.414  & 1 \\
+      1   & 2      & 2 \\
+      1.5 & 2.828  & 3 \\
+      2   & 4      & 4 \\
+      2.5 & 5.657  & 5 \\
+      3   & 8      & 6 \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \column{0.58\textwidth}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6.8cm,height=6.2cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=0,xmax=3.2,ymin=0,ymax=8,
+        xtick={0,1,2,3}, ytick={0,2,4,6,8},
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[dotpink,very thick,domain=0:3.2,samples=100]{2^x};
+      \addplot[xyyg_blue,very thick,domain=0:3.2,samples=2]{2*x};
+      \addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=black}]
+        coordinates {(1,2)(2,4)};
+%       \tkzShowPointCoord(1,2)
+%       \tkzShowPointCoord(2,4)
+       \addplot[dashed]coordinates{(0,4) (2,4) (2,0)};
+       \draw [dashed] (0,2) -| (1,0);
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{小范围观察：结论}
+  可以看到，函数 $y=2^x$ 和 $y=2x$ 的图象有两个交点 $(1,2)$，$(2,4)$：
+
+  \begin{itemize}
+    \item 在区间 $[0,1)$ 上，$y=2^x$ 的图象位于 $y=2x$ 的图象之上，$2^x>2x$；
+    \item 在区间 $(1,2)$ 上，$y=2^x$ 的图象位于 $y=2x$ 的图象之下，$2^x<2x$；
+    \item 在区间 $(2,3)$ 上，$y=2^x$ 的图象位于 $y=2x$ 的图象之上，$2^x>2x$。
+  \end{itemize}
+
+  \vspace{0.6em}
+  这表明：虽然两个函数在 $[0,+\infty)$ 上都单调递增，但它们的\alert{增长速度不同}——函数 $y=2x$ 的增长速度保持不变，而函数 $y=2^x$ 的增长速度在变化。
+\end{frame}
+
+\begin{frame}[t]{更大范围观察：$y=2^x$ 与 $y=2x$}
+  \begin{columns}
+    \column{0.42\textwidth}
+    \vspace{-2.5em}
+    \begin{center}
+    \begin{tabular}{c|cc}
+      \toprule
+      $x$  & $y=2^x$ & $y=2x$ \\
+      \midrule
+      0  & 1     & 0 \\
+      2  & 4     & 4 \\
+      4  & 16    & 8 \\
+      6  & 64    & 12 \\
+      8  & 256   & 16 \\
+      10 & 1\,024 & 20 \\
+      12 & 4\,096 & 24 \\
+      \bottomrule
+    \end{tabular}
+     \small
+    表 4.4-4    
+    \end{center}
+   
+    \column{0.58\textwidth}\vspace{-2em}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[clip=false,
+        width=6.8cm,height=6.2cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=0,xmax=13,ymin=0,ymax=1100,
+        xtick={0,5,10}, ytick={0,200,400,600,800,1000},
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[dotpink,very thick,domain=0:{ln(1100)/ln(2)},samples=100]{2^x}
+      	node[left,anchor=east] at ({log10(1000)/log10(2)},1000){$y=2^x$};
+      \addplot[xyyg_blue,very thick,domain=0:13,samples=2]{2*x}
+      	node[above,anchor=south east]{$y=2x$};
+%      \addplot[samples at = 13] {2*x} node[above,anchor=south east,xyyg_blue]{$y=2x$};
+%      \addplot[samples at = 9.8] {2^x} node[above,anchor=south east,dotpink]{$y=2^x$};
+		\node[below] at (current bounding box.south){图4.4-6};
+      \end{axis}
+    \end{tikzpicture}
+
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{更大范围观察：结论}
+  从表 4.4-4 和图 4.4-6 可以看到：
+
+  \begin{itemize}
+    \item 当自变量 $x$ 越来越大时，$y=2^x$ 的图象就像与 $y$ 轴垂直一样，$2^x$ 的值快速增长；
+    \item 而函数 $y=2x$ 的增长速度依然保持不变，与函数 $y=2^x$ 的增长速度相比几乎微不足道。
+  \end{itemize}
+
+  \vspace{0.6em}
+  综上所述，虽然 $y=2^x$ 与 $y=2x$ 在 $[0,+\infty)$ 上都单调递增，但它们的增长速度不同，而且\alert{不在同一个“档次”上}。随着 $x$ 的增大，$y=2^x$ 的增长速度越来越快，会超过并远远大于 $y=2x$。尽管在 $x$ 的一定变化范围内 $2^x$ 会小于 $2x$，但由于 $2^x$ 的增长最终会快于 $2x$，因此总会存在一个 $x_0$，当 $x>x_0$ 时，恒有 $2^x>2x$。
+\end{frame}
+
+\begin{frame}[t]{一般结论：指数函数与一次函数}
+  \begin{block}{一般结论}
+    一般地，指数函数 $y=a^x\,(a>1)$ 与一次函数 $y=kx\,(k>0)$ 的增长差异都与上述情况类似。即使 $k$ 的值远远大于 $a$ 的值，$y=a^x\,(a>1)$ 的增长速度最终都会大大超过 $y=kx\,(k>0)$ 的增长速度。
+  \end{block}
+
+  \vspace{1em}
+  \begin{tcolorbox}[colback=xyyg_blue!10,colframe=xyyg_blue!50]
+    指数函数不像一次函数那样按同一速度增长，而是\alert{越来越快，呈爆炸性增长}。
+  \end{tcolorbox}
+\end{frame}
+
+% ==================== 三、探究二：对数函数与一次函数 ====================
+\section{探究二：对数函数与一次函数}
+
+\begin{frame}[t]{探究：对数函数与一次函数的增长差异}
+  \begin{tcolorbox}[colback=xyyg_green!12,colframe=xyyg_green!60,title=\textbf{探究}]
+    选取适当的对数函数与一次函数，探索它们在区间 $(0,+\infty)$ 上的增长差异，你能描述一下对数函数增长的特点吗？
+  \end{tcolorbox}
+
+  \vspace{0.8em}
+  不妨以函数 $y=\lg x$ 和 $y=\dfrac{1}{10}x$ 为例。列出两个函数自变量与函数值的对应值表，并在同一直角坐标系中画出它们的图象。
+\end{frame}
+
+\begin{frame}[t]{观察：$y=\lg x$ 与 $y=\dfrac{1}{10}x$}\vspace{-1em}
+  \begin{columns}
+    \column{0.42\textwidth}
+   \vspace{-2.5em}
+    \begin{center}
+    \begin{tabular}{c|cc}
+      \toprule
+      $x$   & $y=\lg x$ & $y=\tfrac{1}{10}x$ \\
+      \midrule
+      0  & 不存在 & 0 \\
+      10 & 1      & 1 \\
+      20 & 1.301  & 2 \\
+      30 & 1.477  & 3 \\
+      40 & 1.602  & 4 \\
+      50 & 1.699  & 5 \\
+      60 & 1.778  & 6 \\
+      \bottomrule
+    \end{tabular} 
+    \small
+    表 4.4-5
+    \end{center}
+
+    \column{0.58\textwidth}\vspace{-1.5em}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6.8cm,height=6.2cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=0,xmax=60,ymin=0,ymax=6,
+        xtick={0,10,20,30,40,50,60}, ytick={0,1,2,3,4,5,6},
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[xyyg_blue,very thick,domain=0:60,samples=2]{x/10}
+      	node[left,anchor=north east,xshift=-2em]{$y=\frac{x}{10}$};
+      \addplot[dotpink,very thick,domain=0.01:60,samples=100]{ln(x)/ln(10)}
+    	  node[above,anchor=south east]{$y=\ln x$};
+	    \node[below] at (current bounding box.south) {图4.4-7} ;
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{观察：结论}
+  可以看到，虽然两个函数在 $(0,+\infty)$ 上都单调递增，但增长速度存在着明显的差异：
+
+  \begin{itemize}
+    \item 函数 $y=\dfrac{1}{10}x$ 的增长速度保持不变；
+    \item 函数 $y=\lg x$ 的增长速度在变化。随着 $x$ 的增大，$y=\dfrac{1}{10}x$ 的图象离 $x$ 轴越来越远，而 $y=\lg x$ 的图象越来越平缓，就像与 $x$ 轴平行一样。
+  \end{itemize}
+
+  \vspace{0.5em}
+  例如
+  \[
+  \begin{aligned}
+  &\lg 10=1,\ \lg 100=2,\ \lg 1\,000=3,\ \lg 10\,000=4;\\
+  &\tfrac{1}{10}\times10=1,\ \tfrac{1}{10}\times100=10,\ \tfrac{1}{10}\times1\,000=100,\ \tfrac{1}{10}\times10\,000=1\,000.
+  \end{aligned}
+  \]
+  这说明，当 $x>10$（即 $\lg x>1$）时，$y=\lg x$ 与 $y=\dfrac{1}{10}x$ 相比增长得就很慢了。
+\end{frame}
+
+\begin{frame}[t]{思考：放大 1000 倍之后}
+  \begin{tcolorbox}[colback=xyyg_gold!15,colframe=xyyg_gold!70,title=\textbf{思考}]
+    如果将 $\lg x$ 放大 $1\,000$ 倍，再对函数 $y=1\,000\lg x$ 和 $y=\dfrac{1}{10}x$ 的增长情况进行比较，那么仍有上述规律吗？
+  \end{tcolorbox}
+
+  \vspace{1em}
+  \begin{block}{解答}
+    仍有上述规律。常数倍放大只改变函数值的大小，并不改变对数函数增长越来越慢的趋势；随着 $x$ 不断增大，一次函数 $y=\dfrac{1}{10}x$ 最终仍然会超过对数函数 $y=1\,000\lg x$。
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{一般结论：对数函数与一次函数}
+  \begin{block}{一般结论}
+    一般地，虽然对数函数 $y=\log_a x\,(a>1)$ 与一次函数 $y=kx\,(k>0)$ 在区间 $(0,+\infty)$ 上都单调递增，但它们的增长速度不同。随着 $x$ 的增大，一次函数 $y=kx\,(k>0)$ 保持固定的增长速度，而对数函数 $y=\log_a x\,(a>1)$ 的增长速度越来越慢。
+
+    \vspace{0.4em}
+    即使 $k$ 的值很小，在一定范围内 $\log_a x$ 可能会大于 $kx$，但由于 $\log_a x$ 的增长最终会慢于 $kx$ 的增长，因此总会存在一个 $x_0$，当 $x>x_0$ 时，恒有 $\log_a x<kx$。
+  \end{block}
+
+  \vspace{0.8em}
+  \begin{tcolorbox}[colback=xyyg_blue!10,colframe=xyyg_blue!50]
+    对数函数比较适合于描述\alert{增长速度平缓}的变化规律。
+  \end{tcolorbox}
+\end{frame}
+
+% ==================== 四、探究三：综合类比 ====================
+\section{探究三：综合类比}
+
+\begin{frame}[t]{探究：三类函数的增长差异}
+  类比上述过程，完成下面的探究：
+\begin{columns}
+	\begin{column}{0.5\textwidth}
+	\begin{enumerate}
+		\item 画出一次函数 $y=2x$、对数函数 $y=\lg x$ 和指数函数 $y=2^x$ 的图象，并比较它们的增长差异；
+		\item 试着概括一次函数 $y=kx\,(k>0)$、对数函数 $y=\log_a x\,(a>1)$ 和指数函数 $y=b^x\,(b>1)$ 的增长差异；
+		\item 讨论交流“直线上升”“对数增长”“指数爆炸”的含义。
+	\end{enumerate}	
+	\end{column}
+	\begin{column}{.5\textwidth}\pause
+		\begin{center}
+			\begin{tikzpicture}
+				\begin{axis}[
+					width=7.5cm,height=5.5cm,
+					axis lines=middle,
+					xlabel=$x$, ylabel=$y$,
+					xmin=-1,xmax=4.5,ymin=-3,ymax=6,
+					xtick=\empty, ytick=\empty,
+					xlabel style={below right}, ylabel style={above right},
+					]
+					\addplot[xyyg_blue,very thick,domain=0:4.5,samples=2]{2*x};
+					\addplot[dotpink,very thick,domain=1e-2:4.5,samples=100]{ln(x)/ln(10)};
+					\addplot[xyyg,very thick,domain=0:4,samples=100]{2^x};
+				\end{axis}
+			\end{tikzpicture}
+		\end{center}
+	\end{column}
+\end{columns}
+  
+
+
+\end{frame}
+
+% ==================== 五、课堂小结 ====================
+\section{课堂小结}
+
+\begin{frame}[t]{课堂小结：三类函数的增长差异}
+  \small
+  \begin{center}
+  \begin{tabular}{c|c|c|c}
+    \toprule
+    函数模型 & 增长速度 & 图象变化趋势 & 形象描述 \\
+    \midrule
+    $y=kx\;(k>0)$          & 保持固定           & 直线上升                     & 直线上升 \\
+    $y=\log_a x\;(a>1)$    & 越来越慢           & 逐渐趋于平缓，近似与 $x$ 轴平行 & 对数增长 \\
+    $y=b^x\;(b>1)$         & 越来越快           & 逐渐变陡，近似与 $y$ 轴平行     & 指数爆炸 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \vspace{1em}
+  当 $x$ 充分大时，增长速度由快到慢依次为：
+
+  \[
+  \alert{\text{指数函数} > \text{一次函数} > \text{对数函数}},
+  \qquad\text{即}\quad b^x > kx > \log_a x.
+  \]
+\end{frame}
+
+\begin{frame}
+	\frametitle{课堂小结：}
+  \begin{tcolorbox}[colback=xyyg!10,colframe=xyyg!80,title=\textbf{小结},sidebyside,sidebyside align=top]
+	\small
+	\begin{itemize}
+		\item 一次函数的增长方式
+		\item 指数函数的增长方式
+		\item 对数函数的增长方式
+	\end{itemize}
+	\tcblower
+	\begin{center}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=7.5cm,height=5.5cm,
+				axis lines=middle,
+				xlabel=$x$, ylabel=$y$,
+				xmin=-1,xmax=4.5,ymin=-3,ymax=6,
+				xtick=\empty, ytick=\empty,
+				xlabel style={below right}, ylabel style={above right},
+				]
+				\addplot[xyyg_blue,very thick,domain=0:4.5,samples=2]{2*x};
+				\addplot[dotpink,very thick,domain=1e-2:4.5,samples=100]{ln(x)/ln(2)};
+				\addplot[xyyg,very thick,domain=0:4,samples=100]{2^x};
+				\node[below left] at (0,0){$O$};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\end{tcolorbox}
+\end{frame}
+
+\begin{frame}{布置作业}
+	\begin{enumerate}
+		\item 教材 P139 练习 1、2、3、4
+		\item 教材 P140---141 习题4.4 9---13
+	\end{enumerate}
+\end{frame}
+% ==================== 六、课后练习 ====================
+\section{课后练习}
+
+% ---------- 第 1 题 ----------
+\begin{frame}[t]{练习 1：判断指数增长的变量}\vspace{-1em}
+  \textbf{1.} 三个变量 $y_1,y_2,y_3$ 随变量 $x$ 变化的数据如下表，其中关于 $x$ 呈指数增长的变量是 \underline{\hspace{3em}}。
+
+%  \vspace{0.4em}
+  \scriptsize
+  \begin{center}
+  \begin{tabular}{c|ccccccc}
+    \toprule
+    $x$  & 0 & 5 & 10 & 15 & 20 & 25 & 30 \\
+    \midrule
+    $y_1$ & 5 & 130 & 505 & 1\,130 & 2\,005 & 3\,130 & 4\,505 \\
+    $y_2$ & 5 & 90 & 1\,620 & 29\,160 & 524\,880 & 9\,447\,840 & 170\,061\,120 \\
+    $y_3$ & 5 & 30 & 55 & 80 & 105 & 130 & 155 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+%  \vspace{0.6em}
+  \begin{tcolorbox}[colback=xyyg_orange!10,colframe=xyyg_orange!60,title=\textbf{解析}]
+    \small
+    \begin{itemize}
+      \item $y_3$：相邻两项之差恒为 $25$，按固定数值匀速增加，属于一次函数（直线上升）；
+      \item $y_1$：相邻之差为 $125,375,625,875,1\,125,1\,375$，二阶差恒为 $250$，属于幂函数型增长；
+      \item $y_2$：相邻两项之比恒为 $18$（$90/5=18$，$1\,620/90=18$，……），按固定倍数增长，呈指数增长。
+    \end{itemize}
+    \textbf{答案：}\alert{$y_2$}。
+  \end{tcolorbox}
+\end{frame}
+
+% ---------- 第 2 题 ----------
+\begin{frame}[t]{练习 2：估算 $3^x>5x$ 的取值范围}
+  \textbf{2.} 下面三幅图分别是函数 $y=3^x$ 和 $y=5x$ 在不同范围的图象，借助计算工具估算出使 $3^x>5x$ 的 $x$ 的取值范围（精确到 $0.01$）。
+
+  \begin{columns}
+    \column{0.65\textwidth}\vspace{-1.5em}
+    \begin{tcolorbox}[colback=xyyg_orange!10,colframe=xyyg_orange!60,title=\textbf{解析}]
+      \small
+      先解方程 $3^x=5x$，得到两个近似根
+      \[
+      x_1\approx0.27,\qquad x_2\approx2.17.
+      \]
+      结合图象判断符号：
+      \begin{itemize}
+        \item $0\le x<0.27$ 时，$3^x>5x$；
+        \item $0.27<x<2.17$ 时，$3^x<5x$；
+        \item $x>2.17$ 时，$3^x>5x$。
+      \end{itemize}
+      所以解集为 \alert{$[0,0.27)\cup(2.17,+\infty)$}。
+    \end{tcolorbox}
+
+    \column{0.35\textwidth}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=5.2cm,height=4.8cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=0,xmax=3,ymin=0,ymax=16,
+        xtick={0,1,2,3}, ytick={0,5,10,15},
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[dotpink,very thick,domain=0:3,samples=100]{3^x};
+      \addplot[xyyg_blue,very thick,domain=0:3,samples=2]{5*x};
+      \addplot[only marks,mark=*,mark size=2pt,mark options={fill=black}]
+        coordinates {(0.27,1.35)(2.17,10.85)};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+% ---------- 第 3 题 ----------
+\begin{frame}[t]{练习 3：求一次函数的解析式}
+  \textbf{3.} 如图，对数函数 $y=\lg x$ 的图象与一次函数 $y=f(x)$ 的图象有 $A,B$ 两个公共点，求一次函数 $y=f(x)$ 的解析式。
+\vspace{-2em}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{tcolorbox}[colback=xyyg_orange!10,colframe=xyyg_orange!60,title=\textbf{解析}]
+      \small
+      $A$ 在 $x$ 轴上且在 $y=\lg x$ 上，由 $\lg 1=0$，得 $A(1,0)$；由图知 $B$ 的横坐标为 $2$，故 $B(2,\lg 2)$。
+
+      设 $f(x)=kx+b$，代入两点：
+      \[
+      \begin{cases}
+        0=k+b,\\
+        \lg 2=2k+b,
+      \end{cases}
+      \]
+      解得 $k=\lg 2$，$b=-\lg 2$。
+
+      所以 \alert{$f(x)=\lg 2\cdot(x-1)$}。
+    \end{tcolorbox}
+
+    \column{0.35\textwidth}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=5.2cm,height=4.8cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=-0.5,xmax=3,ymin=-0.6,ymax=1.2,
+        xtick={1,2}, ytick=\empty,
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[dotpink,very thick,domain=0.05:3,samples=100]{ln(x)/ln(10)};
+      \addplot[xyyg_blue,very thick,domain=-0.3:3,samples=2]{ln(2)*(x-1)};
+      \addplot[dashed,gray] coordinates {(2,-0.6)(2,0.4)};
+      \addplot[only marks,mark=*,mark size=2.2pt,mark options={fill=black}]
+        coordinates {(1,0)(2,0.3010)};
+      \node[above right] at (axis cs:1,0) {$A$};
+      \node[above right] at (axis cs:2,0.3) {$B$};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+% ---------- 第 4 题 ----------
+\begin{frame}[t]{练习 4：由图象判断函数}
+  \textbf{4.} 函数 $y=f(x)$ 的图象如图所示，则 $y=f(x)$ 可能是（ \quad ）。
+
+  \begin{columns}
+    \column{0.65\textwidth}
+    \small
+    \begin{itemize}
+      \item[(A)] $y=1-2^{-x}$，$x\in(0,+\infty)$
+      \item[(B)] $y=\dfrac{3}{2}-\left(\dfrac{1}{2}\right)^x$，$x\in(0,+\infty)$
+      \item[(C)] $y=\ln x$
+      \item[(D)] $y=x-1$，$x\in(0,+\infty)$
+    \end{itemize}
+
+   
+    \column{0.35\textwidth}
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=5.2cm,height=4.8cm,
+        axis lines=middle,
+        xlabel=$x$, ylabel=$y$,
+        xmin=0,xmax=4,ymin=-1.2,ymax=1.2,
+        xtick={1,2,3,4}, ytick={-1,0,1},
+        xlabel style={below right}, ylabel style={above right},
+      ]
+      \addplot[xyyg,very thick,domain=0.15:4,samples=100]{ln(x)};
+      \draw[dashed,gray] (axis cs:0,-1) -- (axis cs:0.15,-1);
+      \draw[dashed,gray] (axis cs:0,1) -- (axis cs:4,1);
+      \addplot[only marks,mark=*,mark size=2pt,mark options={fill=black}] coordinates {(1,0)};
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{第4题解析}
+	 \begin{tcolorbox}[colback=xyyg_orange!10,colframe=xyyg_orange!60,title=\textbf{解析},left skip=0pt]
+		\small
+		\begin{itemize}
+			\item 图象过点 $(1,0)$：选项 A 在 $x=1$ 时为 $1-\tfrac12=\tfrac12$，选项 B 在 $x=1$ 时为 $\tfrac32-\tfrac12=1$，均排除；
+			\item 图象是曲线而非直线，选项 D 是一次函数（直线），排除；
+			\item $y=\ln x$ 过 $(1,0)$，在 $(0,+\infty)$ 上单调递增、凹向下，$x\to0^+$ 时趋于 $-\infty$，与图象吻合。
+		\end{itemize}
+		\textbf{答案：}\alert{(C)}。
+	\end{tcolorbox}
+	
+\end{frame}
+
+% ==================== 结束页 ====================
+\begin{frame}[c]
+  \begin{center}
+    {\Huge\calligra Thanks!}
+  \end{center}
+\end{frame}
+
+\end{document}
