@@ -1,0 +1,43 @@
+% !TEX TS-program = lualatex
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{xcolor}
+\usepackage{tkz-euclide}
+\usepackage{tkz-elements}
+
+\begin{document}
+
+
+\directlua{
+z.O = point(0, 0)
+z.A = point(5, 0)
+C.OA = circle(z.O, z.A)
+z.S = C.OA.south
+C.SO = circle(z.S, z.O)
+z.B,z.C = intersection(C.OA, C.SO)
+C.BC =
+circle(z.B, z.C)
+L.BC = line(z.B, z.C)
+z.D = intersection(C.OA, C.BC)
+C.CD =
+circle(z.C, z.D)
+PA.p1 = C.SO:path(z.C, z.B, 20)
+PA.p2 = C.BC:path(z.C, z.D, 20)
+PA.p3 = C.CD:path(z.D, z.B, 20)
+PA.path = (-PA.p1) + PA.p2 + PA.p3
+}
+\begin{tikzpicture}[scale = .5]
+\tkzGetNodes
+\tkzDrawCircles(O,A S,O)
+\tkzDrawArc(B,C)(D)
+\tkzDrawArc(C,D)(B)
+\tkzDrawCoordinates[fill = purple!20,
+opacity=.4](PA.path)
+\tkzDrawCoordinates[smooth,red,
+thick](PA.path)
+\tkzDrawPoints(A,O,B,C,S,D)
+\tkzLabelPoints(A,B,C)
+\tkzLabelPoints(D,S,O)
+
+\end{tikzpicture}
+
+\end{document}
