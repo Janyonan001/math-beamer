@@ -1,0 +1,152 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Large 第13题详细解答}
+\end{center}
+
+\noindent\textbf{题目.} 比较下列各组中三个值的大小：
+\begin{enumerate}
+  \item $\log_{0.2}6,\ \log_{0.3}6,\ \log_{0.4}6$；
+  \item $\log_2 3,\ \log_3 4,\ \log_4 5$.
+\end{enumerate}
+
+\medskip
+\noindent 以下均使用换底公式
+\[
+\log_a b=\frac{\ln b}{\ln a}\qquad (a>0,\ a\ne 1,\ b>0).
+\]
+
+\section*{(1) 比较 $\log_{0.2}6,\ \log_{0.3}6,\ \log_{0.4}6$}
+
+因为 $6>1$，所以 $\ln 6>0$；又因为 $0.2,0.3,0.4\in(0,1)$，所以它们的自然对数均为负数。由换底公式可知，这三个对数都是负数。
+
+由 $0.2<0.3<0.4<1$ 以及 $\ln x$ 在 $(0,+\infty)$ 上单调递增，得
+\[
+\ln 0.2<\ln 0.3<\ln 0.4<0.
+\]
+
+下面判断它们倒数的大小。若 $u<v<0$，则 $uv>0$ 且 $v-u>0$，于是
+\[
+\frac{1}{u}-\frac{1}{v}=\frac{v-u}{uv}>0,
+\]
+即
+\[
+\frac{1}{u}>\frac{1}{v}.
+\]
+因此
+\[
+\frac{1}{\ln 0.2}>\frac{1}{\ln 0.3}>\frac{1}{\ln 0.4}.
+\]
+
+再同乘正数 $\ln 6$，不等号方向不变：
+\[
+\frac{\ln 6}{\ln 0.2}>
+\frac{\ln 6}{\ln 0.3}>
+\frac{\ln 6}{\ln 0.4}.
+\]
+即
+\[
+\boxed{\log_{0.2}6>\log_{0.3}6>\log_{0.4}6}.
+\]
+
+数值验证：
+\[
+\log_{0.2}6\approx-1.113,\qquad
+\log_{0.3}6\approx-1.488,\qquad
+\log_{0.4}6\approx-1.956,
+\]
+与上述结论一致。
+
+\section*{(2) 比较 $\log_2 3,\ \log_3 4,\ \log_4 5$}
+
+观察这三个数，它们都具有 $\log_n(n+1)$ 的形式。下面证明：对任意 $n>1$，
+\[
+\log_n(n+1)>\log_{n+1}(n+2).
+\]
+
+由换底公式，
+\[
+\log_n(n+1)=\frac{\ln(n+1)}{\ln n},\qquad
+\log_{n+1}(n+2)=\frac{\ln(n+2)}{\ln(n+1)}.
+\]
+因为 $n>1$，所以 $\ln n,\ln(n+1),\ln(n+2)$ 均为正数。于是
+\[
+\log_n(n+1)>\log_{n+1}(n+2)
+\]
+等价于
+\[
+\frac{\ln(n+1)}{\ln n}>
+\frac{\ln(n+2)}{\ln(n+1)},
+\]
+又等价于
+\[
+[\ln(n+1)]^2>\ln n\cdot\ln(n+2). \tag{1}
+\]
+
+注意到
+\[
+(n+1)^2=n^2+2n+1=n(n+2)+1>n(n+2),
+\]
+所以
+\[
+n+1>\sqrt{n(n+2)}.
+\]
+两边取自然对数，得
+\[
+\ln(n+1)>\ln\sqrt{n(n+2)}
+=\frac{\ln n+\ln(n+2)}{2}. \tag{2}
+\]
+
+又因为 $\ln n>0$、$\ln(n+2)>0$，由算术平均数不小于几何平均数，
+\[
+\frac{\ln n+\ln(n+2)}{2}
+\ge \sqrt{\ln n\cdot\ln(n+2)}. \tag{3}
+\]
+
+综合 (2)(3)，有
+\[
+\ln(n+1)>\sqrt{\ln n\cdot\ln(n+2)}.
+\]
+两边均为正数，平方后得到
+\[
+[\ln(n+1)]^2>\ln n\cdot\ln(n+2),
+\]
+这正是 (1)。故
+\[
+\log_n(n+1)>\log_{n+1}(n+2)\qquad(n>1).
+\]
+
+分别取 $n=2$ 和 $n=3$：
+\[
+\log_2 3>\log_3 4,\qquad
+\log_3 4>\log_4 5.
+\]
+因此
+\[
+\boxed{\log_2 3>\log_3 4>\log_4 5}.
+\]
+
+数值验证：
+\[
+\log_2 3\approx1.585,\qquad
+\log_3 4\approx1.262,\qquad
+\log_4 5\approx1.161,
+\]
+与上述结论一致。
+
+\section*{方法小结}
+
+\begin{enumerate}
+  \item 当真数固定为 $b>1$、底数 $a\in(0,1)$ 时，
+        $\log_a b=\dfrac{\ln b}{\ln a}<0$；底数越接近 $1$，分母 $\ln a$ 越接近 $0$ 且为负，值越小。
+  \item 对 $n>1$，数列 $\log_n(n+1)$ 单调递减。关键不等式是
+        $(n+1)^2>n(n+2)$，它保证 $\ln(n+1)$ 大于 $\ln n$ 与 $\ln(n+2)$ 的算术平均数。
+\end{enumerate}
+
+\end{document}

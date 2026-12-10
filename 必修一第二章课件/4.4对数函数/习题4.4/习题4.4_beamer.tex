@@ -11,6 +11,7 @@
 \usepackage{amsmath,amssymb,graphicx,tikz,booktabs,multicol,calligra}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+
 \usepackage{tcolorbox}
 \tcbuselibrary{skins}
 \usepackage{XyygU}
@@ -26,7 +27,30 @@
 	pdfsubject={高一数学习题解答},
 	colorlinks=true
 	}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
 
+\definecolor{curvecolor}{HTML}{00A9E0}
+
+\tikzset{
+	axisarrow/.style={
+		->, >=Stealth,
+		line width=0.9pt,
+		black
+	},
+	curve/.style={
+		color=curvecolor,
+		line width=1.25pt,
+		line cap=round,
+		line join=round
+	},
+	guide/.style={
+		dash pattern=on 2.2pt off 2.0pt,
+		line width=0.75pt,
+		black!75
+	}
+}
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{0pt plus 2pt minus 2pt}
 
@@ -100,16 +124,16 @@
 
 % ========== 第3题 ==========
 \begin{frame}[t]{第3题：火箭速度}
-\textbf{3.} 在不考虑空气阻力的条件下，火箭的最大速度 $v$（单位：km/s）和燃料质量 $M$（单位：kg）、火箭（除燃料外）的质量 $m$（单位：kg）的函数关系是
+\textbf{3.} 在不考虑空气阻力的条件下，火箭的最大速度 $v$（单位：m/s）和燃料质量 $M$（单位：kg）、火箭（除燃料外）的质量 $m$（单位：kg）的函数关系是
 \[
 v = 2000\ln\left(1+\frac{M}{m}\right).
 \]
-当燃料质量是火箭质量的百分之几时，火箭的最大速度可达到 $12$ km/s？
+当燃料质量是火箭质量的多少倍时，火箭的最大速度可达到 $12$ km/s？
 \end{frame}
 
 \begin{frame}[t]{第3题 解答}\vspace{-1em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
-令 $v=12$：
+令 $v=12000$：
 \[
 2000\ln\left(1+\frac{M}{m}\right) = 12000 \;\Longrightarrow\; \ln\left(1+\frac{M}{m}\right) = 6.
 \]
@@ -227,11 +251,71 @@ v = \frac{1}{2}\log_3\frac{2700}{100} = \frac{1}{2}\log_3 27 = \frac{1}{2}\times
 \textbf{6.} 在 $2$\,h 内将某种药物注射进患者血液。注射期间，血液中药物含量呈线性增加；停止注射后，药物含量呈指数衰减。能反映血液中药物含量 $Q$ 随时间 $t$ 变化的图象是（\quad）。
 
 \vspace{0.5em}
-\small（A）：$0\sim 1$\,h 线性上升，$1$\,h 后指数衰减；
-（B）：$0\sim 2$\,h 线性上升，$2$\,h 后指数衰减；
-
-\small（C）：从 $t=0$ 开始线性下降；
-（D）：$0\sim 2$\,h 线性上升，$2$\,h 后变为负。
+\begin{tikzpicture}
+	\begin{groupplot}[
+		group style={
+			group size=4 by 1,% 4列1行
+			horizontal sep=0.5cm
+		},
+		width=4.5cm, height=5cm,
+		ymin=-0.62, ymax=1.62,
+		axis lines=none,
+		xtick=\empty, ytick=\empty,
+		clip=false,
+		enlargelimits=false,
+		xlabel style={above},
+		]
+		
+		% (A) 注射在 t=1 结束，随后正指数衰减
+		\nextgroupplot[xmin=-0.35,xmax=2.8]
+		\draw[axisarrow] (axis cs:-0.5,0) -- (axis cs:2.8,0) node[above] {$t$};
+		\draw[axisarrow] (axis cs:0,-0.3) -- (axis cs:0,1.6) node[left] {$Q$};
+		\node[below left, inner sep=1pt] at (axis cs:-0.04,-0.05) {$O$};
+		\draw[guide] (axis cs:1,0) -- (axis cs:1,1.30);
+		\node[below, inner sep=1pt] at (axis cs:1,0) {$1$};
+		\node[below, inner sep=1pt] at (axis cs:2,0) {$2$};
+		\addplot[curve, domain=0:1, samples=2] {1.30*x};
+		\addplot[curve, domain=1:2.4, samples=120]
+		{1.30*exp(-3.20*(x-1))};
+		\node[below=2pt] at (current axis.south) {(A)};
+		
+		% (B) 注射在 t=2 结束，随后正指数衰减
+		\nextgroupplot[xmin=-0.80,xmax=12.5]
+		\draw[axisarrow] (axis cs:-2,0) -- (axis cs:12.45,0) node[above] {$t$};
+		\draw[axisarrow] (axis cs:0,-0.3) -- (axis cs:0,1.6) node[left] {$Q$};
+		\node[below left, inner sep=1pt] at (axis cs:-0.28,-0.05) {$O$};
+		\draw[guide] (axis cs:2,0) -- (axis cs:2,1.30);
+		\node[below, inner sep=1pt] at (axis cs:2,0) {$2$};
+		\addplot[curve, domain=0:2, samples=2] {0.65*x};
+		\addplot[curve, domain=2:10, samples=160]
+		{1.30*exp(-0.72*(x-2))};
+		\node[below=2pt] at (current axis.south) {(B)};
+		
+		% (C) 注射在 t=2 结束，随后下降到零而非指数衰减
+		\nextgroupplot[xmin=-0.80,xmax=12.5]
+		\draw[axisarrow] (axis cs:-2,0) -- (axis cs:12.45,0) node[above] {$t$};
+		\draw[axisarrow] (axis cs:0,-0.3) -- (axis cs:0,1.6) node[left] {$Q$};
+		\node[below left, inner sep=1pt] at (axis cs:-0.28,-0.05) {$O$};
+		\draw[guide] (axis cs:2,0) -- (axis cs:2,1.30);
+		\node[below, inner sep=1pt] at (axis cs:2,0) {$2$};
+		\addplot[curve, domain=0:2, samples=2] {0.65*x};
+		\addplot[curve, domain=2:10.5, samples=100]
+		{1.30*(1-((x-2)/8.5)^2)};
+		\node[below=2pt] at (current axis.south) {(C)};
+		
+		% (D) 注射在 t=2 结束，但衰减后越过横轴，出现负值
+		\nextgroupplot[xmin=-0.80,xmax=12.5]
+		\draw[axisarrow] (axis cs:-2,0) -- (axis cs:12.45,0) node[above] {$t$};
+		\draw[axisarrow] (axis cs:0,-0.52) -- (axis cs:0,1.6) node[left] {$Q$};
+		\node[below left, inner sep=1pt] at (axis cs:-0.28,-0.05) {$O$};
+		\draw[guide] (axis cs:2,0) -- (axis cs:2,1.30);
+		\node[below, inner sep=1pt] at (axis cs:2,0) {$2$};
+		\addplot[curve, domain=0:2, samples=2] {0.65*x};
+		\addplot[curve, domain=2:10, samples=160]
+		{-0.45+1.75*exp(-0.69*(x-2))};
+		\node[below=2pt] at (current axis.south) {(D)};
+	\end{groupplot}
+\end{tikzpicture}
 \end{frame}
 
 \begin{frame}[t]{第6题 解答}
@@ -272,7 +356,7 @@ v = \frac{1}{2}\log_3\frac{2700}{100} = \frac{1}{2}\log_3 27 = \frac{1}{2}\times
 
 \hspace{2em}\alert{互为反函数}。
 
-\hspace{2em}$y=-\log_a x$：定义域 $(0,+\infty)$，值域 $\mathbf{R}$；
+\hspace{2em}$y=-\log_a x$：定义域 $(0,+\infty)$，值域 $\mathbf{R}$；\\[5pt]
 
 \hspace{2em}$y=\left(\dfrac{1}{a}\right)^x$：定义域 $\mathbf{R}$，值域 $(0,+\infty)$。
 \end{tcolorbox}
@@ -381,7 +465,7 @@ L_I = 10\lg\frac{10^{-6}}{10^{-12}} = 10\lg 10^6 = \alert{60\ \text{dB}}.
 
 \begin{frame}[t]{第12题 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
-由 $\left(\dfrac{1}{2}\right)^a < 1 = \left(\dfrac{1}{2}\right)^0$，底数 $\frac{1}{2}<1$，得 $\alert{a > 0}$。
+由 $\left(\dfrac{1}{2}\right)^a < 1 = \left(\dfrac{1}{2}\right)^0$，底数 $\frac{1}{2}<1$，得 $\alert{a > 0}$。\\[5pt]
 
 由 $a^{1/2} = \sqrt{a} < 1$，得 $\alert{0 < a < 1}$。
 
@@ -421,8 +505,79 @@ L_I = 10\lg\frac{10^{-6}}{10^{-12}} = 10\lg 10^6 = \alert{60\ \text{dB}}.
 \vspace{0.3em}
 所以 $\alert{\log_2 3 > \log_3 4 > \log_4 5}$。
 \end{tcolorbox}
+
 \end{frame}
 
+\begin{frame}[allowframebreaks=0.9,t]
+	第（2）小题详解：
+	
+	观察这三个数，它们都具有 $\log_n(n+1)$ 的形式。下面证明：对任意 $n>1$，
+	\[
+	\textcolor{red}{\boxed{\log_n(n+1)>\log_{n+1}(n+2).}}
+	\]
+	
+	由换底公式，
+	\[
+	\log_n(n+1)=\frac{\ln(n+1)}{\ln n},\qquad
+	\log_{n+1}(n+2)=\frac{\ln(n+2)}{\ln(n+1)}.
+	\]
+	因为 $n>1$，所以 $\ln n,\ln(n+1),\ln(n+2)$ 均为正数。于是
+	\[
+	\log_n(n+1)>\log_{n+1}(n+2)
+	\]
+	等价于
+	\[
+	\frac{\ln(n+1)}{\ln n}>
+	\frac{\ln(n+2)}{\ln(n+1)},
+	\]
+	又等价于
+	\[
+	[\ln(n+1)]^2>\ln n\cdot\ln(n+2). \tag{1}
+	\]
+	
+	下面证明（1），注意到
+	\[
+	(n+1)^2=n^2+2n+1=n(n+2)+1>n(n+2),
+	\]
+	所以
+	\[
+	n+1>\sqrt{n(n+2)}.
+	\]
+	两边取自然对数，得
+	\[
+	\ln(n+1)>\ln\sqrt{n(n+2)}
+	=\frac{\ln n+\ln(n+2)}{2}. \tag{2}
+	\]
+	
+	又因为 $\ln n>0$、$\ln(n+2)>0$，由算术平均数不小于几何平均数，
+	\[
+	\frac{\ln n+\ln(n+2)}{2}
+	\ge \sqrt{\ln n\cdot\ln(n+2)}. \tag{3}
+	\]
+	
+	综合 (2)(3)，有
+	\[
+	\ln(n+1)>\sqrt{\ln n\cdot\ln(n+2)}.
+	\]
+	两边均为正数，平方后得到
+	\[
+	[\ln(n+1)]^2>\ln n\cdot\ln(n+2),
+	\]
+	这正是 (1)。故
+	\[
+	\log_n(n+1)>\log_{n+1}(n+2)\qquad(n>1).
+	\]
+	
+	分别取 $n=2$ 和 $n=3$：
+	\[
+	\log_2 3>\log_3 4,\qquad
+	\log_3 4>\log_4 5.
+	\]
+	因此
+	\[
+	\boxed{\log_2 3>\log_3 4>\log_4 5}.
+	\]
+\end{frame}
 \begin{frame}[c]
   \begin{center}
     {\Huge\calligra Thanks!}

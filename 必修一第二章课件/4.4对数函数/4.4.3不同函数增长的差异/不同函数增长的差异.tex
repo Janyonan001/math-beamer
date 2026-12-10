@@ -3,11 +3,19 @@
 %%  文档类：ctexbeamer；宏包：mybeamertemplate.sty（与本文件同目录）
 %%  编译：XeLaTeX（编译两遍以生成导航条与页码）
 %% =====================================================================
-\documentclass[10pt,aspectratio=169,t]{ctexbeamer}
+\documentclass[10pt,aspectratio=169,t,usepdftitle=false]{ctexbeamer}
 
 \usepackage{mybeamertemplate}
 \usepackage{tkz-euclide}
 \usepackage{caption}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={不同函数增长的差异},
+	pdfsubject={指数函数，一次函数，对数函数},
+	colorlinks=true
+}
 %--------------------- 间距微调 ---------------------
 \renewcommand{\arraystretch}{1.25}
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
@@ -16,8 +24,8 @@
 \title[4.4.3不同函数增长的差异]{4.4.3 不同函数增长的差异}
 \subtitle{人教A版 · 必修第一册}
 \author[好好学习，努力向上]{}
-\institute{}
-\date{2026-12-07}
+\institute{夏邑一高}
+\date{2026-12-09}
 
 \begin{document}
 

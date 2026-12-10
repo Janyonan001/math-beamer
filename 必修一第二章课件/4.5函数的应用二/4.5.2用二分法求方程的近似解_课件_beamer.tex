@@ -2,7 +2,7 @@
 %%  4.5.2 用二分法求方程的近似解 —— 教学课件
 %%  编译：xelatex（需两遍），样式：mybeamertemplate.sty
 %% =====================================================================
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,usepdftitle=false]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -17,6 +17,14 @@
 \usetikzlibrary{shapes.geometric}
 \captionsetup[figure]{name=图,labelsep=period}
 \captionsetup[table]{name=表,labelsep=period}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={用二分法求方程的近似解},
+	pdfsubject={二分法},
+	colorlinks=true
+}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
