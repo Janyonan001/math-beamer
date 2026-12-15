@@ -3,6 +3,7 @@
 \usepackage{xcolor}
 \usepackage{tkz-euclide}
 \usepackage{tkz-elements}
+\usepackage{ctex}
 
 \begin{document}
 
@@ -78,6 +79,239 @@ z.C = CO.HY.center
 \tkzDrawSegments[dashed](S,E K,T C,D)
 \end{tikzpicture}
 
+\directlua{
+init_elements()
+z.A = point(0,0)
+z.B = point(4,-2)
+L.dir = line(z.A,z.B)
+z.F = point(2,2)
+CO.EL = conic(z.F, L.dir, 0.8)
+CO.PA = conic(z.F, L.dir, 1.0)
+CO.HY = conic(z.F, L.dir, 1.2)
+PA.EL = CO.EL:points(0,1,60)
+PA.PA = CO.PA:points(-5,5,60)
+PA.HY = CO.HY:points(-5,5,60)
+z.L = point(-2,4)
+z.M = point(-1,5)
+z.N = point(0,6)
+z.O = point(1,7)
+Lel = CO.EL:position(z.L)
+Lpa = CO.PA:position(z.L)
+Lhy = CO.HY:position(z.L)
+Mel = CO.EL:position(z.M)
+Mpa = CO.PA:position(z.M)
+Mhy = CO.HY:position(z.M)
+Nel = CO.EL:position(z.N)
+Npa = CO.PA:position(z.N)
+Nhy = CO.HY:position(z.N)
+Oel = CO.EL:position(z.O)
+Opa = CO.PA:position(z.O)
+Ohy = CO.HY:position(z.O)
+z.elM = CO.EL:point(0.75)
+z.paM = CO.PA:point(-5)
+z.hyM = CO.HY:point(-5)
+}
+
+\begin{tikzpicture}
+    \tkzGetNodes
+    \tkzDrawCoordinates[smooth,cyan](PA.EL)
+    \tkzDrawCoordinates[smooth,red](PA.PA)
+    \tkzDrawCoordinates[smooth,green](PA.HY)
+    \tkzDrawLines[blue,add=1 and 0](A,B)
+    \tkzDrawPoints[,size=3](L,M,N,O)
+    \tkzLabelPoint(L){\tkzUseLua{"L(",Lel,",",Lpa,',',Lhy,")"}}
+    \tkzLabelPoint(M){\tkzUseLua{"M(",Mel,",",Mpa,',',Mhy,")"}}
+    \tkzLabelPoint(N){\tkzUseLua{"N(",Nel,",",Npa,',',Nhy,")"}}
+    \tkzLabelPoint(O){\tkzUseLua{"O(",Oel,",",Opa,',',Ohy,")"}}
+    % \tkzDrawPoints[size=3](elM,paM,hyM)
+    \tkzLabelPoint[above left,cyan](elM){椭圆}
+    \tkzLabelPoint[above,red](paM){抛物线}
+    \tkzLabelPoint[above,green](hyM){双曲线}
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(0, 1)
+z.B = point(4, 3)
+z.F = point(2, 6)
+L.AB = line(z.A, z.B)
+CO.PA = conic(z.F, L.AB, 1)
+PA.curve = CO.PA:points(-5, 5, 50)
+z.K = CO.PA.K
+z.S = CO.PA.vertex
+z.M = CO.PA:point(-3)
+z.H = CO.PA.directrix:projection(z.M)
+L.FH = line(z.F, z.H)
+L.med = L.FH:mediator()
+z.P = intersection(L.AB, L.med)
+z.N = CO.PA:tangent_from(z.P).pb
+D = CO.PA:orthoptic()
+z.v = D:point(0.75)
+T1, T2 = CO.PA:tangent_from(z.v)
+z.t1 = T1.pb
+z.t2 = T2.pb}
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,
+thick,purple](PA.curve)
+\tkzDrawLines[add = 0 and .2](v,t1
+v,t2 P,N)
+\tkzDrawLines[add = .5 and .5](A,B
+M,P K,F)
+\tkzDrawSegments(M,H H,F F,M)
+\tkzDrawPoints(F,K,P,M,H,v,t1,t2,S,N)
+\tkzLabelPoints(K,P,M,H,S)
+\tkzLabelPoints[right](F,N)
+\tkzMarkAngles[mark=||](H,M,P P,M,F)
+\tkzMarkSegments[mark=x](H,M M,F)
+\tkzMarkSegments[mark=|](F,S K,S)
+\tkzDrawPoints[size=3](v,t1,t2)
+\tkzLabelPoints[blue](v,t1,t2)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(0, 0)
+z.B = point(4, 2)
+L.dir = line(z.A, z.B)
+z.F = point(2, 2)
+CO.EL = conic(z.F, L.dir, 0.8)
+PA.curve = CO.EL:points(0, 1, 50)
+z.M = CO.EL:point(0.95)
+z.N = CO.EL:point(0.15)
+z.P = CO.EL:point(0.4)
+z.Q = CO.EL:point(0.7)
+PA.parta = CO.EL:path(z.M, z.N, 100, "swap")
+PA.partb = CO.EL:path(z.P, z.Q, 100)
+L.PM = line(z.P, z.M)
+L.QN = line(z.Q, z.N)
+z.I = intersection(L.PM, L.QN)
+L.NI = line(z.N, z.I)
+L.IM = line(z.I, z.M)
+L.IP = line(z.I, z.P)
+L.QI = line(z.Q, z.I)
+PA.zone1 = CO.EL:path(z.M, z.N, 50, "swap")
++ L.NI:path(2) + L.IM:path(2)
+PA.zone2 = CO.EL:path(z.P, z.Q, 50, "swap")
++ L.QI:path(2) + L.IP:path(2)
+}
+% zone1
+\begin{tikzpicture}[ scale = 1.2]
+\tkzGetNodes
+\tkzDrawCoordinates[fill = green!10](PA.zone1)
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzLabelPoints[](P,M,Q,N,I)
+\tkzDrawSegments(P,M Q,N)
+\tkzDrawPoints(M,N,P,Q,I)
+\end{tikzpicture}
+
+% zone2
+\begin{tikzpicture}[ scale = 1.2]
+\tkzGetNodes
+\tkzDrawCoordinates[fill = green!10](PA.zone2)
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzLabelPoints[](P,M,Q,N,I)
+\tkzDrawSegments(P,M Q,N)
+\tkzDrawPoints(M,N,P,Q,I)
+\end{tikzpicture}
+
+% Partb
+\begin{tikzpicture}[ scale = 1.2]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzDrawCoordinates[smooth,red,thick](PA.partb)
+\tkzLabelPoints[](P,M,Q,N,I)
+\tkzDrawSegments(P,M Q,N)
+\tkzDrawPoints(M,N,P,Q,I)
+\end{tikzpicture}
+
+% Parta
+\begin{tikzpicture}[ scale = 1.2]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzLabelPoints[](P,M,Q,N,I)
+\tkzDrawCoordinates[smooth,blue,thick](PA.parta)
+\tkzDrawSegments(P,M Q,N)
+\tkzDrawPoints(M,N,P,Q,I)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(0, 0)
+z.B = point(4, 2)
+L.dir = line(z.A, z.B)
+--[[L.dir = L.dir:swap_line()]]
+z.F = point(2, 2)
+CO.EL = conic(z.F, L.dir, 1)
+PA.curve = CO.EL:points(-2, 2, 50)
+z.P = CO.EL:point(-1.75)
+z.Q = CO.EL:point(1.5)
+PA.part = CO.EL:path(z.P, z.Q, 100)
+}
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzDrawCoordinates[smooth,red,thick](PA.part)
+\tkzDrawPoints(P,Q)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(0, 0)
+z.B = point(4, -2)
+L.dir = line(z.A, z.B)
+z.F = point(2, 2)
+CO.EL = conic(z.F, L.dir, 0.8)
+CO.PA = conic(z.F, L.dir, 1)
+CO.HY = conic(z.F, L.dir, 1.2)
+PA.EL = CO.EL:points(0, 1, 50)
+PA.PA = CO.PA:points(-5, 5, 50)
+PA.HY = CO.HY:points(-5, 5, 50)
+z.K = CO.EL.K
+z.u, z.v = CO.EL.major_axis:get()
+z.x = L.dir:report(-3, z.K)
+z.y = L.dir:report(3, z.K)
+z.r = point(0, 4)
+z.s = point(4, 1)
+L.rs = line(z.r, z.s)
+z.u_1, z.u_2 = intersection(L.rs, CO.EL)
+z.v_1, z.v_2 = intersection(L.rs, CO.PA)
+z.w_1, z.w_2 = intersection(L.rs, CO.HY)}
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.EL)
+\tkzDrawCoordinates[smooth](PA.PA)
+\tkzDrawCoordinates[smooth](PA.HY)
+\tkzDrawLines[add =.5 and .5](r,s u,v x,y)
+\tkzDrawPoints[red](u_1,u_2,v_2,v_1,w_1,w_2)
+\tkzLabelPoints[](A,B,F,K,x,y,u_1,u_2,v_1,v_2,w_1,w_2)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(0, 1)
+z.B = point(5, 2)
+z.F = point(2, -1)
+L.dir1, L.dir = PA_dir(z.F, z.A, z.B)
+CO.PA = conic(z.F, L.dir, 1)
+CO.PA1 = conic(z.F, L.dir1, 1)
+PA.curve = CO.PA:points(-5, 5, 50)
+PA.curve1 = CO.PA1:points(-5, 5, 50)
+z.U, z.V = L.dir1:get()
+z.T, z.Tp = L.dir:get()}
+\begin{tikzpicture}[scale = .5]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,
+cyan](PA.curve)
+\tkzDrawCircles(A,F B,F)
+\tkzDrawPoints(A,B,F,T,T')
+\tkzDrawLine(T,T')
+\tkzLabelPoints(A,B,F,T,T')
+\tkzDrawCoordinates[smooth,red](PA.curve1)
+\tkzDrawPoints[](U,V)
+\tkzLabelPoints[above](U,V)
+\tkzDrawLine[](U,V)
+\end{tikzpicture}
 \end{document}
 =======
 %\directlua{
