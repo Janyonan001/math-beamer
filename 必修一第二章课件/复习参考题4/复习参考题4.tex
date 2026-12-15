@@ -110,10 +110,10 @@
 			\begin{axis}[width=6cm,height=5cm,
 				xmin=-1.45,xmax=0.55,ymin=-0.5,ymax=3.2,
 				xtick={-1},xticklabels={$-1$},ytick={1,2}]
-				\addplot[figg,domain=-1.3:0,samples=80]{2^(-x)};
-				\addplot[figp,domain=-1.3:0,samples=80]{0.35*exp(-1.283*x)};
-				\addplot[black,domain=-1.3:0,samples=80]{2^x};
-				\addplot[figb,domain=-1.3:0,samples=80]{6^x};
+				\addplot[figg,domain=-1.3:-0.2,samples=80]{2^(-x)};
+				\addplot[figp,domain=-1.3:-0.2,samples=80]{0.35*exp(-1.283*x)};
+				\addplot[black,domain=-1.3:-0.2,samples=80]{2^x};
+				\addplot[figb,domain=-1.3:-0.2,samples=80]{6^x};
 				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
 				at (axis cs:-1.12,2.28) {1};
 				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
@@ -157,7 +157,7 @@
 \begin{frame}[t]{第1题\quad 解析与答案}
 
 \vspace{0.3em}
-\textbf{(2)}\ 三个函数的图象都过 $(0,1)$；$x<0$ 时 $2^{x},6^{x}\in(0,1)$ 且递增，$\left(\frac12\right)^{x}>1$ 且递减．图中 \cn{1} 递减且过 $(0,1)$，\cn{3}\cn{4} 递增且都在 $y=1$ 下方；而 \alert{\cn{2}} 递减却整段落在 $y=1$ 下方（不过 $(0,1)$），故 \cn{2} 不属于．
+\textbf{(2)}\ 三个函数的图象都过 $(0,1)$；$x<0$ 时 $2^{x},6^{x}\in(0,1)$ 且递增，$\left(\frac12\right)^{x}>1$ 且递减．图中 \cn{1} 递减且过 $(0,1)$，\cn{3}\cn{4} 递增且都在 $y=1$ 下方；而 \alert{\cn{2}} 递减却不过 $(0,1)$，故 \cn{2} 不属于．
 
 \vspace{0.3em}
 \textbf{(3)}\ \cn{1}\cn{2} 递减，底数小于 $1$，只能对应 $\log_{\frac12}x$、$\log_{\frac13}x$；由 $0<x<1$ 时 $\log_{\frac12}x>\log_{\frac13}x$ 知 \cn{1} 为 $y=\log_{\frac12}x$、\cn{2} 为 $y=\log_{\frac13}x$．又 $y=\log_{\frac12}x$ 与 $y=\log_2x$ 的图象关于 $x$ 轴对称，图中与 \cn{1} 对称的是 \cn{4}，故 \cn{4} 为 $y=\log_2x$．于是 \alert{\cn{3}} 不属于所给三个函数（它是 $y=\log_3x$ 的图象）．
@@ -461,10 +461,10 @@ x_0=-\frac{b}{2a}=-\frac12\cdot\frac ba ,
 顶点横坐标的取值范围是 $\left(-\dfrac12,\ 0\right)$．
 \end{ansbox}
 
-\vspace{0.2em}
-\begin{notebox}
-若图象改为递增（$\frac ba>1$），则 $x_0\in\left(-\infty,-\frac12\right)$——底数与 $1$ 的大小关系直接决定答案所在区间．
-\end{notebox}
+%\vspace{0.2em}
+%\begin{notebox}
+%若图象改为递增（$\frac ba>1$），则 $x_0\in\left(-\infty,-\frac12\right)$——底数与 $1$ 的大小关系直接决定答案所在区间．
+%\end{notebox}
 \end{frame}
 
 % ---------------------------- 第 8 题 ----------------------------
@@ -487,19 +487,19 @@ y=y_0(1-2.47\%)^{t}=y_0\times0.9753^{t}.
 取 $t=800$：
 \[
 \frac{y}{y_0}=0.9753^{800}=\left(0.9753^{100}\right)^{8}
-\approx(0.0821)^{8}\approx2.05\times10^{-9}.
+\approx(0.0821)^{8}\approx2.04\times10^{-9}.
 \]
-即剩余量约为原来的 $2.05\times10^{-9}$，换成百分数为 $2.05\times10^{-7}\%$，约为\alert{十亿分之二}．
+即剩余量约为原来的 $2.04\times10^{-9}$，换成百分数为 $2.04\times10^{-7}\%$，约为\alert{十亿分之二}．
 
 \vspace{0.2em}
 \begin{ansbox}
 到那时原有的锶 90 还剩约 $2.0\times10^{-7}\%$（约为原来的十亿分之二）．
 \end{ansbox}
-
-\vspace{0.2em}
-\begin{notebox}
-锶 90 的半衰期约 28 年，800 年约 28.5 个半衰期，$2^{-28.5}\approx2\times10^{-9}$，与上式一致——用半衰期可快速验算指数衰减的结果．
-\end{notebox}
+%
+%\vspace{0.2em}
+%\begin{notebox}
+%锶 90 的半衰期约 28 年，800 年约 28.5 个半衰期，$2^{-28.5}\approx2\times10^{-9}$，与上式一致——用半衰期可快速验算指数衰减的结果．
+%\end{notebox}
 \end{frame}
 
 % ---------------------------- 第 9 题 ----------------------------
@@ -538,12 +538,15 @@ $t=\dfrac{\ln2}{k}=\dfrac{5\ln2}{-\ln0.9}\approx32.9\ (\mathrm{h})$，精确到 
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=6cm,height=5cm,
-  xmin=-6,xmax=132,ymin=-0.07,ymax=1.14,
-  xtick={50,100},ytick={0.5,1},
+  xmin=-6,xmax=50,ymin=-0.07,ymax=1.14,
+  xtick={10,20,30,40},ytick={0.2,0.4,0.6,0.8,1},
+  yticklabels={$0.2P_0$,$0.4P_0$,$0.6P_0$,$0.8P_0$,$P_0$},
   xlabel={$t$},ylabel={$P$}]
   \addplot[xyyg,domain=0:130,samples=150]{exp(-0.0211*x)};
   \node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:-3,-0.02) {$O$};
-  \node[font=\tiny,anchor=south west,inner sep=1pt] at (axis cs:16,1.03) {$P_0$};
+%  \node[font=\tiny,anchor=south west,inner sep=1pt] at (axis cs:16,1.03) {$P_0$};
+\draw[dashed] (10,0) |- (0,0.81);
+\draw[dashed] (33,0) |- (0,0.5);
 \end{axis}
 \end{tikzpicture}
 \par\centerline{\scriptsize $P=P_0e^{-0.0211t}$}
