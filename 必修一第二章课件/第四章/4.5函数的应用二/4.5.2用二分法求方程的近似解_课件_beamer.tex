@@ -2,21 +2,21 @@
 %%  4.5.2 用二分法求方程的近似解 —— 教学课件
 %%  编译：xelatex（需两遍），样式：mybeamertemplate.sty
 %% =====================================================================
-\documentclass[10pt,aspectratio=169,serif,usepdftitle=false]{beamer}
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
-\IfFontExistsTF{Songti SC}{%
-	\setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
-	\setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
-}{%
-	\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
-	\setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
-}
+%\IfFontExistsTF{Songti SC}{%
+%	\setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+%	\setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+%}{%
+%	\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+%	\setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold]%
+%}
 \usepackage{mybeamertemplate}
 \usepackage{caption}
 \usetikzlibrary{shapes.geometric}
-\captionsetup[figure]{name=图,labelsep=period}
-\captionsetup[table]{name=表,labelsep=period}
+%\captionsetup[figure]{name=图,labelsep=period}
+%\captionsetup[table]{name=表,labelsep=period}
 \usepackage{hyperref}
 % autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
 \hypersetup{
@@ -45,7 +45,7 @@
 \subtitle{零点存在定理的应用 \& 二分法}
 \author[好好学习，努力向上]{}
 \institute{}
-\date{2026-12-05}
+\date{2026-12-14}
 
 \begin{document}
 
@@ -54,9 +54,9 @@
   \titlepage
 \end{frame}
 
-\begin{frame}
-  \tableofcontents
-\end{frame}
+%\begin{frame}
+%  \tableofcontents
+%\end{frame}
 
 % ============================ 一、引入 ============================
 \section{引入：怎样“逼近”零点}
@@ -82,13 +82,13 @@ f(2.5)\approx -0.084 .
 因为 $f(2.5)f(3)<0$（注意 $f(3)\approx 1.099>0$），
 所以零点在区间 \alert{$(2.5,\,3)$} 内。
 \vspace{0.3em}
-\begin{notebox}
-\textbf{中点的概念}\quad 一般地，称 \midpoint\ 为区间 $(a,b)$ 的中点。
-\end{notebox}
-\begin{notebox}
-\textbf{为什么需要近似解？}\quad 大多数方程都不能像一元二次方程那样用公式求出精确解。
-在实际问题中，往往只需求出满足一定精确度的近似解。
-\end{notebox}
+%\begin{notebox}
+%\textbf{中点的概念}\quad 一般地，称 \midpoint\ 为区间 $(a,b)$ 的中点。
+%\end{notebox}
+%\begin{notebox}
+%\textbf{为什么需要近似解？}\quad 大多数方程都不能像一元二次方程那样用公式求出精确解。
+%在实际问题中，往往只需求出满足一定精确度的近似解。
+%\end{notebox}
 \end{frame}
 
 % ============================ 二、逐步缩小 ============================
@@ -275,14 +275,14 @@ x_0\in(1.375,\ 1.5),\qquad x_0\in(1.375,\ 1.437\,5).
 |1.375-1.437\,5|=0.062\,5<0.1,
 \]
 所以，原方程的近似解可取为 \alert{1.375}。
-\vspace{0.4em}
-\begin{notebox}
-二分过程一览：
-\[
-(1,2)\to(1,1.5)\to(1.25,1.5)\to(1.375,1.5)\to(1.375,1.4375)
-\]
-每一步区间长度减半，直到 $|a-b|<0.1$ 为止。
-\end{notebox}
+%\vspace{-0.4em}
+%\begin{notebox}
+%二分过程一览：
+%\[
+%(1,2)\to(1,1.5)\to(1.25,1.5)\to(1.375,1.5)\to(1.375,1.4375)
+%\]
+%每一步区间长度减半，直到 $|a-b|<0.1$ 为止。
+%\end{notebox}
 \end{frame}
 
 \begin{frame}[t]{图 4.5-5：二分法程序框图}
@@ -364,7 +364,35 @@ x_0\in(1.375,\ 1.5),\qquad x_0\in(1.375,\ 1.437\,5).
 \end{itemize}
 \end{frame}
 
-% ============================ 五、练习与解析 ============================
+% ============================ 五、小结 ============================
+\section{课堂小结}
+\begin{frame}[t]{课堂小结}
+	\begin{keybox}
+		\begin{enumerate}
+			\item \textbf{二分法的定义：}对在 $[a,b]$ 上连续不断且 $f(a)f(b)<0$ 的函数，
+			不断把零点所在区间一分为二，使端点逐步逼近零点，从而得到零点近似值。
+			\item \textbf{操作步骤：}定初始区间 $\to$ 取中点 $c=\dfrac{a+b}{2}$ $\to$
+			算 $f(c)$、判断符号缩小范围 $\to$ 检查 $|a-b|<\varepsilon$，否则重复。
+			\item \textbf{关键思想：}\alert{逐步逼近}；每次区间长度减半，约 $n$ 次后区间长度为 $\dfrac{b-a}{2^n}$。
+			\item \textbf{注意：}二分法只要求“连续不断 $+$ 端点异号”，\textbf{不要求函数单调}；
+			若区间内有多个零点，二分法只能找到其中一个。
+		\end{enumerate}
+	\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{作业}
+	\begin{itemize}
+		\item 课本 P146 练习；1、2                                                                                                                                                
+		\item 课本 P155 习题4.5 \quad 1---6
+	\end{itemize}
+	\vspace{0.6em}
+	\begin{notebox}
+		\textbf{复习要点：}零点存在定理是二分法的理论依据；
+		精确度 $\varepsilon$ 决定何时停止二分。
+	\end{notebox}
+\end{frame}
+
+% ============================ 六、练习与解析 ============================
 \section{练习与解析}
 
 % ---------- 练习 1 ----------
@@ -477,36 +505,7 @@ $|2.625-2.5625|=0.0625<0.1$，满足精确度。
 \end{columns}
 \end{frame}
 
-% ============================ 六、小结 ============================
-\section{课堂小结}
-\begin{frame}[t]{课堂小结}
-\begin{keybox}
-\begin{enumerate}
-  \item \textbf{二分法的定义：}对在 $[a,b]$ 上连续不断且 $f(a)f(b)<0$ 的函数，
-        不断把零点所在区间一分为二，使端点逐步逼近零点，从而得到零点近似值。
-  \item \textbf{操作步骤：}定初始区间 $\to$ 取中点 $c=\dfrac{a+b}{2}$ $\to$
-        算 $f(c)$、判断符号缩小范围 $\to$ 检查 $|a-b|<\varepsilon$，否则重复。
-  \item \textbf{关键思想：}\alert{逐步逼近}；每次区间长度减半，约 $n$ 次后区间长度为 $\dfrac{b-a}{2^n}$。
-  \item \textbf{注意：}二分法只要求“连续不断 $+$ 端点异号”，\textbf{不要求函数单调}；
-        若区间内有多个零点，二分法只能找到其中一个。
-\end{enumerate}
-\end{keybox}
-\end{frame}
 
-\begin{frame}[t]{作业}
-\begin{itemize}
-  \item 课本 4.5.2 节练习；
-  \item 用二分法（精确度 $0.01$）求方程 $x^3-x-1=0$ 在区间 $(1,2)$ 内的近似解，
-        并记录每一步的区间与中点；
-  \item 尝试编写程序实现二分法求方程近似解（参考图 4.5-5 程序框图）；
-  \item 预习：4.5.3 节（函数模型的应用）。
-\end{itemize}
-\vspace{0.6em}
-\begin{notebox}
-\textbf{复习要点：}零点存在定理是二分法的理论依据；
-精确度 $\varepsilon$ 决定何时停止二分。
-\end{notebox}
-\end{frame}
 
 \begin{frame}[c]
   \begin{center}

@@ -1,0 +1,734 @@
+%% =====================================================================
+%%  必修第一册 第四章 指数函数与对数函数 —— 复习参考题4 全解
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  体例：每题一张 frame 放题目，解析与答案放在另外的 frame
+%%  图形：全部用 pgfplots / tikz 绘制
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={复习参考题4},
+	pdfsubject={指数函数与对数函数},
+	colorlinks=true,linkcolor=white,
+}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.1}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{答案},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 圈号（不依赖中文字体，避免缺字） ----------
+\newcommand{\cn}[1]{\tikz[baseline=(c.base)]{%
+  \node[circle,draw,line width=0.35pt,inner sep=0.55pt,font=\normalfont,
+        minimum size=1em,fill=white](c){#1};}}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,150,220}
+
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=middle,
+    axis line style={-Stealth,line width=0.6pt},
+    tick style={line width=0.5pt,color=black},
+    tick label style={font=\tiny,inner sep=1.5pt,color=black},
+    xlabel={$x$},ylabel={$y$},
+    every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west,
+      font=\scriptsize,inner sep=1pt},
+    every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south,
+      font=\scriptsize,inner sep=1pt},
+    clip mode=individual,
+  },
+  every axis plot/.append style={line width=1pt},
+}
+
+\title[复习参考题4]{复习参考题 4}
+\subtitle{第四章\quad 指数函数与对数函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-15}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%\begin{frame}[t]{本讲内容}
+%  \tableofcontents
+%  \vspace{0.8em}
+%  \begin{notebox}
+%    全章 13 道题：每题单独一页，解析与答案紧随其后，图形均用 pgfplots 绘制。
+%  \end{notebox}
+%\end{frame}
+
+% ============================ 一、复习巩固 ============================
+\section{复习巩固}
+
+% ---------------------------- 第 1 题 ----------------------------
+\begin{frame}[t]{第1题\quad 选择题}
+\small
+(1)\ 函数 $y=-2^{-x}$ 与 $y=2^{x}$ 的图象（\quad）\\
+\hspace*{1.8em}(A)\ 关于 $x$ 轴对称\qquad (B)\ 关于 $y$ 轴对称\\
+\hspace*{1.8em}(C)\ 关于原点对称\qquad (D)\ 关于直线 $y=x$ 对称
+
+\vspace{1em}
+\footnotesize
+\textbf{解析：(1)}\ $y=2^{x}$ 上点 $(x,y)$ 对应 $(-x,-y)$，而 $-y=2^{-x}$，即 $(-x,-y)$ 恰在 $y=-2^{-x}$ 的图象上，反之亦然，故两图象关于\alert{原点}对称．
+
+
+\end{frame}
+
+\begin{frame}
+\vspace{-1.5em}
+\begin{columns}[T]
+	\begin{column}{0.49\textwidth}
+		(2)\ 如图(1)，\cn{1}\cn{2}\cn{3}\cn{4} 中不属于函数 $y=2^{x}$，$y=6^{x}$，$y=\left(\frac12\right)^{x}$ 的一个是（\quad）\\
+		(A)\ \cn{1}\quad (B)\ \cn{2}\quad (C)\ \cn{3}\quad (D)\ \cn{4}
+		\par\vspace{0.2em}\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=6cm,height=5cm,
+				xmin=-1.45,xmax=0.55,ymin=-0.5,ymax=3.2,
+				xtick={-1},xticklabels={$-1$},ytick={1,2}]
+				\addplot[figg,domain=-1.3:0,samples=80]{2^(-x)};
+				\addplot[figp,domain=-1.3:0,samples=80]{0.35*exp(-1.283*x)};
+				\addplot[black,domain=-1.3:0,samples=80]{2^x};
+				\addplot[figb,domain=-1.3:0,samples=80]{6^x};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:-1.12,2.28) {1};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:-1.12,1.56) {2};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:-1.02,0.49) {3};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:-0.9,0.23) {4};
+				\node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:0,0) {$O$};
+			\end{axis}
+		\end{tikzpicture}
+		\par\centerline{\scriptsize 图(1)}
+	\end{column}
+	\begin{column}{0.49\textwidth}
+		(3)\ 如图(2)，\cn{1}\cn{2}\cn{3}\cn{4} 中不属于函数 $y=\log_{\frac12}x$，$y=\log_{\frac13}x$，$y=\log_2 x$ 的一个是（\quad）\\
+		(A)\ \cn{1}\quad (B)\ \cn{2}\quad (C)\ \cn{3}\quad (D)\ \cn{4}
+		\par\vspace{0.2em}\centering
+		\begin{tikzpicture}
+			\begin{axis}[width=6cm,height=5cm,
+				xmin=-0.35,xmax=2.4,ymin=-3.5,ymax=3.5,
+				xtick={1},xticklabels={$1$},ytick={-3,-2,-1,1,2,3}]
+				\addplot[figp,domain=0.09:2.25,samples=120]{ln(x)/ln(0.5)};
+				\addplot[figg,domain=0.09:2.25,samples=120]{ln(x)/ln(1/3)};
+				\addplot[figb,domain=0.09:2.25,samples=120]{ln(x)/ln(3)};
+				\addplot[black,domain=0.09:2.25,samples=120]{ln(x)/ln(2)};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:0.17,2.56) {1};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:0.2,1.46) {2};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:0.2,-1.46) {3};
+				\node[circle,draw,line width=0.35pt,inner sep=0.4pt,font=\tiny,fill=white]
+				at (axis cs:0.14,-2.82) {4};
+				\node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:0,0) {$O$};
+			\end{axis}
+		\end{tikzpicture}
+		\par\centerline{\scriptsize 图(2)}
+	\end{column}
+\end{columns}	
+\end{frame}
+\begin{frame}[t]{第1题\quad 解析与答案}
+
+\vspace{0.3em}
+\textbf{(2)}\ 三个函数的图象都过 $(0,1)$；$x<0$ 时 $2^{x},6^{x}\in(0,1)$ 且递增，$\left(\frac12\right)^{x}>1$ 且递减．图中 \cn{1} 递减且过 $(0,1)$，\cn{3}\cn{4} 递增且都在 $y=1$ 下方；而 \alert{\cn{2}} 递减却整段落在 $y=1$ 下方（不过 $(0,1)$），故 \cn{2} 不属于．
+
+\vspace{0.3em}
+\textbf{(3)}\ \cn{1}\cn{2} 递减，底数小于 $1$，只能对应 $\log_{\frac12}x$、$\log_{\frac13}x$；由 $0<x<1$ 时 $\log_{\frac12}x>\log_{\frac13}x$ 知 \cn{1} 为 $y=\log_{\frac12}x$、\cn{2} 为 $y=\log_{\frac13}x$．又 $y=\log_{\frac12}x$ 与 $y=\log_2x$ 的图象关于 $x$ 轴对称，图中与 \cn{1} 对称的是 \cn{4}，故 \cn{4} 为 $y=\log_2x$．于是 \alert{\cn{3}} 不属于所给三个函数（它是 $y=\log_3x$ 的图象）．
+
+\vspace{0.2em}
+\begin{ansbox}
+(1) \textbf{C}\qquad (2) \textbf{B}\qquad (3) \textbf{C}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 2 题 ----------------------------
+\begin{frame}[t]{第2题\quad 用“$<$”“$>$”“$=$”填空}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+(1)\ $e^{0.8}$ \underline{\hspace{2cm}} $0.8^{e}$；
+
+\vspace{0.7em}
+(3)\ $a^{0.2}$ \underline{\hspace{2cm}} $a^{0.3}\ (0<a<1)$；
+
+\vspace{0.7em}
+(5)\ $\log_2 3$ \underline{\hspace{2cm}} $\log_3 2$；
+\end{column}
+\begin{column}{0.5\textwidth}
+(2)\ $2^{a+1}$ \underline{\hspace{2cm}} $3^{a}\ (a>2)$；
+
+\vspace{0.7em}
+(4)\ $\lg e$ \underline{\hspace{2cm}} $\ln 0.8$；
+
+\vspace{0.7em}
+(6)\ $\log_a 0.2$ \underline{\hspace{2cm}} $\log_a 0.3\ (a>1)$．
+\end{column}
+\end{columns}
+
+\vspace{1em}
+\begin{keybox}
+比较大小的三条路线：\cn{1} 化同底，用单调性；\cn{2} 与 $0$、$1$ 等中间量比较；\cn{3} 化同指数（或同真数）后作差、作商．
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第2题\quad 解析与答案}
+\footnotesize
+\begin{tabular}{@{}c@{\quad}c@{\quad}p{0.7\textwidth}@{}}
+\toprule
+小题 & 答案 & 解析 \\
+\midrule
+(1) & $>$ & $e^{0.8}>e^{0}=1$，而 $0<0.8<1$ 使 $0.8^{e}<0.8^{0}=1$．\\
+(2) & $<$ & $a>2$ 时 $\left(\frac32\right)^{a}>\left(\frac32\right)^{2}=\frac94>2$，即 $3^{a}>2\cdot2^{a}=2^{a+1}$．\\
+(3) & $>$ & $0<a<1$ 时 $y=a^{x}$ 递减，而 $0.2<0.3$，故 $a^{0.2}>a^{0.3}$．\\
+(4) & $>$ & $\lg e>\lg1=0$，$\ln0.8<\ln1=0$，故 $\lg e>\ln0.8$．\\
+(5) & $>$ & $\log_23>\log_22=1>\log_32$．\\
+(6) & $<$ & $a>1$ 时 $y=\log_ax$ 递增，而 $0.2<0.3$．\\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\begin{ansbox}
+(1) $>$\quad (2) $<$\quad (3) $>$\quad (4) $>$\quad (5) $>$\quad (6) $<$
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 3 题 ----------------------------
+\begin{frame}[t]{第3题\quad 借助信息技术，用二分法求}
+\small
+\textbf{(1)}\ 方程 $2x^{3}-4x^{2}-3x+1=0$ 的最大的根（精确度为 $0.01$）；
+
+\vspace{1em}
+\textbf{(2)}\ 函数 $f(x)=\lg x$ 与 $g(x)=\dfrac{1}{x}$ 交点的横坐标（精确度为 $0.1$）．
+
+\vspace{1em}
+\begin{keybox}
+二分法：\cn{1} 定初始区间 $[a,b]$（$f(a)f(b)<0$）；\cn{2} 反复取中点 $x_0=\frac{a+b}{2}$，按 $f(x_0)$ 的符号把区间对折；\cn{3} 区间长度小于精确度 $\varepsilon$ 时停止，取区间内任一点为近似解．
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第3题(1)\quad 解析与答案}
+\footnotesize
+设 $f(x)=2x^{3}-4x^{2}-3x+1$，由 $f(2)=-5<0$，$f(3)=10>0$ 知最大根 $x_0\in(2,3)$，逐次取中点：
+
+\vspace{0.15em}
+\centering
+{\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+次数 & 零点所在区间 & 区间中点 & 中点函数值 \\
+\midrule
+1 & $(2,\ 3)$ & $2.5$ & $-0.250$ \\
+2 & $(2.5,\ 3)$ & $2.75$ & $4.094$ \\
+3 & $(2.5,\ 2.75)$ & $2.625$ & $1.738$ \\
+4 & $(2.5,\ 2.625)$ & $2.5625$ & $0.700$ \\
+5 & $(2.5,\ 2.5625)$ & $2.53125$ & $0.214$ \\
+6 & $(2.5,\ 2.53125)$ & $2.515625$ & $-0.021$ \\
+7 & $(2.515625,\ 2.53125)$ & $2.523438$ & $0.096$ \\
+8 & $(2.515625,\ 2.523438)$ & $2.519531$ & $0.037$ \\
+\bottomrule
+\end{tabular}}
+
+\par\vspace{0.1em}\raggedright
+\begin{ansbox}
+第 8 次后区间长 $0.0078<0.01$，停止，最大根 $x\approx2.52$（精确度 $0.01$）．
+\end{ansbox}
+\end{frame}
+
+\begin{frame}[t]{第3题(2)\quad 解析与答案}
+\footnotesize
+交点横坐标即方程 $\lg x=\dfrac1x$ 的根．令 $h(x)=\lg x-\dfrac1x$，由
+$h(2)=\lg2-0.5\approx-0.199<0$，$h(3)=\lg3-\frac13\approx0.144>0$ 知零点 $x_0\in(2,3)$．
+
+\vspace{0.2em}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+次数 & 零点所在区间 & 区间中点 & 中点函数值 \\
+\midrule
+1 & $(2,\ 3)$ & $2.5$ & $-0.002$ \\
+2 & $(2.5,\ 3)$ & $2.75$ & $0.076$ \\
+3 & $(2.5,\ 2.75)$ & $2.625$ & $0.038$ \\
+4 & $(2.5,\ 2.625)$ & $2.5625$ & $0.018$ \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{0.2em}\raggedright
+第 4 次后区间为 $(2.5,\ 2.5625)$，长 $0.0625<0.1$，停止，取 $x\approx2.5$．
+
+\begin{ansbox}
+交点横坐标 $x\approx2.5$（精确度 $0.1$）．
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 4 题 ----------------------------
+\begin{frame}[t]{第4题}
+\small
+已知函数
+\[
+f(x)=\begin{cases}
+x^{2}+2x-3, & x\le 0,\\[1pt]
+-2+\ln x, & x>0,
+\end{cases}
+\]
+求使方程 $f(x)=k$ 的实数解个数分别为 $1$，$2$，$3$ 时 $k$ 的相应取值范围．
+
+\vspace{0.8em}
+\begin{keybox}
+“解的个数”即直线 $y=k$ 与曲线 $y=f(x)$ 的交点个数：先分段定出单调性与值域，再画草图，用一条水平直线由下往上“扫”过去数交点．
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第4题\quad 解析与答案}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\textbf{\cn{1}}\ $x\le0$ 时 $f(x)=(x+1)^{2}-4$：在 $(-\infty,-1]$ 递减、在 $[-1,0]$ 上递增，最小值 $f(-1)=-4$，且 $f(0)=-3$，故该段值域为 $[-4,+\infty)$．于是对 $k$ 分别有：$k=-4$ 时 $1$ 解，$-4<k\le-3$ 时 $2$ 解，$k>-3$ 时 $1$ 解．
+
+\textbf{\cn{2}}\ $x>0$ 时 $f(x)=\ln x-2$ 递增，值域为 $\mathbf{R}$，对任意 $k$ 恰有 $1$ 解．
+
+\textbf{\cn{3}}\ 两段相加即得结论（右侧草图：水平直线越高，左侧交点越少）．
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=5cm,
+  xmin=-4.6,xmax=12,ymin=-5.6,ymax=2.4,
+  xtick={-3,-1,1,3,5},ytick={-4,-3,-2,-1,1,2}]
+  \addplot[xyyg,domain=-4.3:0,samples=100]{x^2+2*x-3};
+  \addplot[xyyg_blue,domain=0.02:10,samples=100]{ln(x)-2};
+  \draw[dashed,gray] (axis cs:0,-4)--(axis cs:-1,-4)--(axis cs:-1,0);
+  \draw[dashed,gray] (axis cs:0,-3)--(axis cs:-3,-3);
+  \node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize $y=f(x)$ 的草图}
+\end{column}
+\end{columns}
+
+\vspace{0.1em}
+\begin{ansbox}
+个数为 $1$：$k<-4$；\quad 为 $2$：$k=-4$ 或 $k>-3$；\quad 为 $3$：$-4<k\le-3$．
+\end{ansbox}
+\end{frame}
+
+% ============================ 二、综合运用 ============================
+\section{综合运用}
+
+% ---------------------------- 第 5 题 ----------------------------
+\begin{frame}[t]{第5题\quad 选择题}
+\small
+(1)\ 已知集合 $A=\{y\mid y=\log_2 x,\ x>1\}$，$B=\left\{y\mid y=\dfrac{1}{2^{x}},\ x>1\right\}$，则 $A\cap B=$（\quad）\\
+\hspace*{1.8em}(A)\ $\left\{y\mid 0<y<\dfrac12\right\}$\quad (B)\ $\{y\mid 0<y<1\}$\\
+\hspace*{1.8em}(C)\ $\left\{y\mid \dfrac12<y<1\right\}$\quad (D)\ $\varnothing$
+
+\vspace{0.6em}
+(2)\ 已知 $f(x)=|\lg x|$，若 $a=f\!\left(\dfrac14\right)$，$b=f\!\left(\dfrac13\right)$，$c=f(2)$，则（\quad）\\
+\hspace*{1.8em}(A)\ $a<b<c$\quad (B)\ $b<c<a$\quad (C)\ $c<a<b$\quad (D)\ $c<b<a$
+
+\vspace{0.6em}
+(3)\ 已知 $f(x)=2^{x}+x$，$g(x)=\log_2 x+x$，$h(x)=x^{3}+x$ 的零点分别为 $a$，$b$，$c$，则 $a$，$b$，$c$ 的大小顺序为（\quad）\\
+\hspace*{1.8em}(A)\ $a>b>c$\quad (B)\ $b>c>a$\quad (C)\ $c>a>b$\quad (D)\ $b>a>c$
+\end{frame}
+
+\begin{frame}[t]{第5题\quad 解析与答案}
+\footnotesize
+\textbf{(1)}\ $x>1$ 时 $y=\log_2x\in(0,+\infty)$，即 $A=(0,+\infty)$；又 $y=2^{-x}\in\left(0,\frac12\right)$，即 $B=\left(0,\frac12\right)$．故 $A\cap B=\left(0,\frac12\right)$．
+
+\vspace{0.3em}
+\textbf{(2)}\ $a=\lg4\approx0.602$，$b=\lg3\approx0.477$，$c=\lg2\approx0.301$，故 $c<b<a$．
+
+\vspace{0.3em}
+\textbf{(3)}\ 三函数在各自定义域上递增，且
+$f(-1)=\frac12-1<0,\ f(0)=1>0\Rightarrow a\in(-1,0)$；
+$g\left(\frac12\right)=-1+\frac12<0,\ g(1)=1>0\Rightarrow b\in\left(\frac12,1\right)$；
+$h(0)=0\Rightarrow c=0$．故 $b>c>a$．
+
+\vspace{0.2em}
+\begin{ansbox}
+(1) \textbf{A}\qquad (2) \textbf{D}\qquad (3) \textbf{B}
+\end{ansbox}
+
+\vspace{0.2em}
+\begin{keybox}
+(3) 的通法：把零点“夹”在相邻两个整数（或简单分数）之间，再比大小；这也是“零点存在定理 + 估算”的常见考法．
+\end{keybox}
+\end{frame}
+
+% ---------------------------- 第 6 题 ----------------------------
+\begin{frame}[t]{第6题\quad 证明题}
+\small
+设 $f(x)=\dfrac{e^{x}-e^{-x}}{2}$，$g(x)=\dfrac{e^{x}+e^{-x}}{2}$，求证：
+
+\vspace{0.5em}
+(1)\ $[g(x)]^{2}-[f(x)]^{2}=1$；
+
+\vspace{0.5em}
+(2)\ $f(2x)=2f(x)g(x)$；
+
+\vspace{0.5em}
+(3)\ $g(2x)=[g(x)]^{2}+[f(x)]^{2}$．
+
+\vspace{0.9em}
+\begin{keybox}
+设 $u=e^{x}+e^{-x}$，$v=e^{x}-e^{-x}$，则 $g=\frac u2$，$f=\frac v2$，三个式子都是 $u^{2}\pm v^{2}$ 的展开与约分；用 $(A+B)(A-B)=A^{2}-B^{2}$ 最快．
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第6题\quad 解析与答案}
+\footnotesize
+记 $u=e^{x}+e^{-x}$，$v=e^{x}-e^{-x}$，则 $g(x)=\dfrac u2$，$f(x)=\dfrac v2$．
+
+\vspace{0.3em}
+\textbf{(1)}\ $[g(x)]^{2}-[f(x)]^{2}=\dfrac{u^{2}-v^{2}}{4}=\dfrac{(u+v)(u-v)}{4}=\dfrac{2e^{x}\cdot2e^{-x}}{4}=1$．
+
+\vspace{0.5em}
+\textbf{(2)}\ $2f(x)g(x)=2\cdot\dfrac{e^{x}-e^{-x}}{2}\cdot\dfrac{e^{x}+e^{-x}}{2}=\dfrac{e^{2x}-e^{-2x}}{2}=f(2x)$．
+
+\vspace{0.5em}
+\textbf{(3)}\ $[g(x)]^{2}+[f(x)]^{2}=\dfrac{u^{2}+v^{2}}{4}=\dfrac{2e^{2x}+2e^{-2x}}{4}=\dfrac{e^{2x}+e^{-2x}}{2}=g(2x)$．
+
+\vspace{0.3em}
+\begin{ansbox}
+三式均成立．其中 $f$、$g$ 分别是双曲正弦、双曲余弦：(1) 即 $\cosh^{2}x-\sinh^{2}x=1$，(2)(3) 即二倍角公式．
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 7 题 ----------------------------
+\begin{frame}[t]{第7题}
+\small
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+指数函数 $y=\left(\dfrac{b}{a}\right)^{x}$ 的图象如图所示，求二次函数 $y=ax^{2}+bx$ 图象顶点的横坐标的取值范围．
+
+\vspace{0.6em}
+\begin{keybox}
+两条信息：\cn{1} 图象递减 $\Rightarrow0<\dfrac ba<1$；\cn{2} 顶点横坐标 $x_0=-\dfrac{b}{2a}=-\dfrac12\cdot\dfrac ba$．
+\end{keybox}
+\end{column}
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=5.0cm,
+  xmin=-0.5,xmax=2.7,ymin=-0.3,ymax=2.1,
+  xtick={1},xticklabels={$1$},ytick={1}]
+  \addplot[figp,domain=-0.45:2.6,samples=80]{0.55^x};
+  \node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize （第7题）}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{第7题\quad 解析与答案}
+\footnotesize
+由图象知 $y=\left(\dfrac ba\right)^{x}$ 在 $\mathbf{R}$ 上递减，且它为指数函数，故 $0<\dfrac ba<1$．
+二次函数 $y=ax^{2}+bx$ 的顶点横坐标为
+\[
+x_0=-\frac{b}{2a}=-\frac12\cdot\frac ba ,
+\]
+当 $\dfrac ba$ 取遍 $(0,1)$ 时，$x_0$ 取遍 $\left(-\dfrac12,0\right)$．
+
+\vspace{0.2em}
+\begin{ansbox}
+顶点横坐标的取值范围是 $\left(-\dfrac12,\ 0\right)$．
+\end{ansbox}
+
+\vspace{0.2em}
+\begin{notebox}
+若图象改为递增（$\frac ba>1$），则 $x_0\in\left(-\infty,-\frac12\right)$——底数与 $1$ 的大小关系直接决定答案所在区间．
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 第 8 题 ----------------------------
+\begin{frame}[t]{第8题}
+\small
+1986 年 4 月 26 日，乌克兰境内的切尔诺贝利核电站爆炸，核泄漏导致事故所在地被严重污染．主要的核污染物是锶 90，它每年的衰减率为 $2.47\%$．专家估计，要完全消除这次核事故对自然环境的影响至少需要 800 年，到那时原有的锶 90 还剩百分之几？
+
+\vspace{0.8em}
+\begin{keybox}
+年衰减率 $p$ 的模型：$t$ 年后剩余量 $y=y_0(1-p)^{t}$．本题 $p=2.47\%=0.0247$，$t=800$，只需求 $\dfrac{y}{y_0}$ 再化成百分数．
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第8题\quad 解析与答案}
+\footnotesize
+设原有量为 $y_0$，$t$ 年后剩余量为 $y$，则
+\[
+y=y_0(1-2.47\%)^{t}=y_0\times0.9753^{t}.
+\]
+取 $t=800$：
+\[
+\frac{y}{y_0}=0.9753^{800}=\left(0.9753^{100}\right)^{8}
+\approx(0.0821)^{8}\approx2.05\times10^{-9}.
+\]
+即剩余量约为原来的 $2.05\times10^{-9}$，换成百分数为 $2.05\times10^{-7}\%$，约为\alert{十亿分之二}．
+
+\vspace{0.2em}
+\begin{ansbox}
+到那时原有的锶 90 还剩约 $2.0\times10^{-7}\%$（约为原来的十亿分之二）．
+\end{ansbox}
+
+\vspace{0.2em}
+\begin{notebox}
+锶 90 的半衰期约 28 年，800 年约 28.5 个半衰期，$2^{-28.5}\approx2\times10^{-9}$，与上式一致——用半衰期可快速验算指数衰减的结果．
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 第 9 题 ----------------------------
+\begin{frame}[t]{第9题}
+\small
+某工厂产生的废气经过滤后排放，过滤过程中废气的污染物含量 $P$（单位：$\mathrm{mg/L}$）与时间 $t$（单位：$\mathrm{h}$）间的关系为
+\[
+P=P_0e^{-kt},
+\]
+其中 $P_0$，$k$ 是正的常数．如果在前 $5\ \mathrm{h}$ 消除了 $10\%$ 的污染物，那么
+
+\vspace{0.3em}
+(1)\ $10\ \mathrm{h}$ 后还剩百分之几的污染物？
+
+\vspace{0.3em}
+(2)\ 污染物减少 $50\%$ 需要花多少时间（精确到 $1\ \mathrm{h}$）？
+
+\vspace{0.3em}
+(3)\ 画出 $P$ 关于 $t$ 变化的函数图象．
+\end{frame}
+
+\begin{frame}[t]{第9题\quad 解析与答案}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+由 $P(5)=P_0e^{-5k}=0.9P_0$ 得 $e^{-5k}=0.9$，即 $k=-\dfrac{\ln0.9}{5}\approx0.0211$．
+
+\textbf{(1)}\ $t=10$ 时 $\dfrac{P}{P_0}=e^{-10k}=\left(e^{-5k}\right)^{2}=0.9^{2}=0.81$，即还剩 $81\%$．
+
+\textbf{(2)}\ 由 $e^{-kt}=0.5$ 得
+$t=\dfrac{\ln2}{k}=\dfrac{5\ln2}{-\ln0.9}\approx32.9\ (\mathrm{h})$，精确到 $1\ \mathrm{h}$ 为 $33\ \mathrm{h}$．
+
+\textbf{(3)}\ 图象是递减的指数型曲线，过 $(0,P_0)$，$t\to+\infty$ 时 $P\to0$（见右图）．
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=5cm,
+  xmin=-6,xmax=132,ymin=-0.07,ymax=1.14,
+  xtick={50,100},ytick={0.5,1},
+  xlabel={$t$},ylabel={$P$}]
+  \addplot[xyyg,domain=0:130,samples=150]{exp(-0.0211*x)};
+  \node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:-3,-0.02) {$O$};
+  \node[font=\tiny,anchor=south west,inner sep=1pt] at (axis cs:16,1.03) {$P_0$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize $P=P_0e^{-0.0211t}$}
+\end{column}
+\end{columns}
+
+\vspace{0.1em}
+\begin{ansbox}
+(1) 还剩 $81\%$；\quad (2) 约 $33\ \mathrm{h}$；\quad (3) 如右图．
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 10 题 ----------------------------
+\begin{frame}[t]{第10题}
+\small
+把物体放在冷空气中冷却，如果物体原来的温度是 $\theta_1^{\circ}\mathrm{C}$，空气的温度是 $\theta_0^{\circ}\mathrm{C}$，那么 $t\ \min$ 后物体的温度 $\theta$（单位：$^{\circ}\mathrm{C}$）可由公式
+\[
+\theta=\theta_0+(\theta_1-\theta_0)e^{-kt}
+\]
+求得，其中 $k$ 是随物体与空气的接触状况而定的正常数．现有 $62^{\circ}\mathrm{C}$ 的物体，放在 $15^{\circ}\mathrm{C}$ 的空气中冷却，$1\ \min$ 后温度是 $52^{\circ}\mathrm{C}$．
+
+\vspace{0.3em}
+(1)\ 求 $k$ 的值（精确到 $0.01$）；
+
+\vspace{0.3em}
+(2)\ 若要将物体的温度降为 $42^{\circ}\mathrm{C}$，$32^{\circ}\mathrm{C}$，求分别需要冷却的时间（精确到 $0.1\ \min$）．
+\end{frame}
+
+\begin{frame}[t]{第10题\quad 解析与答案}
+\footnotesize
+\textbf{(1)}\ 由 $\theta_1=62$，$\theta_0=15$，$t=1$ 时 $\theta=52$ 得
+$52=15+47e^{-k}$，即 $e^{-k}=\dfrac{37}{47}\approx0.7872$，故
+\[
+k=-\ln\frac{37}{47}\approx0.239\approx0.24 .
+\]
+
+\textbf{(2)}\ 取 $k\approx0.24$，由 $e^{-0.24t}=\dfrac{\theta-15}{47}$ 得 $t=\dfrac{1}{0.24}\ln\dfrac{47}{\theta-15}$．
+
+$\theta=42$：$t=\dfrac{1}{0.24}\ln\dfrac{47}{27}\approx2.3\ (\min)$；\quad
+$\theta=32$：$t=\dfrac{1}{0.24}\ln\dfrac{47}{17}\approx4.2\ (\min)$．
+
+\vspace{0.2em}
+\begin{ansbox}
+(1) $k\approx0.24$；\quad (2) 降为 $42^{\circ}\mathrm{C}$ 约需 $2.3\ \min$，降为 $32^{\circ}\mathrm{C}$ 约需 $4.2\ \min$．
+\end{ansbox}
+
+\vspace{0.2em}
+%\begin{keybox}
+%牛顿冷却的“温差”形式 $\dfrac{\theta-\theta_0}{\theta_1-\theta_0}=e^{-kt}$ 更好用：温差按指数规律衰减，与具体温度无关．
+%\end{keybox}
+\end{frame}
+
+% ============================ 三、拓广探索 ============================
+\section{拓广探索}
+
+% ---------------------------- 第 11 题 ----------------------------
+\begin{frame}[t]{第11题}
+\small
+已知函数 $f(x)=\log_a(x+1)$，$g(x)=\log_a(1-x)\ (a>0,\ \text{且}\ a\neq1)$．
+
+\vspace{0.7em}
+(1)\ 求函数 $f(x)+g(x)$ 的定义域；
+
+\vspace{0.7em}
+(2)\ 判断函数 $f(x)+g(x)$ 的奇偶性，并说明理由．
+
+%\vspace{1em}
+%\begin{keybox}
+%含对数的函数：定义域由“真数为正”的各不等式联立；判断奇偶性的前提是定义域关于原点对称，再看 $F(-x)$ 与 $F(x)$ 的关系．先把和化成 $\log_a$ 的单个式子，往往一步见分晓．
+%\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第11题\quad 解析与答案}
+\footnotesize
+\textbf{(1)}\ 设 $F(x)=f(x)+g(x)=\log_a(x+1)+\log_a(1-x)$，需 $x+1>0$ 且 $1-x>0$，即 $-1<x<1$，故定义域为 $(-1,1)$．
+
+\vspace{0.4em}
+\textbf{(2)}\ 由 (1) 知定义域关于原点对称，且对任意 $x\in(-1,1)$，
+\[
+F(x)=\log_a\left[(1+x)(1-x)\right]=\log_a(1-x^{2}),
+\]
+而 $F(-x)=\log_a\left[1-(-x)^{2}\right]=\log_a(1-x^{2})=F(x)$，故 $f(x)+g(x)$ 是\alert{偶函数}．
+
+\vspace{0.2em}
+\begin{ansbox}
+(1) 定义域为 $(-1,1)$；\quad (2) 是偶函数，因为 $F(x)=F(-x)=\log_a(1-x^{2})$．
+\end{ansbox}
+
+%\vspace{0.2em}
+%\begin{notebox}
+%若把 $f(x)-g(x)=\log_a\dfrac{1+x}{1-x}$ 拿来判断，则得奇函数——这是本章常见的“一偶一奇”对照．
+%\end{notebox}
+\end{frame}
+
+% ---------------------------- 第 12 题 ----------------------------
+\begin{frame}[t]{第12题}
+\small
+对于函数 $f(x)=a-\dfrac{2}{2^{x}+1}\ (a\in\mathbf{R})$，
+
+\vspace{0.7em}
+(1)\ 探索函数 $f(x)$ 的单调性；
+
+\vspace{0.7em}
+(2)\ 是否存在实数 $a$，使函数 $f(x)$ 为奇函数？
+
+%\vspace{1em}
+%\begin{keybox}
+%\cn{1} $2^{x}$ 递增 $\Rightarrow2^{x}+1$ 递增 $\Rightarrow\dfrac{2}{2^{x}+1}$ 递减 $\Rightarrow f$ 递增．\cn{2} 若 $f$ 为奇函数且 $0$ 在定义域内，则必有 $f(0)=0$——可一步锁定 $a$，再回代验证．
+%\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{第12题\quad 解析与答案}
+\footnotesize
+\textbf{(1)}\ 定义域为 $\mathbf{R}$．设 $x_1<x_2$，则 $0<2^{x_1}<2^{x_2}$，故
+$\dfrac{2}{2^{x_1}+1}>\dfrac{2}{2^{x_2}+1}$，从而 $f(x_1)<f(x_2)$，即 $f(x)$ 在 $\mathbf{R}$ 上是\alert{增函数}．
+
+\vspace{0.4em}
+\textbf{(2)}\ 若 $f$ 为奇函数，由 $0\in\mathbf{R}$ 得 $f(0)=a-\dfrac{2}{2}=0$，即 $a=1$．
+
+当 $a=1$ 时 $f(x)=1-\dfrac{2}{2^{x}+1}=\dfrac{2^{x}-1}{2^{x}+1}$，对任意 $x\in\mathbf{R}$，
+\[
+f(-x)=\frac{2^{-x}-1}{2^{-x}+1}=\frac{1-2^{x}}{1+2^{x}}=-f(x),
+\]
+故 $f$ 为奇函数．
+
+\vspace{0.2em}
+\begin{ansbox}
+(1) $f(x)$ 在 $\mathbf{R}$ 上单调递增；\quad (2) 存在，$a=1$．
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 第 13 题 ----------------------------
+\begin{frame}[t]{第13题}
+\small
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+如图，函数 $y=f(x)$ 的图象由曲线段 $OA$ 和直线段 $AB$ 构成．
+
+\vspace{0.6em}
+(1)\ 写出函数 $y=f(x)$ 的一个解析式；
+
+\vspace{0.6em}
+(2)\ 提出一个能满足函数 $y=f(x)$ 图象变化规律的实际问题．
+
+%\vspace{0.4em}
+%\begin{keybox}
+%先“读点”：$O(0,0)$，$A(2,3)$，$B(5,0)$；再“认型”：$OA$ 段增速越来越快（下凸），可试指数型；$AB$ 段是直线，用两点式．
+%\end{keybox}
+\end{column}
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.0cm,height=5cm,
+  xmin=-0.4,xmax=5.7,ymin=-0.95,ymax=3.5,
+  xtick={1,2,3,4,5},ytick={1,2,3}]
+  \addplot[xyyg,domain=0:2,samples=80]{2^x-1};
+  \addplot[xyyg,domain=2:5,samples=10]{-x+5};
+  \draw[dashed,gray] (axis cs:0,3)--(axis cs:2,3)--(axis cs:2,0);
+  \node[font=\tiny,fill=white,inner sep=0.5pt,anchor=south] at (axis cs:2,3.1) {$A$};
+  \node[font=\tiny,anchor=north,inner sep=1pt] at (axis cs:5,-0.6) {$B$};
+  \node[font=\tiny,anchor=north east,inner sep=1pt] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize （第13题）}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{第13题\quad 解析与答案}
+\footnotesize
+\textbf{(1)}\ 由图读得 $O(0,0)$，$A(2,3)$，$B(5,0)$．
+
+$OA$ 段取 $y=2^{x}-1$：过 $(0,0)$，且 $x=1$ 时 $y=1$、$x=2$ 时 $y=3$，增速越来越快，与图象吻合；
+
+$AB$ 段过 $(2,3)$、$(5,0)$，斜率为 $\dfrac{0-3}{5-2}=-1$，故 $y=-x+5$．所以
+\[
+f(x)=\begin{cases}2^{x}-1, & 0\le x\le 2,\\ -x+5, & 2<x\le 5 .\end{cases}
+\]
+
+\textbf{(2)}\ \emph{某水池原无水，前 2 h 进水越来越快，水量按 $y=2^{t}-1$（单位：$100\ \mathrm{m^3}$）增加，2 h 末恰好注满（对应 $A$ 点）；随后开阀匀速排水，第 5 h 末恰好排空（对应 $B$ 点）．求 $t$ 时刻池中的水量．}（答案不唯一）
+
+\vspace{0.1em}
+\begin{ansbox}
+(1) $f(x)=2^{x}-1\ (0\le x\le2)$，$f(x)=-x+5\ (2<x\le5)$；\quad (2) 见上（注水—排水模型）．
+\end{ansbox}
+\end{frame}
+
+\end{document}

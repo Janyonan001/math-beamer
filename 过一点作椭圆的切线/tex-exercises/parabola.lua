@@ -1,0 +1,20 @@
+z.A = point(-2, -1)
+z.B = point(4, 0)
+z.F = point(1, 3)
+L.dir = line(z.A, z.B)
+CO.PA = conic(z.F, L.dir, 1)
+PA.curve = CO.PA:points(-4, 3, 50)
+z.K = CO.PA.K
+z.S = CO.PA.vertex
+L.AF = line(z.A, z.F)
+L.BF = line(z.B, z.F)
+z.U = intersection(CO.PA, L.AF) --[[直线AF与抛物线的交点为z.U]]
+z.V = intersection(CO.PA, L.BF)
+--[[下面一行和前面的内容重复]]
+--[[part = CO.PA:points(-4, 3, 50)]]
+z.HU = L.dir:projection(z.U) --[[z.HU是z.U在准线上的投影]]
+z.HV = L.dir:projection(z.V)
+ta = tkz.length(z.HU, z.K) --[[ta是点z.HU到点z.K的距离，用来构造抛物线上z.U和z.V之间的曲线]]
+local tb = tkz.length(z.HV, z.K)
+PA.curvered = CO.PA:points(-ta, tb, 20)
+format = "%.2f" --[[外部文件中可用百分号进行格式输出]]
