@@ -4,7 +4,7 @@
 %%  说明：以第一处“练习”为分割点，本文件止于练习1；
 %%        例5、例6 与第二处练习见课件2。
 %% =====================================================================
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,usepdftitle=false]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -18,6 +18,14 @@
 \usepackage{caption}
 \captionsetup[figure]{name=图,labelsep=period}
 \captionsetup[table]{name=表,labelsep=period}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={函数的应用（一）},
+	pdfsubject={人口增长模型与碳十四测年},
+	colorlinks=true,linkcolor=white
+}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
@@ -36,7 +44,7 @@
 \subtitle{人口增长模型与碳十四测年}
 \author[好好学习，努力向上]{}
 \institute{}
-\date{2026-12-06}
+\date{2026-12-15}
 
 \begin{document}
 
@@ -44,9 +52,9 @@
   \titlepage
 \end{frame}
 
-\begin{frame}
-  \tableofcontents
-\end{frame}
+%\begin{frame}
+%  \tableofcontents
+%\end{frame}
 
 % ============================ 导入 ============================
 \section{建模引入}
@@ -74,7 +82,7 @@ $\xrightarrow{\text{解释说明}}$ 实际问题的解
 其中 $t$ 表示经过的时间，$y_0$ 表示 $t=0$ 时的人口数，$r$ 表示人口的增长率。
 
 \vspace{0.3em}
-\begin{enumerate}
+\begin{enumerate}[(1)]
   \item 根据国家统计局公布的数据，我国1950年末、1959年末的人口总数分别为55\,196万和67\,207万。根据这些数据，建立我国在1950\textasciitilde1959年期间的具体人口增长模型；
   \item 利用（1）中的模型计算1951\textasciitilde1958年各年末的人口总数，并与实际人口数据比较；
   \item 以（1）中的模型作预测，大约在什么时候我国人口总数达到13亿？
@@ -121,18 +129,21 @@ $\xrightarrow{\text{解释说明}}$ 实际问题的解
 \begin{frame}[t]{例3 解析（2）：散点图与指数曲线}
 \centering
 \begin{tikzpicture}[scale=0.88]
-\begin{axis}[
-  width=12.5cm,height=6.2cm,
+\begin{axis}[clip=false,
+  width=12.5cm,height=8cm,
   axis lines=middle,
   xlabel={$t$（年）},ylabel={人口总数/万},
-  xmin=0,xmax=9.6,ymin=50000,ymax=70000,
+  xmin=0,xmax=9.6,ymin=50000,ymax=72000,
+  scaled y ticks=false,
   xtick={0,1,2,3,4,5,6,7,8,9},
+  xticklabels={0,1,2,3,4,5,6,7,8,9},
   ytick={50000,55000,60000,65000,70000},
   yticklabels={50\,000,55\,000,60\,000,65\,000,70\,000},
   grid=major,grid style={gray!22},
   legend pos=north west,legend cell align=left,
   legend style={font=\footnotesize},
   xlabel style={below right},ylabel style={above right},
+  axis y discontinuity=crunch,
 ]
 \addplot[very thick,xyyg,domain=0:9,samples=100]{55196*exp(0.021876*x)};
 \addlegendentry{$y=55\,196\mathrm{e}^{0.021876t}$}
@@ -140,7 +151,9 @@ $\xrightarrow{\text{解释说明}}$ 实际问题的解
   coordinates {(0,55196)(1,56300)(2,57482)(3,58796)(4,60266)
                (5,61465)(6,62828)(7,64563)(8,65994)(9,67207)};
 \addlegendentry{实际人口数据}
+
 \end{axis}
+\node[below left] at (0,0) {$O$};
 \end{tikzpicture}
 \end{frame}
 
@@ -218,27 +231,41 @@ $\xrightarrow{\text{解释说明}}$ 实际问题的解
 \end{solbox}
 \end{frame}
 
-\begin{frame}[t]{例4 解析（3）：碳十四衰减曲线}
+\begin{frame}[t]{例4 解析（3）：碳-14衰减曲线}
 \centering
 \begin{tikzpicture}[scale=0.78]
 \begin{axis}[
-  width=11.5cm,height=5.3cm,
+  width=11.5cm,height=8cm,
   axis lines=middle,
   xlabel={$x$（年）},ylabel={残留比例 $y/k$},
-  xmin=0,xmax=6000,ymin=0,ymax=1.05,
+  xmin=0,xmax=6000,ymin=0,ymax=1.2,
   xtick={0,1000,2000,3000,4000,4912,5730},
   xticklabels={$0$,1000,2000,3000,4000,4912,5730},
   ytick={0,0.25,0.5,0.552,0.75,1},
   grid=major,grid style={gray!22},
   legend style={font=\footnotesize},legend pos=south west,
 ]
-\addplot[very thick,xyyg_blue,domain=0:6000,samples=120]{(1/2)^(x/5730)};
-\addlegendentry{$y/k=(1/2)^{x/5730}$}
+\addplot[very thick,xyyg,domain=0:6000,samples=120]{(1/2)^(x/5730)};
+\addlegendentry{$y/k=\left(\frac12\right)^{x/5730}$}
 \addplot[only marks,mark=*,mark size=2.6pt,accent]
   coordinates {(4912,0.552)(5730,0.5)};
 \node[above right,font=\footnotesize,accent] at (axis cs:4912,0.552) {$55.2\%$};
 \end{axis}
+\node[below left] at (0,0) {$O$};
 \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{本节小结}
+	\begin{itemize}
+		\item 指数型模型 $y=y_0\mathrm{e}^{rt}$ 适合描述\alert{增长率恒定}的增长过程；
+		$y=k(1-p)^x$ 适合描述按固定比例衰减的过程。
+		\item 建模步骤：分析变化规律 $\to$ 选择函数类型 $\to$ 由已知数据定参数 $\to$ 检验与解释。
+		\item 模型不是事实本身：预测结果必须结合\alert{适用条件}和实际背景来判断。
+	\end{itemize}
+	\vspace{0.3em}
+	\begin{keybox}
+		下一部分将继续比较“常数增长、线性增长、指数增长”三种模型，并学习如何用函数模型方案决策。
+	\end{keybox}
 \end{frame}
 
 % ============================ 练习1 ============================
@@ -318,17 +345,6 @@ $1959-3851\approx-1892$，即样本距今约3851年，据此可推断二里头�
 \end{solbox}
 \end{frame}
 
-\begin{frame}[t]{本部分小结}
-\begin{itemize}
-  \item 指数型模型 $y=y_0\mathrm{e}^{rt}$ 适合描述\alert{增长率恒定}的增长过程；
-        $y=k(1-p)^x$ 适合描述按固定比例衰减的过程。
-  \item 建模步骤：分析变化规律 $\to$ 选择函数类型 $\to$ 由已知数据定参数 $\to$ 检验与解释。
-  \item 模型不是事实本身：预测结果必须结合\alert{适用条件}和实际背景来判断。
-\end{itemize}
-\vspace{0.3em}
-\begin{keybox}
-下一部分将继续比较“常数增长、线性增长、指数增长”三种模型，并学习如何用函数模型方案决策。
-\end{keybox}
-\end{frame}
+
 
 \end{document}

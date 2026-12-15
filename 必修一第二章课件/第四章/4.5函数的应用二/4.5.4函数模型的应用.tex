@@ -4,7 +4,7 @@
 %%  说明：以第一处“练习”为分割点，本文件从例5开始，止于第二处练习。
 %%        例3、例4 与练习1见课件1。
 %% =====================================================================
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,usepdftitle=false]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -18,6 +18,14 @@
 \usepackage{caption}
 \captionsetup[figure]{name=图,labelsep=period}
 \captionsetup[table]{name=表,labelsep=period}
+\usepackage{hyperref}
+% autopdfinfo=false 已关闭 beamer 的自动 pdfinfo，PDF 属性只由下面这一行决定
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={函数的应用（二）},
+	pdfsubject={增长模型比较与奖励方案设计},
+	colorlinks=true,linkcolor=white,
+}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
@@ -34,11 +42,11 @@
 \newtcolorbox{notebox}{colback=xyyg_orange!10,colframe=xyyg_orange,
   title=\textbf{注意},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt}
 
-\title[4.5.3 函数模型的应用（二）]{4.5.3\ \ 函数模型的应用（二）}
+\title[4.5.3 函数模型的应用（二）]{4.5.4\ \ 函数模型的应用（二）}
 \subtitle{增长模型比较与奖励方案设计}
 \author[好好学习，努力向上]{}
 \institute{}
-\date{2026-12-06}
+\date{2026-12-16}
 
 \begin{document}
 
@@ -46,9 +54,9 @@
   \titlepage
 \end{frame}
 
-\begin{frame}
-  \tableofcontents
-\end{frame}
+%\begin{frame}
+%  \tableofcontents
+%\end{frame}
 
 % ============================ 例5 ============================
 \section{例5：投资方案的选择}
