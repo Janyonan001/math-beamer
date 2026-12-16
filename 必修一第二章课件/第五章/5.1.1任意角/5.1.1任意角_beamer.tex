@@ -1,0 +1,549 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.1.1 任意角
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：全部用 pgfplots / tikz 绘制
+%%  体例：概念讲解 + 例题 + 课后练习（解析与答案）
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+
+% 目录与导航条文字颜色显式指定（避免配色继承导致标题不可见）
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={5.1.1 任意角},
+	pdfsubject={第五章 三角函数},
+	colorlinks=true,linkcolor=white,citecolor=black,urlcolor=xyyg,
+}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{答案},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}[1][说明]{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+ \newtcolorbox{solvebox}{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{解：},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=middle,
+    axis line style={-Stealth,line width=0.6pt},
+    xtick=\empty,ytick=\empty,
+    every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west,
+      font=\scriptsize,inner sep=1pt},
+    every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south,
+      font=\scriptsize,inner sep=1pt},
+    clip mode=individual,
+  },
+  every axis plot/.append style={line width=1pt},
+}
+
+\title[5.1.1 任意角]{第五章\quad 三角函数}
+\subtitle{5.1.1\quad 任意角}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-16}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%\begin{frame}[t]{本讲内容}
+%  \tableofcontents
+%\end{frame}
+
+% ============================ 一、概念的推广 ============================
+\section{角的概念的推广}
+
+% ---------------------------- 情境引入 ----------------------------
+\begin{frame}[t]{情境引入：圆周运动与角}
+\begin{columns}[T]
+\begin{column}{0.26\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.8cm,height=4.8cm,axis equal,hide axis,
+  xmin=-1.35,xmax=1.35,ymin=-1.35,ymax=1.35]
+\draw[black] (axis cs:0,0) circle (1);
+\draw[-Stealth] (axis cs:0,0)--(axis cs:1,0);
+\draw[-Stealth] (axis cs:0,0)--(axis cs:{cos(55)},{sin(55)});
+\draw[-stealth,figp] (axis cs:0.42,0) arc[start angle=0,end angle=55,radius=0.42];
+\node[below left] at (axis cs:0,0) {$O$};
+\node[below right] at (axis cs:1,0) {$A$};
+\node[above right] at (axis cs:{cos(55)},{sin(55)}) {$P$};
+\node at (axis cs:0.5,0.2) {$\alpha$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-1}
+\end{column}
+\begin{column}{0.74\textwidth}
+\small
+圆周运动是一种常见的周期性变化现象。$\odot O$ 上的点 $P$ 以 $A$ 为起点做逆时针方向的旋转。
+
+\vspace{0.6em}
+一条射线绕着它的端点旋转所成的图形叫做\alert{角}：射线的端点是圆心 $O$，它从起始位置 $OA$ 按逆时针方向旋转到终止位置 $OP$，形成角 $\alpha$；射线 $OA$、$OP$ 分别是角 $\alpha$ 的\alert{始边}和\alert{终边}。
+
+\vspace{0.6em}
+初中所学的角在 $0^\circ\sim 360^\circ$ 范围内；继续旋转，所得到的角就超出这个范围。为了借助角的大小变化刻画圆周运动，需要先\alert{扩大角的范围}。
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 正角、负角、零角 ----------------------------
+\begin{frame}[t]{正角、负角与零角}
+\begin{keybox}
+\footnotesize
+\textbf{规定：}一条射线绕其端点\alert{按逆时针方向}旋转形成的角叫做\alert{正角}；按\alert{顺时针方向}旋转形成的角叫做\alert{负角}；若射线未作旋转，则形成\alert{零角}，此时 $\alpha=0^\circ$，始边与终边重合。
+\end{keybox}
+
+\vspace{0.3em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\footnotesize
+\textbf{现实中的“超出 $0^\circ\sim360^\circ$”的角：}
+\begin{itemize}
+  \item 体操中“前空翻转体 $540^\circ$”“后空翻转体 $720^\circ$”；
+  \item 齿轮传动时，从动轮与主动轮旋转方向相反；
+  \item 钟表指针正常旋转所成的角总是负角。
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (0,0)--(2.1,0) node[below right]{$A$};
+\draw[->] (0,0)--({2.1*cos(30)},{2.1*sin(30)}) node[above right]{$B$};
+\draw[figp,variable=\t,domain=0:180,samples=100,smooth]
+  plot ({0.3*cos(\t)},{0.3*sin(\t)});
+\draw[figp,variable=\t,domain=180:360,samples=100,smooth]
+  plot ({0.4*cos(\t)+0.1},{0.4*sin(\t)});
+\draw[figp,variable=\t,domain=0:180,samples=100,smooth]
+  plot ({0.5*cos(\t)},{0.5*sin(\t)});
+\draw[figp,->,variable=\t,domain=-180:30,samples=100,smooth]
+  plot ({0.6*cos(\t)+0.1},{0.6*sin(\t)});
+\node[below=-2pt] at (0,0) {$O$};
+\node[figp,above] at (0,0.45) {$750^\circ$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-3(1)：正角 $750^\circ$}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 任意角与相反角 ----------------------------
+\begin{frame}[t]{任意角、相反角与角的加减}
+\begin{columns}[T]
+\begin{column}{0.7\textwidth}
+\small
+这样，我们把角的概念推广到了\alert{任意角}，包括\alert{正角、负角和零角}。
+
+\vspace{1em}
+设 $\alpha$ 由射线 $OA$ 绕端点 $O$ 旋转而成，$\beta$ 由射线 $O'A'$ 绕端点 $O'$ 旋转而成。若它们的旋转方向相同且旋转量相等，则称 $\alpha=\beta$。
+
+\vspace{1em}
+把射线 $OA$ 绕端点 $O$ 按不同方向旋转相同的量所成的两个角叫做互为\alert{相反角}。角 $\alpha$ 的相反角记为 $-\alpha$。
+
+\vspace{1em}
+于是与实数减法类似，角的减法可以转化为角的加法：
+\[
+\alpha-\beta=\alpha+(-\beta).
+\]
+\end{column}
+\begin{column}{0.3\textwidth}
+\centering
+\begin{tikzpicture}[>=stealth]
+% 子图 (1)
+\draw[] (0,0)--(1.5,0) node[below right]{$A$};
+\draw[figb,] (0,0)--({1.25*cos(35)},{1.25*sin(35)}) node[above right,figb]{$B_1$};
+\draw[figb,] (0,0)--({1.25*cos(-35)},{1.25*sin(-35)}) node[below right,figb]{$B_2$};
+\draw[->,figp] (0.4,0) arc[start angle=0,end angle=35,radius=0.4];
+\draw[->,figp] (0.5,0) arc[start angle=0,end angle=-35,radius=0.5];
+\node[below left] at (0,0) {$O$};
+\node[figp] at (0.66,0.26) {$\alpha$};
+\node[figp] at (0.76,-0.2) {$-\alpha$};
+%\node at (0,-1.02) {$(1)$};
+% 子图 (2)
+%\draw[->] (2.9,0)--(4.4,0) node[below right]{$A$};
+%\draw[figb,->] (2.9,0)--({2.9+1.25*cos(35)},{1.25*sin(35)}) node[above right,figb]{$B_2$};
+%\draw[figb,->] (2.9,0)--({2.9+1.25*cos(-35)},{1.25*sin(-35)}) node[below right,figb]{$B_1$};
+%\draw[->,figp] (3.6,0) arc[start angle=0,end angle=35,radius=0.7];
+%\draw[->,figp] (3.6,0) arc[start angle=0,end angle=-35,radius=0.7];
+%\node[below left] at (2.9,0) {$O$};
+%\node[figp] at (3.36,0.26) {$-\alpha$};
+%\node[figp] at (3.36,-0.3) {$\alpha$};
+%\node at (2.9,-1.02) {$(2)$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-4：$\alpha$ 与 $-\alpha$ 互为相反角}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 象限角 ----------------------------
+\begin{frame}[t]{象限角}
+\begin{columns}[T]
+\begin{column}{0.74\textwidth}
+\small
+通常在直角坐标系内讨论角：使角的\alert{顶点与原点重合}，角的\alert{始边与 $x$ 轴的非负半轴重合}。
+
+\vspace{0.6em}
+那么，角的终边在第几象限，就说这个角是\alert{第几象限角}；如果角的终边在坐标轴上，就认为这个角\alert{不属于任何一个象限}。
+
+\vspace{0.6em}
+例如，右图中的 $30^\circ$ 角是第一象限角，$-120^\circ$ 角是第三象限角。
+\end{column}
+\begin{column}{0.26\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=4.6cm,axis equal,
+  xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,
+  xlabel=$x$,ylabel=$y$,]
+\draw (axis cs:0,0)--(axis cs:{1.2*cos(30)},{1.2*sin(30)});
+\draw (axis cs:0,0)--(axis cs:{1.2*cos(-120)},{1.2*sin(-120)});
+\draw[-stealth,figb] (axis cs:0.42,0) arc[start angle=0,end angle=30,radius=0.42];
+\draw[-stealth,figp] (axis cs:0.55,0) arc[start angle=0,end angle=-120,radius=0.55];
+\node[figb] at (axis cs:0.82,0.18) {$30^\circ$};
+\node[figp] at (axis cs:0.66,-0.72) {$-120^\circ$};
+\node[above left] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-5}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 二、终边相同的角 ============================
+\section{终边相同的角}
+
+% ---------------------------- 探究 ----------------------------
+\begin{frame}[t]{探究：终边相同的角有什么关系？}
+\begin{columns}[T]
+\begin{column}{0.7\textwidth}
+\begin{notebox}[探究:]
+给定一个角，就有唯一的一条终边与之对应；反之，对于直角坐标系内任意一条射线 $OB$，以它为终边的角是否唯一？如果不唯一，终边相同的角有什么关系？
+\end{notebox}
+\vspace{1em}
+
+如图，若 $-32^\circ$ 角的终边是 $OB$，那么 $328^\circ$、$-392^\circ$，$\cdots$ 的终边都是 $OB$，都可表示成 $-32^\circ$ 与 $k$ 个（$k\in\mathbb{Z}$）周角的和：$328^\circ=-32^\circ+360^\circ$，$-392^\circ=-32^\circ-360^\circ$。
+\end{column}
+\begin{column}{0.3\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=4.6cm,axis equal,
+  xmin=-1.7,xmax=1.8,ymin=-1.5,ymax=1.5,
+  xlabel=$x$,ylabel=$y$,
+  ]
+\draw (axis cs:0,0)--(axis cs:{1.45*cos(-32)},{1.45*sin(-32)});% 射线OB
+\draw[figb,-stealth] (axis cs:0.4,0) arc[start angle=0,end angle=-32,radius=0.4];% -32度的弧
+\draw[figg,-stealth] (axis cs:0.7,0) arc[start angle=0,end angle=328,radius=0.7];% 328度的弧
+%\draw[figp,-stealth] (axis cs:0.95,0) arc[start angle=0,end angle=-392,radius=0.95];
+\draw[figp,] (axis cs:0.95,0) arc[start angle=0,end angle=-180,radius=0.95];
+\draw[figp] (axis cs:-0.95,0) arc[start angle=180,end angle=0,radius=1.1];
+\draw[figp,-stealth] (axis cs:1.25,0) arc[start angle=0,end angle=-32,radius=1.25];
+\node[below right] at (axis cs:{1.25*cos(-32)},{1.25*sin(-32)}) {$B$};
+\node[figb] at (axis cs:0.82,-0.22) {$-32^\circ$};
+\node[figg] at (axis cs:-0.22,0.28) {$328^\circ$};
+\node[figp] at (axis cs:-0.72,-1.12) {$-392^\circ$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-6}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 核心结论 ----------------------------
+\begin{frame}[t]{结论：终边相同的角的集合}
+\begin{keybox}
+\small
+所有与角 $\alpha$ 终边相同的角，连同角 $\alpha$ 在内，可构成一个集合
+\[
+S=\{\beta\mid \beta=\alpha+k\cdot 360^\circ,\ k\in\mathbb{Z}\},
+\]
+即任一与角 $\alpha$ 终边相同的角，都可以表示成角 $\alpha$ 与整数个周角的和。
+\end{keybox}
+
+\vspace{0.5em}
+\begin{notebox}
+\small
+在直角坐标系中，角的终边绕原点旋转 $360^\circ$ 后回到原来的位置。因此，在直角坐标系中讨论角可以很好地表现角的“周而复始”的变化规律。
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 例 1 ----------------------------
+\begin{frame}[t]{例 1：找终边相同的角并判定象限}
+\textbf{例 1}\quad 在 $0^\circ\sim360^\circ$ 范围内，找出与 $-950^\circ12'$ 角终边相同的角，并判定它是第几象限角。
+
+\vspace{0.6em}
+\begin{solvebox}
+$-950^\circ12'=129^\circ48'-3\times360^\circ$，所以在 $0^\circ\sim360^\circ$ 范围内，与 $-950^\circ12'$ 角终边相同的角是 $129^\circ48'$。
+
+\vspace{0.3em}
+因为 $90^\circ<129^\circ48'<180^\circ$，终边落在第二象限，所以它是\alert{第二象限角}。
+\end{solvebox}
+\end{frame}
+
+% ---------------------------- 例 2 ----------------------------
+\begin{frame}[t]{例 2：终边在 $y$ 轴上的角的集合}
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
+\footnotesize
+\textbf{例 2}\quad 写出终边在 $y$ 轴上的角的集合。
+
+\vspace{0.3em}
+\begin{solvebox}
+	在 $0^\circ\sim360^\circ$ 范围内，终边在 $y$ 轴上的角为 $90^\circ$、$270^\circ$。与它们终边相同的角分别构成
+	\[
+	S_1=\{\beta\mid\beta=90^\circ+k\cdot360^\circ,\ k\in\mathbb{Z}\},
+	\]
+	\[
+	S_2=\{\beta\mid\beta=270^\circ+k\cdot360^\circ,\ k\in\mathbb{Z}\}.
+	\]
+	于是终边在 $y$ 轴上的角的集合
+	\[
+	S=S_1\cup S_2=\{\beta\mid\beta=90^\circ+n\cdot180^\circ,\ n\in\mathbb{Z}\}.
+	\]
+\end{solvebox}
+\end{column}
+\begin{column}{0.34\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=4.2cm,axis equal,
+  xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,
+  xlabel=$x$,ylabel=$y$,]
+%\draw[-Stealth] (axis cs:0,0)--(axis cs:0,1.2);
+%\draw[-Stealth] (axis cs:0,0)--(axis cs:0,-1.2);
+\draw[figp,-stealth] (axis cs:0.35,0) arc[start angle=0,end angle=90,radius=0.35];
+\draw[figb,-stealth] (axis cs:0.5,0) arc[start angle=0,end angle=270,radius=0.5];
+\node[figp] at (axis cs:0.62,0.5) {$90^\circ$};
+\node[figb] at (axis cs:-0.88,-0.3) {$270^\circ$};
+\node[below right] at (axis cs:0,0) {$O$};
+\end{axis}
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.1-7}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+% ---------------------------- 例 3 ----------------------------
+\begin{frame}[t]{例 3：终边在直线 $y=x$ 上的角的集合}
+\begin{columns}[T]
+\begin{column}{0.66\textwidth}
+\small
+\textbf{例 3}\quad 写出终边在直线 $y=x$ 上的角的集合 $S$.$S$ 中满足不等式 $-360^\circ\leq\beta<720^\circ$ 的元素 $\beta$ 有哪些？
+\vspace{0.2em}
+\begin{solvebox}
+	
+	直线 $y=x$ 与 $x$ 轴的夹角是 $45^\circ$.在 $0^\circ\sim360^\circ$ 范围内，终边在直线 $y=x$ 上的角有两个：$45^\circ$、$225^\circ$.
+	
+	$S=\{\beta\mid\beta=45^\circ+n\cdot180^\circ,\ n\in\mathbb{Z}\}$；适合 $-360^\circ\leq\beta<720^\circ$ 的元素为
+	\[
+	-315^\circ,\ -135^\circ,\ 45^\circ,\ 225^\circ,\ 405^\circ,\ 585^\circ.
+	\]
+\end{solvebox}
+
+\end{column}
+\begin{column}{0.34\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=4.2cm,axis equal,
+  xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,
+  xlabel=$x$,ylabel=$y$,
+  ]
+\draw (axis cs:-1.2,-1.2)--(axis cs:1.2,1.2);
+\draw[figb,-stealth] (axis cs:0.4,0) arc[start angle=0,end angle=45,radius=0.4];
+\draw[figp,-stealth] (axis cs:0.55,0) arc[start angle=0,end angle=225,radius=0.55];
+\node[figb] at (axis cs:0.92,0.16) {$45^\circ$};
+\node[figp] at (axis cs:-0.88,0.4) {$225^\circ$};
+\node[above right] at (axis cs:1.2,1.2) {$y=x$};
+\node[below right] at (axis cs:0,0) {$O$};
+\node[below] at (current bounding box.south){\scriptsize 图 5.1-8};
+\end{axis}
+\end{tikzpicture}
+
+\end{column}
+\end{columns}
+
+
+\end{frame}
+
+% ============================ 三、课堂小结 ============================
+\section{课堂小结}
+
+\begin{frame}[t]{本讲小结}
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{概念}
+				\begin{itemize}
+					\item 正角：逆时针旋转；负角：顺时针旋转；零角：未作旋转。
+					\item 顶点在原点、始边合于 $x$ 轴非负半轴，按终边所在象限称象限角；终边在坐标轴上不属于任何象限。
+				\end{itemize}
+			\end{keybox}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{keybox}
+				\footnotesize
+				\textbf{核心结论}
+				\begin{itemize}
+					\item 与角 $\alpha$ 终边相同的角：
+					\[
+					S=\{\beta\mid\beta=\alpha+k\cdot360^\circ,\ k\in\mathbb{Z}\}.
+					\]
+					\item 相反角：$-\alpha$；减法：$\alpha-\beta=\alpha+(-\beta)$。
+				\end{itemize}
+			\end{keybox}
+		\end{column}
+	\end{columns}
+	
+	\vspace{0.3em}
+	\begin{notebox}
+		\footnotesize
+		\textbf{方法：} 先把角化到 $0^\circ\sim360^\circ$ 内终边相同的角再判象限；写集合时注意 $k\in\mathbb{Z}$，并按区间枚举元素。
+	\end{notebox}
+\end{frame}
+
+\begin{frame}[t]
+	{布置作业：}
+	\begin{enumerate}
+		\item 教材 P171 练习 1、2、3、4、5
+		\item 教材 P175 习题 5.1 \quad 1、2
+	\end{enumerate}
+\end{frame}
+% ============================ 四、课后练习 ============================
+\section{课后练习}
+
+% ---------------------------- 题目 ----------------------------
+\begin{frame}[t]{练习（题目）}
+\footnotesize
+\textbf{1.}（口答）锐角是第几象限角？第一象限角一定是锐角吗？再分别就直角、钝角来回答这两个问题。
+
+\vspace{0.25em}
+\textbf{2.}（口答）今天是星期三，那么 $7k\,(k\in\mathbb{Z})$ 天后的那一天是星期几？$7k\,(k\in\mathbb{Z})$ 天前的那一天是星期几？$100$ 天后的那一天是星期几？
+
+\vspace{0.25em}
+\textbf{3.} 已知角的顶点与直角坐标系的原点重合，始边与 $x$ 轴的非负半轴重合，作出下列各角，并指出它们是第几象限角：
+\[
+(1)\ 420^\circ;\qquad (2)\ -75^\circ;\qquad (3)\ 855^\circ;\qquad (4)\ -510^\circ.
+\]
+
+\vspace{0.25em}
+\textbf{4.} 在 $0^\circ\sim360^\circ$ 范围内，找出与下列各角终边相同的角，并指出它们是第几象限角：
+\[
+(1)\ -54^\circ18';\qquad (2)\ 395^\circ8';\qquad (3)\ -1190^\circ30'.
+\]
+
+\vspace{0.25em}
+\textbf{5.} 写出与下列各角终边相同的角的集合，并找出集合中适合不等式 $-720^\circ\leq\beta<360^\circ$ 的元素 $\beta$：
+\[
+(1)\ 1303^\circ18';\qquad (2)\ -225^\circ.
+\]
+\end{frame}
+
+% ---------------------------- 解析 1、2 ----------------------------
+\begin{frame}[t]{练习解析：第 1、2 题}
+\small
+\footnotesize
+\textbf{第 1 题\quad 解析：}
+\begin{itemize}
+  \item \textbf{锐角}（$0^\circ<\alpha<90^\circ$）是\alert{第一象限角}；但第一象限角\alert{不一定是锐角}（如 $370^\circ$ 也在第一象限）。
+  \item \textbf{直角}（$90^\circ$）终边在 $y$ 轴上，\alert{不属于任何象限}。
+  \item \textbf{钝角}（$90^\circ<\alpha<180^\circ$）是\alert{第二象限角}；但第二象限角\alert{不一定是钝角}（如 $480^\circ$ 也在第二象限）。
+\end{itemize}
+
+\vspace{0.3em}
+\textbf{第 2 题\quad 解析：}
+\begin{itemize}
+  \item 一周为 $7$ 天，$7k\,(k\in\mathbb{Z})$ 天前后星期数不变，故 $7k$ 天后、$7k$ 天前都是\alert{星期三}；
+  \item $100=14\times7+2$，余数为 $2$，星期三往后推 $2$ 天，故 $100$ 天后是\alert{星期五}。
+\end{itemize}
+
+\begin{ansbox}
+\footnotesize
+\textbf{答案：}1. 锐角是第一象限角，但第一象限角不一定是锐角；直角不属于任何象限；钝角是第二象限角，但第二象限角不一定是钝角。\quad 2. $7k$ 天后、$7k$ 天前都是星期三；$100$ 天后是星期五。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 解析 3 ----------------------------
+\begin{frame}[t]{练习解析：第 3 题}
+\small
+\textbf{第 3 题\quad 解析：} 先把各角化成 $0^\circ\sim360^\circ$ 范围内终边相同的角，再判定象限。
+
+\vspace{0.3em}
+\begin{itemize}
+  \item $(1)\ 420^\circ=360^\circ+60^\circ$，终边与 $60^\circ$ 相同，是\alert{第一象限角}；
+  \item $(2)\ -75^\circ$ 由顺时针旋转 $75^\circ$ 得到，是\alert{第四象限角}；
+  \item $(3)\ 855^\circ=2\times360^\circ+135^\circ$，终边与 $135^\circ$ 相同，是\alert{第二象限角}；
+  \item $(4)\ -510^\circ=-2\times360^\circ+210^\circ$，终边与 $210^\circ$ 相同，是\alert{第三象限角}。
+\end{itemize}
+
+\begin{ansbox}
+\small
+\textbf{答案：}(1) 第一象限角；(2) 第四象限角；(3) 第二象限角；(4) 第三象限角。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 解析 4 ----------------------------
+\begin{frame}[t]{练习解析：第 4 题}
+\small
+\textbf{第 4 题\quad 解析：} 在 $0^\circ\sim360^\circ$ 范围内，加上或减去整数个 $360^\circ$，找到终边相同的角，再判定象限。
+
+\vspace{0.3em}
+\begin{itemize}
+  \item $(1)\ -54^\circ18'+360^\circ=305^\circ42'$，终边在第四象限，是\alert{第四象限角}；
+  \item $(2)\ 395^\circ8'-360^\circ=35^\circ8'$，终边在第一象限，是\alert{第一象限角}；
+  \item $(3)\ -1190^\circ30'+4\times360^\circ=249^\circ30'$，终边在第三象限，是\alert{第三象限角}。
+\end{itemize}
+
+\begin{ansbox}
+\small
+\textbf{答案：}
+(1) $305^\circ42'$，第四象限角；\quad
+(2) $35^\circ8'$，第一象限角；\quad
+(3) $249^\circ30'$，第三象限角。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 解析 5 ----------------------------
+\begin{frame}[t]{练习解析：第 5 题}
+\small
+\footnotesize
+\textbf{第 5 题\quad 解析：} 先写出终边相同的角的集合，再取适当的整数 $k$，使 $-720^\circ\leq\beta<360^\circ$。
+
+\vspace{0.3em}
+\textbf{(1)}\ $1303^\circ18'-3\times360^\circ=223^\circ18'$，故
+$S=\{\beta\mid\beta=223^\circ18'+k\cdot360^\circ,\ k\in\mathbb{Z}\}$。取 $k=-2,-1,0$，得 $\beta=-496^\circ42',\ -136^\circ42',\ 223^\circ18'$。
+
+\vspace{0.3em}
+\textbf{(2)}\ $-225^\circ=135^\circ-360^\circ$，故
+$S=\{\beta\mid\beta=135^\circ+k\cdot360^\circ,\ k\in\mathbb{Z}\}$。取 $k=-1,0,1$，得 $\beta=-585^\circ,\ -225^\circ,\ 135^\circ$。
+
+\begin{ansbox}
+\footnotesize
+\textbf{答案：}(1) $S=\{\beta\mid\beta=223^\circ18'+k\cdot360^\circ,\ k\in\mathbb{Z}\}$，$\beta=-496^\circ42',-136^\circ42',223^\circ18'$；(2) $S=\{\beta\mid\beta=135^\circ+k\cdot360^\circ,\ k\in\mathbb{Z}\}$，$\beta=-585^\circ,-225^\circ,135^\circ$。
+\end{ansbox}
+\end{frame}
+
+
+
+\end{document}
