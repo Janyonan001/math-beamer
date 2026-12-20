@@ -122,8 +122,9 @@
 % 9. 帧标题：白底、主色字、定高（正文起始位置不抖）
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
+  \vspace*{2pt}
   \usebeamerfont*{frametitle}%
-  \begin{beamercolorbox}[wd=\paperwidth,sep=0ex,ht=1em,dp=2pt,
+  \begin{beamercolorbox}[wd=\textwidth,sep=0ex,ht=1em,dp=2pt,
                         leftskip=0.5em,rightskip=2em]{frametitle}%
     \strut\insertframetitle
   \end{beamercolorbox}%

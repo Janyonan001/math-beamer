@@ -1,0 +1,479 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.2.1 三角函数的概念（第 1 课时）
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：全部用 tikz 绘制
+%%  体例：概念讲解 + 例题 + 课后练习（每题一帧，含详细解答）
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}% 提供弧的
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usepackage{tkz-euclide}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={5.2.1 三角函数的概念（第 1 课时）},
+	pdfsubject={第五章 三角函数},
+	colorlinks=true,citecolor=black,urlcolor=xyyg,
+}
+
+% 目录与导航条文字颜色
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][答案]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=middle,
+    axis line style={-Stealth,line width=0.6pt},
+    xtick=\empty,ytick=\empty,
+    clip mode=individual,
+  },
+  every axis plot/.append style={line width=1pt},
+}
+
+\title[5.2.1 三角函数的概念（第 1 课时）]{5.2.1\quad 三角函数的概念（第 1 课时）}
+\subtitle{第五章\quad 三角函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-19}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%\begin{frame}[t]{本讲内容}
+%  \tableofcontents
+%\end{frame}
+
+% ============================ 一、问题引入 ============================
+\section{问题引入：单位圆上点的运动}
+
+\begin{frame}[t]{单位圆上点 $P$ 的运动}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\small
+在弧度制下，我们已经将角的范围扩展到全体实数。下面借助这些知识研究单位圆上点的运动。
+
+\vspace{1em}
+如图 5.2-1，单位圆 $\odot O$ 上的点 $P$ 以 $A$ 为起点做\alert{逆时针方向}旋转，需要建立一个数学模型，刻画点 $P$ 的位置变化情况。
+
+\vspace{1em}
+根据研究函数的经验，我们利用\alert{直角坐标系}来研究上述问题。
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[black] (0,0) circle (1.15);
+\draw[->] (0,0)--(1.15,0) node[below right]{$A$};
+\draw[->] (0,0)--({1.15*cos(55)},{1.15*sin(55)}) node[above right]{$P$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-1}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 二、建立直角坐标系 ============================
+\section{直角坐标系下的三角函数定义}
+
+\begin{frame}[t]{建立直角坐标系}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\small
+如图 5.2-2，以单位圆的圆心 $O$ 为原点，以射线 $OA$ 为 $x$ 轴的非负半轴，建立直角坐标系。点 $A$ 的坐标为 $(1,0)$，点 $P$ 的坐标为 $(x,y)$。
+
+\vspace{0.8em}
+射线 $OA$ 从 $x$ 轴的非负半轴开始，绕点 $O$ 按逆时针方向旋转角 $\alpha$，终止位置为 $OP$。
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-1.5,0)--(1.5,0) node[right]{$x$};
+\draw[->] (0,-1.5)--(0,1.5) node[above]{$y$};
+\draw (0,0) circle (1.05);
+\coordinate (P) at ({1.05*cos(125)},{1.05*sin(125)});
+\node[left] at (P) {$P(x,y)$};
+\fill (P) circle(1pt);
+\draw[] (0,0)--($(0,0)!1.4!(P)$) ;
+\node[below right] at (1.05,0) {$A(1,0)$};
+\draw[figp,-stealth] (0.45,0) arc[start angle=0,end angle=125,radius=0.45]node[pos=0.5,anchor=west]{$\alpha$};
+%\node at (0.72,0.25) {$\alpha$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-2}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 探究 ----------------------------
+\begin{frame}[t]{探究：特殊角对应的点 $P$ 的坐标}
+\begin{notebox}
+\footnotesize
+当 $\alpha=\dfrac{\pi}{6}$ 时，点 $P$ 的坐标是什么？当 $\alpha=\dfrac{\pi}{2}$ 或 $\dfrac{2\pi}{3}$ 时，点 $P$ 的坐标又是什么？它们是唯一确定的吗？
+
+\vspace{0.4em}
+一般地，任意给定一个角 $\alpha$，它的终边 $OP$ 与单位圆交点 $P$ 的坐标能唯一确定吗？
+\end{notebox}
+
+\vspace{0.5em}
+\footnotesize
+利用勾股定理可以发现：
+\[
+\alpha=\frac{\pi}{6}\Rightarrow P\Big(\frac{\sqrt3}{2},\frac12\Big),\quad
+\alpha=\frac{\pi}{2}\Rightarrow P(0,1),\quad
+\alpha=\frac{2\pi}{3}\Rightarrow P\Big(-\frac12,\frac{\sqrt3}{2}\Big).
+\]
+它们都是\alert{唯一确定}的。一般地，任意给定一个角 $\alpha\in\mathbb{R}$，终边 $OP$ 与单位圆交点 $P$ 的横坐标 $x$、纵坐标 $y$ 都是唯一确定的，所以 $x$、$y$ 都是角 $\alpha$ 的函数。
+\end{frame}
+
+% ---------------------------- 定义 ----------------------------
+\begin{frame}[t]{正弦、余弦、正切函数的定义}
+\footnotesize
+设 $\alpha$ 是一个任意角，$\alpha\in\mathbb{R}$，它的终边 $OP$ 与单位圆相交于点 $P(x,y)$。
+
+\vspace{0.5em}
+\begin{keybox}
+\small
+\begin{enumerate}\setlength{\itemsep}{4pt}
+  \item 把点 $P$ 的\alert{纵坐标} $y$ 叫做 $\alpha$ 的\alert{正弦函数}（sine function），记作 $\sin\alpha$，即 $y=\sin\alpha$；
+  \item 把点 $P$ 的\alert{横坐标} $x$ 叫做 $\alpha$ 的\alert{余弦函数}（cosine function），记作 $\cos\alpha$，即 $x=\cos\alpha$；
+  \item 把点 $P$ 的纵坐标与横坐标的\alert{比值} $\dfrac{y}{x}$ 叫做 $\alpha$ 的\alert{正切}，记作 $\tan\alpha$，即 $\dfrac{y}{x}=\tan\alpha\ (x\neq0)$。
+\end{enumerate}
+\end{keybox}
+\end{frame}
+
+\begin{frame}[t]{定义域与正切的限制}
+\footnotesize
+当 $\alpha=\dfrac{\pi}{2}+k\pi\ (k\in\mathbb{Z})$ 时，$\alpha$ 的终边在 $y$ 轴上，这时点 $P$ 的横坐标 $x$ 等于 $0$，所以 $\dfrac{y}{x}=\tan\alpha$ \alert{无意义}。除此之外，对于确定的角 $\alpha$，$\dfrac{y}{x}$ 的值也是唯一确定的。
+
+\vspace{0.6em}
+正弦函数、余弦函数和正切函数统称为\alert{三角函数}（trigonometric function），通常记为：
+
+\vspace{0.4em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{ansbox}[函数与定义域]
+\small
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 正弦函数 $y=\sin x,\ x\in\mathbb{R}$；
+  \item 余弦函数 $y=\cos x,\ x\in\mathbb{R}$；
+  \item 正切函数 $y=\tan x$，
+  \[
+  x\in\Big\{x\ \big|\ x\neq\frac{\pi}{2}+k\pi,\ k\in\mathbb{Z}\Big\}.
+  \]
+\end{itemize}
+\end{ansbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{notebox}
+\footnotesize
+与初中锐角三角函数的联系：设 $x\in(0,\frac{\pi}{2})$，按锐角三角函数定义求得的正弦记为 $z_1$，按本节定义求得的正弦记为 $y_1$。单位圆上 $P(x,y)$ 到 $x$ 轴、$y$ 轴的直角三角形与锐角三角形相似，故 $z_1=y_1$；余弦、正切也有相同结论。
+\end{notebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 三、例题 ============================
+\section{典型例题}
+
+% ---------------------------- 例 1 ----------------------------
+\begin{frame}[t]{例 1：求 $\dfrac{5\pi}{3}$ 的三个三角函数值}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\small
+\textbf{例 1}\quad 求 $\dfrac{5\pi}{3}$ 的正弦、余弦和正切值。
+
+\vspace{0.6em}
+\begin{ansbox}[解析]
+\footnotesize
+在直角坐标系中，作 $\angle AOB=\dfrac{5\pi}{3}$（图 5.2-3）。易知 $\angle AOB$ 的终边与单位圆的交点坐标为 $\Big(\dfrac12,-\dfrac{\sqrt3}{2}\Big)$。所以
+\[
+\sin\frac{5\pi}{3}=-\frac{\sqrt3}{2},
+\]
+\[
+\cos\frac{5\pi}{3}=\frac12,\qquad
+\tan\frac{5\pi}{3}=-\sqrt3.
+\]
+\end{ansbox}
+\end{column}
+\begin{column}{0.38\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-1.5,0)--(1.5,0) node[right]{$x$};
+\draw[->] (0,-1.5)--(0,1.5) node[above]{$y$};
+\draw (0,0) circle (1.05);
+\coordinate (B) at ({1.05*cos(-60)},{1.05*sin(-60)});
+\draw[->] (0,0)--(B) node[below right]{$B$};
+\draw[dashed] (B)--({1.05*cos(-60)},0);
+\draw[figp,-stealth] (0.7,0) arc[start angle=0,end angle=300,radius=0.7];
+\node[anchor=east] at (0.1,0.30) {$\frac{5\pi}{3}$};
+\draw[cyan,-stealth] (0.3,0) arc[start angle=0,end angle=-60,radius=0.3];
+\node[anchor=west] at (0.1,-0.30) {\scriptsize$-60^\circ$};
+\node[below right] at (1.05,0) {$A$};
+\node[below left] at (0,0) {\scriptsize$O$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-3}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------- 例 2 ----------------------------
+\begin{frame}[t]{例 2：终边上任意一点的三角函数值}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\small
+\textbf{例 2}\quad 如图 5.2-4，设 $\alpha$ 是一个任意角，它的终边上任意一点 $P$（不与原点 $O$ 重合）的坐标为 $(x,y)$，点 $P$ 与原点的距离为 $r$.求证：
+\[
+\sin\alpha=\frac{y}{r},\quad \cos\alpha=\frac{x}{r},\quad \tan\alpha=\frac{y}{x}.
+\]
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-1.6,0)--(1.4,0) node[right]{$x$};
+\draw[->] (0,-1.6)--(0,1.4) node[above]{$y$};
+\coordinate[label=-90:$P$] (P) at ({1.5*cos(225)},{1.5*sin(225)}) ;
+\fill (P) circle(1.5pt);
+\draw[] (0,0)--($(0,0)!1.2!(P)$) ;
+\draw[figp,-stealth] (0.5,0) arc[start angle=0,end angle=225,radius=0.5]node[pos=0.5,anchor=east]{$\alpha$};
+%\node at (0.55,0.28) {$\alpha$};
+\node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-4}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{例 2 证明：相似三角形法}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\footnotesize
+\textbf{分析：} 如图 5.2-5，由 $\triangle OMP\backsim\triangle OM_0P_0$，根据三角函数的定义可以得到证明。
+
+\vspace{0.4em}
+\textbf{证明：} 设角 $\alpha$ 的终边与单位圆交于点 $P_0(x_0,y_0)$。分别过点 $P$、$P_0$ 作 $x$ 轴的垂线 $PM$、$P_0M_0$，垂足分别为 $M$、$M_0$，则
+\[
+|P_0M_0|=|y_0|,\quad |PM|=|y|,\quad |OM_0|=|x_0|,\quad |OM|=|x|,
+\]
+且 $\triangle OMP\backsim\triangle OM_0P_0$。于是
+\[
+\frac{|P_0M_0|}{1}=\frac{|PM|}{r}\ \Rightarrow\ |y_0|=\frac{|y|}{r}.
+\]
+因为 $y_0$ 与 $y$ 同号，所以 $y_0=\dfrac{y}{r}$，即 $\sin\alpha=\dfrac{y}{r}$。同理可得
+\[
+\cos\alpha=\frac{x}{r},\qquad \tan\alpha=\frac{y}{x}.
+\]
+\end{column}
+\begin{column}{0.4\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+\draw[->] (-1.8,0)--(1.4,0) node[right]{$x$};
+\draw[->] (0,-1.8)--(0,1.2) node[above]{$y$};
+\draw (0,0) circle (0.95);
+\coordinate (P0) at ({0.95*cos(225)},{0.95*sin(225)});
+\coordinate (P) at ({1.55*cos(225)},{1.55*sin(225)});
+\coordinate (M0) at ({0.95*cos(225)},0);
+\coordinate (M) at ({1.55*cos(225)},0);
+\coordinate (O) at (0,0);
+\fill (0.95,0) circle(1pt);
+\fill (P) circle(1pt);
+\draw (0,0)--($(0,0)!1.2!(P)$);
+\draw[figp] (P0)--(M0);
+\draw[figb] (P)--(M);
+\node[above] at (M0) {$M_0$};
+\node[above left] at (M) {$M$};
+\node[below] at (P0) {$P_0$};
+\node[below] at (P) {$P$};
+\node[below right] at (0.95,0) {$A(1,0)$};
+\node[below right] at (0,0) {$O$};
+\tkzMarkRightAngle[size=0.1](O,M0,P0)
+\tkzMarkRightAngle[size=0.1](O,M,P)
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-5}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{例 2 结论：终边上点的坐标决定三角函数值}\vspace{-2em}
+\begin{keybox}
+\small
+三角函数值由终边位置唯一确定，\alert{不随终边上所取点 $P$ 的位置改变而改变}；其中 $r=\sqrt{x^2+y^2}$。
+\end{keybox}
+
+\vspace{-1em}
+\begin{ansbox}[两组定义对照]
+\footnotesize
+\renewcommand{\arraystretch}{1.4}
+\begin{center}
+\begin{tabular}{l|cc}
+\toprule
+& 单位圆上的点 $P(x,y)$ & 终边上任意一点 $P(x,y)$，距离 $r$\\
+\midrule
+正弦 & $\sin\alpha=y$ & $\sin\alpha=\dfrac{y}{r}$\\
+余弦 & $\cos\alpha=x$ & $\cos\alpha=\dfrac{x}{r}$\\
+正切 & $\tan\alpha=\dfrac{y}{x}$ & $\tan\alpha=\dfrac{y}{x}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ansbox}
+\end{frame}
+
+% ============================ 四、课堂小结 ============================
+\section{课堂小结}
+
+\begin{frame}[t]{本讲小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{概念与定义}
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item 单位圆与角 $\alpha$ 终边交于 $P(x,y)$；
+  \item $\sin\alpha=y$，$\cos\alpha=x$，$\tan\alpha=\dfrac{y}{x}$；
+  \item 终边上任意一点：$r=\sqrt{x^2+y^2}$，\\$\sin\alpha=\dfrac{y}{r}$，$\cos\alpha=\dfrac{x}{r}$，$\tan\alpha=\dfrac{y}{x}$\rule[20pt]{0pt}{0pt}.
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{定义域}
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item 正弦、余弦：$x\in\mathbb{R}$；
+  \item 正切：$x\neq\dfrac{\pi}{2}+k\pi$，$k\in\mathbb{Z}$；
+  \item 三角函数值由终边位置唯一确定，与所取点的位置无关。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 五、课后练习 ============================
+\section{课后练习（每题附详细解答）}
+
+% ---------------------------- 练习 1 ----------------------------
+\begin{frame}[t]{练习 1：轴线角的三个三角函数值}
+\small
+\textbf{1.} 利用三角函数定义，求 $0$，$\dfrac{\pi}{2}$，$\pi$，$\dfrac{3\pi}{2}$ 的三个三角函数值。
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+按定义先求终边与单位圆的交点 $P(x,y)$，再由 $\sin\alpha=y$、$\cos\alpha=x$、$\tan\alpha=\dfrac{y}{x}$ 计算：
+
+\vspace{-1em}
+\renewcommand{\arraystretch}{1.4}
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+\toprule
+$\alpha$ & 交点 $P(x,y)$ & $\sin\alpha$ & $\cos\alpha$ & $\tan\alpha$\\
+\midrule
+$0$ & $(1,0)$ & $0$ & $1$ & $0$\\
+$\dfrac{\pi}{2}$ & $(0,1)$ & $1$ & $0$ & 无意义\\
+$\pi$ & $(-1,0)$ & $0$ & $-1$ & $0$\\
+$\dfrac{3\pi}{2}$ & $(0,-1)$ & $-1$ & $0$ & 无意义\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 2 ----------------------------
+\begin{frame}[t]{练习 2：求 $\dfrac{7\pi}{6}$ 的三个三角函数值}
+\small
+\textbf{2.} 利用三角函数定义，求 $\dfrac{7\pi}{6}$ 的三个三角函数值。
+
+\vspace{0.5em}
+\begin{ansbox}[解答]
+\footnotesize
+因为 $\dfrac{7\pi}{6}=\pi+\dfrac{\pi}{6}$，终边在第三象限。在终边上取单位圆交点，其横坐标、纵坐标均为负：
+\[
+P\Big(-\frac{\sqrt3}{2},-\frac12\Big).
+\]
+由三角函数定义：
+\[
+\sin\frac{7\pi}{6}=y=-\frac12,\qquad
+\cos\frac{7\pi}{6}=x=-\frac{\sqrt3}{2},
+\]
+\[
+\tan\frac{7\pi}{6}=\frac{y}{x}
+=\frac{-1/2}{-\sqrt3/2}=\frac{\sqrt3}{3}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 3 ----------------------------
+\begin{frame}[t]{练习 3：已知终边上一点 $P(-12,5)$}
+\small
+\textbf{3.} 已知角 $\theta$ 的终边过点 $P(-12,5)$，求角 $\theta$ 的三角函数值。
+
+\vspace{0.5em}
+\begin{ansbox}[解答]
+\footnotesize
+由点 $P(-12,5)$，得 $x=-12$，$y=5$。点 $P$ 到原点的距离
+\[
+r=\sqrt{x^2+y^2}=\sqrt{(-12)^2+5^2}=\sqrt{144+25}=13.
+\]
+由终边上任意一点的三角函数定义：
+\[
+\sin\theta=\frac{y}{r}=\frac{5}{13},\qquad
+\cos\theta=\frac{x}{r}=-\frac{12}{13},
+\]
+\[
+\tan\theta=\frac{y}{x}=\frac{5}{-12}=-\frac{5}{12}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 4 ----------------------------
+\begin{frame}[t]{练习 4：匀速圆周运动中点 $P$ 的位置}
+\small
+\textbf{4.} 已知点 $P$ 在半径为 $2$ 的圆上按顺时针方向做匀速圆周运动，角速度为 $1\ \mathrm{rad/s}$。求 $2\ \mathrm{s}$ 时点 $P$ 所在的位置。
+
+\vspace{0.5em}
+\begin{ansbox}[解答]
+\footnotesize
+设初始时点 $P$ 位于 $x$ 轴正半轴上的点 $(2,0)$；顺时针方向旋转，角取负值。经过 $2\ \mathrm{s}$，转过的角为 $\alpha=-1\times2=-2\ \mathrm{rad}$。
+
+\vspace{0.3em}
+由三角函数定义（半径 $R=2$），点 $P$ 的坐标为
+\[
+P(2\cos\alpha,\ 2\sin\alpha)
+=(2\cos(-2),\ 2\sin(-2))
+=(2\cos2,\ -2\sin2)\approx(-0.832,\ -1.819),
+\]
+即 $2\ \mathrm{s}$ 时点 $P$ 位于\alert{第三象限}内（终边对应角 $-2\ \mathrm{rad}$）。
+\end{ansbox}
+\end{frame}
+
+\end{document}

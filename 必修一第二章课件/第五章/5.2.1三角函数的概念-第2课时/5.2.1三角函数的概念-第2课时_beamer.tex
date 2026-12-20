@@ -1,0 +1,482 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.2.1 三角函数的概念（第 2 课时）
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：全部用 tikz 绘制
+%%  体例：象限符号 + 公式一 + 例题 + 课后练习（每题一帧，含详细解答）
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}% 提供弧的
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={5.2.1 三角函数的概念（第 2 课时）},
+	pdfsubject={第五章 三角函数},
+	colorlinks=true,linkcolor=black,citecolor=black,urlcolor=xyyg,
+}
+
+% 目录与导航条文字颜色
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][答案]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=middle,
+    axis line style={-Stealth,line width=0.6pt},
+    xtick=\empty,ytick=\empty,
+    clip mode=individual,
+  },
+  every axis plot/.append style={line width=1pt},
+}
+
+\title[5.2.1 三角函数的概念（第 2 课时）]{5.2.1\quad 三角函数的概念（第 2 课时）}
+\subtitle{第五章\quad 三角函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-19}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{本讲内容}
+  \tableofcontents
+\end{frame}
+
+% ============================ 一、复习回顾 ============================
+\section{复习回顾}
+
+\begin{frame}[t]{三角函数的定义回顾}
+\begin{keybox}
+\small
+设角 $\alpha$ 的终边与单位圆交于点 $P(x,y)$，终边上任意一点到原点距离为 $r=\sqrt{x^2+y^2}$，则
+\[
+\sin\alpha=y=\frac{y}{r},\qquad
+\cos\alpha=x=\frac{x}{r},\qquad
+\tan\alpha=\frac{y}{x}\ (x\neq0).
+\]
+\end{keybox}
+
+\vspace{0.6em}
+\footnotesize
+学习了三角函数的定义，接下来研究它们的一些性质：函数的定义域、函数值在各象限的符号，以及终边相同的角之间的关系。
+\end{frame}
+
+% ============================ 二、定义域与象限符号 ============================
+\section{三角函数的定义域与符号}
+
+\begin{frame}[t]{探究：定义域与各象限的符号}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\footnotesize
+根据任意角的三角函数定义，将正弦、余弦、正切函数在弧度制下的定义域填入表 5.2-1，再将三种函数的值在各象限的符号填入图 5.2-6 的括号。
+
+\vspace{0.5em}
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+三角函数 & 定义域\\
+\midrule
+$\sin\alpha$ & $\mathbb{R}$\\[3pt]
+$\cos\alpha$ & $\mathbb{R}$\\[3pt]
+$\tan\alpha$ & $\Big\{x\ \big|\ x\neq\frac{\pi}{2}+k\pi,\ k\in\mathbb{Z}\Big\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\centerline{\scriptsize 表 5.2-1}
+\end{column}
+\begin{column}{0.58\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize]
+% 正弦
+\begin{scope}[shift={(-2.2,0)}]
+\draw[->] (-1.2,0)--(1.2,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,1.2) node[above]{$y$};
+\node at (0.65,0.55) {$+$}; \node at (-0.65,0.55) {$+$};
+\node at (-0.65,-0.55) {$-$}; \node at (0.65,-0.55) {$-$};
+\node at (0,-1.5) {$\sin\alpha$};
+\end{scope}
+% 余弦
+\begin{scope}[shift={(0,0)}]
+\draw[->] (-1.2,0)--(1.2,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,1.2) node[above]{$y$};
+\node at (0.65,0.55) {$+$}; \node at (-0.65,0.55) {$-$};
+\node at (-0.65,-0.55) {$-$}; \node at (0.65,-0.55) {$+$};
+\node at (0,-1.5) {$\cos\alpha$};
+\end{scope}
+% 正切
+\begin{scope}[shift={(2.2,0)}]
+\draw[->] (-1.2,0)--(1.2,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,1.2) node[above]{$y$};
+\node at (0.65,0.55) {$+$}; \node at (-0.65,0.55) {$-$};
+\node at (-0.65,-0.55) {$+$}; \node at (0.65,-0.55) {$-$};
+\node at (0,-1.5) {$\tan\alpha$};
+\end{scope}
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-6}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{各象限符号规律}
+\begin{keybox}
+\small
+由图 5.2-6 可得三角函数值在各象限的符号规律：
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \alert{第一象限}：$\sin\alpha>0$，$\cos\alpha>0$，$\tan\alpha>0$（全正）；
+  \item \alert{第二象限}：$\sin\alpha>0$，$\cos\alpha<0$，$\tan\alpha<0$（正弦正）；
+  \item \alert{第三象限}：$\sin\alpha<0$，$\cos\alpha<0$，$\tan\alpha>0$（正切正）；
+  \item \alert{第四象限}：$\sin\alpha<0$，$\cos\alpha>0$，$\tan\alpha<0$（余弦正）。
+\end{itemize}
+\end{keybox}
+
+\vspace{0.3em}
+\begin{notebox}
+\footnotesize
+口诀：\alert{一全正，二正弦，三正切，四余弦}；轴线角的函数值按定义直接计算。
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 例 3 ----------------------------
+\begin{frame}[t]{例 3：第三象限角的充要条件}
+\small
+\textbf{例 3}\quad 求证：角 $\theta$ 为第三象限角的充要条件是
+\[
+\begin{cases}
+\sin\theta<0,\\
+\tan\theta>0.
+\end{cases}
+\]
+
+\vspace{0.5em}
+\begin{ansbox}[证明]
+\footnotesize
+\textbf{充分性：} 如果两式都成立，那么 $\theta$ 为第三象限角。
+
+\vspace{0.3em}
+因为 $\sin\theta<0$ 成立，所以 $\theta$ 的终边可能位于第三或第四象限，也可能与 $y$ 轴的负半轴重合；又因为 $\tan\theta>0$ 成立，所以 $\theta$ 的终边可能位于第一或第三象限。两式都成立，终边只能位于第三象限，于是角 $\theta$ 为第三象限角。
+
+\vspace{0.3em}
+\textbf{必要性：} 若 $\theta$ 为第三象限角，则由第三象限符号规律，必有 $\sin\theta<0$ 且 $\tan\theta>0$。故两式是角 $\theta$ 为第三象限角的充要条件。
+\end{ansbox}
+\end{frame}
+
+% ============================ 三、公式一 ============================
+\section{终边相同的角：公式一}
+
+\begin{frame}[t]{公式一：终边相同的角三角函数值相等}
+\begin{keybox}
+\small
+由三角函数的定义可以知道：\alert{终边相同的角的同一三角函数的值相等}。由此得到一组公式（公式一，$k\in\mathbb{Z}$）：
+\[
+\sin(\alpha+k\cdot2\pi)=\sin\alpha,\quad
+\cos(\alpha+k\cdot2\pi)=\cos\alpha,\quad
+\tan(\alpha+k\cdot2\pi)=\tan\alpha.
+\]
+\end{keybox}
+
+\vspace{0.4em}
+\begin{notebox}
+\footnotesize
+三角函数值有“周而复始”的规律：终边每绕原点旋转一周，函数值重复出现。利用公式一，可把求任意角的三角函数值，转化为求 $0\sim2\pi$ 内角的三角函数值。
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 例 4 ----------------------------
+\begin{frame}[t]{例 4：确定三角函数值的符号}
+\small
+\textbf{例 4}\quad 确定下列三角函数值的符号，然后用计算工具验证：
+\[
+(1)\ \cos250^\circ;\qquad (2)\ \sin\Big(-\frac{\pi}{4}\Big);
+\]
+\[
+(3)\ \tan(-672^\circ);\qquad (4)\ \tan3\pi.
+\]
+
+\vspace{0.5em}
+\begin{ansbox}[解析]
+\footnotesize
+\textbf{(1)}\ 因为 $250^\circ$ 是第三象限角，所以 $\alert{\cos250^\circ<0}$。
+
+\vspace{0.2em}
+\textbf{(2)}\ 因为 $-\dfrac{\pi}{4}$ 是第四象限角，所以 $\alert{\sin\Big(-\dfrac{\pi}{4}\Big)<0}$。
+
+\vspace{0.2em}
+\textbf{(3)}\ $\tan(-672^\circ)=\tan(48^\circ-2\times360^\circ)=\tan48^\circ$，而 $48^\circ$ 是第一象限角，所以 $\alert{\tan(-672^\circ)>0}$。
+
+\vspace{0.2em}
+\textbf{(4)}\ $\tan3\pi=\tan(\pi+2\pi)=\tan\pi$，而 $\pi$ 的终边在 $x$ 轴上，所以 $\alert{\tan\pi=0}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 例 5 ----------------------------
+\begin{frame}[t]{例 5：求三角函数值}
+\small
+\textbf{例 5}\quad 求下列三角函数值：
+\[
+(1)\ \sin1480^\circ10'\ \text{（精确到 $0.001$）};\qquad
+(2)\ \cos\frac{9\pi}{4};\qquad
+(3)\ \tan\Big(-\frac{11\pi}{6}\Big).
+\]
+
+\vspace{0.5em}
+\begin{ansbox}[解析]
+\footnotesize
+\textbf{(1)}
+\[
+\sin1480^\circ10'=\sin(40^\circ10'+4\times360^\circ)
+=\sin40^\circ10'\approx\alert{0.645}.
+\]
+
+\vspace{0.3em}
+\textbf{(2)}
+\[
+\cos\frac{9\pi}{4}=\cos\Big(\frac{\pi}{4}+2\pi\Big)
+=\cos\frac{\pi}{4}=\alert{\frac{\sqrt2}{2}}.
+\]
+
+\vspace{0.3em}
+\textbf{(3)}
+\[
+\tan\Big(-\frac{11\pi}{6}\Big)
+=\tan\Big(\frac{\pi}{6}-2\pi\Big)
+=\tan\frac{\pi}{6}=\alert{\frac{\sqrt3}{3}}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 四、课堂小结 ============================
+\section{课堂小结}
+
+\begin{frame}[t]{本讲小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{符号规律}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 一全正，二正弦，三正切，四余弦；
+  \item 正弦上正下负，余弦右正左负，正切同号为正、异号为负；
+  \item 轴线角函数值按定义计算。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{公式一（终边相同）}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item $\sin(\alpha+k\cdot2\pi)=\sin\alpha$；
+  \item $\cos(\alpha+k\cdot2\pi)=\cos\alpha$；
+  \item $\tan(\alpha+k\cdot2\pi)=\tan\alpha$，$k\in\mathbb{Z}$；
+  \item 作用：把任意角化到 $0\sim2\pi$ 内再求值。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 五、课后练习 ============================
+\section{课后练习（每题附详细解答）}
+
+% ---------------------------- 练习 1 ----------------------------
+\begin{frame}[t]{练习 1：填表求三角函数值}
+\small
+\textbf{1.} 填表：$\alpha$ 分别取 $2\pi$，$\dfrac{13\pi}{6}$，$-\pi$，$-\dfrac{4\pi}{3}$，$\dfrac{15\pi}{4}$。
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+先用公式一化到 $0\sim2\pi$ 内终边相同的角，再查表求值：
+
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1.05}
+\begin{center}
+\begin{tabular}{c|ccccc}
+\toprule
+$\alpha$ & $2\pi$ & $\dfrac{13\pi}{6}$ & $-\pi$ & $-\dfrac{4\pi}{3}$ & $\dfrac{15\pi}{4}$\\
+\midrule
+$\sin\alpha$ & $0$ & $\dfrac12$ & $0$ & $\dfrac{\sqrt3}{2}$ & $-\dfrac{\sqrt2}{2}$\\
+$\cos\alpha$ & $1$ & $\dfrac{\sqrt3}{2}$ & $-1$ & $-\dfrac12$ & $\dfrac{\sqrt2}{2}$\\
+$\tan\alpha$ & $0$ & $\dfrac{\sqrt3}{3}$ & $0$ & $-\sqrt3$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 2 ----------------------------
+\begin{frame}[t]{练习 2：三角形内角的三角函数符号}
+\small
+\textbf{2.}（口答）设 $\alpha$ 是三角形的一个内角，在 $\sin\alpha$，$\cos\alpha$，$\tan\alpha$，$\tan\dfrac{\alpha}{2}$ 中，哪些有可能取负值？
+
+\vspace{0.5em}
+\begin{ansbox}[解答]
+\footnotesize
+三角形内角满足 $0<\alpha<\pi$（即 $0^\circ<\alpha<180^\circ$）。
+
+\vspace{0.3em}
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item $\sin\alpha>0$（第一、二象限正弦均为正），不取负值；
+  \item $\cos\alpha$：当 $90^\circ<\alpha<180^\circ$（钝角）时为负，\alert{可能取负值}；
+  \item $\tan\alpha$：当 $90^\circ<\alpha<180^\circ$ 时为负，\alert{可能取负值}；
+  \item 由 $0<\dfrac{\alpha}{2}<\dfrac{\pi}{2}$，$\tan\dfrac{\alpha}{2}>0$，不取负值。
+\end{itemize}
+
+\vspace{0.3em}
+所以可能取负值的是 $\alert{\cos\alpha}$ 和 $\alert{\tan\alpha}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 3 ----------------------------
+\begin{frame}[t]{练习 3：确定三角函数值的符号}
+\small
+\textbf{3.} 确定下列三角函数值的符号：
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+$(1)\ \sin156^\circ$；\quad $(2)\ \cos\frac{16\pi}{5}$；\quad $(3)\ \cos(-450^\circ)$；
+\end{column}
+\begin{column}{0.5\textwidth}
+$(4)\ \tan\Big(-\frac{17\pi}{8}\Big)$；\quad $(5)\ \sin\Big(-\frac{4\pi}{3}\Big)$；\quad $(6)\ \tan556^\circ$。
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{(1)}\ $156^\circ$ 是第二象限角，$\alert{\sin156^\circ>0}$。
+
+\vspace{0.2em}
+\textbf{(2)}\ $\dfrac{16\pi}{5}=2\pi+\dfrac{6\pi}{5}$，第三象限角，$\alert{\cos\dfrac{16\pi}{5}<0}$。
+
+\vspace{0.2em}
+\textbf{(3)}\ $-450^\circ+2\times360^\circ=270^\circ$，终边在 $y$ 轴负半轴，$\alert{\cos(-450^\circ)=0}$。
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{(4)}\ $-\dfrac{17\pi}{8}+2\times2\pi=\dfrac{15\pi}{8}$，第四象限角，$\alert{\tan\Big(-\dfrac{17\pi}{8}\Big)<0}$。
+
+\vspace{0.2em}
+\textbf{(5)}\ $-\dfrac{4\pi}{3}+2\pi=\dfrac{2\pi}{3}$，第二象限角，$\alert{\sin\Big(-\dfrac{4\pi}{3}\Big)>0}$。
+
+\vspace{0.2em}
+\textbf{(6)}\ $556^\circ-360^\circ=196^\circ$，第三象限角，$\alert{\tan556^\circ>0}$。
+\end{column}
+\end{columns}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 4 ----------------------------
+\begin{frame}[t]{练习 4：象限角的充要条件}
+\small
+\textbf{4.} 对于 A.$\sin\theta>0$，B.$\sin\theta<0$，C.$\cos\theta>0$，D.$\cos\theta<0$，E.$\tan\theta>0$，F.$\tan\theta<0$，选择恰当的关系式字母填空：
+
+\vspace{0.3em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+(1) 第一象限角的充要条件：\underline{\hspace{1.4cm}}；
+
+(2) 第二象限角的充要条件：\underline{\hspace{1.4cm}}；
+\end{column}
+\begin{column}{0.5\textwidth}
+(3) 第三象限角的充要条件：\underline{\hspace{1.4cm}}；
+
+(4) 第四象限角的充要条件：\underline{\hspace{1.4cm}}。
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+由各象限符号规律（一全正、二正弦、三正切、四余弦）：
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+(1) 第一象限：$\sin>0$ 且 $\cos>0$，填 \alert{A、C}；
+
+(2) 第二象限：$\sin>0$ 且 $\cos<0$，填 \alert{A、D}；
+\end{column}
+\begin{column}{0.5\textwidth}
+(3) 第三象限：$\sin<0$ 且 $\cos<0$，填 \alert{B、D}；
+
+(4) 第四象限：$\sin<0$ 且 $\cos>0$，填 \alert{B、C}。
+\end{column}
+\end{columns}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 5 ----------------------------
+\begin{frame}[t]{练习 5：求三角函数值}
+\small
+\textbf{5.} 求下列三角函数值（可用计算工具，第 $(1)$ 题精确到 $0.0001$）：
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+$(1)\ \cos1109^\circ$；\quad $(2)\ \tan\frac{19\pi}{3}$；
+\end{column}
+\begin{column}{0.5\textwidth}
+$(3)\ \sin(-1050^\circ)$；\quad $(4)\ \tan\Big(-\frac{31\pi}{4}\Big)$。
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{(1)}\ $1109^\circ-3\times360^\circ=29^\circ$，
+\[
+\cos1109^\circ=\cos29^\circ\approx\alert{0.8746}.
+\]
+
+\textbf{(2)}\ $\dfrac{19\pi}{3}=3\times2\pi+\dfrac{\pi}{3}$，
+\[
+\tan\frac{19\pi}{3}=\tan\frac{\pi}{3}=\alert{\sqrt3}.
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{(3)}\ $-1050^\circ+3\times360^\circ=30^\circ$，
+\[
+\sin(-1050^\circ)=\sin30^\circ=\alert{\frac12}.
+\]
+
+\textbf{(4)}\ $-\dfrac{31\pi}{4}+4\times2\pi=\dfrac{\pi}{4}$，
+\[
+\tan\Big(-\frac{31\pi}{4}\Big)=\tan\frac{\pi}{4}=\alert{1}.
+\]
+\end{column}
+\end{columns}
+\end{ansbox}
+\end{frame}
+
+\end{document}
