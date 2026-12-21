@@ -154,7 +154,7 @@
 	以单位圆的圆心 $O$ 为原点，以射线 $OA$ 为 $x$ 轴的非负半轴建立直角坐标系. 点 $A(1,0)$，点 $P(x,y)$. 射线 $OA$ 绕点 $O$ 按逆时针方向旋转角 $\alpha$，终边为 $OP$.
 	\begin{columns}
 		\column{0.45\textwidth}
-		\begin{tikzpicture}[>=Stealth, scale=1.05]
+		\begin{tikzpicture}[>=Stealth, scale=1.05,baseline=(current bounding box.north)]
 			\draw[->] (-2.2,0)--(2.4,0) node[below right]{$x$};
 			\draw[->] (0,-2.2)--(0,2.4) node[above]{$y$};
 			\draw (0,0) circle (1.4);

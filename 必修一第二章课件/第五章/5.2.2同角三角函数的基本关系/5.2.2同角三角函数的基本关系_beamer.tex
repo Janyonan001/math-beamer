@@ -1,0 +1,468 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.2.2 同角三角函数的基本关系
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：全部用 tikz 绘制
+%%  体例：探究 + 平方关系/商数关系 + 例题 + 课后练习（每题一帧，含详细解答）
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}% 提供弧的
+\usepackage{mybeamertemplate}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={5.2.2 同角三角函数的基本关系},
+	pdfsubject={第五章 三角函数},
+	colorlinks=true,linkcolor=black,citecolor=black,urlcolor=xyyg,
+}
+
+% 目录与导航条文字颜色
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][答案]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+
+\pgfplotsset{
+  every axis/.append style={
+    axis lines=middle,
+    axis line style={-Stealth,line width=0.6pt},
+    xtick=\empty,ytick=\empty,
+    clip mode=individual,
+  },
+  every axis plot/.append style={line width=1pt},
+}
+
+\title[5.2.2 同角三角函数的基本关系]{5.2.2\quad 同角三角函数的基本关系}
+\subtitle{第五章\quad 三角函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-21}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[t]{本讲内容}
+  \tableofcontents
+\end{frame}
+
+% ============================ 一、复习回顾 ============================
+\section{复习回顾}
+
+\begin{frame}[t]{三角函数的定义回顾}
+\begin{keybox}
+\small
+设角 $\alpha$ 的终边与单位圆交于点 $P(x,y)$，由三角函数的定义：
+\[
+\sin\alpha=y,\qquad \cos\alpha=x,\qquad
+\tan\alpha=\frac{y}{x}=\frac{\sin\alpha}{\cos\alpha}\ (\cos\alpha\neq0).
+\]
+\end{keybox}
+
+\vspace{0.6em}
+\footnotesize
+公式一表明终边相同的角的同一三角函数值相等。那么，终边相同的角的三个三角函数值之间，是否也存在某种内在联系呢？本节课就来研究\alert{同一个角}的正弦、余弦、正切之间的基本关系。
+\end{frame}
+
+% ============================ 二、探究 ============================
+\section{探究：同角三角函数的内在联系}
+
+\begin{frame}[t]{探究：单位圆上的直角三角形}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\footnotesize
+三个三角函数值都由角 $\alpha$ 的终边与单位圆的交点唯一确定，因此它们之间必有内在联系。
+
+\vspace{0.5em}
+如图，设点 $P(x,y)$ 是角 $\alpha$ 的终边与单位圆的交点。过 $P$ 作 $x$ 轴的垂线，交 $x$ 轴于 $M$，则 $\triangle OMP$ 是直角三角形，且 $OP=1$。
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.15]
+  \draw[->] (-1.8,0)--(1.8,0) node[right]{$x$};
+  \draw[->] (0,-1.8)--(0,1.8) node[above]{$y$};
+  \draw (0,0) circle (1.3);
+  \coordinate (P) at ({1.3*cos(120)},{1.3*sin(120)});
+  \coordinate (M) at ({1.3*cos(120)},0);
+  %\draw[figb!70, thick] (M)--(P);
+  \draw[thick, xyyg_orange] (0,0)--($(0,0)!1.3!(P)$);
+  \draw[dashed] (P)--(M);
+  \draw[xyyg_orange!70,-stealth] (0.5,0) arc (0:120:0.5)node[pos=0.5,anchor=west]{$\alpha$};
+  %\node at (0.42,0.32) {$\alpha$};
+  \node[above right=5pt and -8pt] at (P) {$P(x,y)$};
+  \node[below] at (M) {$M$};
+  \node[below right=-3pt] at (1.3,0) {$A(1,0)$};
+  \node[below right] at (0,0) {$O$};
+  \node[right=-3pt,anchor=south west] at ($(0,0)!0.5!(P)$) {$1$};
+  \draw (M) -- ($(M)!2mm!(P)$) -- ([turn]-90:2mm) -- ([turn]-90:2mm) -- cycle;
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.2-7}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 三、基本关系式 ============================
+\section{同角三角函数的基本关系式}
+
+\begin{frame}[t]{平方关系：正弦、余弦的平方和等于 1}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\footnotesize
+在 $\mathrm{Rt}\triangle OMP$ 中，由勾股定理：
+\[
+OM^2+MP^2=1.
+\]
+因为 $OM=|x|$，$MP=|y|$，所以 $x^2+y^2=1$。
+
+\vspace{0.4em}
+由三角函数定义 $x=\cos\alpha$，$y=\sin\alpha$，得
+\[
+\sin^2\alpha+\cos^2\alpha=1.
+\]
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{平方关系}
+\[
+\alert{\sin^2\alpha+\cos^2\alpha=1}.
+\]
+当 $\alpha$ 的终边与坐标轴重合时，这个公式也成立。
+\end{keybox}
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{notebox}
+\footnotesize
+常用变形：$\sin^2\alpha=1-\cos^2\alpha$，$\cos^2\alpha=1-\sin^2\alpha$；开方时符号由 $\alpha$ 所在象限决定。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{商数关系：正弦与余弦的商等于正切}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\footnotesize
+根据三角函数的定义，当 $\alpha\neq k\pi+\dfrac{\pi}{2}\ (k\in\mathbb{Z})$ 时，$\cos\alpha\neq0$，于是
+\[
+\frac{\sin\alpha}{\cos\alpha}=\frac{y}{x}=\tan\alpha.
+\]
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{商数关系}
+\[
+\alert{\frac{\sin\alpha}{\cos\alpha}=\tan\alpha}
+\quad\left(\alpha\neq k\pi+\frac{\pi}{2}\right).
+\]
+\end{keybox}
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{notebox}
+\footnotesize
+也就是说：\alert{同一个角 $\alpha$ 的正弦、余弦的平方和等于 $1$，商等于角 $\alpha$ 的正切}。
+由平方关系还可推出 $1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}$（$\cos\alpha\neq0$）。
+\end{notebox}
+\end{frame}
+
+% ============================ 四、例题 ============================
+\section{例题讲解}
+
+% ---------------------------- 例 6 ----------------------------
+\begin{frame}[t]{例 6：已知正弦求余弦、正切}
+\small
+\textbf{例 6}\quad 已知 $\sin\alpha=-\dfrac{3}{5}$，求 $\cos\alpha$，$\tan\alpha$ 的值。
+
+\vspace{0.4em}
+\begin{ansbox}[分析]
+\footnotesize
+因为 $\sin\alpha<0$，且 $\sin\alpha\neq-1$，所以 $\alpha$ 是\alert{第三象限角}或\alert{第四象限角}。
+由 $\sin^2\alpha+\cos^2\alpha=1$，得
+\[
+\cos^2\alpha=1-\sin^2\alpha
+=1-\left(-\frac{3}{5}\right)^2=1-\frac{9}{25}=\frac{16}{25}.
+\]
+\end{ansbox}
+
+\vspace{0.15em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=0.75]
+  \draw[->] (-1.3,0)--(1.3,0) node[right]{$x$};
+  \draw[->] (0,-1.3)--(0,1.3) node[above]{$y$};
+  \draw (0,0) circle (1);
+  \coordinate (P) at ({cos(225)},{sin(225)});
+  \draw[thick, xyyg_orange] (0,0)--($(0,0)!1.3!(P)$);
+  \node[below ] at (P) {$P$};
+  \node[anchor=east] at (current bounding box.west) {第三象限};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=0.75]
+  \draw[->] (-1.3,0)--(1.3,0) node[right]{$x$};
+  \draw[->] (0,-1.3)--(0,1.3) node[above]{$y$};
+  \draw (0,0) circle (1);
+  \coordinate (P) at ({cos(315)},{sin(315)});
+  \draw[thick, xyyg_orange] (0,0)--($(0,0)!1.3!(P)$);
+  \node[below ] at (P) {$P$};
+  \node[anchor=east] at (current bounding box.west) {第四象限};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{例 6 解答：分象限讨论}
+\small
+\begin{ansbox}[解答]
+\footnotesize
+\textbf{若$\alpha$是第三象限角：}则$\cos\alpha<0$，故 $\cos\alpha=-\sqrt{\dfrac{16}{25}}=-\dfrac45$，$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\left(-\dfrac35\right)\left(-\dfrac54\right)=\alert{\dfrac34}$。
+
+\vspace{1em}
+\textbf{若$\alpha$是第四象限角：}则$\cos\alpha>0$，故 $\cos\alpha=\dfrac45$，$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\left(-\dfrac35\right)\cdot\dfrac54=\alert{-\dfrac34}$。
+\end{ansbox}
+
+\vspace{0.2em}
+\begin{notebox}
+\footnotesize
+\textbf{解题步骤：} 先由已知函数值的符号确定角所在的象限（可能有两解），再用平方关系开方求余弦，最后用商数关系求正切。
+\end{notebox}
+\end{frame}
+
+% ---------------------------- 例 7 ----------------------------
+\begin{frame}[t]{例 7：证明三角恒等式（证法 1）}
+\small
+\textbf{例 7}\quad 求证：
+\[
+\frac{\cos x}{1-\sin x}=\frac{1+\sin x}{\cos x}.
+\]
+
+\vspace{0.4em}
+\begin{ansbox}[证法 1：左边化为右边]
+\footnotesize
+由 $\cos x\neq0$，知 $\sin x\neq-1$，所以 $1+\sin x\neq0$。于是
+\[
+\begin{aligned}
+\text{左边}
+&=\frac{\cos x(1+\sin x)}{(1-\sin x)(1+\sin x)}
+=\frac{\cos x(1+\sin x)}{1-\sin^2x}\\
+&=\frac{\cos x(1+\sin x)}{\cos^2x}
+=\frac{1+\sin x}{\cos x}
+=\text{右边}.
+\end{aligned}
+\]
+所以原式成立。
+\end{ansbox}
+\end{frame}
+
+\begin{frame}[t]{例 7：证法 2 与说明}
+\small
+\begin{ansbox}[证法 2：交叉相乘比较]
+\footnotesize
+因为
+\[
+(1-\sin x)(1+\sin x)=1-\sin^2x=\cos^2x=\cos x\cdot\cos x,
+\]
+且 $1-\sin x\neq0$，$\cos x\neq0$，两边同除以 $(1-\sin x)\cos x$，即得
+\[
+\frac{\cos x}{1-\sin x}=\frac{1+\sin x}{\cos x}.
+\]
+\end{ansbox}
+
+\vspace{0.3em}
+\begin{notebox}
+\footnotesize
+今后，除特殊注明外，我们假定三角恒等式是在\alert{使两边都有意义}的情况下的恒等式。
+\end{notebox}
+\end{frame}
+
+% ============================ 五、课堂小结 ============================
+\section{课堂小结}
+
+\begin{frame}[t]{本讲小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{两个基本关系式}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 平方关系：$\sin^2\alpha+\cos^2\alpha=1$；
+  \item 商数关系：$\dfrac{\sin\alpha}{\cos\alpha}=\tan\alpha$；
+  \item 成立条件：商数关系要求 $\cos\alpha\neq0$。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{常用方法与变形}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item $1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}$；
+  \item 知一求二：先定象限，再开方；
+  \item 恒等式证明：化繁为简，或两边相乘比较。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 六、课后练习 ============================
+\section{课后练习（每题附详细解答）}
+
+% ---------------------------- 练习 1 ----------------------------
+\begin{frame}[t]{练习 1：已知余弦求正弦、正切}
+\small
+\textbf{1.} 已知 $\cos\alpha=-\dfrac{4}{5}$，且 $\alpha$ 为第三象限角，求 $\sin\alpha$，$\tan\alpha$ 的值。
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+由 $\sin^2\alpha+\cos^2\alpha=1$，得
+\[
+\sin^2\alpha=1-\cos^2\alpha
+=1-\left(-\frac{4}{5}\right)^2=1-\frac{16}{25}=\frac{9}{25}.
+\]
+因为 $\alpha$ 为第三象限角，$\sin\alpha<0$，所以 $\sin\alpha=-\sqrt{\dfrac{9}{25}}=-\alert{\dfrac{3}{5}}$。
+
+\vspace{0.2em}
+于是 $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{-\frac{3}{5}}{-\frac{4}{5}}=\alert{\dfrac{3}{4}}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 2 ----------------------------
+\begin{frame}[t]{练习 2：已知正切求正弦、余弦}
+\small
+\textbf{2.} 已知 $\tan\varphi=-\sqrt3$，求 $\sin\varphi$，$\cos\varphi$ 的值。
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+由 $1+\tan^2\varphi=\dfrac{1}{\cos^2\varphi}$，得
+\[
+\cos^2\varphi=\frac{1}{1+\tan^2\varphi}
+=\frac{1}{1+(-\sqrt3)^2}=\frac14,\qquad |\cos\varphi|=\frac12.
+\]
+因为 $\tan\varphi=-\sqrt3<0$，所以 $\varphi$ 是第二或第四象限角。
+
+\vspace{0.2em}
+\textbf{第二象限角：}$\cos\varphi=-\dfrac12$，$\sin\varphi=\tan\varphi\cos\varphi=(-\sqrt3)\left(-\frac12\right)=\alert{\frac{\sqrt3}{2}}$。
+
+\vspace{0.2em}
+\textbf{第四象限角：}$\cos\varphi=\dfrac12$，$\sin\varphi=\tan\varphi\cos\varphi=(-\sqrt3)\cdot\frac12=\alert{-\frac{\sqrt3}{2}}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 3 ----------------------------
+\begin{frame}[t]{练习 3：近似求值}
+\small
+\textbf{3.} 已知 $\sin\theta=0.35$，求 $\cos\theta$，$\tan\theta$ 的值（精确到 $0.01$）。
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+由 $\sin^2\theta+\cos^2\theta=1$，得
+\[
+\cos^2\theta=1-0.35^2=1-0.1225=0.8775,
+\qquad |\cos\theta|=\sqrt{0.8775}\approx0.94.
+\]
+因为 $\sin\theta=0.35>0$，所以 $\theta$ 是第一或第二象限角。
+
+\vspace{0.2em}
+\textbf{第一象限角：}$\cos\theta\approx0.94$，$\tan\theta=\dfrac{\sin\theta}{\cos\theta}\approx\dfrac{0.35}{0.94}\approx\alert{0.37}$。
+
+\vspace{0.2em}
+\textbf{第二象限角：}$\cos\theta\approx-0.94$，$\tan\theta=\dfrac{\sin\theta}{\cos\theta}\approx\dfrac{0.35}{-0.94}\approx\alert{-0.37}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 4 ----------------------------
+\begin{frame}[t]{练习 4：化简下列各式}
+\small
+\textbf{4.} 化简：
+\begin{columns}[t]
+\begin{column}{0.33\textwidth}
+$(1)\ \cos\theta\tan\theta$；
+\end{column}
+\begin{column}{0.34\textwidth}
+$(2)\ \dfrac{2\cos^2\alpha-1}{1-2\sin^2\alpha}$；
+\end{column}
+\begin{column}{0.33\textwidth}
+$(3)\ (1+\tan^2\alpha)\cos^2\alpha$。
+\end{column}
+\end{columns}
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+\textbf{(1)} $\cos\theta\tan\theta=\cos\theta\cdot\dfrac{\sin\theta}{\cos\theta}=\alert{\sin\theta}$。
+
+\vspace{0.25em}
+\textbf{(2)} 注意到 $2\cos^2\alpha-1=\cos^2\alpha-\sin^2\alpha$，$1-2\sin^2\alpha=\cos^2\alpha-\sin^2\alpha$，故
+\[
+\frac{2\cos^2\alpha-1}{1-2\sin^2\alpha}
+=\frac{\cos^2\alpha-\sin^2\alpha}{\cos^2\alpha-\sin^2\alpha}
+=\alert{1}\quad(\cos^2\alpha-\sin^2\alpha\neq0).
+\]
+
+\vspace{0.25em}
+\textbf{(3)} $(1+\tan^2\alpha)\cos^2\alpha=\cos^2\alpha+\tan^2\alpha\cos^2\alpha=\cos^2\alpha+\sin^2\alpha=\alert{1}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 5 ----------------------------
+\begin{frame}[t]{练习 5：证明恒等式}
+\small
+\textbf{5.} 求证：
+\[
+\sin^4\alpha+\sin^2\alpha\cos^2\alpha+\cos^2\alpha=1.
+\]
+
+\vspace{0.4em}
+\begin{ansbox}[证明]
+\footnotesize
+左边前两项提取公因式 $\sin^2\alpha$：
+\[
+\begin{aligned}
+\text{左边}
+&=\sin^2\alpha\bigl(\sin^2\alpha+\cos^2\alpha\bigr)+\cos^2\alpha\\
+&=\sin^2\alpha\cdot1+\cos^2\alpha\\
+&=\sin^2\alpha+\cos^2\alpha=1=\text{右边}.
+\end{aligned}
+\]
+所以原式成立。$\checkmark$
+\end{ansbox}
+\end{frame}
+
+\end{document}
