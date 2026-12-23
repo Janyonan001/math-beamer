@@ -1,0 +1,547 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.3 诱导公式（第 1 课时：公式二～公式四）
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：全部用 tikz 绘制（单位圆与对称点）
+%%  体例：探究 + 公式二/三/四 + 例题 + 课堂小结 + 课后练习（每题附详细解答）
+%% =====================================================================
+\documentclass[13pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}% 提供弧的
+\usepackage{mybeamertemplate}
+\usepackage{exam-zh-choices}
+\setchoices{label=(\arabic*),columns=2,top-sep=10pt,linesep=10pt}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric}
+\usepackage{hyperref}
+\hypersetup{
+	pdfauthor={金永权},
+	pdftitle={5.3 诱导公式（一）：公式二～公式四},
+	pdfsubject={第五章 三角函数},
+	colorlinks=true,linkcolor=black,citecolor=black,urlcolor=xyyg,
+}
+
+% 目录与导航条文字颜色
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][答案]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{要点},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{说明},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+
+\title[5.3.1 诱导公式（一）]{5.3\quad 诱导公式（一）\quad 公式二～公式四}
+\subtitle{第五章\quad 三角函数}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-23}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+%
+%\begin{frame}[t]{本讲内容}
+%  \tableofcontents
+%\end{frame}
+
+% ============================ 一、引入 ============================
+\section{引入：从圆的对称性谈起}
+
+\begin{frame}[t]{三角函数的对称性}
+\footnotesize
+前面利用圆的几何性质，得到了同角三角函数之间的基本关系。我们知道，圆最重要的性质是\alert{对称性}，而对称性（如奇偶性）也是函数的重要性质。由此想到，可以利用圆的对称性，研究三角函数的对称性。
+
+\vspace{0.6em}
+\begin{keybox}
+\footnotesize
+\textbf{探究 1}\quad 在直角坐标系内，设任意角 $\alpha$ 的终边与单位圆交于点 $P_1$。
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 作 $P_1$ 关于原点的对称点 $P_2$，以 $OP_2$ 为终边的角 $\beta$ 与角 $\alpha$ 有什么关系？两角的三角函数值之间有什么关系？
+  \item 若作 $P_1$ 关于 $x$ 轴（或 $y$ 轴）的对称点 $P_3$（或 $P_4$），又可以得到什么结论？
+\end{itemize}
+\end{keybox}
+\end{frame}
+
+% ============================ 二、探究 ============================
+\section{探究：单位圆上的对称变换}
+
+\begin{frame}[t]{关于原点对称：角 $\pi+\alpha$ 与角 $\alpha$}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\footnotesize
+如图，以 $OP_2$ 为终边的角 $\beta$ 都与角 $\pi+\alpha$ 终边相同，即
+\[
+\beta=2k\pi+(\pi+\alpha)\quad(k\in\mathbb{Z}).
+\]
+因此只要探究角 $\pi+\alpha$ 与 $\alpha$ 的三角函数值之间的关系。
+
+\vspace{0.4em}
+设 $P_1(x_1,y_1)$，$P_2(x_2,y_2)$。因为 $P_2$ 是 $P_1$ 关于原点的对称点，所以
+\[
+x_2=-x_1,\qquad y_2=-y_1.
+\]
+由三角函数定义：
+\[
+\sin\alpha=y_1,\ \cos\alpha=x_1,\ \tan\alpha=\frac{y_1}{x_1};
+\]
+\[
+\sin(\pi+\alpha)=y_2,\ \cos(\pi+\alpha)=x_2,\ \tan(\pi+\alpha)=\frac{y_2}{x_2}.
+\]
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.15]
+  \draw[->] (-1.7,0)--(1.7,0) node[right]{$x$};
+  \draw[->] (0,-1.7)--(0,1.7) node[above]{$y$};
+  \draw (0,0) circle (1.25);
+  \coordinate (P1) at ({1.25*cos(35)},{1.25*sin(35)});
+  \coordinate (P2) at ({1.25*cos(215)},{1.25*sin(215)});
+  \draw[figb,thick] (0,0)--(P1);
+  \draw[figp,thick] (0,0)--(P2);
+  \draw[figb!70,-stealth] (0.45,0) arc (0:35:0.45) node[below right=-2pt]{$\alpha$};
+  \draw[figp!80,-stealth] (35:0.45) arc (35:215:0.45) node[pos=0.5,anchor = south east,inner sep = 0pt]{$\pi+\alpha$};
+  \node[above right=2pt] at (P1) {$P_1$};
+  \node[below left=2pt] at (P2) {$P_2$};
+  \node[below right] at (0,0) {$O$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.3-2}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 三、公式二～四 ============================
+\section{公式二、公式三、公式四}
+
+\begin{frame}[t]{公式二：角 $\pi+\alpha$}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{公式二}
+\[
+\begin{aligned}
+\sin(\pi+\alpha)&=-\sin\alpha,\\
+\cos(\pi+\alpha)&=-\cos\alpha,\\
+\tan(\pi+\alpha)&=\tan\alpha.
+\end{aligned}
+\]
+\end{keybox}
+\vspace{0.4em}
+\footnotesize
+角 $\pi+\alpha$ 还可以看作是角 $\alpha$ 的终边按逆时针方向旋转角 $\pi$ 得到的。
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.05]
+  \draw[->] (-1.6,0)--(1.6,0) node[right]{$x$};
+  \draw[->] (0,-1.6)--(0,1.6) node[above]{$y$};
+  \draw (0,0) circle (1.15);
+  \coordinate (P1) at ({1.15*cos(35)},{1.15*sin(35)});
+  \coordinate (P2) at ({1.15*cos(215)},{1.15*sin(215)});
+  \draw[figb,thick] (0,0)--(P1);
+  \draw[figp,thick] (0,0)--(P2);
+  \draw[figb!70,-stealth] (0.4,0) arc (0:35:0.4) node[below right=-2pt]{$\alpha$};
+  \draw[figp!80,-stealth] (35:0.4) arc (35:215:0.4) node[pos=0.5,anchor = south east,outer sep = 0pt,inner sep = 0pt]{$\pi+\alpha$};
+  \node[above right=2pt] at (P1) {$P_1$};
+  \node[below left=2pt] at (P2) {$P_2$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{公式三：角 $-\alpha$（关于 $x$ 轴对称）}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\footnotesize
+如图，作 $P_1$ 关于 $x$ 轴的对称点 $P_3$，则以 $OP_3$ 为终边的角为 $-\alpha$，并且有
+\begin{keybox}
+\footnotesize
+\textbf{公式三}
+\[
+\begin{aligned}
+\sin(-\alpha)&=-\sin\alpha,\\
+\cos(-\alpha)&=\cos\alpha,\\
+\tan(-\alpha)&=-\tan\alpha.
+\end{aligned}
+\]
+\end{keybox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.05]
+  \draw[->] (-1.6,0)--(1.6,0) node[right]{$x$};
+  \draw[->] (0,-1.6)--(0,1.6) node[above]{$y$};
+  \draw (0,0) circle (1.15);
+  \coordinate (P1) at ({1.15*cos(35)},{1.15*sin(35)});
+  \coordinate (P3) at ({1.15*cos(-35)},{1.15*sin(-35)});
+  \draw[figb,thick] (0,0)--(P1);
+  \draw[figp,thick] (0,0)--(P3);
+  \draw[figb!70,-stealth] (0.4,0) arc (0:35:0.4) node[pos=0.5,anchor=west]{$\alpha$};
+  \draw[figp!80,-stealth] (0.5,0) arc (0:-35:0.5) node[pos=0.5,anchor=west]{$-\alpha$};
+  \node[above right=2pt] at (P1) {$P_1$};
+  \node[below right=2pt] at (P3) {$P_3$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.3-3}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{公式四：角 $\pi-\alpha$（关于 $y$ 轴对称）}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\footnotesize
+如图，作 $P_1$ 关于 $y$ 轴的对称点 $P_4$，则以 $OP_4$ 为终边的角为 $\pi-\alpha$，并且有
+\begin{keybox}
+\footnotesize
+\textbf{公式四}
+\[
+\begin{aligned}
+\sin(\pi-\alpha)&=\sin\alpha,\\
+\cos(\pi-\alpha)&=-\cos\alpha,\\
+\tan(\pi-\alpha)&=-\tan\alpha.
+\end{aligned}
+\]
+\end{keybox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.05]
+  \draw[->] (-1.6,0)--(1.6,0) node[right]{$x$};
+  \draw[->] (0,-1.6)--(0,1.6) node[above]{$y$};
+  \draw (0,0) circle (1.15);
+  \coordinate (P1) at ({1.15*cos(35)},{1.15*sin(35)});
+  \coordinate (P4) at ({1.15*cos(145)},{1.15*sin(145)});
+  \draw[figb,thick] (0,0)--(P1);
+  \draw[figp,thick] (0,0)--(P4);
+  \draw[figb!70,-stealth] (0.6,0) arc (0:35:0.6) node[pos=0.5,anchor=west]{$\alpha$};
+  \draw[figp!80,-stealth] (0.4,0) arc (0:145:0.4) node[pos=0.5,anchor=south east]{$\pi-\alpha$};
+  \draw[figb!70,-stealth] (-0.6,0) arc (180:145:0.6) node[pos=0.5,anchor=east]{$\alpha$};
+  \node[above right=2pt] at (P1) {$P_1$};
+  \node[above left=2pt] at (P4) {$P_4$};
+\end{tikzpicture}
+\par\centerline{\scriptsize 图 5.3-4}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{规律总结}
+%\begin{keybox}
+%\footnotesize
+%\textbf{公式一～公式四}（$k\in\mathbb{Z}$）的右端角均可写成 $k\pi\pm\alpha$，口诀：
+%\vspace{0.3em}
+%\[
+%\alert{\text{奇变偶不变，符号看象限}}.
+%\]
+%\end{keybox}
+\vspace{0.4em}
+\begin{notebox}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{符号看象限}：把 $\alpha$ 看作锐角，由原函数名前角所在象限确定右端函数值的符号；
+  \item 公式二、三、四对应的终边分别与 $P_1$ 关于\alert{原点}、\alert{$x$ 轴}、\alert{$y$ 轴}对称；
+  \item 公式一～公式四的作用：把任意角的三角函数转化为锐角三角函数。
+\end{itemize}
+\end{notebox}
+\end{frame}
+
+% ============================ 四、例题 ============================
+\section{例题讲解}
+
+\begin{frame}[t]{例 1：利用公式求三角函数值（1）（2）}
+\small
+\textbf{例 1}\quad 利用公式求下列三角函数值：
+\begin{choices}
+\item $\cos 225^\circ$；
+\item $\sin\dfrac{8\pi}{3}$;
+\item $\sin \left(-\frac{16\pi}{3}\right)$;
+\item $\tan (-2040^\circ)$.
+\end{choices}
+
+\vspace{-0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+\textbf{(1)}
+$\begin{aligned}[t]
+\cos 225^\circ&=\cos(180^\circ+45^\circ)
+=-\cos45^\circ\\
+&=-\alert{\frac{\sqrt2}{2}}.
+\end{aligned}$
+
+\vspace{0.5em}
+\textbf{(2)}
+$\begin{aligned}[t]
+\sin\frac{8\pi}{3}&=\sin\left(2\pi+\frac{2\pi}{3}\right)
+=\sin\frac{2\pi}{3}=\sin\left(\pi-\frac{\pi}{3}\right)\\
+&=\sin\frac{\pi}{3}\\
+&=\alert{\frac{\sqrt3}{2}}.
+\end{aligned}$
+\end{ansbox}
+\end{frame}
+
+\begin{frame}[t]{例 1：利用公式求三角函数值（3）（4）}
+\small
+\begin{ansbox}[解答]
+\footnotesize
+\textbf{(3)}
+$\begin{aligned}[t]
+\sin\left(-\frac{16\pi}{3}\right)
+&=-\sin\frac{16\pi}{3}
+=-\sin\left(5\pi+\frac{\pi}{3}\right)\\
+&=-\left(-\sin\frac{\pi}{3}\right)\\
+&=\alert{\frac{\sqrt3}{2}}.
+\end{aligned}$
+
+\vspace{0.5em}
+\textbf{(4)}
+$
+\begin{aligned}[t]
+\tan(-2040^\circ)
+&=-\tan2040^\circ=-\tan(6\times360^\circ-120^\circ)\\
+&=\tan120^\circ=\tan(180^\circ-60^\circ)\\
+&=-\tan60^\circ\\
+&=\alert{-\sqrt3}.
+\end{aligned}$
+\end{ansbox}
+\end{frame}
+
+\begin{frame}[t]{思考：任意角三角函数化锐角的步骤}
+\footnotesize
+利用公式一～公式四，可以把任意角的三角函数转化为锐角三角函数，一般步骤如下：
+\vspace{0.5em}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,
+  box/.style={draw=xyyg,rounded corners=2pt,align=center,inner sep=4pt,fill=xyyg!6}]
+  \node[box] (a) {任意负角的\\三角函数};
+  \node[box,right=2.2cm of a] (b) {任意正角的\\三角函数};
+  \node[box,below=1.1cm of b] (c) {$0\sim2\pi$ 的\\三角函数};
+  \node[box,below=1.1cm of a] (d) {锐角的\\三角函数};
+  \draw[->,xyyg] (a)--(b) node[midway,above,font=\tiny]{公式三或一};
+  \draw[->,xyyg] (b)--(c) node[midway,right,font=\tiny]{公式一};
+  \draw[->,xyyg] (c)--(d) node[midway,below,font=\tiny]{公式二或四};
+\end{tikzpicture}
+\end{center}
+\vspace{0.3em}
+\begin{notebox}
+\footnotesize
+现在我们可用计算工具方便地求任意角的三角函数值，但这些公式所体现的\alert{三角函数对称性}，在解决三角函数的各种问题中依然有重要作用。
+\end{notebox}
+\end{frame}
+
+\begin{frame}[t]{例 2：化简}
+\small
+\textbf{例 2}\quad 化简
+\[
+\frac{\cos(180^\circ+\alpha)\sin(\alpha+360^\circ)}
+{\tan(-\alpha-180^\circ)\cos(-180^\circ+\alpha)}.
+\]
+
+\vspace{0.4em}
+\begin{ansbox}[解答]
+\footnotesize
+先逐项化简：
+\[
+\tan(-\alpha-180^\circ)=\tan\bigl[-(180^\circ+\alpha)\bigr]
+=-\tan(180^\circ+\alpha)=-\tan\alpha,
+\]
+\[
+\cos(-180^\circ+\alpha)=\cos\bigl[-(180^\circ-\alpha)\bigr]
+=\cos(180^\circ-\alpha)=-\cos\alpha,
+\]
+又 $\cos(180^\circ+\alpha)=-\cos\alpha$，$\sin(\alpha+360^\circ)=\sin\alpha$。所以
+\[
+\text{原式}=\frac{(-\cos\alpha)\sin\alpha}{(-\tan\alpha)(-\cos\alpha)}
+=\alert{-\cos\alpha}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 五、课堂小结 ============================
+\section{课堂小结}
+
+\begin{frame}[t]{本讲小结}\vspace{-2em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{三组诱导公式}
+\begin{itemize}\setlength{\itemsep}{5pt}
+  \item 公式二：$\sin(\pi+\alpha)=-\sin\alpha$，\\$\cos(\pi+\alpha)=-\cos\alpha$，\\$\tan(\pi+\alpha)=\tan\alpha$；
+  \item 公式三：$\sin(-\alpha)=-\sin\alpha$，\\$\cos(-\alpha)=\cos\alpha$，\\$\tan(-\alpha)=-\tan\alpha$；
+  \item 公式四：$\sin(\pi-\alpha)=\sin\alpha$，\\$\cos(\pi-\alpha)=-\cos\alpha$，\\$\tan(\pi-\alpha)=-\tan\alpha$。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}
+\footnotesize
+\textbf{方法}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 先把负角化正角、大角化 $[0,2\pi)$ 内的角，再化为锐角；
+  \item 化简时逐项用公式，注意约分与符号。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 六、课后练习 ============================
+\section{课后练习（每题附详细解答）}
+
+% ---------------------------- 练习 1 ----------------------------
+\begin{frame}[t]{练习一 第 1 题：化为锐角三角函数}
+\small
+\textbf{1.} 将下列三角函数化为锐角三角函数，并填在题中横线上：
+\begin{enumerate}[(1)]
+  \item $\cos\dfrac{13\pi}{9}=$ \underline{\hspace{1.8cm}}；\quad
+  \item $\sin(1+\pi)=$ \underline{\hspace{1.8cm}}；\quad
+  \item $\sin\!\left(-\dfrac{\pi}{5}\right)=$ \underline{\hspace{1.8cm}}；
+  \item $\tan(-70^\circ6')=$ \underline{\hspace{1.8cm}}；\quad
+  \item $\cos\dfrac{6\pi}{7}=$ \underline{\hspace{1.8cm}}；\quad
+  \item $\tan 1000^\circ21'=$ \underline{\hspace{1.8cm}}。
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{练习一 第 1 题 解答}
+\begin{ansbox}[解答]
+\footnotesize
+先把角写成 $2k\pi+\theta$（或 $k\cdot360^\circ+\theta$）化到 $[0,2\pi)$（或 $[0,360^\circ)$），再用公式二～四化锐角。
+\begin{enumerate}[(1)]
+  \item $\dfrac{13\pi}{9}=\pi+\dfrac{4\pi}{9}$，故 $\cos\dfrac{13\pi}{9}=\alert{-\cos\dfrac{4\pi}{9}}$；
+  \item $\sin(1+\pi)=\alert{-\sin 1}$；
+  \item $\sin\!\left(-\dfrac{\pi}{5}\right)=\alert{-\sin\dfrac{\pi}{5}}$；
+  \item $\tan(-70^\circ6')=\alert{-\tan 70^\circ6'}$；
+  \item $\dfrac{6\pi}{7}=\pi-\dfrac{\pi}{7}$，故 $\cos\dfrac{6\pi}{7}=\alert{-\cos\dfrac{\pi}{7}}$；
+  \item $1000^\circ21'=2\times360^\circ+280^\circ21'=2\times360^\circ+(360^\circ-79^\circ39')$，故 $\tan1000^\circ21'=\alert{-\tan79^\circ39'}$。
+\end{enumerate}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 2 ----------------------------
+\begin{frame}[t]{练习一 第 2 题：求三角函数值}
+\small
+\textbf{2.} 利用公式求下列三角函数值：
+\begin{enumerate}[(1)]
+  \item $\cos(-420^\circ)$；\qquad
+  \item $\sin\!\left(-\dfrac{7\pi}{6}\right)$；\qquad
+  \item $\tan(-1140^\circ)$；
+  \item $\cos\!\left(-\dfrac{77\pi}{6}\right)$；\qquad
+  \item $\tan 315^\circ$；\qquad
+  \item $\sin\!\left(-\dfrac{11\pi}{4}\right)$。
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{练习一 第 2 题 解答}
+\begin{ansbox}[解答]
+\footnotesize
+\begin{enumerate}[(1)]
+  \item $\cos(-420^\circ)=\cos420^\circ=\cos(360^\circ+60^\circ)=\cos60^\circ=\alert{\dfrac12}$；
+  \item $\sin\!\left(-\dfrac{7\pi}{6}\right)=-\sin\dfrac{7\pi}{6}=-\sin\!\left(\pi+\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}=\alert{\dfrac12}$；
+  \item $\tan(-1140^\circ)=-\tan1140^\circ=-\tan(3\times360^\circ+60^\circ)=-\tan60^\circ=\alert{-\sqrt3}$；
+  \item $\cos\!\left(-\dfrac{77\pi}{6}\right)=\cos\dfrac{77\pi}{6}=\cos\!\left(12\pi+\dfrac{5\pi}{6}\right)=\cos\dfrac{5\pi}{6}=-\cos\dfrac{\pi}{6}=\alert{-\dfrac{\sqrt3}{2}}$；
+  \item $\tan315^\circ=\tan(360^\circ-45^\circ)=-\tan45^\circ=\alert{-1}$；
+  \item $\sin\!\left(-\dfrac{11\pi}{4}\right)=-\sin\dfrac{11\pi}{4}=-\sin\!\left(2\pi+\dfrac{3\pi}{4}\right)=-\sin\dfrac{3\pi}{4}=-\sin\dfrac{\pi}{4}=\alert{-\dfrac{\sqrt2}{2}}$。
+\end{enumerate}
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 3 ----------------------------
+\begin{frame}[t]{练习一 第 3 题：化简}
+\small
+\textbf{3.} 化简：
+\begin{enumerate}[(1)]
+  \item $\sin(-\alpha-180^\circ)\cos(-\alpha)\sin(-\alpha+180^\circ)$；
+  \item $\cos^3(-\alpha)\sin(2\pi+\alpha)\tan^3(-\alpha-\pi)$。
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[t]{练习一 第 3 题 解答}
+\begin{ansbox}[解答]
+\footnotesize
+\textbf{(1)} 逐项化简：
+\[
+\sin(-\alpha-180^\circ)=-\sin(\alpha+180^\circ)=-(-\sin\alpha)=\sin\alpha,
+\]
+\[
+\cos(-\alpha)=\cos\alpha,\qquad
+\sin(-\alpha+180^\circ)=\sin(180^\circ-\alpha)=\sin\alpha.
+\]
+故原式 $=\sin\alpha\cdot\cos\alpha\cdot\sin\alpha=\alert{\sin^2\alpha\cos\alpha}$。
+
+\vspace{0.3em}
+\textbf{(2)} $\cos(-\alpha)=\cos\alpha$，$\sin(2\pi+\alpha)=\sin\alpha$，
+\[
+\tan(-\alpha-\pi)=-\tan(\alpha+\pi)=-\tan\alpha.
+\]
+故原式 $=\cos^3\alpha\cdot\sin\alpha\cdot(-\tan^3\alpha)
+=-\cos^3\alpha\sin\alpha\cdot\dfrac{\sin^3\alpha}{\cos^3\alpha}
+=\alert{-\sin^4\alpha}$。
+\end{ansbox}
+\end{frame}
+
+% ---------------------------- 练习 4 ----------------------------
+\begin{frame}[t]{练习一 第 4 题：填表}
+\small
+\textbf{4.} 填表：
+\vspace{0.4em}
+\begin{center}
+\small
+\begin{tabular}{c|cccccc}
+	\hline
+$\alpha$ & $-\dfrac{4\pi}{3}$ & $-\dfrac{5\pi}{4}$ & $-\dfrac{5\pi}{3}$ & $-\dfrac{7\pi}{4}$ & $-\dfrac{8\pi}{3}$ & $-\dfrac{11\pi}{4}$\rule[-10pt]{0pt}{0pt}\rule[18pt]{0pt}{0pt}\\
+\hline
+$\sin\alpha$ & & & & & & \\
+\hline
+$\cos\alpha$ & & & & & & \\
+\hline
+$\tan\alpha$ & & & & & & \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{练习一 第 4 题 解答}
+\begin{ansbox}[解答]
+\footnotesize
+把各角加上 $2\pi$ 或 $4\pi$ 化到 $[0,2\pi)$：
+\[
+-\tfrac{4\pi}{3}\to\tfrac{2\pi}{3},\ -\tfrac{5\pi}{4}\to\tfrac{3\pi}{4},\ -\tfrac{5\pi}{3}\to\tfrac{\pi}{3},\ -\tfrac{7\pi}{4}\to\tfrac{\pi}{4},\ -\tfrac{8\pi}{3}\to\tfrac{4\pi}{3},\ -\tfrac{11\pi}{4}\to\tfrac{5\pi}{4}.
+\]
+\vspace{0.3em}
+\small
+\begin{tabular}{c|cccccc}
+	\hline
+$\alpha$ & $-\tfrac{4\pi}{3}$ & $-\tfrac{5\pi}{4}$ & $-\tfrac{5\pi}{3}$ & $-\tfrac{7\pi}{4}$ & $-\tfrac{8\pi}{3}$ & $-\tfrac{11\pi}{4}$\\
+\hline
+$\sin\alpha$ & $\tfrac{\sqrt3}{2}$ & $\tfrac{\sqrt2}{2}$ & $\tfrac{\sqrt3}{2}$ & $\tfrac{\sqrt2}{2}$ & $-\tfrac{\sqrt3}{2}$ & $-\tfrac{\sqrt2}{2}$\\
+\hline
+$\cos\alpha$ & $-\tfrac12$ & $-\tfrac{\sqrt2}{2}$ & $\tfrac12$ & $\tfrac{\sqrt2}{2}$ & $-\tfrac12$ & $-\tfrac{\sqrt2}{2}$\\
+\hline
+$\tan\alpha$ & $-\sqrt3$ & $-1$ & $\sqrt3$ & $1$ & $\sqrt3$ & $1$\\
+\hline
+\end{tabular}
+\end{ansbox}
+\end{frame}
+
+\end{document}
