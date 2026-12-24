@@ -1,0 +1,43 @@
+% !TeX TS-program = lualatex
+
+\documentclass{article}
+\usepackage[mini]{tkz-euclide}
+\usepackage{tkz-elements}
+\usepackage{amsmath}
+\usepackage{concmath-otf}
+\setmathfont{Concrete-Math.otf}[math-style = ISO,Style=upint]
+
+\makeatletter\let\percentchar\@percentchar\makeatother
+\def\luaveclen#1#2{%
+	\directlua{tex.print(string.format(
+	'\percentchar.2f',math.sqrt((#1)*(#1)+(#2)*(#2))))
+	}}
+\let\pmpn\pgfmathprintnumber
+
+\begin{document}
+\directlua{
+  z.A = point(0, 0)
+  z.B = point(5, 2)
+  z.C = point(0, 1)
+  z.D = point(4, 5)
+  z.P = point(2, 1.5)
+  L.AB = line(z.A, z.B)
+  L.CD = line(z.C, z.D)
+  pc, pt = L.AB:LLP(L.CD, z.P)
+  tkz.nodes_from_paths(pc, pt)
+  }
+\begin{tikzpicture}
+  \tkzGetNodes
+  \tkzDrawLines(A,B C,D)
+  \tkzDrawCircles[thick,red](w1,t1 w2,t2)
+  \tkzDrawPoints(A,B,C,D,P)
+  \tkzLabelPoints(A,B,C,D,P)
+\end{tikzpicture}
+
+\end{document}
+
+
+
+
+
+
