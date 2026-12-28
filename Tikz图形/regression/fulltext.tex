@@ -1,0 +1,30 @@
+\documentclass[border=2mm,tikz]{standalone}
+\usepackage{ctex}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{width=16cm,height=9cm}
+
+\begin{document}
+\begin{tikzpicture}		
+\begin{axis}[
+	ymin=0,ymax=42,xmin=15,xmax=65,
+	ymajorgrids=true,ytick distance=5,
+	xlabel=年龄/岁,ylabel=脂肪含量/百分比,
+	axis x line=bottom,axis y line=left,
+	ylabel style={at={(0,1)},anchor=west,rotate=-90},
+	xlabel style={at={(0.93,-0.05)},anchor=west}
+	]	
+	
+	%画散点图	
+	\addplot+ [only marks]table[x index=1,y index=2] {fat.dat};
+	
+	%画回归直线，求回归直线方程
+	%/pgfplots/table/create col/linear regression/y={⟨column⟩} 这里，column 可以是"列名"，也可是y=“[index]索引号”
+	\addplot+[no marks] table[x index=1,
+	y={create col/linear regression={y=脂肪含量/百分比}}] {fat.dat};
+	%添加回归直线方程
+	\node[at={(45,34)},blue]{$\hat{y}=\pgfmathprintnumber{\pgfplotstableregressiona}\cdot x \pgfmathprintnumber[print sign]{\pgfplotstableregressionb}$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage{tcolorbox}
+\tcbuselibrary{documentation,breakable,xparse,skins}
+\usepackage{tikz}
+\usepackage{ctex}
+\usetikzlibrary{,arrows.meta,calc}
+\usepackage{lipsum}
+\usepackage{amsmath,amsthm}
+\usepackage[,a4paper,margin=1in]{geometry}
+%\newtcolorbox[⟨init options⟩]{⟨name⟩}[⟨number⟩][⟨default⟩]{⟨options⟩} 声明彩色盒子环境。
+%\DeclareTColorBox[⟨init options⟩]{⟨name⟩}{⟨specification⟩}{⟨options⟩}
+\newtcolorbox[]{textbox}{
+	frame hidden,
+	fonttitle=\small\bfseries,
+	coltitle=cyan,
+	boxsep=2pt,
+	title=[方法技巧],
+	right=0pt,left=0pt,
+	colback=white,
+	fontupper=\kaishu,
+	sharp corners,
+	enhanced,	
+	attach boxed title to top left=
+	{yshift=-\tcboxedtitleheight/2,xshift=2em},
+	boxed title style={colback=white,frame hidden,left=0pt,right=0pt},
+	borderline={0.5pt}{0pt}{cyan,dashed},%独立边线，宽，偏移，属性，需skins库
+}
+	%\newtcbox[⟨init options⟩]{\⟨name⟩}[⟨number⟩][⟨default⟩]{⟨options⟩}
+	\newtcbox{\mylib}{enhanced,
+		nobeforeafter,%清除键 before 和 after 的缩写。彩色盒子 (colored box) 不放在段落中，盒子前后没有空格 (space)。
+		tcbox raise base,
+		boxrule=0.4pt,
+		top=0mm,bottom=0mm,
+	right=0mm,left=4mm,
+	arc=1pt,boxsep=2pt,
+	before upper={\vphantom{dlg}},
+	%colframe=green!50!black,
+	frame hidden,
+	coltext=green!25!black,
+	colback=green!10!white,
+	overlay={\begin{tcbclipinterior}\fill[green!75!blue!50!white] (frame.south west)
+			rectangle node[text=white,font=\sffamily\bfseries\tiny,rotate=90] {LIB} ([xshift=4mm]frame.north west);\end{tcbclipinterior}}}
+
+\robustify{\mylib}  %\robustify是由etoolbox宏包提供的使用\newcommand定义的新命令更强壮(robust)
+
+\newtcolorbox{testbox}[1][]{enhanced,
+	title={\heiti 测试盒子},
+	boxrule=1mm,
+	titlerule=0.5mm,
+	colframe=blue!50!black,
+	interior style={top color=blue!20!green!50!white,bottom color=blue!20!yellow!50!white},
+	colbacktitle=blue!50!green!90!white,segmentation style={solid},
+	fonttitle=\bfseries,
+	drop fuzzy shadow,%阴影
+	borderline={0.3mm}{0.35mm}{yellow!50!white},
+	%边界线borderline={宽度width}{偏移offset}{选项options}
+	%underlay衬底
+	underlay={\path[fill image opacity=0.15,fill image scale=0.9,
+		fill stretch picture={\draw[blue,line width=2mm] circle (1);}]
+		(interior.south west) rectangle (interior.north east);},
+	watermark text={水印},
+	watermark color={green!20!white},
+	%finish抛光
+	finish={\begin{tcbclipframe}
+			\path[bottom color=black,top color=black!50!white,opacity=0.1]
+			(frame.south west) -- (frame.south east) -- (frame.north east) -- cycle;
+			\path[top color=white,bottom color=black!50!white,opacity=0.1]
+			(frame.south west) -- (frame.north east) -- (frame.north west) -- cycle;
+	\end{tcbclipframe}},#1}
+
+
+
+
+
+\begin{document}
+	
+
+	
+	\begin{testbox}
+		内容...\lipsum[1]
+	\end{testbox}
+	
+	\NewTColorBox{MIboxXIV}{m}{
+		breakable,
+		enhanced,
+		left         = 2pt,
+		right        = 2pt,
+		top          = 10pt,
+		fonttitle    = \rmfamily\sffamily\bfseries\upshape\large,
+		coltitle     = cyan,
+		colbacktitle = pink!10!white,
+		arc          = 1mm,
+		sharpish corners,
+		%borderline west={⟨width⟩}{⟨offset⟩}{⟨options⟩}
+		%/tcb/borderline horizontal={⟨width⟩}{⟨offset⟩}{⟨options⟩}
+		%/tcb/borderline south={⟨width⟩}{⟨offset⟩}{⟨options⟩}
+		borderline north = {.5pt} {0pt} {cyan},
+		overlay      =
+		{
+			\draw[draw=cyan,fill=cyan]($(frame.north west)+(20pt,0pt)$) circle (10pt)node[white,left=-10pt] {\bfseries 知};
+			\draw[draw=cyan,fill=cyan]($(frame.north west)+(40pt,0pt)$) circle (10pt)node[white,left=-10pt] {\bfseries 识};
+			\draw[draw=cyan,fill=cyan]($(frame.north west)+(60pt,0pt)$) circle (10pt)node[white,left=-10pt] {\bfseries 梳};
+			\draw[draw=cyan,fill=cyan]($(frame.north west)+(80pt,0pt)$) circle (10pt)node[white,left=-10pt] {\bfseries 理};
+		},
+		attach boxed title to bottom right={xshift=-25pt,yshift=10pt},
+		boxed title style = {
+			skin    = enhancedfirst jigsaw,
+			bottom  = 0pt,
+			top     = 0pt,
+			boxrule = 0pt,
+			left    = 2pt,
+			right   = 2pt},
+		boxrule           = 0.5pt,
+		colback           = pink!10!white,
+		colframe          = cyan,
+		title             = {$\big\Uparrow$ #1},
+		drop fuzzy shadow,
+	}
+	
+	\begin{MIboxXIV}{mmon}
+		abc\lipsum[1]
+	\end{MIboxXIV}
+	a\mylib{警告：}a
+	\begin{textbox}
+		内容...
+	\end{textbox}
+	
+	\makeatletter
+	\begin{tcolorbox}[enhanced,
+		title={tcolorbox},
+		enlarge top initially by=1cm,
+		enlarge bottom finally by=1cm,
+		left skip=1cm,
+		right skip=1cm,
+		colframe=red!50!black!30!white,
+		colback=red!10!white!40!white,
+		colbacktitle=red!30!white,
+		colupper=black!20!white,
+		%\appto{hook}{code}
+		code={\appto\kvtcb@shadow{%
+				\path[fill=yellow!20!white,draw=yellow!50!black,dashed,line width=0.4pt]
+				([shift={(-1cm,-1cm)}]frame.south west) rectangle
+				([xshift=1cm,yshift=1cm]frame.north east);	}	},
+		finish={		
+			\draw[thick,<->] ([yshift=-1.3cm]frame.north west)-- node[below]{ {/tcb/width}}
+			([yshift=-1.3cm]frame.north east);
+			\draw[thick,<->] ([xshift=-15mm]frame.north east)-- node[left,pos=0.35]{ {/tcb/height}}
+			([xshift=-15mm]frame.south east);
+			\draw[thick,<->] (frame.north)-- node[right]{ {/tcb/before},  {/tcb/before skip}} +(0,1);
+			\draw[thick,<->] (frame.south)-- node[right]{ {/tcb/after},  {/tcb/after skip}} +(0,-1);
+			\draw[thick,<->] (frame.west)-- node[below right,align=center]{ {/tcb/left skip}\\ {/tcb/grow to left by}}+(-1,0);
+			\draw[thick,<->] (frame.east)-- node[below left,align=center]{ {/tcb/right skip}\\ {/tcb/grow to right by}}+(1,0);
+		}
+		]
+		\lipsum[1]
+	\end{tcolorbox}	
+	\makeatother
+
+\makeatletter
+
+\end{document}

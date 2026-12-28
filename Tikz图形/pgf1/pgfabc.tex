@@ -1,0 +1,1345 @@
+\documentclass[a4paper,doc2]{ltxdoc}
+
+\def\xcolorversion{2.00}
+\usepackage{ctex}
+\usepackage[margin=1in]{geometry}
+\usepackage{makeidx}
+\makeindex
+\usepackage{calc,tikz}
+\usetikzlibrary{intersections,arrows.meta,calc,angles,quotes,
+	positioning,trees,shapes,patterns,patterns.meta,fadings}
+\usepackage{amsmath,amsthm}
+\usepackage{xparse}
+
+\usepackage{hyperref}
+\hypersetup{%
+	colorlinks=false, % use true to enable colors below:
+	linkcolor=blue,%red,
+	filecolor=blue,%magenta,
+	urlcolor=blue,%cyan,
+	citecolor=blue,
+	pdfborder=0 0 0,
+}
+
+\newcounter{cnt}
+\newcommand{\makeredlabel}[1]{\textcolor{blue!80!black}{\circlednumber{#1}}}
+\def\circlednumber#1{\tikz[baseline=-3pt]\draw(0,0)circle(.5em)node{#1};}
+\newenvironment{redlabel}
+{\list{
+		\arabic{cnt}%标签
+	  }	
+	 {	
+		\usecounter{cnt}
+		\let\makelabel=\makeredlabel
+		\setlength{\labelwidth}{1em}
+		\setlength{\labelsep}{.5em}
+		\setlength{\leftmargin}{0em}
+		\setlength{\itemindent}{\parindent} % equals \labelwidth+\labelsep		
+		\setlength\itemsep{0pt}
+		\setlength\parskip{0pt}
+		\setlength\topsep{0pt}
+		\rmfamily		
+	 }
+}
+{\endlist}
+\newenvironment{intro}
+{\par\advance\leftskip\parindent\advance\rightskip\parindent\sffamily}
+%\advance\leftskip\parindent 
+%意思是将\leftskip 的值加上\parindent.
+{\par\vspace*{2ex minus 1.5ex}}
+%\let\di\displaystyle
+\everymath{\displaystyle} 
+\def\abs#1{|#1|}
+\input{pgfmanual-zh-macros}
+
+
+
+\ExplSyntaxOn
+\keys_define:nn{rectangle}
+{
+	width.dim_set:N        = \l_width_dim,
+	width.default:n        = 2cm,
+	width.initial:n        = 2cm,
+	height.dim_set:N       = \l_height_dim,
+	height.default:n       = 3cm,
+	height.initial:n       = 2cm,
+	linewidth.dim_set:N    = \l_linewidth_dim,
+	linewidth.default:n    = 1pt,
+	linewidth.initial:n    = 1pt,
+	color.tl_set:N         = \l_color_tl,
+	color.default:n        = cyan,
+	color.initial:n        =cyan
+}
+\NewDocumentCommand{\rectangleset}{m}{\keys_set:nn {rectangle}{#1}}
+\NewDocumentCommand{\rectangle}{O{}}
+{
+	\group_begin: 	
+	\keys_set:nn {rectangle}{#1}
+	\begin{tikzpicture}
+		\draw[line~width = \dim_use:N \l_linewidth_dim,draw = \tl_use:N     \l_color_tl](0,0)rectangle(\dim_use:N \l_width_dim,\dim_use:N \l_height_dim);
+	\end{tikzpicture}
+	\group_end:
+} 
+\ExplSyntaxOff
+
+\pgfqkeys{/doc}{
+parindent/.code={\setlength\parindent{#1}},
+right/.code={\setlength\parskip{#1}}
+}
+\newcommand{\textset}[1]{\pgfqkeys{/doc}{#1}}
+\newcommand\patternindex[1]{%
+	\index{#1@\protect\texttt{#1} pattern}%
+	\index{Patterns!#1@\protect\texttt{#1}}%
+	\texttt{#1}&
+	\begin{tikzpicture}[baseline=1ex]
+		%		\pattern [path fading=west,pattern=checkerboard light gray]
+		%		(0,0) rectangle (5cm,2em);%需fadings库 褪色
+		
+		\pattern [pattern=#1,pattern color=black] (0,0)    rectangle +(1.5cm,2em);
+		\pattern [pattern=#1,pattern color=blue]  (1.75,0) rectangle +(1.5cm,2em);
+		\pattern [pattern=#1,pattern color=red]   (3.5,0)  rectangle +(1.5cm,2em);
+	\end{tikzpicture} \\[1ex]
+}
+
+\newcommand\patternindexinherentlycolored[1]{%
+	\index{#1@\protect\texttt{#1} pattern}%
+	\index{Patterns!#1@\protect\texttt{#1}}%
+	\texttt{#1}&
+	\begin{tikzpicture}[baseline=.5ex]
+		% Background
+		%	\pattern [path fading=west,pattern=checkerboard light gray]
+		%	(0,0) rectangle (5cm,2em);	
+		
+		\pattern [pattern=#1,pattern color=blue] (0,0) rectangle +(5cm,2em);
+	\end{tikzpicture} \\[1ex]
+}
+
+\begin{document}
+
+
+\begin{command}{\pgfpathellipse\marg{center}\marg{first axis}\marg{second axis}}
+	|\pgfpathellipse|\marg{中心}\marg{轴向量1}\marg{轴向量2}
+	
+	The effect of this command is to append an ellipse to the current path (if
+	the path is not empty, a new part is started). The ellipse's center will be
+	\meta{center}(中心) and \meta{first axis} and \meta{second axis} are the axis
+	\emph{vectors}(轴向量). The same effect as this command can also be achieved using
+	an appropriate sequence of move-to, arc, and close operations, but this
+	command is easier and faster.
+	%
+\begin{codeexample}[graphic=white]
+	\begin{tikzpicture}
+		\draw[help lines] (0,0) grid (3,2);
+		\pgfpathellipse{\pgfpoint{1cm}{0cm}}
+		{\pgfpoint{1.5cm}{0cm}}
+		{\pgfpoint{0cm}{1cm}}
+		\pgfusepath{draw}
+		\color{red}
+		\pgfpathellipse{\pgfpoint{1cm}{0cm}}
+		{\pgfpoint{1cm}{1cm}}
+		{\pgfpoint{-0.5cm}{0.5cm}}
+		\pgfusepath{draw}
+	\end{tikzpicture}
+\end{codeexample}	
+\end{command}
+
+\begin{command}{\pgfpathcircle\marg{center}\marg{radius}}
+	|\pgfpathcircle|\marg{圆心}\marg{半径}
+	
+	A shorthand for |\pgfpathellipse| applied to \meta{center} and the two axis
+	vectors $(\meta{radius},0)$ and $(0,\meta{radius})$.
+\end{command}
+
+
+\begin{command}{\pgfpatharc\marg{start angle}\marg{end angle}{\ttfamily\char`\{}\meta{radius}\opt{| and |\meta{y-radius}}{\ttfamily\char`\}}}
+	|\pgfpatharc|\marg{开始角度}\marg{结束角度}{\ttfamily\char`\{}\meta{半径}\opt{| and |\meta{y-半径}}{\ttfamily\char`\}}
+	
+	This command appends a part of a circle (or an ellipse) to the current
+	path. Imagine the curve between \meta{start angle} and \meta{end angle} on
+	a circle of radius \meta{radius} (if $\meta{start angle} < \meta{end
+		angle}$, the curve goes around the circle counterclockwise(逆时针方向), otherwise
+	clockwise(顺时针方向)). This curve is now moved such that the point where the curve
+	starts is the previous last point of the path. Note that this command will
+	\emph{not} start a new part of the path, which is important for example for
+	filling purposes.
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\draw[help lines] (0,0) grid (3,2);
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpathlineto{\pgfpoint{0cm}{1cm}}
+	\pgfpatharc{180}{90}{.5cm}
+	\pgfpathlineto{\pgfpoint{3cm}{1.5cm}}
+	\pgfpatharc{90}{-45}{.5cm}
+	\pgfusepath{fill}
+\end{tikzpicture}
+\end{codeexample}
+	
+	Saying |\pgfpatharc{0}{360}{1cm}| ``nearly'' gives you a full circle. The
+	``nearly'' refers to the fact that the circle will not be closed. You can
+	close it using |\pgfpathclose|.
+	
+	If the optional \meta{y-radius} is given, the \meta{radius} is the
+	$x$-radius and the \meta{y-radius} the $y$-radius of the ellipse from which
+	the curve is taken:
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\draw[help lines] (0,0) grid (3,2);
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharc{180}{45}{2cm and 1cm}
+	\pgfusepath{draw}
+\end{tikzpicture}
+\end{codeexample}
+
+	The axes of the circle or ellipse from which the arc is ``taken'' always
+	point up and right. However, the current coordinate transformation matrix
+	will have an effect on the arc. This can be used to, say, rotate an arc:
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\draw[help lines] (0,0) grid (3,2);
+	\pgftransformrotate{30}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharc{180}{45}{2cm and 1cm}
+	\pgfusepath{draw}
+\end{tikzpicture}
+\end{codeexample}
+	
+	The command will update the bounding box of the current path and picture,
+	if necessary. Unless rotation or shearing transformations are applied, the
+	bounding box will be tight.
+\end{command}
+
+\begin{command}{\pgfpatharcaxes\marg{start angle}\marg{end angle}\marg{first axis}\marg{second axis}}
+	|\pgfpatharcaxes|\marg{开始角度}\marg{结束角度}\marg{轴向量1}\marg{轴向量2}
+	
+	This command is similar to |\pgfpatharc|. The main difference is how the
+	ellipse or circle is specified from which the arc is taken. The two
+	parameters \meta{first axis} and \meta{second axis} are the $0^\circ$-axis
+	and the $90^\circ$-axis of the ellipse from which the path is taken. Thus,
+	|\pgfpatharc{0}{90}{1cm and 2cm}| has the same effect as
+	%
+	\begin{verbatim}
+		\pgfpatharcaxes{0}{90}{\pgfpoint{1cm}{0cm}}{\pgfpoint{0cm}{2cm}}
+	\end{verbatim}
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\draw[help lines] (0,0) grid (3,2);
+	\draw (0,0) -- (2cm,5mm) (0,0) -- (0cm,1cm);	
+	\pgfpathmoveto{\pgfpoint{2cm}{5mm}}
+	\pgfpatharcaxes{0}{90}{\pgfpoint{2cm}{5mm}}{\pgfpoint{0cm}{1cm}}
+	\pgfusepath{draw}
+\end{tikzpicture}
+\end{codeexample}
+	%
+\end{command}
+
+\begin{command}{\pgfpatharcto\marg{x-radius}\marg{y-radius}\marg{rotation} \marg{large arc flag}\marg{counterclockwise flag}\\\marg{target point}}
+	|\pgfpatharcto|\marg{x-半径}\marg{y-半径}\marg{旋转角度}\marg{优弧标志}\marg{逆时针标志}\marg{目标点}
+	
+	This command (which directly corresponds(类似于，相当于) to the arc-path command of
+	\textsc{svg}) is used to add an arc to the path that \underline{starts at the current
+	point and ends at \meta{target point}}. This arc is part of an ellipse that
+	is determined in the following way: Imagine an ellipse with radii  (半径radius 的复数) \meta{x-radius} and \meta{y-radius} that is rotated around its center by
+	\meta{rotation} degrees. When you move this ellipse around in the plane,
+	there will be exactly two positions such that the two current point and the
+	target point lie on the border of the ellipse (excluding pathological
+	cases). The flags \meta{large arc flag} and \meta{clockwise flag} are then
+	used to decide which of these ellipses should be picked and which arc on
+	the picked ellipsis should be used.
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\draw[help lines] (0,0) grid (3,2);	
+	\pgfpathmoveto{\pgfpoint{0mm}{20mm}}
+	\pgfpatharcto{3cm}{1cm}{0}{0}{0}{\pgfpoint{3cm}{1cm}}
+	\pgfusepath{draw}
+\end{tikzpicture}
+\end{codeexample}
+	\marg{large arc flag} 1:大于180度的弧，0：小于180度的弧
+	
+	\marg{clockwise flag} 1:逆时针方向  0：顺时针方向
+	
+	Both flags are considered to be false exactly if they evaluate to |0|,
+	otherwise they are true. If the \meta{large arc flag} is true, then the
+	angle spanned by the arc will be greater than $180^\circ$, otherwise it
+	will be less than $180^\circ$. The \meta{clockwise flag} is used to
+	determine which of the two ellipses should be used: if the flag is true,
+	then the arc goes from the current point to the target point in a
+	counterclockwise direction, otherwise in a clockwise fashion.
+	%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	\pgfsetlinewidth{2pt}
+	% Flags 0 0: red
+	\pgfsetstrokecolor{red}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharcto{20pt}{10pt}{0}{0}{0}{\pgfpoint{20pt}{10pt}}
+	\pgfusepath{stroke}
+	% Flags 0 1: blue
+	\pgfsetstrokecolor{blue}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharcto{20pt}{10pt}{0}{0}{1}{\pgfpoint{20pt}{10pt}}
+	\pgfusepath{stroke}
+	% Flags 1 0: orange
+	\pgfsetstrokecolor{orange}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharcto{20pt}{10pt}{0}{1}{0}{\pgfpoint{20pt}{10pt}}
+	\pgfusepath{stroke}
+	% Flags 1 1: black
+	\pgfsetstrokecolor{black}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpatharcto{20pt}{10pt}{0}{1}{1}{\pgfpoint{20pt}{10pt}}
+	\pgfusepath{stroke}
+	\pgfsetcolor{green}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpathcircle{\pgfpointorigin}{3pt}
+	\pgfusepath{fill}
+	\node[below left=-2pt] at(0,0){$(0,0)$};
+\end{tikzpicture}
+\end{codeexample}
+%
+	\emph{Warning:} The internal computations necessary for this command are
+	numerically very unstable. In particular, the arc will not always really
+	end at the \meta{target coordinate}, but may be off by up to several
+	points. A more precise positioning is currently infeasible due to \TeX's
+	numerical weaknesses. The only case it works quite nicely is when the
+	resulting angle is a multiple of~$90^\circ$.
+\end{command}
+
+\begin{command}{\pgfpatharctoprecomputed\marg{center point}\marg{start angle}\marg{end angle}\marg{end point}\\\marg{x-radius}\marg{y-radius}\marg{ratio x-radius/y-radius}\marg{ratio y-radius/x-radius}}
+	A specialized arc operation which is fast and numerically stable, provided
+	a lot of information is given in advance(预先).
+	
+	In contrast(相反地) to |\pgfpatharc|, it explicitly interpolates start and end
+	points.
+	
+	In contrast to |\pgfpatharcto|, this routine is numerically stable and
+	quite fast since it relies on a lot of available information.
+	%
+	\begin{codeexample}[]
+		\begin{tikzpicture}
+			\draw[help lines] (0,0) grid (3,2);
+			
+			\def\cx{1.5cm}% center x
+			\def\cy{1cm}% center y
+			\def\startangle{20}%
+			\def\endangle{270}%
+			\def\a{1.5cm}% xradius
+			\def\b{0.5cm}% yradius
+			\pgfmathparse{\a/\b}\let\abratio=\pgfmathresult
+			\pgfmathparse{\b/\a}\let\baratio=\pgfmathresult
+			%
+			% start point:
+			\pgfpathmoveto{\pgfpoint{\cx+\a*cos(\startangle)}{\cy+\b*sin(\startangle)}}%
+			\pgfpatharctoprecomputed
+			{\pgfpoint{\cx}{\cy}}
+			{\startangle}
+			{\endangle}
+			{\pgfpoint{\cx+\a*cos(\endangle)}{\cy+\b*sin(\endangle)}}% end point
+			{\a}
+			{\b}
+			{\abratio}
+			{\baratio}
+			\pgfusepath{draw}
+			
+			\draw[red] (\cx,\cy) -- +({atan((\b*sin(\startangle))/(\a*cos(\startangle)))}:{veclen(\a*cos(\startangle),\b*sin(\startangle))});
+			\pgfsetfillcolor{red}
+			\pgfpathmoveto{\pgfpoint{\cx+\a*cos(\startangle)}{\cy+\b*sin(\startangle)}}			
+			\pgfpathcircle{\pgfpoint{\cx+\a*cos(\startangle)}{\cy+\b*sin(\startangle)}}{2pt}
+			\pgfusepath{fill}
+			
+		\end{tikzpicture}
+	\end{codeexample}
+	
+	\begin{command}{\pgfpatharctomaxstepsize}
+		The quality of arc approximation taken by |\pgfpatharctoprecomputed| by
+		means of Bézier splines is controlled by a mesh width, which is
+		initially
+		
+		|\def\pgfpatharctoprecomputed{45}|.
+		
+		The mesh width is provided in (full!) degrees. The smaller the mesh
+		width, the more precise the arc approximation.
+		
+		Use an empty value to disable spline approximation (uses a single cubic
+		polynomial for the complete arc).
+		
+		The value must be an integer!
+	\end{command}
+\end{command}
+
+\makeatletter
+\pgf@process{\pgfpoint{10pt}{30pt}}
+ \the\pgf@y\the\pgf@x,
+
+\pgfpointdiff{\pgfpoint{10}{20}}{\pgfpoint{30}{150}}
+ \the\pgf@x\the\pgf@y,
+ \advance\pgf@x by 3pt  %等价于 \pgf@x=\pgf@x+2pt;
+ \the\pgf@x,
+ \multiply\pgf@y by 2  %等价于 \pgf@x=\pgf@x+2pt;
+ \the\pgf@y,
+\makeatother
+
+
+\begin{tikzpicture}
+\pgfpathmoveto{\pgfpointorigin}
+\pgfsetlinewidth{1pt}
+\pgfsetstrokecolor{red}
+\pgfsetfillcolor{yellow}
+\pgfsetstrokeopacity{0.2}
+\pgfsetfillopacity{.3}
+\pgfpathcircle{\pgfpointorigin}{1cm}
+\pgfusepath{fill,stroke}
+
+\end{tikzpicture}
+\begin{command}{\pgfdeclarepatternformonly%
+		\opt{\oarg{variables}}%
+		\marg{name}%
+		\marg{bottom left}%
+		\marg{top right}%
+		\marg{tile size}%
+		\marg{code}%
+	}
+	This command declares a new form-only pattern. The \meta{name} is a name
+	for later reference. The two parameters \meta{lower left} and \meta{upper
+		right} must describe a bounding box that is large enough to encompass the
+	complete tile.
+	
+	The size of a tile is given by \meta{tile size}, that is, a tile is a
+	rectangle whose lower left   corner is the origin and whose upper right
+	corner is given by \meta{tile size}. This might make you wonder why the
+	second and third parameters are needed. First, the bounding box might be
+	smaller than the tile size if the tile is larger than the picture on the
+	tile. Second, the bounding box might be bigger, in which case the picture
+	will ``bleed'' over the tile.
+	
+	The \meta{code} should be \pgfname\ code than can be protocolled. It should
+	not contain any color code.
+	%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns}}]
+		\pgfdeclarepatternformonly{stars}
+		{\pgfpointorigin}{\pgfpoint{1cm}{1cm}}
+		{\pgfpoint{1cm}{1cm}}
+		{
+			\pgftransformshift{\pgfpoint{.5cm}{.5cm}}
+			\pgfpathmoveto{\pgfpointpolar{0}{4mm}}
+			\pgfpathlineto{\pgfpointpolar{144}{4mm}}
+			\pgfpathlineto{\pgfpointpolar{288}{4mm}}
+			\pgfpathlineto{\pgfpointpolar{72}{4mm}}
+			\pgfpathlineto{\pgfpointpolar{216}{4mm}}
+			\pgfpathclose%
+			\pgfusepath{fill}
+		}
+		\begin{tikzpicture}
+			\filldraw[pattern=stars] (0,0)   rectangle (1.5,2);
+			\filldraw[pattern=stars,pattern color=red]
+			(1.5,0) rectangle (3,2);
+		\end{tikzpicture}
+	\end{codeexample}
+	
+	The optional argument \meta{variables} consists of a comma separated list
+	of macros, registers or keys, representing the parameters of the pattern
+	that may vary. If a variable is a key, then the full path name must be used
+	(specifically, it must start with |/|). As an example, a list might look
+	like the following: |\mymacro,\mydimen,/pgf/my key|. Note that macros and
+	keys should be ``simple''. They should only store values in themselves.
+	
+	The effect of \meta{variables}, is the following: Normally, when this
+	argument is empty, once a pattern has been declared, it becomes ``frozen''.
+	This means that it is not possible to enlarge the pattern or change the
+	line width later on. By specifying \meta{variables}, no pattern is actually
+	created. Instead, the arguments are stored away (so the macros, registers
+	or keys do not have to be defined in advance).
+	
+	When the fill pattern is set, \pgfname{} checks if the pattern has already
+	been created with the \meta{variables} set to their current values
+	(\pgfname{} is usually ``smart enough'' to distinguish between macros,
+	registers and keys). If so, this already-declared-pattern is used as the
+	fill pattern. If not, a new instance of the pattern (which will have a
+	unique internal name) is declared using the current values of
+	\meta{variables}. These values are then saved and the fill pattern set
+	accordingly.
+	
+	The following shows an example of a pattern which varies according to the
+	values of the macro |\size|, the key |/tikz/radius|, and the \TeX{}
+	dimension |\thickness|.
+% varies英/ˈveəriz/美/ˈveriz/
+%	v. （大小、形状等）不同；改变；略微变更，调整（vary 的第三人称单数）
+%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns}}]
+		
+		\pgfdeclarepatternformonly[/tikz/radius,\thickness,\size]{rings}
+		{\pgfpoint{-0.5*\size}{-0.5*\size}}
+		{\pgfpoint{.5*\size}{.5*\size}}
+		{\pgfpoint{\size}{\size}}
+		{
+			\pgfsetlinewidth{\thickness}
+			\pgfpathcircle\pgfpointorigin{\pgfkeysvalueof{/tikz/radius}}
+			\pgfusepath{stroke}
+		}
+		\newdimen\thickness
+		\tikzset{
+			radius/.initial=4pt,
+			size/.store in=\size, size=20pt,
+			thickness/.code={\thickness=#1},
+			thickness=0.75pt
+		}
+		\begin{tikzpicture}[rings/.style={pattern=rings}]
+			\filldraw [rings, radius=2pt, size=6pt]      (0,0)   rectangle +(1.5,2);
+			\filldraw [rings, radius=2pt, size=8pt]      (2,0)   rectangle +(1.5,2);
+			\filldraw [rings, radius=6pt, thickness=2pt] (0,2.5) rectangle +(1.5,2);
+			\filldraw [rings, radius=8pt, thickness=4pt] (2,2.5) rectangle +(1.5,2);
+		\end{tikzpicture}
+	\end{codeexample}
+	%
+\end{command}
+\pgfdeclarepatternformonly{SlopeLine}{\pgfpointorigin}{\pgfpoint{.5cm}{.5cm}}{\pgfpoint{1cm}{1cm}}
+{
+	\pgfsetlinewidth{2pt}
+	\pgfpathmoveto{\pgfpointorigin}
+	\pgfpathlineto{\pgfpoint{0.8cm}{0.8cm}}
+	\pgfusepath{draw}
+	\pgfsetdash{{0.8mm}{0.8mm}}{0mm}
+	\pgfsetlinewidth{2pt}
+	\pgfpathmoveto{\pgfpoint{0.8cm}{0.8cm}}
+	\pgfpathlineto{\pgfpoint{0.6cm}{1.8cm}}
+	\pgfpathmoveto{\pgfpoint{0.8cm}{0.8cm}}
+	\pgfpathlineto{\pgfpoint{1.4cm}{0.2cm}}
+	\pgfusepath{draw}
+}
+
+\tikz{
+	\draw [help lines](0,0) grid (3,3);
+	\path [pattern=SlopeLine] (0,0) rectangle (3,3);
+}
+	
+\tikz{
+	\fill[red](0,0)rectangle (1,0.5);
+	\fill[transparent!10,green] (0.5,0) rectangle (1.5,0.25); }
+		
+%该命令的工作原理类似于{tikzpicture}，只是不显示图片，而是根据该图片定义衰落。
+%要设置图片的名称，请使用name选项（通常用于设置节点的名称）。
+\begin{tikzfadingfrompicture}[name=tikz]
+	\node [text=transparent!50]
+	{\fontencoding{T1}\fontfamily{ptm}\fontsize{45}{45}\bfseries\selectfont
+		Ti\emph{k}Z};
+\end{tikzfadingfrompicture}
+% Now we use the fading in another picture:
+\begin{tikzpicture}
+	\fill [black!20] (-2,-1) rectangle (2,1);
+	\pattern [pattern=checkerboard,pattern color=black!30]
+	(-2,-1) rectangle (2,1);
+	\shade[path fading=tikz,fit fading=false,
+	left color=blue,right color=black]
+	(-2,-1) rectangle (2,1);
+\end{tikzpicture}	
+
+\pgfdeclarepattern{
+	name=hatch,
+%	type=uncolored,
+	parameters={\hatchsize,\hatchangle,\hatchlinewidth},
+	bottom left={\pgfpoint{-.1pt}{-.1pt}},
+	top right={\pgfpoint{\hatchsize+.1pt}{\hatchsize+.1pt}},
+	tile size={\pgfpoint{\hatchsize}{\hatchsize}},
+	tile transformation={\pgftransformrotate{\hatchangle}},
+	code={
+		\pgfsetlinewidth{\hatchlinewidth}
+		\pgfpathmoveto{\pgfpoint{-.1pt}{-.1pt}}
+		\pgfpathlineto{\pgfpoint{\hatchsize+.1pt}{\hatchsize+.1pt}}
+		\pgfpathmoveto{\pgfpoint{-.1pt}{\hatchsize+.1pt}}
+		\pgfpathlineto{\pgfpoint{\hatchsize+.1pt}{-.1pt}}
+	}\pgfusepath{stroke}
+}
+\tikzset{
+	hatch size/.store in=\hatchsize,
+	hatch angle/.store in=\hatchangle,
+	hatch line width/.store in=\hatchlinewidth,
+	hatch size=5pt,
+	hatch angle=0pt,
+	hatch line width=.5pt,
+}
+\begin{tikzpicture}
+	\foreach \r in {1,...,4}
+	\draw [pattern=hatch, pattern color=red]
+	(\r*3,0) rectangle ++(2,2);
+	\foreach \r in {1,...,4}
+	\draw [pattern=hatch, pattern color=green, hatch size=2pt]
+	(\r*3,3) rectangle ++(2,2);
+	\foreach \r in {1,...,4}
+	\draw [pattern=hatch, pattern color=blue, hatch size=10pt, hatch angle=21]
+	(\r*3,6) rectangle ++(2,2);
+	\foreach \r in {1,...,4}
+	\draw [pattern=hatch, pattern color=orange, hatch line width=2pt]
+	(\r*3,9) rectangle ++(2,2);
+\end{tikzpicture}
+
+
+\subsection{Form-Only Patterns可变色图案}
+
+\begin{tabular}{ll}
+	\emph{Pattern name}
+	& \emph{Example (pattern in black, blue, and red on faded checkerboard)} \\
+	\patternindex{horizontal lines}
+	\patternindex{vertical lines}
+	\patternindex{north east lines}
+	\patternindex{north west lines}
+	\patternindex{grid}
+	\patternindex{crosshatch}
+	\patternindex{dots}
+	\patternindex{crosshatch dots}
+	\patternindex{fivepointed stars}
+	\patternindex{sixpointed stars}
+	\patternindex{bricks}
+	\patternindex{checkerboard}
+\end{tabular}
+
+\begin{tikzpicture}%\usetikzlibrary {patterns.meta}自定义线型
+	\pattern[pattern={Lines[distance=1mm,angle =30,line width=1pt]},pattern color=red,top color=green,path fading=north] (0,0) rectangle +(2cm,1cm);
+\end{tikzpicture}
+\subsection{Inherently Colored Patterns固有彩色图案}
+
+\begin{tabular}{ll}
+	\emph{Pattern name} & \emph{Example} \\
+	\patternindexinherentlycolored{checkerboard light gray}
+	\patternindexinherentlycolored{horizontal lines light gray}
+	\patternindexinherentlycolored{horizontal lines gray}
+	\patternindexinherentlycolored{horizontal lines dark gray}
+	\patternindexinherentlycolored{horizontal lines light blue}
+	\patternindexinherentlycolored{horizontal lines dark blue}
+	\patternindexinherentlycolored{crosshatch dots gray}
+	\patternindexinherentlycolored{crosshatch dots light steel blue}
+\end{tabular}
+	
+	\subsection{User-Defined Patterns自定义图案}
+	\label{section-library-patterns-meta}
+	
+\begin{pgflibrary}{patterns.meta}
+	自定义图案使用库： |arrows.meta|.
+\end{pgflibrary}
+
+\begin{pattern}{Lines}
+	可以用|Lines| 图案替代: |horizontal lines|,
+	|vertical lines|, |north east lines|, and |north west lines|.
+	
+	
+	可用以下参数进行调整：
+	%
+	\begin{key}{/pgf/pattern keys/distance (initially 3pt)}
+		设置相邻两线间的距离.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/angle (initially 0)}
+		调整直线的倾斜角度
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/xshift (initially 0pt)}
+		水平偏移量
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/yshift (initially 0pt)}
+		Shifts the whole pattern in $y$-direction (before applying the
+		rotation).竖值偏移量
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/line width (initially \string\the\string\pgflinewidth)}
+		调整线宽
+	\end{key}
+	%
+	The following settings can be used to reproduce the other |... lines|
+	patterns.
+	%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns,patterns.meta}},graphic=white]
+		\begin{tikzpicture}
+		%	\draw[pattern={horizontal lines},pattern color=orange]
+		%	(0,0) rectangle +(1,1);
+			\draw[pattern={Lines[yshift=.5pt]},pattern color=blue]
+			(0,0) rectangle +(1,1);
+			
+		%	\draw[pattern={vertical lines},pattern color=orange]
+		%	(1,0) rectangle +(1,1);
+			\draw[pattern={Lines[angle=90,yshift=-.5pt]},pattern color=blue]
+			(1,0) rectangle +(1,1);
+			
+		%	\draw[pattern={north east lines},pattern color=orange]
+		%	(0,1) rectangle +(1,1);
+			\draw[pattern={Lines[angle=45,distance={3pt/sqrt(2)}]},pattern color=blue]
+			(0,1) rectangle +(1,1);
+			
+		%	\draw[pattern={north west lines},pattern color=orange]
+		%	(1,1) rectangle +(1,1);
+			\draw[pattern={Lines[angle=-45,distance={3pt/sqrt(2)}]},pattern color=blue]
+			(1,1) rectangle +(1,1);
+		\end{tikzpicture}
+	\end{codeexample}
+	%
+\end{pattern}
+
+\begin{pattern}{Hatch}
+	|Hatch| 图案用来替代 |grid| 和 |crosshatch| 图案。
+	
+	%
+	\begin{key}{/pgf/pattern keys/distance (initially 3pt)}
+		Distance between crosses.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/angle (initially 0)}
+		By default the lines are horizontal and vertical. The whole pattern is
+		rotated by this angle. The rotation angle is measured in the
+		mathematically positive sense.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/xshift (initially 0pt)}
+		Shifts the whole pattern in $x$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/yshift (initially 0pt)}
+		Shifts the whole pattern in $y$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/line width (initially \string\the\string\pgflinewidth)}
+		Thickness of the lines.
+	\end{key}
+	%
+	The following settings can be used to reproduce the |grid| and
+	|crosshatch| patterns.
+	%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns,patterns.meta}}]
+		\begin{tikzpicture}
+			\draw[pattern={grid},pattern color=orange]
+			(0,0) rectangle +(1,1);
+			\draw[pattern={Hatch},pattern color=blue]
+			(0,0) rectangle +(1,1);
+			
+			\draw[pattern={crosshatch},pattern color=orange]
+			(1,0) rectangle +(1,1);
+			\draw[pattern={Hatch[angle=45,distance={3pt/sqrt(2)},xshift=.1pt]},
+			pattern color=blue] (1,0) rectangle +(1,1);
+		\end{tikzpicture}
+	\end{codeexample}
+	%
+\end{pattern}
+
+\begin{pattern}{Dots}
+	The |Dots| pattern replaces the |dots| and |crosshatch dots| patterns. The
+	|Dots| pattern without options is a drop-in replacement for the |dots|
+	pattern.
+	%
+	\begin{key}{/pgf/pattern keys/distance (initially 3pt)}
+		Distance between dots.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/angle (initially 0)}
+		By default the lines are arranged on a regular grid. The whole pattern
+		is rotated by this angle. The rotation angle is measured in the
+		mathematically positive sense.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/xshift (initially 0pt)}
+		Shifts the whole pattern in $x$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/yshift (initially 0pt)}
+		Shifts the whole pattern in $y$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/radius (initially 0.5pt)}
+		Radius of the dots.
+	\end{key}
+	%
+	The following settings can be used to reproduce the |dots| and
+	|crosshatch dots| patterns.
+	%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns,patterns.meta}}]
+		\begin{tikzpicture}
+			\draw[pattern={dots},pattern color=orange]
+			(0,0) rectangle +(1,1);
+			\draw[pattern={Dots},pattern color=blue]
+			(0,0) rectangle +(1,1);
+			
+			\draw[pattern={crosshatch dots},pattern color=orange]
+			(1,0) rectangle +(1,1);
+			\draw[pattern={Dots[angle=45,distance={3pt/sqrt(2)}]},
+			pattern color=blue] (1,0) rectangle +(1,1);
+		\end{tikzpicture}
+	\end{codeexample}
+	%
+\end{pattern}
+
+\begin{pattern}{Stars}
+	The |Stars| pattern replaces the |fivepointed stars| and |sixpointed stars|
+	patterns. However, the stars of the |Stars| pattern are constructed in a
+	fundamentally different fashion, so it can't be used as a drop-in
+	replacement.
+	%
+	\begin{key}{/pgf/pattern keys/distance (initially 3mm)}
+		Distance between stars.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/angle (initially 0)}
+		By default the stars are arranged on a regular grid. The whole pattern
+		is rotated by this angle. The rotation angle is measured in the
+		mathematically positive sense.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/xshift (initially 0pt)}
+		Shifts the whole pattern in $x$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/yshift (initially 0pt)}
+		Shifts the whole pattern in $y$-direction (before applying the
+		rotation).
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/radius (initially 1mm)}
+		Outer radius of the enclosing circle of the stars.
+	\end{key}
+	%
+	\begin{key}{/pgf/pattern keys/points (initially 5)}
+		Number of pointy ends of the stars.
+	\end{key}
+	%
+	\begin{codeexample}[preamble={\usetikzlibrary{patterns,patterns.meta}}]
+		\begin{tikzpicture}
+%			\draw[pattern={fivepointed stars},pattern color=orange]
+%			(0,0) rectangle +(1,1);
+			\draw[pattern={Stars},pattern color=blue]
+			(0,0) rectangle +(1,1);
+			
+%			\draw[pattern={sixpointed stars},pattern color=orange]
+%			(1,0) rectangle +(1,1);
+			\draw[pattern={Stars[points=8]},pattern color=blue]
+			(1,0) rectangle +(1,1);
+		\end{tikzpicture}
+	\end{codeexample}
+	%
+\end{pattern}
+
+
+\begin{command}{\tikzdeclarepattern\marg{config}声明图案}
+	A pattern declared with |\pgfdeclarepattern| can only execute \pgfname\
+	code. This command extends the functionality to also allow \tikzname\
+	code. All the same keys of |\pgfdeclarepattern| are valid, but some of
+	them have been overloaded to give a more natural \tikzname\ syntax.
+	%
+	\begin{key}{/tikz/patterns/bottom left=\meta{point}}
+		Instead of a \pgfname\ name point, this key takes a \tikzname\ point,
+		e.g.\ |(-.1,-.1)|.
+	\end{key}
+	%
+	\begin{key}{/tikz/patterns/top right=\meta{point}}
+		Instead of a \pgfname\ name point, this key takes a \tikzname\ point,
+		e.g.\ |(3.1,3.1)|.
+	\end{key}
+	%
+	\begin{key}{/tikz/patterns/tile size=\meta{point}}
+		Instead of a \pgfname\ name point, this key takes a \tikzname\ point,
+		e.g.\ |(3,3)|.
+	\end{key}
+	%
+	\begin{key}{/tikz/patterns/tile transformation=\meta{transformation}}
+		Instead of a \pgfname\ transformation, this key takes a list of keys
+		and value and extracts the resulting transformation from them, e.g.\
+		|rotate=30|.
+	\end{key}
+	
+	In addition to the overloaded keys, some new keys have been added.
+	%
+	\begin{key}{/tikz/patterns/bounding box=\meta{point} and \meta{point}}
+		This is a shorthand to set the bounding box. It will assign the first
+		point to |bottom left| and the second point to |top right|.
+	\end{key}
+	%
+	\begin{key}{/tikz/patterns/infer tile bounding box=\meta{dimension} (default 0pt)}
+		Instead of specifying the bounding box by hand, you can ask \tikzname\
+		to infer the size of the bounding box for you. The \meta{dimension}
+		parameter is padding that is added around the bounding box.
+	\end{key}
+\end{command}
+
+\begin{codeexample}[]
+\begin{tikzpicture}[x=10pt,y=10pt]
+	\foreach \x in {0,60,...,300} 
+	\draw[fill=pink,rotate around={\x:(0,0)},draw=none] (0,0) .. controls
+	 ++(120:4) and ++(60:4) .. (0,0);
+\end{tikzpicture}%坐标变换 rotate around={<angle>:<coordinate>}
+\end{codeexample}
+
+\begin{codeexample}[preamble={\usetikzlibrary{patterns.meta}},graphic=white]
+	\tikzdeclarepattern{
+		name=flower,
+		type=colored,
+		bottom left={(-.1pt,-.1pt)},
+		top right={(20.1pt,20.1pt)},
+		tile size={(10pt,10pt)},
+		code={
+			\tikzset{x=1pt,y=1pt}
+			\path [draw=green] (5,2.5) -- (5, 7.5);
+			\foreach \i in {0,60,...,300}
+			\path [fill=pink, shift={(5,7.5)}, rotate=-\i]
+			(0,0) .. controls ++(120:4) and ++(60:4) .. (0,0);
+			\path [fill=red] (5,7.5) circle [radius=1];
+			\foreach \i in {-45,45}
+			\path [fill=green, shift={(5,2.5)}, rotate=-\i]
+			(0,0) .. controls ++(120:4) and ++(60:4) .. (0,0);
+		}
+	}
+	
+	\tikz\draw [pattern=flower] circle [radius=1];
+\end{codeexample}
+
+\begin{codeexample}[preamble={\usetikzlibrary{patterns.meta}}]
+	\tikzdeclarepattern{
+		name=mystars,
+		type=uncolored,
+		bounding box={(-5pt,-5pt) and (5pt,5pt)},
+		tile size={(\tikztilesize,\tikztilesize)},
+		parameters={\tikzstarpoints,\tikzstarradius,\tikzstarrotate,\tikztilesize},
+		tile transformation={rotate=\tikzstarrotate},
+		defaults={
+			points/.store in=\tikzstarpoints,points=5,
+			radius/.store in=\tikzstarradius,radius=3pt,
+			rotate/.store in=\tikzstarrotate,rotate=0,
+			tile size/.store in=\tikztilesize,tile size=10pt,
+		},
+		code={
+			\pgfmathparse{180/\tikzstarpoints}\let\a=\pgfmathresult
+			\fill (90:\tikzstarradius) \foreach \i in {1,...,\tikzstarpoints}{
+				-- (90+2*\i*\a-\a:\tikzstarradius/2) -- (90+2*\i*\a:\tikzstarradius)
+			} -- cycle;
+		}
+	}
+	
+	\begin{tikzpicture}
+		\draw[pattern=mystars,pattern color=blue]               (0,0) rectangle +(2,2);
+		\draw[pattern={mystars[points=7,tile size=15pt]}]       (2,0) rectangle +(2,2);
+		\draw[pattern={mystars[rotate=45]},pattern color=red]   (0,2) rectangle +(2,2);
+		\draw[pattern={mystars[rotate=30,points=4,radius=5pt]}] (2,2) rectangle +(2,2);
+	\end{tikzpicture}
+\end{codeexample}
+
+Instead of macros you can also use \pgfname\ keys as parameters, if that is
+what you prefer.
+%
+\begin{codeexample}[preamble={\usetikzlibrary{patterns.meta}}]
+	\tikzdeclarepattern{
+		name=mylines,
+		parameters={
+			\pgfkeysvalueof{/pgf/pattern keys/size},
+			\pgfkeysvalueof{/pgf/pattern keys/angle},
+			\pgfkeysvalueof{/pgf/pattern keys/line width},
+		},
+		bounding box={
+			(0,-0.5*\pgfkeysvalueof{/pgf/pattern keys/line width}) and
+			(\pgfkeysvalueof{/pgf/pattern keys/size},
+			0.5*\pgfkeysvalueof{/pgf/pattern keys/line width})},
+		tile size={(\pgfkeysvalueof{/pgf/pattern keys/size},
+			\pgfkeysvalueof{/pgf/pattern keys/size})},
+		tile transformation={rotate=\pgfkeysvalueof{/pgf/pattern keys/angle}},
+		defaults={
+			size/.initial=5pt,
+			angle/.initial=45,
+			line width/.initial=.4pt,
+		},
+		code={
+			\draw [line width=\pgfkeysvalueof{/pgf/pattern keys/line width}]
+			(0,0) -- (\pgfkeysvalueof{/pgf/pattern keys/size},0);
+		},
+	}
+	
+	\begin{tikzpicture}
+		\draw[pattern={mylines[size=10pt,line width=.8pt,angle=10]},
+		pattern color=red]    (0,0) rectangle ++(2,2);
+		\draw[pattern={mylines[size= 5pt,line width=.8pt,angle=40]},
+		pattern color=blue]   (2,0) rectangle ++(2,2);
+		\draw[pattern={mylines[size=10pt,line width=.4pt,angle=90]},
+		pattern color=green]  (0,2) rectangle ++(2,2);
+		\draw[pattern={mylines[size= 2pt,line width= 1pt,angle=70]},
+		pattern color=orange] (2,2) rectangle ++(2,2);
+	\end{tikzpicture}
+\end{codeexample}
+	
+\begin{command}
+	{\@ifnextchar\meta{token}\marg{true}\marg{false}}
+\end{command}
+	
+ \begin{key}{/handlers/first char syntax=\opt{\meta{true or false}} (default true, initially false)}
+\end{key}	
+
+\begin{key}{/handlers/first char syntax/}
+
+\end{key}
+
+
+\begin{key}{/handler config/only existing/add exception=\marg{key handler name}}
+
+\end{key}
+
+
+\begin{tikzpicture}[level distance=10mm,
+	every node/.style={fill=red!60,circle,inner sep=1pt},
+	level 1/.style={sibling distance=20mm,nodes={fill=red!45}},
+	level 2/.style={sibling distance=10mm,nodes={fill=red!30}},
+	level 3/.style={sibling distance=5mm,nodes={fill=red!25}}]
+	\node {31}
+	child [grow=0]{node {20}
+		child {node {19}
+			child {node {1}} child[missing] }
+		child {node {18}}
+	}
+%
+%	child[grow=90]{node{45} 
+%	child child[grow=150]}
+	child [grow=-120]{node {30} [grow=-120]
+		child {node {20}
+			child {node {5}} child {node {4}} }
+		child {node {10} [grow=-60]
+			child {node {9}} child {node {1}} }
+	}
+	;
+\end{tikzpicture}
+
+\tikz{
+%	\node {root} child [red] foreach \name in {1,2} {node {\name}};
+	\node {root} child [red] foreach \name in {1,2,n} ;	
+}
+\tikz{
+	\node {root} child[\pos,red] foreach \name/\pos in {1/left,2/right} {node[\pos] {\name}};
+	}		
+	
+
+	
+	\makeatletter
+\def\mytest#1#2{\def\test{#2}
+	This is #1,This is \ifx\test\@empty temp \fi #2}
+\newcommand\thiscom[1]{\def\nn{#1}\afterassignment\indexat\let\next=}
+\def\indexat{ \ifx\next\bgroup\next\color{red}\@charlb 123 \else 345\next\next\nn\fi } 
+\makeatother
+\thiscom myligqww
+
+\mytest{cat}{}
+
+\mytest{fish}{tiger.}
+	
+
+
+\begin{command}{\let }
+
+|\let|\meta{control sequence}\meta{token1}\meta{token2}\meta{token3}\meta{token· · · }
+
+将 \meta{token1}（的含义）赋予该控制序列，而剩下的输入流如下
+
+\meta{token2}\meta{token3}\meta{token· · ·}
+
+即\meta{token1} 从输入流中消失了。
+\begin{codeexample}[ ]
+	\def\declare{\afterassignment\pdeclare\let\next=}
+	\def\pdeclare{\ifx\next\bgroup\bgroup
+		\color{red!75!black}\else{\color{blue!75!black}\next}\fi}
+	\declare{This is my coo.}
+\end{codeexample}
+\end{command}
+
+\begin{command}{\futurelet}
+命令 |\futurelet |的运作稍有不同：对于下面的输入流
+
+|\futurelet|\meta{control sequence}\meta{token1}\meta{token2}\meta{token3}\meta{token· · · }
+
+它将\meta{token2}（的含义）赋予该控制序列，而剩下的输入流如下
+
+\meta{token1}\meta{token2}\meta{token3}\meta{token· · · }
+
+也就是说，\meta{token1}和 \meta{token2} 都不会被从输入流中去掉。然而，现在 \meta{token1} 无需将 \meta{token2}取为宏
+参数就 ‘知道’ 它是什么。见后面给出的例子。
+在字符记号已经被 |\futurelet| 到一个控制序列时，它的类别码就已经确定了。随后的 \meta{token}无法再改变它。
+\begin{codeexample}[width=6cm]
+\def\Com{\futurelet\te\MaybeOptArgCom}
+\def\MaybeOptArgCom{\ifx[\te \let\next\OptArgCom
+	    \else \let\next\NoOptArgCom \fi \next}
+\def\OptArgCom[#1]#2{ #2,#1 }
+\def\NoOptArgCom#1{ #1 }
+\Com{argument}
+\Com[optional]{argument}
+\end{codeexample}
+\end{command}
+
+\begin{command}{\afterassignment}
+	The |\afterassignment| command takes one token and sets it aside for insertion in the token
+	stream after the next assignment or macro definition.
+	(|\afterassignment| 命令获取一个标记，并将其放在一边，以便在下一次赋值或宏定义(比如|\let\next=|)之后插入到标记流中。)
+	
+	下面的定义：	
+\begin{codeexample}[]
+	\def\declare{\afterassignment\pdeclare\let\next=}
+	\def\pdeclare{\ifx\next\bgroup\bgroup\color{red!75!black}
+		\else{\color{blue!75!black}\next}\fi}		
+	\declare{mputr}   
+\end{codeexample}
+
+|\declare{ mputr}|
+命令相当于|\afterassignment\pdeclare\let\next={ mputr}|执行的过程：执行|\declare|$\rightarrow$，由于有|\afterassignment\pdeclare|,把|\pdeclare|命令放在一边，执行|\let\next=|了之后再执行|\pdeclare|.这时|\next={|,并且``|{|''被``吃''掉,由于之后第一个字符是\char`\{，这样|\next=\bgroup|，执行|\bgroup\color{red!75!black} mputr}|.这时|\bgroup|与|mputr|后的|}|完成了配对，字符|mputr|以红色显示。结果如\declare{ mputr}。
+\end{command}
+
+\vspace{2em}
+\begin{codeexample}[]
+\pgfkeys{/mytop/.code={(#1 and #1)\par},/mytop=test}
+\end{codeexample}		
+
+\begin{codeexample}[]
+	\pgfkeys{/foo/.code=(#1)}
+	\pgfkeys{/foo/.list={a,b,0,1,...,5}}
+	\pgfkeys{/foo=abc}	
+	\pgfkeys{/foo/.list={m,n}}%等价于\pgfkeys{/foo=m}\pgfkeys{/foo=n}
+\end{codeexample}
+
+\begin{codeexample}[]
+\pgfkeys{/my key/.initial=red}	
+\pgfkeys{/my key/.get=\mymacro}
+\mymacro	
+\end{codeexample}
+	
+\textset{parindent=2em}
+\rectangleset{width=4cm,color=red}
+\rectangle\hspace{1em}
+\rectangle[color=green,width=1cm,height=1cm,linewidth=2pt]
+
+\begin{codeexample}[]
+	\NewDocumentEnvironment { envstar} { s }
+	{\IfBooleanTF {#1} {star} {no star}} {}
+	\NewDocumentCommand{\abc}{s}{\IfBooleanTF{#1}{star}{no star} }
+	\NewCommandCopy{\defdd}{\abc}
+\abc*{abdfdsfs}
+\defdd{abdfdsfs}
+\begin{envstar}*
+	as基本上
+\end{envstar}
+\end{codeexample}	
+
+可选参数的有与无：
+
+\begin{codeexample}[]
+\NewDocumentCommand{\mycommand}{o}{\IfNoValueTF{#1}{}{#1}}
+\mycommand\par  %这一个命令没有任何输出。
+\mycommand[This is my \textcolor{red}{command}.]
+\end{codeexample}
+
+带星号的命令：
+
+\begin{codeexample}[]
+\NewDocumentCommand{\myindex}{ s m }{\IfBooleanTF{#1}
+	{{\color{red} #2}} {{\color{blue}#2}}}
+\myindex{This is GH.}\par
+\myindex*{This is GH.}
+\end{codeexample}
+
+	\section{Syntax for Path Specifications}
+	\label{section-paths}
+	
+
+	
+	\begin{command}{\pgfmathapproxequalto\marg{x}\marg{y}} 
+		
+		Defines |\pgfmathresult| 1.0 if $ \rvert \meta{x} - \meta{y} \lvert < 0.0001$, but 0.0 otherwise.                    
+		As a side-effect, the global boolean |\ifpgfmathcomparison| will be set accordingly.
+	\end{command}
+	
+	\subsection{The Move-To Operation}
+	
+	The perhaps simplest operation is the move-to operation, which is specified by
+	just giving a coordinate where a path operation is expected.
+	
+	\begin{pathoperation}[noindex]{}{\meta{coordinate}}
+		\index{empty@\protect\meta{empty} path operation}%
+		\index{Path operations!empty@\protect\texttt{\meta{empty}}}%
+		The move-to operation normally starts a path at a certain point. This does
+		not cause a line segment to be created, but it specifies the starting point
+		of the next segment. If a path is already under construction, that is, if
+		several segments have already been created, a move-to operation will start
+		a new part of the path that is not connected to any of the previous
+		segments.
+		%
+\begin{codeexample}[]
+\begin{tikzpicture}
+	     \draw (0,0) --(2,0) (0,1) --(2,1);
+\end{tikzpicture}
+\end{codeexample}
+		
+		In the specification |(0,0) --(2,0) (0,1) --(2,1)| two move-to operations
+		are specified: |(0,0)| and |(0,1)|. The other two operations, namely
+		|--(2,0)| and |--(2,1)| are line-to operations, described next.
+	\end{pathoperation}
+	
+	There is special coordinate called |current subpath start| that is always at
+	the position of the last move-to operation on the current path.
+	%
+	\begin{codeexample}[]
+		\tikz [line width=2mm]
+		\draw (0,0) -- (1,0) -- (1,1)
+		-- (0,1) -- (current subpath start);
+	\end{codeexample}
+	
+	Note how in the above example the path is not closed (as |--cycle| would do).
+	Rather, the line just starts and ends at the origin without being a closed
+	path.
+	
+	
+	\subsection{The Line-To Operation}
+	
+	\subsubsection{Straight Lines}
+	
+	\begin{pathoperation}{--}{\meta{coordinate or cycle}}
+		The line-to operation extends the current path from the current point in a
+		straight line to the given \meta{coordinate} (the ``or cycle'' part is
+		explained in a moment). The ``current point'' is the endpoint of the
+		previous drawing operation or the point specified by a prior move-to
+		operation.
+		
+		When a line-to operation is used and some path segment has just been
+		constructed, for example by another line-to operation, the two line
+		segments become joined. This means that if they are drawn, the point where
+		they meet is ``joined'' smoothly. To appreciate the difference, consider
+		the following two examples: In the left example, the path consists of two
+		path segments that are not joined, but they happen to share a point, while
+		in the right example a smooth join is shown.
+		%
+		\begin{codeexample}[]
+			\begin{tikzpicture}[line width=10pt]
+				\draw (0,0) --(1,1)  (1,1) --(2,0);
+				\draw (3,0) -- (4,1) -- (5,0);
+				\useasboundingbox (0,1.5); % make bounding box higher
+			\end{tikzpicture}
+		\end{codeexample}
+		
+		Instead of a coordinate following the two minus signs, you can also use the
+		text |cycle|. This causes the straight line from the current point to go to
+		the last point specified by a move-to operation. Note that this need not be
+		the beginning of the path. Furthermore, a smooth join is created between
+		the first segment created after the last move-to operation and the straight
+		line appended by the cycle operation.
+		
+		Consider the following example. In the left example, two triangles are
+		created using three straight lines, but they are not joined at the ends. In
+		the second example cycle operations are used.
+		%
+		\begin{codeexample}[]
+			\begin{tikzpicture}[line width=10pt]
+				\draw (0,0) -- (1,1) -- (1,0) -- (0,0) (2,0) -- (3,1) -- (3,0) -- (2,0);
+				\draw (5,0) -- (6,1) -- (6,0) -- cycle (7,0) -- (8,1) -- (8,0) -- cycle;
+				\useasboundingbox (0,1.5); % make bounding box higher
+			\end{tikzpicture}
+		\end{codeexample}
+		%
+	\end{pathoperation}
+	
+\input{pgfmanual-en-tikz-trees}	
+
+\begin{intro}
+	本文主要是把在教学中遇到的一些问题进行总结得出一些结论，利于复习。
+\end{intro}
+	
+\section{圆锥曲线}
+\begin{enumerate}
+\item 	关于一元二次方程
+	\begin{equation}
+		\label{eq:a1}
+	ax^2+bx^2+c=0(a\neq 0)
+	\end{equation}
+	有如下结论:
+	\begin{redlabel}
+		\item 方程(\ref{eq:a1})有实根的条件是判别式$\Delta=b^2-4ac\geq 0$
+		\item 方程(\ref{eq:a1})的两个根$\displaystyle x_{1,2}=\frac{-b\pm\sqrt{\Delta}}{2a}$
+		\item 设$x_1,x_2$是方程(\ref{eq:a1})的两个根，由韦达定理
+		\begin{align}
+			x_1+x_2&=-\frac{b}{a}\notag\\
+		x_1\cdot x_2&=\frac{c}{a}\notag
+		\end{align}
+		\item 两根之差的绝对值\[\color{red}|x_1-x_2|=\frac{\sqrt{\Delta}}{|a|}\]
+		
+	\end{redlabel}
+	
+\item 直线$Ax+By+C=0$与曲线$F(x,y)=0$相交于$A(x_1,y_1),B(x_2,y_2)$两点，把直线与曲线的方程联立，消去$y$,得关于$x$的一元二次方程,则弦长$|AB|$的公式：
+	\begin{redlabel}
+	\item $|AB|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$;
+	\item $ |AB|=\sqrt{1+k^2}\cdot |x_2-x_1|=\sqrt{1+k^2}\cdot\sqrt{(x_1+x_2)^2-4x_1x_2}={\color{red}\sqrt{1+k^2}\cdot \frac{\sqrt{\Delta}}{|a|}}$,其中$k$是直线的斜率;
+	\item $ |AB|=\sqrt{1+\frac{1}{k^2}}\cdot |y_2-y_1|=\sqrt{1+\frac{1}{k^2}}\cdot \sqrt{(y_1+y_2)^2-4y_1y_2}(k\neq 0)$;
+	\end{redlabel}
+
+	
+	\item 椭圆的焦点三角形问题
+	
+	如图所示，已知$F_1,F_2$分别为椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$的左右焦点，$M$为椭圆上一点，且$\angle F_1MF_2=\theta$，则$\triangle MF_1F_2$的面积等于$b^2\cdot \tan \frac{\theta}{2}$.
+	\begin{flushright}
+	
+	
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2.5,0) -- (3,0) node[below] {$x$};
+		\draw (0,-2.5) -- (0,2.5) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=2,\n2={sqrt(3)},\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+	in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\path[name path=line1] (F1) -- +(40:3);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above]{$M$};
+	\path (M) pic[draw=cyan,angle radius=3mm,"$\theta$",angle eccentricity=1.8]  {angle=F1--M--F2};
+	\draw[draw=cyan] (F1) -- (M) -- (F2);	
+\end{tikzpicture}
+\end{flushright}
+\begin{proof}
+	因为点$M$在椭圆上，所以有$|MF_1|+|MF_2|=2a$.
+	
+	在$\triangle F_1MF_2$中，由正弦定理，
+\begin{align*}
+		\abs{F_1F_2}^2 &=\abs{MF_1}^2+\abs{MF_2}^2-2\abs{MF_1}\abs{MF_2}\cos \angle F_1MF_2\\
+		&=(\abs{MF_1}+\abs{MF_2})^2-2\abs{MF_1}|\abs{F_2}-2\abs{MF_1}\abs{MF_2}\cos \theta\\
+		\text{所以} \hspace{3cm} 4c^2&=4a^2-2\abs{MF_1}\abs{MF_2}(1+\cos \theta)\\
+		\abs{MF_1}\abs{MF_2}&=\frac{2(a^2-c^2)}{1+\cos \theta}=\frac{2b^2}{1+\cos\theta}\\
+		\text{故}\hspace{2cm} S_{\triangle MF_1F_2}&=\frac{1}{2}\abs{MF_1}\abs{MF_2}\sin\theta\\
+		&=\frac{b^2\sin \theta}{1+\cos\theta}\\
+		&=b^2\tan\frac{\theta}{2} \qedhere
+\end{align*}
+\end{proof}
+\item 双曲线中的焦点三角形问题
+
+和椭圆类似，双曲线中焦点三角形的面积$S=\frac{b^2}{\tan\frac{\theta}{2}}$.证明方法和椭圆类似。
+\end{enumerate}
+
+\begin{tikzpicture}[scale=1.5]
+	\draw[draw=red,thick] let \n1={sqrt(1.156)},\n2={sqrt(0.444)},\n3={veclen(\n1,\n2)}
+	in plot [draw=red,domain=-1.1:1.1]({\n1*sec(\x r)},{\n2*tan(\x r)})
+	coordinate [label={[label distance=-2pt]below:$A$}] (A) at (-\n3,0)
+	coordinate [label={[label distance=-2pt]below:$B$}] (B) at (\n3,0);
+	\draw [dashed] plot[domain=-1.1:1.1] ({-sqrt(1.156)*sec(\x r)},{sqrt(0.444)*tan(\x r)});
+\end{tikzpicture}	
+
+\begin{tikzpicture}[thick]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-3,0) -- (3,0)node[below left]{$x$};
+		\draw  (0,-3) -- (0,3)node[below left] {$y$};
+		\node[below right =-2pt] at (0,0) {$O$};
+	\end{scope}
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{.8*sec(\x r)});
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{-.8*sec(\x r)});
+	\path let \n1={0.6},\n2={0.8},\n3={veclen(\n1,\n2)}  %赋值时小数也要加大括号。
+	in	
+	coordinate ["below right:$F_1$"] (F1) at (0,-\n3)
+	coordinate ["above right:$F_2$",] (F2) at (0,\n3);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\draw[dashed,draw=red] (F1) -- ({-0.6*tan(1.2 r)},{0.8*sec(1.2 r)})node[above right=-3pt]{$M$} -- (F2);
+\end{tikzpicture}
+
+
+\printindex
+\end{document}

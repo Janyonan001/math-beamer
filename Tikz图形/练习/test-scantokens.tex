@@ -1,0 +1,26 @@
+\documentclass{article}
+\begin{document}
+	
+	\ExplSyntaxOn
+	\NewDocumentCommand{\test}{ O{\linewidth} +v }
+	{
+		\coffin_clear:N \l_tmpa_coffin
+		\vcoffin_set:Nnn \l_tmpa_coffin {#1} 
+		{ % 注意如果 \parindent>0pt 这里会有缩进
+			\small \ttfamily
+			\obeyspaces
+			\obeylines 
+			\scantokens{#2}
+			\ignorespacesafterend
+		}
+		\coffin_typeset:Nnnnn \l_tmpa_coffin {vc}{l}{0pt}{0pt}
+	}
+	\ExplSyntaxOff
+	
+	\noindent % 移除段首缩进
+	q\test{ha    ha
+		1hahahhaaaaaaaaaaaaaaaaaaa%q
+	}
+	
+	\meaning\scantokens
+\end{document}

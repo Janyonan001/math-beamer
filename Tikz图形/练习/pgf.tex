@@ -1,0 +1,708 @@
+
+\documentclass[a4paper]{article}
+\usepackage{ctex}
+\usepackage{calc,tikz}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.5cm,bottom=2.5cm,nohead]{geometry}
+\usetikzlibrary{
+	3d,
+	arrows,
+	arrows.spaced,
+	arrows.meta,
+	bending,
+	babel,
+	calc,
+	fit,
+	patterns,
+	patterns.meta,
+	plotmarks,
+	shapes.geometric,
+	shapes.misc,
+	shapes.symbols,
+	shapes.arrows,
+	shapes.callouts,
+	shapes.multipart,
+	shapes.gates.logic.US,
+	shapes.gates.logic.IEC,
+	circuits.logic.US,
+	circuits.logic.IEC,
+	circuits.logic.CDH,
+	circuits.ee.IEC,
+	datavisualization,
+	datavisualization.polar,
+	datavisualization.formats.functions,
+	er,
+	automata,
+	backgrounds,
+	chains,
+	topaths,
+	trees,
+	petri,
+	mindmap,
+	matrix,
+	calendar,
+	folding,
+	fadings,
+	shadings,
+	spy,
+	through,
+	turtle,
+	positioning,
+	scopes,
+	decorations.fractals,
+	decorations.shapes,
+	decorations.text,
+	decorations.pathmorphing,
+	decorations.pathreplacing,
+	decorations.footprints,
+	decorations.markings,
+	shadows,
+	lindenmayersystems,
+	intersections,
+	fixedpointarithmetic,
+	fpu,
+	svg.path,
+	external,
+	graphs,
+	graphs.standard,
+	quotes,
+	math,
+	angles,
+	views,
+	animations,
+	rdf,
+	perspective,
+}
+\colorlet{examplefill}{yellow!80!black}
+\definecolor{graphicbackground}{rgb}{0.96,0.96,0.8}%图形背景色
+\definecolor{codebackground}{rgb}{0.9,0.9,1}%代码背景色
+\definecolor{animationgraphicbackground}{rgb}{0.96,0.96,0.8}
+
+\makeatletter
+	\begingroup
+	\catcode`|=0
+	\catcode`[= 1
+	\catcode`]=2
+	\catcode`\{=12
+	\catcode `\}=12
+	\catcode`\\=12 |gdef|find@example#1\end{codeexample}[|endofcodeexample[#1]]
+|endgroup
+		
+\begingroup
+\catcode`\^=7
+\catcode`\^^M=13
+\catcode`\^^I=13
+\catcode`\ =13%
+\gdef\returntospace{\catcode`\ =13\def {\space}\catcode`\^^I=13\def^^I{\space}}
+\gdef\showreturn{\show^^M}
+\endgroup
+
+\begingroup
+\catcode`\%=13
+\catcode`\^^M=13
+\gdef\commenthandler{\catcode`\%=13\def%{\@gobble@till@return}}
+\gdef\@gobble@till@return#1^^M{}
+\gdef\@gobble@till@return@ignore#1^^M{\ignorespaces}
+\gdef\typesetcomment{\catcode`\%=13\def%{\@typeset@till@return}}
+\gdef\@typeset@till@return#1^^M{{\def%{\char`\%}\textsl{\char`\%#1}}\par}
+\endgroup
+
+{
+	\catcode`\^^I=13
+	% ATTENTION: do NOT use tabs in these definitions!!
+	\gdef\codeexample@tabinit@replacementchars@{%
+		\begingroup
+		\count0=\pgfkeysvalueof{/codeexample/tabsize}\relax
+		\toks0={}%
+		\loop
+		\ifnum\count0>0
+		\advance\count0 by-1
+		\toks0=\expandafter{\the\toks0\ }%
+		\repeat
+		\xdef\codeexample@tabinit@replacementchars@@{\the\toks0}%
+		\endgroup
+		\let^^I=\codeexample@tabinit@replacementchars@@
+	}%
+	\gdef\codeexample@tabinit@catcode@{\catcode`\^^I=13}%
+}%
+	
+
+\def\codeexample@tabinit{%
+	\ifnum\pgfkeysvalueof{/codeexample/tabsize}=0\relax
+	\let\codeexample@tabinit@replacementchars=\relax
+	\let\codeexample@tabinit@catcode=\relax
+	\else
+	\let\codeexample@tabinit@catcode=\codeexample@tabinit@catcode@
+	\let\codeexample@tabinit@replacementchars=\codeexample@tabinit@replacementchars@
+	\fi
+}
+	
+\newif\ifpgfmanualtikzsyntaxhilighting
+
+\pgfqkeys{/codeexample}{%
+	width/.code=  {\setlength\codeexamplewidth{#1}},
+	graphic/.code=  {\colorlet{graphicbackground}{#1}},
+	code/.code=  {\colorlet{codebackground}{#1}},
+	execute code/.is if=code@execute,
+	hidden/.is if=code@hidden,
+	code only/.code=  {\code@executefalse},
+	setup code/.code=  {\pgfmanual@setup@codetrue\code@executefalse},
+	multipage/.code=  {\code@executefalse\pgfmanual@multipage@codetrue},
+	pre/.store in=\code@pre,
+	post/.store in=\code@post,
+	% #1 is the *complete* environment contents as it shall be
+	% typeset. In particular, the catcodes are NOT the normal ones.
+	typeset listing/.code=  {#1},
+	render instead/.store in=\code@render,
+	vbox/.code=  {\def\code@pre{\vbox\bgroup\setlength{\hsize}{\linewidth-6pt}}\def\code@post{\egroup}},
+	ignorespaces/.code=  {\let\@gobble@till@return=\@gobble@till@return@ignore},
+	leave comments/.code=  {\def\code@catcode@hook{\catcode`\%=12}\let\commenthandler=\relax\let\typesetcomment=\relax},
+	tabsize/.initial=0,% FIXME : this here is merely used for indentation. It is just a TAB REPLACEMENT.
+	every codeexample/.style={width=4cm+7pt, tikz syntax=true},
+	from file/.code={\codeexamplefromfiletrue\def\codeexamplesource{#1}},
+	tikz syntax/.is if=pgfmanualtikzsyntaxhilighting,
+	animation list/.store in=\code@animation@list,
+	animation pre/.store in=\code@animation@pre,
+	animation post/.store in=\code@animation@post,
+	animation scale/.store in=\pgfmanualanimscale,
+	animation bb/.style={
+		animation pre={
+			\tikzset{
+				every picture/.style={
+					execute at begin picture={
+						\useasboundingbox[clip] #1;}
+				}
+			}
+		}
+	},
+	preamble/.store in=\code@preamble,
+}
+
+\def\pgfmanualanimscale{.5}
+
+\newread\examplesource
+
+\let\code@animation@pre\pgfutil@empty
+\let\code@animation@post\pgfutil@empty
+\let\code@animation@list\pgfutil@empty
+
+\let\code@pre\pgfutil@empty
+\let\code@post\pgfutil@empty
+\let\code@render\pgfutil@empty
+\let\code@preamble\pgfutil@empty
+\def\code@catcode@hook{}
+
+\newif\ifpgfmanual@multipage@code
+\newif\ifpgfmanual@setup@code
+\newif\ifcodeexamplefromfile
+\newdimen\codeexamplewidth
+\newif\ifcode@execute
+\newif\ifcode@hidden
+\newbox\codeexamplebox
+\def\codeexample[#1]{%
+	\begingroup%
+	\code@executetrue
+	\pgfqkeys{/codeexample}{every codeexample,#1}%
+	\pgfmanualswitchoncolors%
+	\ifcodeexamplefromfile\begingroup\fi
+	\codeexample@tabinit% assigns \codeexample@tabinit@[catcode,replacementchars]
+	\parindent0pt
+	\begingroup%
+	\par% this \par is not inside \ifcode@hidden because we want to switch to vmode
+	\ifcode@hidden\else
+	\medskip%
+	\fi
+	\let\do\@makeother%
+	\dospecials%
+	\obeylines%
+	\@vobeyspaces%
+	\catcode`\%=13%
+	\catcode`\^^M=13%
+	\code@catcode@hook%
+	\codeexample@tabinit@catcode
+	\relax%
+	\ifcodeexamplefromfile%
+	\expandafter\do@codeexamplefromfile%
+	\else%
+	\expandafter\find@example%
+	\fi}
+\def\endofcodeexample#1{%
+	\endgroup%
+
+	\ifcode@hidden\else
+	\ifcode@execute%
+	\setbox\codeexamplebox=\hbox{%
+		\ifx\code@render\pgfutil@empty%
+		{%
+			{%
+				\returntospace%
+				\commenthandler%
+				\xdef\code@temp{#1}% removes returns and comments
+			}%
+			\catcode`\^^M=9%
+			\colorbox{graphicbackground}{\color{black}\ignorespaces%
+				\code@pre\expandafter\scantokens\expandafter{\code@temp\ignorespaces}\code@post\ignorespaces}%
+		}%
+		\else%
+		\global\let\code@temp\code@render%
+		\colorbox{graphicbackground}{\color{black}\ignorespaces%
+			\code@render}%
+		\fi%
+	}%
+	\ifx\code@animation@list\pgfutil@empty%
+	\else%
+	\setbox\codeexampleboxanim=\vbox{%
+		\rightskip0pt\leftskip0pt plus1filll%
+		\ifdim\wd\codeexamplebox>\codeexamplewidth%
+		\else%
+		\hsize\codeexamplewidth%
+		\advance\hsize by2cm%
+		\fi%
+		\leavevmode\catcode`\^^M=9%
+		\foreach \pgfmanualtime/\pgfmanualtimehow in\code@animation@list{%
+			\setbox\codeexampleboxanim=\hbox{\colorbox{animationgraphicbackground}{%
+					\tikzset{make snapshot of=\pgfmanualtime}%
+					\scalebox{\pgfmanualanimscale}{\color{black}\ignorespaces%
+						\code@animation@pre\expandafter\scantokens\expandafter{\code@temp\ignorespaces}\code@animation@post\ignorespaces}%
+			}}%
+			\space\raise4pt\hbox to0pt{\vrule width0pt height1em\hbox
+				to\wd\codeexampleboxanim{\hfil\scriptsize$t{=}\pgfmanualtimehow \mathrm s$\hfil}\hss}%
+			\lower\ht\codeexampleboxanim\box\codeexampleboxanim\hfil\penalty0\hskip0ptplus-1fil%
+		}%
+	}%
+	\setbox\codeexampleboxanim=\hbox{\hbox{}\hskip-2cm\box\codeexampleboxanim}%
+	\fi%
+	\ifdim\wd\codeexamplebox>\codeexamplewidth%
+	
+	\def\code@flushstart{}\def\code@flushend{}%
+	\def\code@mid{\parskip2pt\par\noindent}%
+	\def\code@width{\linewidth-6pt}%
+	\def\code@end{}%
+	\else%
+
+	\def\code@flushstart{\hfill}%
+	\def\code@flushend{\hbox{}}%
+	\def\code@mid{\hskip6pt}%
+	\def\code@width{\linewidth-12pt-\codeexamplewidth}%
+	\def\code@end{\egroup}%
+	\fi%
+
+	\noindent%
+	\begin{minipage}[t]{\codeexamplewidth}\raggedright
+		\hrule width0pt%
+		\footnotesize\vskip -1em%
+		\code@flushstart\box\codeexamplebox\code@flushend%
+		\vskip0pt%
+		\leavevmode%
+		\box\codeexampleboxanim%
+		\vskip-3em
+		\leavevmode%
+	\end{minipage}%
+	\else%
+	\def\code@mid{\par}
+	\def\code@width{\linewidth-6pt}
+	\def\code@end{}
+	\fi%
+	\code@mid%
+	\ifpgfmanual@multipage@code%
+	{%
+		\pgfkeysvalueof{/codeexample/prettyprint/base color}%
+		\pgfmanualdolisting{#1}%
+	}%
+	\else%
+	\colorbox{codebackground}{%
+		\pgfkeysvalueof{/codeexample/prettyprint/base color}%
+		\begin{minipage}[t]{\code@width}%
+			\pgfmanualdolisting{#1}%
+	\end{minipage}}%
+	\fi%
+	\code@end%
+	\par%
+	\medskip
+	\fi
+	\endcodeexample\endgroup%
+}
+	
+	\def\endcodeexample{\endgroup}
+	\newbox\codeexampleboxanim
+	
+	\def\pgfmanualdolisting#1{%
+		{%
+			\let\do\@makeother
+			\dospecials
+			\frenchspacing\@vobeyspaces
+			\normalfont\ttfamily\footnotesize
+			\typesetcomment%
+			\codeexample@tabinit@replacementchars
+			\@tempswafalse
+			\def\par{%
+				\if@tempswa
+				\leavevmode \null \@@par\penalty\interlinepenalty
+				\else
+				\@tempswatrue
+				\ifhmode\@@par\penalty\interlinepenalty\fi
+				\fi}%
+			\obeylines
+			\everypar \expandafter{\the\everypar \unpenalty}%
+			\ifx\code@preamble\pgfutil@empty\else
+			\pgfutil@tempdima=\hsize
+			\vbox{\hsize=\pgfutil@tempdima
+				\raggedright\scriptsize\detokenize\expandafter{\code@preamble}}%
+			\fi
+			\pgfkeysvalueof{/codeexample/typeset listing/.@cmd}{#1}\pgfeov
+		}%
+	}
+	
+	\makeatother
+	
+	\usepackage{pgfmanual}
+
+	
+	\newdimen\pgfmanualcslinkpreskip
+	
+	% Styling of the pretty printer
+	\pgfkeys{
+		/codeexample/syntax hilighting/.style={
+			/codeexample/prettyprint/key name/.code={\textcolor{keycolor}{\pgfmanualpdfref{##1}{\noligs{##1}}}},
+			/codeexample/prettyprint/key value display only/.code={\textcolor{keycolor}{{\itshape{\let\pgfmanualwordstartup\relax\pgfmanualprettyprintcode{##1}}}}},
+			/codeexample/prettyprint/cs/.code={\textcolor{cscolor}{\pgfmanualcslinkpreskip4.25pt\pgfmanualpdfref{##1}{\noligs{##1}}}},
+			/codeexample/prettyprint/cs with args/.code 2 args={\textcolor{black}{\pgfmanualcslinkpreskip4.25pt\pgfmanualpdfref{##1}{\noligs{##1}}}\{\textcolor{black}{\pgfmanualprettyprintcode{##2}}\pgfmanualclosebrace},
+			/codeexample/prettyprint/cs arguments/pgfkeys/.initial=1,
+			/codeexample/prettyprint/cs/pgfkeys/.code 2 args={\textcolor{black}{\pgfmanualcslinkpreskip4.25pt\pgfmanualpdfref{##1}{\noligs{##1}}}\{\textcolor{black}{\pgfmanualprettyprintpgfkeys{##2}}\pgfmanualclosebrace},
+			/codeexample/prettyprint/cs arguments/begin/.initial=1,
+			/codeexample/prettyprint/cs/begin/.code 2 args={\textcolor{black}{##1}\{\textcolor{cscolor}{\pgfmanualpdfref{##2}{\noligs{##2}}}\pgfmanualclosebrace},
+			/codeexample/prettyprint/cs arguments/end/.initial=1,
+			/codeexample/prettyprint/cs/end/.code 2 args={\textcolor{black}{##1}\{\textcolor{cscolor}{\pgfmanualpdfref{##2}{\noligs{##2}}}\pgfmanualclosebrace},
+			/codeexample/prettyprint/word/.code={\pgfmanualwordstartup{\begingroup\pgfkeyssetvalue{/pdflinks/search key prefixes in}{}\pgfmanualpdfref{##1}{\noligs{##1}}\endgroup}},
+			/codeexample/prettyprint/point/.code={\textcolor{pointcolor}{\noligs{##1}}},%
+			/codeexample/prettyprint/point with cs/.code 2 args={\textcolor{pointcolor}{(\pgfmanualpdfref{##1}{\noligs{##1}}:\noligs{##2}}},%
+			/codeexample/prettyprint/comment font=\itshape,
+			/codeexample/prettyprint/base color/.initial=\color{basecolor},
+			/pdflinks/render hyperlink/.code={%
+				{\setbox0=\hbox{##1}%
+					\rlap{{\color{linkcolor}\dimen0\wd0\advance\dimen0by-\pgfmanualcslinkpreskip\hskip\pgfmanualcslinkpreskip\vrule width\dimen0 height-1pt depth1.6pt}}%
+					\box0%
+				}%
+			}
+		},/codeexample/syntax hilighting
+	}
+	
+	\def\pgfmanualswitchoncolors{%
+		\colorlet{keycolor}{green!50!black}%
+		\colorlet{cscolor}{blue!70!black}
+		\colorlet{pointcolor}{violet}
+		\colorlet{basecolor}{black!55}
+		\colorlet{linkcolor}{white}
+	}
+	
+	\makeatletter
+	
+	\def\pgfmanualwordstartup{\textcolor{orange}}
+	
+	\def\noligs#1{\pgfmanualnoligs#1\kern0pt--\pgf@stop}%
+	\def\pgfmanualnoligs#1--{%
+		\pgfutil@ifnextchar\pgf@stop{#1\pgfutil@gobble}{#1-\kern0pt-\kern0pt\pgfmanualnoligs}%
+	}
+	\makeatother
+
+\begin{document}
+	
+	
+	
+	
+		\tikzset{
+			nonterminal/.style={
+				% The shape:
+				rectangle,
+				% The size:
+				minimum size=6mm,
+				% The border:
+				very thick,
+				draw=red!50!black!50,         % 50% red and 50% black,
+				% and that mixed with 50% white
+				% The filling:
+				top color=white,              % a shading that is white at the top...
+				bottom color=red!50!black!20, % and something else at the bottom
+				% Font
+				font=\itshape
+			},
+			terminal/.style={
+				% The shape:
+				rounded rectangle,
+				minimum size=6mm,
+				% The rest
+				very thick,draw=black!50,
+				top color=white,bottom color=black!20,
+				font=\ttfamily},
+			skip loop/.style={to path={-- ++(0,#1) -| (\tikztotarget)}}
+		}
+		\tikzset{terminal/.append style={text height=1.5ex,text depth=.25ex}}
+		\tikzset{nonterminal/.append style={text height=1.5ex,text depth=.25ex}}
+		\pgfmathsetseed{1}
+	
+	\begin{tikzpicture}[point/.style={coordinate},>={Stealth[round]},thick,draw=black!50,
+		tip/.style={->,shorten >=1pt},every join/.style={rounded corners},
+		hv path/.style={to path={-| (\tikztotarget)}},
+		vh path/.style={to path={|- (\tikztotarget)}}]
+		\matrix[column sep=4mm] {
+			% First row:
+			& & & & & & &  & & & & \node (plus) [terminal] {+};\\
+			% Second row:
+			\node (p1) [point]  {}; &    \node (ui1)   [nonterminal] {unsigned integer}; &
+			\node (p2) [point]  {}; &    \node (dot)   [terminal]    {.};                &
+			\node (p3) [point]  {}; &    \node (digit) [terminal]    {digit};            &
+			\node (p4) [point]  {}; &    \node (p5)    [point]  {};                      &
+			\node (p6) [point]  {}; &    \node (e)     [terminal]    {E};                &
+			\node (p7) [point]  {}; &                                                    &
+			\node (p8) [point]  {}; &    \node (ui2)   [nonterminal] {unsigned integer}; &
+			\node (p9) [point]  {}; &    \node (p10)   [point]       {};\\
+			% Third row:
+			& & & & & & &  & & & & \node (minus)[terminal] {-};\\
+		};
+		
+		{ [start chain]
+			\chainin (p1);
+			\chainin (ui1)   [join=by tip];
+			\chainin (p2)    [join];
+			\chainin (dot)   [join=by tip];
+			\chainin (p3)    [join];
+			\chainin (digit) [join=by tip];
+			\chainin (p4)    [join];
+			{ [start branch=digit loop]
+				\chainin (p3) [join=by {skip loop=-6mm,tip}];
+			}
+			\chainin (p5)    [join,join=with p2 by {skip loop=6mm,tip}];
+			\chainin (p6)    [join];
+			\chainin (e)     [join=by tip];
+			\chainin (p7)    [join];
+			{ [start branch=plus]
+				\chainin (plus)  [join=by {vh path,tip}];
+				\chainin (p8)    [join=by {hv path,tip}];
+			}
+			{ [start branch=minus]
+				\chainin (minus) [join=by {vh path,tip}];
+				\chainin (p8)    [join=by {hv path,tip}];
+			}
+			\chainin (p8)    [join];
+			\chainin (ui2)   [join=by tip];
+			\chainin (p9)    [join,join=with p6 by {skip loop=-11mm,tip}];
+			\chainin (p10)   [join=by tip];
+		}
+	\end{tikzpicture}
+	
+\begin{tikzpicture}[thick,help lines/.style={thin,draw=black!50}]
+	\pgfmathsetseed{1} %显式地为伪随机数生成器设置种子
+	\def\A{\textcolor{input}{$A$}}
+	\def\B{\textcolor{input}{$B$}}
+	\def\C{\textcolor{output}{$C$}}
+	\def\D{$D$}
+	\def\E{$E$}
+	
+	\colorlet{input}{blue!80!black}
+	\colorlet{output}{red!70!black}
+	\colorlet{triangle}{orange}
+	
+	\coordinate [label=left:\A]
+	(A) at ($ (0,0) + .1*(rand,rand) $);
+	\coordinate [label=right:\B]
+	(B) at ($ (1.25,0.25) + .1*(rand,rand) $);
+	
+	\draw [input] (A) -- (B);
+	
+	%TikZ Library "through"
+	\node [name path=D,help lines,draw,label=left:\D] (D) at (A) [circle through=(B)] {};
+	\node [name path=E,help lines,draw,label=right:\E] (E) at (B) [circle through=(A)] {};
+	
+	\path [name intersections={of=D and E,by={[label=above:\C]C}}];
+	
+	\draw [output] (A) -- (C);
+	\draw [output] (B) -- (C);
+	
+	\foreach \point in {A,B,C}
+	\fill [black,opacity=.5] (\point) circle (2pt);
+	
+	\begin{pgfonlayer}{background}
+		\fill[triangle!80] (A) -- (C) -- (B) -- cycle;
+	\end{pgfonlayer}
+	
+	\node [below right,text width=10cm,align=justify] at (4,3)
+	{
+		\small
+		\textbf{Proposition I}\par
+		\emph{To construct an \textcolor{triangle}{equilateral triangle}
+			on a given \textcolor{input}{finite straight line}.}
+		\par
+		\vskip1em
+		Let \A\B\ be the given \textcolor{input}{finite straight line}. It
+		is required to construct an \textcolor{triangle}{equilateral
+			triangle} on the \textcolor{input}{straight line}~\A\B.
+		
+		Describe the circle \B\C\D\ with center~\A\ and radius \A\B. Again
+		describe the circle \A\C\E\ with center~\B\ and radius \B\A. Join the
+		\textcolor{output}{straight lines} \C\A\ and \C\B\ from the
+		point~\C\ at which the circles cut one another to the points~\A\ and~\B.
+		
+		Now, since the point~\A\ is the center of the circle \C\D\B,
+		therefore \A\C\ equals \A\B. Again, since the point \B\ is the
+		center of the circle \C\A\E, therefore \B\C\ equals \B\A. But
+		\A\C\ was proved equal to \A\B, therefore each of the straight
+		lines \A\C\ and \B\C\ equals \A\B. And
+		things which equal the same thing also equal one another,
+		therefore \A\C\ also equals \B\C. Therefore the three straight
+		lines \A\C, \A\B, and \B\C\ equal one another.
+		Therefore the \textcolor{triangle}{triangle} \A\B\C\ is
+		equilateral, and it has been  constructed on the given finite
+		\textcolor{input}{straight line}~\A\B.
+	};
+\end{tikzpicture}
+
+	
+\begin{tikzpicture}
+	[node distance=1.3cm,>={Stealth[round]},bend angle=45,auto,
+	place/.style={circle,thick,draw=blue!75,fill=blue!20,minimum size=6mm},
+	red place/.style={place,draw=red!75,fill=red!20},
+	transition/.style={rectangle,thick,draw=black!75,fill=black!20,minimum size=4mm},
+	every label/.style={red},on grid]
+	
+	\begin{scope}
+		% First net
+		\node [place,tokens=3]   (w1)                              {};%tokens=3是啥属性？
+		\node [place] (c1) [below=of w1]                      {c1};
+		\node [place] (s)  [below=of c1,label=above:$s\le 3$] {s};
+		\node [place] (c2) [below=of s]                       {c2};
+		\node [place,tokens=1] (w2) [below=of c2]                      {w2};
+		
+		\node [transition] (e1) [left=of c1] {e1}
+		edge [pre,bend left]                  (w1)
+		edge [post,bend right]                (s)
+		edge [post]                           (c1);
+		
+		\node [transition] (e2) [left=of c2] {e2}
+		edge [pre,bend right]                 (w2)
+		edge [post,bend left]                 (s)
+		edge [post]                           (c2);
+		
+		\node [transition] (l1) [right=of c1] {l1}
+		edge [pre]                            (c1)
+		edge [pre,bend left]                  (s)
+		edge [post,bend right] node[swap] {2} (w1);
+		
+		\node [transition] (l2) [right=of c2] {l2}
+		edge [pre]                            (c2)
+		edge [pre,bend right]                 (s)
+		edge [post,bend left]  node {2}       (w2);
+	\end{scope}
+	
+	\begin{scope}[xshift=6cm]
+		% Second net
+		\node [place,tokens=1]
+		(w1')                                                {};
+		\node [place]     (c1') [below=of w1']                                 {};
+		\node [red place] (s1') [below=of c1',xshift=-5mm,label=left:$s$]      {};
+		\node [red place,tokens=3]
+		(s2') [below=of c1',xshift=5mm,label=right:$\bar s$] {};
+		\node [place]     (c2') [below=of s1',xshift=5mm]                      {};
+		\node [place,tokens=1]
+		(w2') [below=of c2']                                 {};
+		
+		\node [transition] (e1') [left=of c1'] {}
+		edge [pre,bend left]                  (w1')
+		edge [post]                           (s1')
+		edge [pre]                            (s2')
+		edge [post]                           (c1');
+		
+		\node [transition] (e2') [left=of c2'] {}
+		edge [pre,bend right]                 (w2')
+		edge [post]                           (s1')
+		edge [pre]                            (s2')
+		edge [post]                           (c2');
+		
+		\node [transition] (l1') [right=of c1'] {}
+		edge [pre]                            (c1')
+		edge [pre]                            (s1')
+		edge [post]                           (s2')
+		edge [post,bend right] node[swap] {2} (w1');
+		
+		\node [transition] (l2') [right=of c2'] {}
+		edge [pre]                            (c2')
+		edge [pre]                            (s1')
+		edge [post]                           (s2')
+		edge [post,bend left]  node {2}       (w2');
+	\end{scope}
+	
+	\begin{scope}[on background layer]
+		\node (r1) [fill=black!10,rounded corners,fit=(w1)(w2)(e1)(e2)(l1)(l2)] {};
+		\node (r2) [fill=black!10,rounded corners,fit=(w1')(w2')(e1')(e2')(l1')(l2')] {};
+	\end{scope}
+	
+	\draw [shorten >=1mm,->,thick,decorate,decoration={snake,amplitude=.4mm,segment
+		length=2mm,pre=moveto,pre length=1mm,post length=2mm}]
+	(r1) -- (r2)
+	node [above=1mm,midway,text width=3cm,align=center]
+	{replacement of the \textcolor{red}{capacity} by \textcolor{red}{two places}};
+	
+\end{tikzpicture}
+	
+	
+\begin{codeexample}[width=2cm]
+\pgfkeys{/my key/ab/.code=The value is #1.}
+\pgfkeys{/my key/ab=hi!}
+\pgfkeys{/my key/ab=Jin!}
+
+\pgfkeys{/my key/.code 2 args=The values are '#1' and '#2'.}
+\pgfkeys{/my key={a1}{a2}}
+
+\pgfkeyssetvalue{/a}{'a'}
+\pgfkeysvalueof{/a}
+
+\pgfkeys{/aa/.code=My number is #1}
+\pgfkeys{/aa=123数学}
+\pgfkeys{/aa=222}
+\end{codeexample}
+
+\begin{codeexample}[graphic=white,width=1cm]
+	\tikz \draw[thick,rounded corners=8pt]
+	(0,0) -- (0,2) -- (1,3.25) -- (2,2) -- (2,0) -- (0,2) -- (2,2) -- (0,0) -- (2,0);
+\end{codeexample}
+
+\begin{codeexample}[width=1pt,graphic=white]		
+	\begin{tikzpicture}
+  	\draw (0,0) -- (1,1);
+	\end{tikzpicture}
+\end{codeexample}
+
+\begin{codeexample}[width=0pt]
+\begin{tikzpicture}[scale=1.5]
+	\draw[draw=red,thick] let \n1={sqrt(1.156)},\n2={sqrt(0.444)},\n3={veclen(\n1,\n2)}
+	in plot [draw=red,domain=-1.1:1.1]({\n1*sec(\x r)},{\n2*tan(\x r)})
+	coordinate [label={[label distance=-2pt]below:$A$}] (A) at (-\n3,0)
+	coordinate [label={[label distance=-2pt]below:$B$}] (B) at (\n3,0);
+	\draw [dashed] plot[domain=-1.1:1.1] ({-sqrt(1.156)*sec(\x r)},{sqrt(0.444)*tan(\x r)});
+\end{tikzpicture}	
+
+\end{codeexample}
+
+\begin{codeexample}[width=5cm]
+
+
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-5.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-5 )-- (0,5) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw[name path=cir1] (-1,0) circle(4);
+	\fill (-1,0)coordinate[label=above:$C$] (C) circle(1.5pt);
+	\fill (1,0)coordinate[label=below:$A$]  (A) circle (1.5pt);
+	\path [name path=line1] (C) -- (60:4.5);
+	\path[name intersections={of=cir1 and line1,by=Q}] (Q) coordinate[label=above:$Q$];
+	\draw[name path=line2] (Q) -- (C);
+	\draw (A) -- (Q);
+	\coordinate (E) at ($(A)!1/2!(Q)$);
+	\path[name path=line2] (A)-- (E)--([turn]90:2);
+	\path[name intersections={of= line2 and line1,by=M}] (M) coordinate[label=above:$M$];
+	\draw ($(E)!-3!(M)$)-- ($(E)!4!(M)$);
+\end{tikzpicture}
+\end{codeexample}
+
+
+\end{document}	

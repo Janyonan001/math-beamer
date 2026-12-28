@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{ctex}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+	
+	\begin{tikzpicture}
+		\begin{scope}[every node/.style={draw=cyan}]
+			\node (a) {整数指数幂};
+			\node [right=3em of  a,] (b) {有理数指数幂};
+			\node [right=3em of b,] (c) {实指数幂};
+		
+			\node [below=3em of b,] (b1) {指数};
+			\node [left=3em of b1,yshift=1em,] (a1) {定义};
+			\node [left=3em of b1,yshift=-1em] (a2) {运算性质};
+			\node[right=4em of b1,] (c1){对数};
+			\node[right=3em of c1,yshift=1em] (d1){定义};
+			\node[right=3em of c1,yshift=-1em,] (d2){运算性质};
+			\node [below=3em of b1,] (b2) {指数函数};
+			\node [left=2em of b2,yshift=1.5em] (a3) {现实背景、定义};
+			\node [left=2em of b2,yshift=-1em] (a4) {图象、性质};
+			\node [right=2em of b2,] (c2) {对数函数};
+			\node [right =2em of c2,yshift=1.5em] (d3) {现实背景、定义};
+			\node [right =2em of c2,yshift=-1em] (d4) {图象、性质};
+			\node [below=2em of b2,xshift=3em](b3) {函数的应用};
+			\node[below=2em of b3,xshift=-5em] (a5) {函数零点与方程的解};
+			\node[below=2em of b3,xshift=5em] (c5) {函数模型的应用};	
+		\end{scope}
+		\begin{scope}[draw=cyan,>=stealth,]
+			\draw [->](a)--(b);
+			\draw [->](b)--(c);
+			\draw (a.south)--++(0em,-1em)-|(c.south);
+			\draw (b) --(b1);
+			\draw (b1.west)--++(-1em,0em)|-(a1.east);
+			\draw (b1.west)--++(-1em,0em)|-(a2.east);
+			\draw[<->] (b1)--(c1);
+			\draw (c1.east)--++(1em,0em)|-(d1.west);
+			\draw (c1.east)--++(1em,0em)|-(d2.west);
+			\draw (b2.west)--++(-1em,0em)|-(a3.east);
+			\draw (b2.west)--++(-1em,0em)|-(a4.east);
+			\draw[<->] (b2)--(c2);
+			\draw (c2.east)--++(1em,0em)|-(d3.west);
+			\draw (c2.east)--++(1em,0em)|-(d4.west);
+			\draw[->] (b2.south)--++(0em,-1em)-|(b3.north);
+			\draw[->] (c2.south)--++(0em,-1em)-|(b3.north);
+			\draw[->] (b3.south)--++(0em,-1em)-|(a5.north);
+			\draw[->] (b3.south)--++(0em,-1em)-|(c5.north);
+		\end{scope}
+		\begin{scope}[draw=cyan,->]
+			
+		\end{scope}
+		
+	\end{tikzpicture}
+	
+	
+	
+	
+	
+	
+	
+\end{document}

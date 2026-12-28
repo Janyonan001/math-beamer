@@ -1,0 +1,17 @@
+\documentclass{article}
+\begin{document}
+	\ExplSyntaxOn
+	
+	\coffin_new:N\l_tmpc_coffin
+	\hcoffin_set:Nn \l_tmpc_coffin 
+		{\vcoffin_set:Nnn \l_tmpa_coffin {5em}
+		{
+			\noindent
+			\color_select:n {green!30} \rule[0ex]{5em}{5em}}
+			\coffin_typeset:Nnnnn \l_tmpa_coffin {l} {b} {0pt} {0pt}
+		} 
+	. \coffin_display_handles:Nn \l_tmpc_coffin { red !75}  
+
+	\ExplSyntaxOff
+	
+\end{document}

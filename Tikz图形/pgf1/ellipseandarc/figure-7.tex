@@ -1,0 +1,13 @@
+\begin{tikzpicture}[thick,magenta]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw (1,0) arc(-45:135:{sqrt(2)/2}) 
+	arc(45:225:{sqrt(2)/2})
+	arc(135:315:{sqrt(2)/2})
+	arc(-135:45:{sqrt(2)/2});
+	\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+	{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+\end{tikzpicture}

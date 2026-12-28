@@ -1,0 +1,331 @@
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{ctex}
+\usepackage{tikz,calc,pgfplots,pgfplotstable,makecell,xcolor,graphicx,fancyvrb, scalefnt}
+% scalefnt 宏包提供命令\scalefont{factor},用于缩放字号。
+\pgfplotsset{compat=1.17}
+\usepackage[outline]{contour} % glow around text
+\contourlength{1.0pt}
+\usepackage{float,wrapfig,picinpar} % 图形包
+\usetikzlibrary{angles, calc, quotes, backgrounds, external, shadows, patterns, arrows.meta, positioning, patterns, shapes.arrows, fit, spy, snakes, through, intersections}
+\usetikzlibrary{shapes.geometric, arrows, decorations.markings, decorations.pathmorphing} 
+\usepgfplotslibrary{statistics, fillbetween}
+\usepgflibrary{shadings}
+\tikzset{->-/.style={decoration={
+			markings,
+			mark=at position .5 with {\arrow{>} }},postaction={decorate} }}
+\tikzset{-<-/.style={decoration={
+			markings,
+			mark=at position .5 with {\arrow{<} }},postaction={decorate} }}
+
+\tikzset{
+	pics/taiji/.style args={#1}{ %#1 为缩放系数
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\begin{scope}
+				\clip (0,0) circle (\scale*1);
+				\fill[black] (0,\scale*1) rectangle (\scale*1, -\scale*1);
+			\end{scope}
+			
+			\fill[white] (0,0.5*\scale) circle (0.5*\scale);
+			\fill[black] (0,-0.5*\scale) circle (0.5*\scale);
+			
+			\fill[black] (0,0.5*\scale) circle (0.1*\scale);
+			\fill[white] (0,-0.5*\scale) circle (0.1*\scale);
+			
+			\draw (0,0) circle (\scale);
+		}
+	},
+	pics/taiji/.default={0.5},
+}% }}}
+
+\tikzset{
+	pics/yinyao/.style args={#1}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw[line width=\scale*3pt] (0,0) -- +(0.4*\scale,0);
+			\draw[line width=\scale*3pt] (0.6*\scale,0) -- +(0.4*\scale,0);
+		}
+	},
+	pics/yinyao/.default={1},
+	pics/yangyao/.style args={#1}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw[line width=\scale*3pt] (0,0) -- +(\scale,0);
+		}
+	},
+	pics/yangyao/.default={1},
+}% }}}
+%四象{{{
+\tikzset{
+	pics/taiyang/.style args={#1/#2}{ %#1 为缩放系数，#2 为node属性，比如颜色等
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.5*\scale) {\scalefont{\scale}太阳};
+		}
+	},
+	pics/taiyang/.default={1/black},
+	pics/shaoyin/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.5*\scale) {\scalefont{\scale}少阴};
+		}
+	},
+	pics/shaoyin/.default={1/black},
+	pics/shaoyang/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.5*\scale) {\scalefont{\scale}少阳};
+		}
+	},
+	pics/shaoyang/.default={1/black},
+	pics/taiyin/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.5*\scale) {\scalefont{\scale}太阴};
+		}
+	},
+	pics/taiyin/.default={1/black},
+}% }}}
+%八卦{{{
+\tikzset{
+	%乾卦
+	pics/qiangua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\draw (0,0.5*\scale) pic{yangyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}乾};
+		}
+	},
+	pics/qiangua/.default={1/black},
+	%兑卦
+	pics/duigua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\draw (0,0.5*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}兑};
+		}
+	},
+	pics/duigua/.default={1/black},
+	%离卦
+	pics/ligua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\draw (0,0.5*\scale) pic{yangyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}离};
+		}
+	},
+	pics/ligua/.default={1/black},
+	%震卦
+	pics/zhengua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yangyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\draw (0,0.5*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}震};
+		}
+	},
+	pics/zhengua/.default={1/black},
+	%巽卦
+	pics/xungua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			% \pgfmathsetmacro{⟨macro⟩}{⟨expression⟩}该命令定义宏 ⟨macro⟩, 并把解析 ⟨expression⟩ 的结果，即保存在 \pgfmathresult 中的数值赋予⟨macro⟩, 注意解析结果是无单位的数值。
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\draw (0,0.5*\scale) pic{yangyao=\scale} ;
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}巽};
+		}
+	},
+	pics/xungua/.default={1/black},
+	%坎卦
+	pics/kangua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yangyao=\scale};
+			\draw (0,0.5*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}坎};
+		}
+	},
+	pics/kangua/.default={1/black},
+	%艮卦
+	pics/gengua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\draw (0,0.5*\scale) pic{yangyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}艮};
+		}
+	},
+	pics/gengua/.default={1/black},
+	%坤卦
+	pics/kungua/.style args={#1/#2}{
+		code={
+			\pgfmathsetmacro{\scale}{#1}
+			\draw (0,0*\scale) pic{yinyao=\scale};
+			\draw (0,0.25*\scale) pic{yinyao=\scale};
+			\draw (0,0.5*\scale) pic{yinyao=\scale};
+			\node[shape=rectangle, #2] (txt) at (0.5*\scale, 0.75*\scale) {\scalefont{\scale}坤};
+		}
+	},
+	pics/kungua/.default={1/black},
+}% }}}
+
+\begin{document}
+
+\begin{tikzpicture}
+\foreach \x/\y in {0/qiangua, 2/duigua, 4/ligua, 6/zhengua, 8/xungua, 10/kangua, 12/gengua, 14/kungua}{
+\draw (\x, 0) pic{\y};
+}
+\foreach \x/\y in {1/taiyang, 5/shaoyin, 9/shaoyang, 13/taiyin}{
+\draw (\x, -2) pic{\y};
+}
+\foreach \x/\y in {3/yangyao, 11/yinyao}{
+\draw (\x, -4) pic{\y};
+}
+\draw (7,-6) pic{taiji};
+
+\foreach \x/\y in {0.25/八卦, -1.8/四象, -4/两仪, -6/太极}{
+\node[shape=rectangle] (\y) at (-1, \x) {\scalefont{1}\heiti \color{blue} \y};
+}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+\def\R{2}
+\def\la{1.2}
+\def\lb{1.8}
+\draw (0,0) pic{taiji=\R};
+\foreach \i/\x/\y/\z in {1/0/坎/水, 2/45/巽/风, 3/90/乾/天, 4/135/兑/泽, 5/180/离/火, 6/225/震/雷, 7/270/坤/地, 8/315/艮/山}{
+\coordinate (\i) at (\x:\R*\la);
+\coordinate (\i\i) at (\x:\R*\lb);
+\node[shape=rectangle] (\i) at (\i){\scalefont{1}\heiti \y};
+\node[shape=rectangle] (\i\i) at (\i\i){\scalefont{1}\heiti \z};
+}
+
+\foreach \i in {1,2,3}{
+\coordinate (1\i) at ($(1) + (\R*0.1*\i+\R*0.1, -\R*0.25)$);
+}
+\draw[line width=3pt] (11) -- +(0,\R*0.2);
+\draw[line width=3pt] ($(11)+(0, \R*0.3)$) -- +(0,\R*0.2);
+\draw[line width=3pt] (12) -- +(0,\R*0.5);
+\draw[line width=3pt] (13) -- +(0,\R*0.2);
+\draw[line width=3pt] ($(13)+(0, \R*0.3)$) -- +(0,\R*0.2);
+
+\foreach \i in {1,2,3}{
+\coordinate (2\i) at ($(2) + (45:\R*0.1*\i+\R*0.1) + (\R*0.25*0.707, -\R*0.25*0.707)$);
+}
+\draw[line width=3pt] (21) -- +(135:\R*0.2);
+\draw[line width=3pt] ($(21)+(135:\R*0.3)$) -- +(135:\R*0.2);
+\draw[line width=3pt] (22) -- +(135:\R*0.5);
+\draw[line width=3pt] (23) -- +(135:\R*0.5);
+\foreach \i in {1,2,3}{
+\coordinate (3\i) at ($(3) + (-\R*0.25, +\R*0.1*\i+\R*0.1)$);
+\draw[line width=3pt] (3\i) -- +(\R*0.5, 0);
+}
+\foreach \i in {1,2,3}{
+\coordinate (4\i) at ($(4) + (135:\R*0.1*\i+\R*0.1) + (-\R*0.25*0.707, -\R*0.25*0.707)$);
+}
+\draw[line width=3pt] (41) -- +(45:\R*0.5);
+\draw[line width=3pt] (42) -- +(45:\R*0.5);
+\draw[line width=3pt] (43) -- +(45:\R*0.2);
+\draw[line width=3pt] ($(43)+(45:\R*0.3)$) -- +(45:\R*0.2);
+\foreach \i in {1,2,3}{
+\coordinate (5\i) at ($(5) + (-\R*0.1*\i-\R*0.1, -\R*0.25)$);
+}
+\draw[line width=3pt] (51) -- +(0,\R*0.5);
+\draw[line width=3pt] (52) -- +(0,\R*0.2);
+\draw[line width=3pt] ($(52)+(0, \R*0.3)$) -- +(0,\R*0.2);
+\draw[line width=3pt] (53) -- +(0,\R*0.5);
+\foreach \i in {1,2,3}{
+\coordinate (6\i) at ($(6) + (225:\R*0.1*\i+\R*0.1) + (\R*0.25*0.707, -\R*0.25*0.707)$);
+}
+\draw[line width=3pt] (61) -- +(135:\R*0.5);
+\draw[line width=3pt] (62) -- +(135:\R*0.2);
+\draw[line width=3pt] ($(62)+(135:\R*0.3)$) -- +(135:\R*0.2);
+\draw[line width=3pt] (63) -- +(135:\R*0.2);
+\draw[line width=3pt] ($(63)+(135:\R*0.3)$) -- +(135:\R*0.2);
+\foreach \i in {1,2,3}{
+\coordinate (7\i) at ($(7) + (-\R*0.25, -\R*0.1*\i-\R*0.1)$);
+\draw[line width=3pt] (7\i) -- +(\R*0.2, 0);
+\draw[line width=3pt] ($(7\i)+(\R*0.3, 0)$) -- +(\R*0.2, 0);
+}
+\foreach \i in {1,2,3}{
+\coordinate (8\i) at ($(8) + (315:\R*0.1*\i+\R*0.1) + (-\R*0.25*0.707, -\R*0.25*0.707)$);
+}
+\draw[line width=3pt] (81) -- +(45:\R*0.2);
+\draw[line width=3pt] ($(81)+(45:\R*0.3)$) -- +(45:\R*0.2);
+\draw[line width=3pt] (82) -- +(45:\R*0.2);
+\draw[line width=3pt] ($(82)+(45:\R*0.3)$) -- +(45:\R*0.2);
+\draw[line width=3pt] (83) -- +(45:\R*0.5);
+\end{tikzpicture}
+
+
+
+\begin{tikzpicture}
+\def\R{3}
+\coordinate (tu) at (18:\R);
+\coordinate (huo) at (90:\R);
+\coordinate (mu) at (162:\R);
+\coordinate (shui) at (234:\R);
+\coordinate (jin) at (306:\R);
+
+\foreach \i/\name in {jin/金, mu/木,tu/土,shui/水,huo/火}{
+\node[shape=circle, ball color=blue, text=white] (\i) at (\i) {\scalefont{1}\heiti\name};
+}
+\begin{scope}[on background layer]
+\draw[thick, ->-, >=stealth] (jin) arc (306 : 234 : \R) node[midway, below]{\scalefont{0.9}\kaishu 生};
+\draw[thick, ->-, >=stealth] (shui) arc (234 : 162 : \R)node[midway, left]{\scalefont{0.9}\kaishu 生};
+\draw[thick, ->-, >=stealth] (mu) arc (162 : 90 : \R)node[midway, above left]{\scalefont{0.9}\kaishu 生};
+\draw[thick, ->-, >=stealth] (huo) arc (90 : 18 : \R)node[midway, above right]{\scalefont{0.9}\kaishu 生};
+\draw[thick, ->-, >=stealth] (tu) arc (18 : -54 : \R)node[midway, right]{\scalefont{0.9}\kaishu 生};
+\end{scope}
+\begin{scope}[on background layer]
+\draw[thick, ->-, >=stealth] (huo) -- (jin) node[midway, right]{\scalefont{0.9}\kaishu \textcolor{red}{克}};
+\draw[thick, -<-, >=stealth] (huo) -- (shui) node[midway, left]{\scalefont{0.9}\kaishu \textcolor{red}{克}};
+\draw[thick, ->-, >=stealth] (tu) -- (shui) node[midway, below]{\scalefont{0.9}\kaishu \textcolor{red}{克}};
+\draw[thick, -<-, >=stealth] (tu) -- (mu) node[midway, above]{\scalefont{0.9}\kaishu \textcolor{red}{克}};
+\draw[thick, ->-, >=stealth] (jin) -- (mu) node[midway, below]{\scalefont{0.9}\kaishu \textcolor{red}{克}};
+\end{scope}
+
+\end{tikzpicture}
+
+\tikz\pic[rotate=90]{taiji=2};
+
+\tikz{
+\pgfmathsetmacro{\scale}{1}
+\pgfmathsetmacro{\scaleguatxt}{0.8*\scale}
+\draw (0,0*\scale) pic{kangua=\scale/white};
+\draw (0,0.75*\scale) pic{gengua=\scale/white}; 
+\node[shape=rectangle, black] (gua1) at (1.5*\scale, 0.25*\scale){\scalefont{\scaleguatxt}坎下};
+\node[shape=rectangle, black] (gua2) at (1.5*\scale, \scale){\scalefont{\scaleguatxt}艮上};
+\node[shape=rectangle, black] (gua) at (0.5*\scale, 1.5*\scale){\scalefont{\scale}\heiti 蒙};
+}
+
+\def\meng{\tikz{
+		\pgfmathsetmacro{\scale}{1}
+		\pgfmathsetmacro{\scaleguatxt}{0.8*\scale}
+		\draw (0,0*\scale) pic{kangua=\scale/white};
+		\draw (0,0.75*\scale) pic{gengua=\scale/white}; 
+		
+		\node[shape=rectangle, black] (gua) at (0.5*\scale, 1.5*\scale){\scalefont{\scale}\heiti 蒙};
+	}
+}
+\meng\meng
+\end{document}

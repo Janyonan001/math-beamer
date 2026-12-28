@@ -1,0 +1,670 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,intersections,
+	quotes,angles,positioning,backgrounds,shapes}
+\tikzset{>={Stealth[length=10pt,width=3pt,inset=2pt]}}
+\usepackage{wrapfig}
+\usepackage{caption}
+\captionsetup[table]{
+	aboveskip=0pt, %标题上、下间距
+	belowskip=0pt,
+	labelfont+={{color=red!75!black,bf}}%标签格式
+	}
+	
+\setlength{\lineskiplimit}{6pt}%%%控制公式不要太拥挤
+\setlength{\lineskip}{6pt}%%%%控制公式不要太拥挤	
+%%----------------------------------------
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[
+Extension = .otf,
+UprightFont = *-regular ,
+ItalicFont  = *-italic  ,
+BoldFont    = *-bold    ,
+BoldItalicFont = *-bolditalic
+]
+\setsansfont{texgyreheros}[
+Extension = .otf,
+UprightFont = *-regular ,
+ItalicFont  = *-italic  ,
+BoldFont    = *-bold    ,
+BoldItalicFont = *-bolditalic ,
+]
+
+\setmonofont{lmmono10-regular.otf}[
+Numbers={Lining,SlashedZero},
+ItalicFont=lmmonoslant10-regular.otf,
+BoldFont=lmmonolt10-bold.otf,
+BoldItalicFont=lmmonolt10-boldoblique.otf,
+]
+\setCJKmainfont{思源宋体}
+\newfontfamily\ttcondensed{lmmonoltcond10-regular.otf}
+%%------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily}{\chinese{section}、}{0em}{}
+\usepackage{amsmath,amssymb,amsthm,cases} %cases宏包提供numcases分段函数样式的公式编号问题
+%\usepackage{exam-zh-symbols}
+\usepackage{etoolbox}  %提供\robustify{command}命令，使命令健壮。
+\usepackage{multirow}
+\usepackage{exam-zh-choices}
+\usepackage{tabularx,array,colortbl}
+\usepackage{ifthen}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+%\pgfplotsset{every linear axis/.append style={width=14cm,height=8cm}}
+
+\usepackage{imakeidx}
+
+\makeindex
+
+\usepackage[shortlabels,inline]{enumitem}
+\setlist[enumerate, 1,2]{nosep,itemindent=2em,leftmargin=0pt,listparindent=2em,label=\upshape(\arabic*)}
+\setlist[enumerate, 2]{label=\upshape(\roman{enumii})}
+
+\newcounter{cnt}
+\newcommand{\makeredlabel}[1]{\textcolor{blue!40!black}{\circlednumber{#1}}} %#1为数字
+\newcommand{\makemylabel}[1]{\circlednumber{#1}}
+\def\circlednumber#1{\ifthenelse {#1<10}
+	{\tikz[baseline=-3pt]\draw(0,0)circle(.45em)node{\upshape#1};}
+	{\tikz[baseline=-3pt]\draw(0,0)circle(.45em)node{\upshape\footnotesize#1};}}
+\newlist{examplelist}{enumerate}{2}
+\setlist[examplelist,1]{nosep,label=\upshape(\arabic{examplelisti}),itemindent=2em}
+\NewDocumentEnvironment{redlabel}{O{itemindent=2em,labelsep=5pt}}
+{\list{\arabic{cnt}}	%标签
+	{%
+		\usecounter{cnt}
+		\let\makelabel=\makeredlabel
+		\pgfqkeys{/mylist}{labelwidth=0pt,itemindent=2em,#1}
+		%	\rmfamily		
+	} } {\endlist}
+%\begin{list}{默认标号}{声明}\end{list}
+%\newenvironment{redlabel}[1][]
+%{
+%	\list{\arabic{cnt}}	%标签
+%	{	
+%	\usecounter{cnt}
+%	\let\makelabel=\makeredlabel
+%	\pgfqkeys{/mylist}{itemindent=2em,labelsep=5pt,#1}
+%%	\rmfamily		
+%	}
+%}
+%{\endlist}
+\pgfqkeys{/mylist}{%
+	labelwidth/.code={\setlength\labelwidth{#1}},
+	labelsep/.code={\setlength\labelsep{#1}},
+	labelsep/.initial=3pt,
+	leftmargin/.code={\setlength\leftmargin{#1}},
+	itemindent/.code={\setlength\itemindent{#1}},
+	itemsep/.code={\setlength\itemsep{#1}},
+	itemsep/.initial=0pt plus 3pt minus 3pt,%定义初始值，但不能直接被/.code利用%
+	itemsep/.get=\lood,%itemsep/.initial的值要通过/.get转存到宏中才能被利用
+	itemsep/.default=2em,
+	parskip/.code={\setlength\parskip{#1}},
+	topsep/.code={\setlength\topsep{#1}},
+	leftmargin/.code=\leftmargin#1,
+	rightmargin/.code=\rightmargin#1,
+	listparindent/.code=\listparindent#1,
+	labelwidth/.code=\labelwidth#1,
+	partopsep/.code=\partopsep#1,
+	parsep/.code=\parsep#1,
+	nosep/.style={itemsep=0pt,parsep=0pt,labelsep=0pt,topsep=0pt,partopsep=0pt},
+}
+
+
+\newenvironment{mylist}[1][]
+	{	\list{\arabic{cnt}}	{\usecounter{cnt}
+		\let\makelabel=\makemylabel
+		\pgfkeys{/mylist/.cd,itemindent=2em,nosep,#1}
+	%	\pgfqkeys{/mylist}{itemindent=2em,#1}
+	%	\pgfkeys{/mylist/.is family,mylist,itemindent=4em,itemsep=\lood,#1}
+			}
+	}
+	{\endlist}
+
+
+\newenvironment{intro}
+{\par\advance\leftskip\parindent\advance\rightskip\parindent\ttfamily}
+%\advance\leftskip\parindent  
+%意思是将\leftskip 的值加上\parindent.
+{\par\vspace*{2ex minus 1.5ex}}
+
+\newcounter{topic}[section]
+
+%\newcommand\topic[1]{\addvspace{5pt}\refstepcounter{topic}\textbf{\mylib{magenta}{PRO}{\color{red!70!black}结论\thetopic：}\enspace}#1\index{#1}}
+
+\makeatletter
+\def\itopic{\@ifnextchar\bgroup{\itop}{}}
+\def\itop#1{\topictext #1 \index{#1}}
+\makeatother
+%\@ifnextchar⟨token⟩{⟨yes⟩}{⟨no⟩}  Tests if next non-space token is equal to ⟨token⟩.
+
+\NewDocumentCommand{\topic}{o}{\topictext\IfNoValueF{#1}{#1\index{#1}}}
+
+\def\Topic{\par\futurelet\test\topica}
+\def\topica#1{\topictext#1\quad\ifx\test\bgroup \index{#1}\else\fi }
+%\ifx⟨token1⟩⟨token2⟩ 如果字符令牌具有相同的字符代码和类别代码，则它们对\ifx是相等的。
+
+%\def\topica{\ifx\test\bgroup \let\next\topicx
+%	\else \let\next\topicy \fi \next}
+%\def\topicx#1{ \topictext#1\index{#1}}
+%\def\topicy#1{\topictext #1}
+
+\def\topictext{\addvspace{5pt}\refstepcounter{topic}
+	\textbf{\mylib{magenta}{PRO}{\color{red!70!black}结论\thetopic：}}\enspace}
+
+
+\newcommand\proofi[1][]{\addvspace{2pt}\textbf{证明：}#1}
+\newenvironment{proofii}{\addvspace{2pt}\textbf{证明：}\kaishu}{\qed}
+
+\everymath{\displaystyle}
+\renewcommand{\thefigure}{\arabic{figure}}
+\captionsetup[figure]{name=图}%格式化图形标题 由宏包caption决定
+\linespread{1.5}
+\newcommand*{\circled}[1]{\leavevmode\lower.7ex\hbox{\tikz\draw (0pt, 0pt)%
+circle (.5em) node {\makebox[1em][c]{\small #1}};}}
+\robustify{\circled}  %\robustify是由etoolbox宏包提供的使用\newcommand定义的新命令更强壮(robust)
+\newcounter{examplenum}[section]
+\makeatletter
+\newenvironment{example}{\refstepcounter{examplenum}
+	\topsep0\p@\@plus6\p@\relax
+	\trivlist
+	\item\relax
+	%\noindent
+	\hspace*{2em}
+	\textbf{\mylib{blue}{EXA}{\color{blue}例\theexamplenum\@addpunct{}}}
+	\hspace\labelsep\ignorespaces\kaishu}
+	{\endtrivlist\normalfont}
+
+%\newenvironment{solve}{%	
+%	\topsep0\p@\@plus6\p@\relax
+%%	\trivlist\itemindent2em
+%%	\item
+%	\par\textbf{ 解\@addpunct{：}}\hspace{-.5\labelsep}\relax
+%	\ttfamily
+%	}%
+%	{%
+%%	\endtrivlist
+%	\normalfont}
+\NewDocumentEnvironment{solve}{+b}{	
+	\ifda
+	\par\textbf{ 解~\@addpunct{：}}\hspace{-.5\labelsep}\relax
+	\ttfamily#1
+	
+	\else
+	%\phantom{\parbox{\textwidth}{#1}}
+	~
+	\fi}{\normalfont}
+\newif\ifda %控制解析是否显示
+\datrue
+
+\newcommand{\solved}[1][]{%	
+	\textbf{解:}\hspace\labelsep\relax
+	\itshape#1\normalfont}	
+
+	
+\newenvironment{analyze}{%	
+	\topsep0\p@\@plus6\p@\relax
+	\trivlist
+	\item\textbf{\hspace*{\parindent}[分析]}\hspace\labelsep\relax
+	\ttfamily
+}
+{\endtrivlist\normalfont}	
+
+\newcounter{Educt}
+\renewcommand\theEduct{\thesection.\arabic{Educt}}
+\newenvironment{Educt}
+	{%
+	\vspace{-2.5ex}\small\sffamily%
+	\begin{list}{}{\leftmargin=0.04\linewidth\rightmargin=\leftmargin}
+	\item[]%
+	\rule{\linewidth}{1pt}
+	\nopagebreak\par\vspace{-3.5ex}%
+	\refstepcounter{Educt}
+	\renewcommand{\@currentlabel}{{\heiti 推论} \theEduct}%重新定义当前书签，并将其用\refstepcounter命令传递给本环境中的\label命令。
+	{{\heiti 推论 \theEduct}\quad}
+	}
+	{%
+	\nopagebreak\par\nopagebreak%
+	\rule[0.5\baselineskip]{\linewidth}{1pt}
+	\vspace{-5ex}\end{list}
+	}
+
+\let\ora\overrightarrow
+\renewcommand\emph[1]{\textsf{#1}\index{#1}}
+\makeatother
+
+\newtcbox{\mylib}[2]{%#1 颜色，#2文字。
+	enhanced,
+	nobeforeafter,
+	tcbox raise base,%提升 \tcbox，使其内容的底部 (base) 与环境行的底部匹配，
+	boxrule=0pt,
+	top=0mm,bottom=0mm,	right=0mm,left=3mm,
+	arc=1pt,boxsep=2pt,
+	before upper={\vphantom{dlg}},
+	colframe=#1!50!black,frame hidden,
+	coltext=#1!25!black,
+	colback=#1!5!white,
+%	通过覆盖层 (overlay)，可以将任意的 ⟨graphical code⟩ 添加到 tcolorbox 
+%	中。此代码在绘制框架 (frame) 和内部 (interior) 以及绘制文本内容之前执行。
+%	\begin{tcbclipinterior}:裁剪环境，来自tcolorbox宏包，
+%	定义一个 Tikz 作用域 (scope)，
+%	该作用域裁剪到内部区域路径 (interior area path)。
+	overlay={\begin{tcbclipinterior}
+			\fill[#1!60!blue!50!white] (frame.south west)
+			rectangle node[text=white,font=\sffamily\bfseries\tiny,rotate=90] {#2} 
+			([xshift=3mm]frame.north west);
+		\end{tcbclipinterior}}}
+\newtcolorbox[]{textbox}{
+	frame hidden,
+	fonttitle=\small\bfseries,
+	coltitle=cyan,
+	boxsep=2pt,
+%	colframe=white,
+	title=[方法技巧],
+	right=0pt,left=0pt,
+	colback=white,
+	fontupper=\kaishu,
+	sharp corners,
+	enhanced,	
+	attach boxed title to top left=
+	{yshift=-\tcboxedtitleheight/2,xshift=2em},
+	boxed title style={colback=white,frame hidden,left=0pt,right=0pt},
+	borderline={0.5pt}{0pt}{cyan,dashed},%独立边线，宽，偏移，属性，需skins库
+}
+\usepackage{pifont} %脚注改带圈数字必须（工程师）使用\ding{number}指令
+\usepackage[hang,flushmargin,perpage]{footmisc}
+\renewcommand{\thefootnote}{\ding{\numexpr171+\value{footnote}}}
+\newcommand\paren{\hfill\upshape(\hspace{2em})}
+\newcommand\fillin{\rule[-2pt]{4em}{.4pt}}
+\newcommand{\headline}[1]{\setlength{\parindent}{2em}\hspace{2\parindent}\textsf{#1}}
+\newcommand{\answer}[1]{\par\heiti{答案：#1}}
+\let\di\displaystyle
+
+\def\declare{\afterassignment\pdeclare\let\next=}
+\def\pdeclare{\ifx\next\bgroup\bgroup\color{red!75!black}\else{\color{blue!75!black}\next}\fi}
+
+
+\makeatletter
+\def\declaree{\@ifnextchar\bgroup{\decc}{}}
+\def\decc#1{\textcolor{magenta}{#1}}
+
+\def\index@prologue{\section*{索 \quad 引}\addcontentsline{toc}{section}{\protect\textit{索引}}
+	%为便于检索，特制作如下索引
+	\bigskip
+}
+%\c@IndexColumns=2
+\def\theindex{\@restonecoltrue
+	\columnseprule \p@  \columnsep 29\p@
+	\twocolumn[\index@prologue]%
+	\parindent 0pt
+	\columnsep 15pt
+	\parskip 0pt plus 1pt
+	\leftskip 0pt
+	\rightskip 0pt plus 2cm
+	\small
+	\def\@idxitem{\par}%
+	\let\item\@idxitem \ignorespaces}
+\def\endtheindex{\onecolumn}
+\def\noindexing{\let\index=\@gobble}
+\makeatother
+
+{
+\catcode`\|=12
+\gdef\pgfmanualnormalbar{|}
+\catcode`\|=13
+\AtBeginDocument{\gdef|{\ifmmode\pgfmanualnormalbar\else\expandafter\verb\expandafter|\fi}}
+}
+\def\nsubset{\mathrel{%数学符号“不包含于”的定义
+	\begin{tikzpicture}[baseline=-2pt]
+	\draw (1em,0em)--(.3em,0em) arc (-90:-270:.2em) -- (1em,0.4em);
+	\draw (0.7em,.65em) -- (.5em,-.25em);
+\end{tikzpicture}}
+	}
+
+\makeatletter
+\def\pgfgetnodeheight(#1)#2{
+	\path ($(#1.south) - (#1.north)$);
+	\pgfmathsetmacro#2{veclen(\pgf@x, \pgf@y)}
+	\edef#2{#2pt}
+}
+\def\pgfgetnodewidth(#1)#2{
+	\path ($(#1.east) - (#1.west)$);
+	\pgfmathsetmacro#2{veclen(\pgf@x, \pgf@y)}
+	\edef#2{#2pt}
+}
+\makeatother
+
+\definecolor{tcbline}{RGB}{23, 139, 23}
+
+\NewDocumentEnvironment{mybox}{O{}+b}{%
+	\begin{tcolorbox}[
+		breakable,
+		enhanced,
+		colbacktitle = white,
+		coltitle = black,
+		colback = white,
+		colframe = tcbline,
+		boxrule = 1pt,
+		arc = 0pt,
+		top = 2ex,
+		attach boxed title to top left = 
+		{
+			xshift = 2em,
+			yshift=-\tcboxedtitleheight/2,
+			yshifttext=2mm-\tcboxedtitleheight/2
+		},
+		boxed title style = 
+		{
+			frame code = 
+			{
+				\pgfgetnodeheight(frame)\nHeight
+				\pgfgetnodewidth(frame)\nWidth
+				\draw[tcbline, thick] (frame.center) ellipse[x radius = \nWidth/2 - .1cm, y radius = \nHeight/2 + .1cm];
+			},
+			interior code = 
+			{
+				\pgfgetnodeheight(interior)\nHeight
+				\pgfgetnodewidth(interior)\nWidth
+				\fill[tcb fill interior] (interior.center) ellipse[x radius = \nWidth/2 - .07cm, y radius = \nHeight/2];
+			}
+		},
+		#1
+		]
+		#2
+	\end{tcolorbox}
+}{}
+
+\ExplSyntaxOn
+\NewDocumentEnvironment{myboxa}{m+b}{
+	\null 
+	\noindent\tikz[] {
+		\node[outer~sep = 0pt, inner~sep = 0pt, draw = tcbline, text~width = .995\linewidth, very~thick] (box) {
+			\begin{minipage}{\linewidth}
+				\vspace*{.5cm}
+				#2
+				\vspace*{.1cm}
+			\end{minipage}
+		};
+		\node[ellipse, draw, anchor = west, fill = white, very~thick, draw = tcbline] at ([xshift = 2em]box.north~west) {#1};
+	}
+}{} 
+\ExplSyntaxOff
+
+\makeatletter
+\def\verbatimboxed#1{%
+	\begingroup
+	\def\verbatim@processline{%
+		{\setbox0=\hbox{\the\verbatim@line}%
+			\hsize=2\wd0
+			\the\verbatim@line\par}}%
+	\setbox0=\vbox{\parskip=0pt\topsep=0pt\partopsep=0pt
+		\verbatiminput{#1}}%
+	\begin{flushleft}
+		\setlength\fboxrule {2pt}
+		\fcolorbox{red!30!yellow}{blue!20}{\box0}
+	\end{flushleft}%
+	\endgroup}
+	
+\def\verbatim@font{\normalfont\ttfamily\color{red}
+	\hyphenchar\font\m@ne
+	\@noligs}
+
+\newenvironment{verbatimlisting}[1]%
+{\def\verbatim@startline{\input{#1}%
+		\def\verbatim@startline{\verbatim@line{}}%
+		\verbatim@startline}%
+	\verbatim}{\endverbatim}
+	
+\newwrite\verbatim@out
+\newenvironment{verbatimwrite}[1]%
+{\@bsphack
+	\immediate\openout \verbatim@out #1  %#1文件名
+	\let\do\@makeother\dospecials\catcode`\^^M\active
+	\def\verbatim@processline{%
+		\immediate\write\verbatim@out{\the\verbatim@line}}%
+	\verbatim@start}%
+{\immediate\closeout\verbatim@out\@esphack}
+
+\makeatother
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,     % 激活链接颜色，去掉链接边框
+	linkcolor=blue,              % 文档内部链接颜色（如图表等引用）
+	citecolor=green,			 % 文献引用链接颜色
+	linktocpage=true,
+%	linktoc=section,           
+%	backref=page,
+	filecolor=red,   			 % 文件链接颜色
+	urlcolor=magenta,            % 外部URL链接颜色
+}
+
+\begin{document}
+\datrue
+
+%	\verbatimboxed{abc.tex}
+%	
+%	\begin{verbatimwrite}{abc.tex}
+%		abc
+%		bcd
+%		efgh-abc bue asd
+%	\end{verbatimwrite}
+%\begin{verbatimlisting}{abc.tex}
+%mon
+%\end{verbatimlisting}
+%
+%\begin{mybox}[title = Example]
+%	\begin{center}
+%		Content
+%	\end{center}
+%\end{mybox}
+%
+%\begin{myboxa}{Example}
+%	\begin{center}
+%		Contents
+%	\end{center}
+%\end{myboxa}
+%
+%$A\nsubset B$
+\begin{center}	
+	\begin{tcolorbox}[enhanced,
+		hbox,%盒子以容下内容为好
+		tikznode,
+		left=40mm,right=40mm,boxrule=0.4pt,
+		colback=white,colframe=black!50!yellow,
+		%drop fuzzy midday shadow=black!50!yellow,
+		drop lifted shadow=black!50!yellow,arc is angular,
+		before=\par\vspace*{25mm},%盒子执行前代码，框前垂直空间
+		after=\par\bigskip]
+		{\bfseries\LARGE 数学教学笔记}\\[3mm]
+		{\large 夏邑一高\quad 金永权}\\ 
+		\today
+	\end{tcolorbox}
+\end{center}
+
+%\begin{tcolorbox}[enhanced,title=My title,
+%	interior style tile={width=2cm}{e:/桌面/20210325160305.jpg}]
+%	This is a \textbf{tcolorbox}.
+%	\tcblower
+%	This is the lower part.
+%\end{tcolorbox}
+
+\advance\baselineskip2pt
+
+\begin{tcolorbox}[breakable,%边框可打断(可分页)，需breakable库
+	enhanced jigsaw,%增强皮肤
+	frame hidden,
+	title={目录},fonttitle=\bfseries\Large,
+	colback=yellow!2!white,
+	colframe=magenta!20!white,
+	coltitle=black,
+	before=\par\bigskip\noindent,
+%	interior style={fill overzoom image=goldshade.png,fill image opacity=0.25},
+	colbacktitle=magenta!10!white,
+	enlargepage flexible=\baselineskip,pad at break*=3mm,
+	%/tcb/enlargepage flexible=⟨length⟩ 这允许自动将页面放大至 ⟨length⟩。
+	%如果放大后还有足够地空间，算法可以使用此空间来避免分页一个盒子
+	height fixed for=first and middle, %将第一部分盒子和所有中间部分盒子设置为与可用空间匹配的高度。
+%	watermark color=yellow!75!red!25!white,
+%	watermark text={\bfseries\Large Contents},
+	attach boxed title to top center={yshift=-0.25mm-\tcboxedtitleheight/2,yshifttext=2mm-\tcboxedtitleheight/2},
+	boxed title style={enhanced,boxrule=0.5mm,
+		frame code={ \path[tcb fill frame] ([xshift=-4mm]frame.west) -- (frame.north west)
+			-- (frame.north east) -- ([xshift=4mm]frame.east)
+			-- (frame.south east) -- (frame.south west) -- cycle; },
+		interior code={ \path[tcb fill interior] ([xshift=-2mm]interior.west)
+			-- (interior.north west) -- (interior.north east)
+			-- ([xshift=2mm]interior.east) -- (interior.south east) -- (interior.south west)
+			-- cycle;}  },
+% 	drop fuzzy shadow
+	]
+	\par\vspace{1cm}
+	\makeatletter
+	\@starttoc{toc}
+	\makeatother
+\end{tcolorbox}
+\NewDocumentEnvironment{formulabox}{ O{} +b}
+{\begin{center}\begin{tcolorbox}[colframe=cyan,sharp corners,colback=white,notitle,no extras first,notitle,width=\tcbtextwidth,#1]\centering #2
+		}
+{\end{tcolorbox}\end{center}}
+
+\NewDocumentEnvironment{xoy}{o +b}{
+\begin{center}
+	\begin{tcolorbox}[#1]
+		#2
+	
+}{\end{tcolorbox}\end{center}
+}
+
+\newpage
+
+
+\begin{intro}
+本文主要是把在教学中遇到的一些问题进行总结得出一些结论，利于复习。
+\end{intro}
+\section{成对数据的统计分析}
+\label{sec:doubleNum}
+\Topic{变量的相关关系}
+两个变量有关系，但又没有确切到可由其中的一个去精确地决定另一个的程度，这种关系称为{\sffamily{相关关系}}(correlation)。从整体上看，当一个变量的值增加时，另一个变量的相应值也呈现增加的趋势，我们称这两个变量\emph{正相关}(positive correlation);当一个变量的值增加时，另一个变量的相应值呈现减少的趋势，则称这两个变量\emph{负相关}(negative correlation).如果两个变量的值呈现正相关或负相关，而且散点落在一条直线附近，我们就称这两个变量\emph{线性相关}。
+
+\Topic{样本相关系数} 对于变量$x$和$y$，设经过随机抽样获得的成对样本数据为$(x_1,y_1)$，$(x_2,y_2)$，$\cdots$，$(x_n,y_n)$，其中$x_1$,$x_2$，$\cdots$，$x_n$和$y_1$，$y_2$，$\cdots$，$y_n$的均值分别为$\overline{x}$和$\overline{y}$，我们称
+\begin{equation}
+	r=\frac{\di\sum_{i=1}^{n}(x_i-\overline{x})(y_i-\overline{y})}{\sqrt{\di\sum_{i=1}^{n}(x_i-\overline{x})^2}\sqrt{\di\sum_{i=1}^{n}(y_i-\overline{y})^2}}
+	\label{eq:sample correlation coefficient}
+\end{equation}
+为变量$x$和$y$的\textsf{样本相关系数}(sample correlation coefficient).$r$的范围是$-1\leqslant r \leqslant 1$.当$|r|=1$时，成对样本数据$(x_i,y_i)$都在一条直线上。样本相关系数$r$的绝对值大小可以反映成对数据之间线性相关的程度：
+
+当$|r|$越接近于1时，成对样本数据的线性相关程度越强；
+
+当$|r|$越接近于0时，成对样本数据的线性相关程度越弱。
+
+在计算时，公式\ref{eq:sample correlation coefficient}可化简为
+
+\[
+r= \frac{\di\sum_{i=1}^n (x_i - \overline{x}) \, (y_i - \overline{y})}{\sqrt{\di\sum_{i=1}^n (x_i - \overline{x})^2 } \cdot \sqrt{ \di\sum_{i=1}^n (y_i - \overline{y})^2 }} 
+= \frac{\di\sum_{i=1}^n x_i \, y_i - n \, \overline{x} \, \overline{y}}
+{\sqrt{\di \sum_{i=1}^n x_i^2 - n \, \overline{x}^2} \cdot \sqrt{   \di\sum_{i=1}^n y_i^2 - n \, \overline{y}^2 }}
+\]
+进行有关的计算。
+
+\Topic{一元线性回归模型的最小二乘估计}
+一元线性回归模型
+\begin{equation}
+	\left\{\begin{array}{l}
+		Y=bx+a+e,\\
+		E(e)=0,D(e)=\sigma ^2.
+	\end{array}\right.
+\end{equation}
+中，利用最小二乘法计算出$b,a$的估计值为
+\begin{equation}
+	\left\{\begin{array}{l}
+		\widehat{b}=\frac{\di\sum_{i=1}^{n} (x_i-\overline{x})(y_i-\overline{y})}{\di\sum_{i=1}^{n}(x_i-\overline{x})^2},\\[5pt]
+		\widehat{a}=\overline{y}-\widehat{b}\, \overline{x}
+	\end{array}\right.
+\end{equation}
+我们将方程
+\begin{equation}
+	\widehat{y}=\widehat{b} \;x+\widehat{x}
+\end{equation}
+称为$Y$关于$x$的\emph{经验回归方程}，或\emph{经验回归函数}或\emph{经验回归公式}，其图形称为\emph{经验回归直线}。
+\begin{example}
+	一种微生物群体可以经过自身繁殖不断生存下来，设一个这种微生物为第0代，经过一次繁殖后为第1代，再经过一次繁殖后为第2代，$\cdots\cdots$,该微生物每代繁殖的个数是相互独立的且有相同的分布列，设$X$表示1个微生物个体繁殖下一代的个数，$P(X=i)=p_i(i=0,1,2,3)$.
+	\begin{examplelist}	
+	\item 已知$P_0=0.4,P_1=0.3,P_2=0.2,P_3=0.1$,求$E(X)$.
+	\item \label{ex:tt} 设$p$表示该种微生物经过多代繁殖后临近灭绝的概率，$p$是关于$x$的方程力$p_0+p_1x+p_2x^2+p_3x^3=x$的一个最小正实根，求证：当$E(X)\leqslant 1$时，$p=1$;当$E(X)=1$时，$p<1$.
+	\item 根据你的理解说明\ref{ex:tt}问结论的实际含义.
+	\end{examplelist}
+\end{example}
+\begin{solve}
+	(1)$E(X)=0\times 0.4 +1\times 0.3 + 2\times 0.2 + 3\times 0.1 = 1$.
+	
+	(2)证明：法一 $p_0+p_1x+p_2x^2+p_3x^3-x=0,x>0$.
+	
+	令$f(x)=p_0+p_1x+p_2x^2+p_3x^3-x$，
+	
+	$f^\prime(x)=p_1+2p_2x+3p_3x^2-1$,
+	
+	$f^{\prime\prime}(x)=2p_2+6p_3x\geqslant 0$,
+	
+	$\therefore f^\prime (x)$在$(0,+\infty)$上单调递增。
+	
+	$\circled{1}$当$E(X)=p_1+2p_2+3p_3\leqslant 1$时，
+	
+	在$x\in (0,1]$上，$f^\prime (x)\leqslant f^\prime (1)=p_1+2p_2+3p_3-1\leqslant 0$，
+	
+	$\therefore f(x)$在$(0,1]$上单调递减，注意到$f(1)=0$，
+	
+	$\therefore f(x)$在$x\in (0,1]$上有唯一零点$x=1$，即$p=1$.
+	
+	$\circled{2}$当$E(X)=p_1+2p_2+3p_3>1$时，注意到$f^\prime (0)=p_1-1<0$，
+	
+	$f^\prime(1)=p_1+2p_2+3p_3-1>0$，且$f^\prime (x)$在$(0,+\infty)$上单调递增。
+	
+	$\therefore $存在唯一$x_0\in (0,1)$，使得$f^\prime (x_0)=0$，
+	
+	当$0<x<x_0$时，$f^\prime (x)<0$，$f(x)$单调递减；
+	
+	当$x_0<x<1$时，$f^\prime (x)>0$，$f(x)$单调递增。
+	
+	$\because f(0)=p_0>0$，$f(1)=0$，$\therefore f(x_0)<f(1)=0$，
+	
+	$\therefore f(x)$在$(0,x_0)$上有唯一零点$x_1$，
+	
+	$\therefore p=x_1<1$。
+	
+	法二  由题意知，$p_0+p_1+p_2+p_3=1$，$E(X)=p_1+2p_2+3p_3$。
+	
+	由$p_0+p_1x+p_2x^2+p_3x^3=x\Rightarrow p_0+p_2x^2+p_3x^3-(1-p)x=0$,
+	
+	$\therefore p_0+p_2x^2+p_3x^3-(p_0+p_2+p_3)x=0\Rightarrow (x-1)[p_3x^2+(p_2+p_3)x-p_0]=0$.
+	
+	令$f(x)=p_3x^2+(p_2+p_3)x-p_0$，$f(x)$的对称轴为$x=-\frac{p_2+p_3}{2p_3}<0$。
+	
+	注意到$f(0)=-p_0<0$，$f(1)=2p_3+p_2-p_0=p_1+2p_2+3p_3-1=E(X)-1$。
+	
+	当$E(X)\leqslant 1$，即$f(1)\leqslant 0$时，$f(x)$的正实根$x_0\geqslant 1$，原方程的最小正实根$p=1$；
+	
+	当$E(X)>1$时，即$f(1)>0$时，$f(x)$的正实根$x_0<1$，原方程的最小正实根$p=x_0<1$。
+	
+	(3) 当1个微生物个体繁殖下一代的期望小于等于1时，这种微生物经过多代繁殖后临近灭绝；当1个微生物个体繁殖下一代的期望大于1时，这种微生物经过多代繁殖后还有继续繁殖的可能。
+\end{solve}
+
+
+
+
+\include{randomvariable}
+\include{arrangement}
+\include{vector}
+\input{equation of line and circle}
+
+\include{conic}
+\include{sequenceofnumber}
+
+\include{derivative}
+\printindex
+\end{document}

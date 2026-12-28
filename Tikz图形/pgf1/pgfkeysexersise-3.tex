@@ -1,0 +1,19 @@
+\documentclass{ltxdoc}
+\usepackage{pgfkeys}
+\usepackage[,dvips]{xcolor}
+\pgfqkeys{/mycolor}{rightcolor/.initial=cyan,
+	leftcolor/.initial=blue,}
+\newcommand{\colorr}[1]{\pgfqkeys{/mycolor}{#1}\color{\pgfkeysvalueof{/mycolor/rightcolor}}}
+{
+	\catcode`\|=12
+	\gdef\pgfmanualnormalbar{|}
+	\catcode`\|=13
+	\AtBeginDocument{\gdef|{\ifmmode\pgfmanualnormalbar\else\expandafter\verb\expandafter|\fi}}
+}
+
+\begin{document}
+
+	|\colorr{rightcolor=magenta}asd|
+	
+	$|3^4|$
+\end{document}

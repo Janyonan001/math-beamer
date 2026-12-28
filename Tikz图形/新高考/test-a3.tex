@@ -1,0 +1,18 @@
+\documentclass[tikz]{standalone}
+
+\begin{document}
+	
+\begin{tikzpicture}[line width=1.5pt,line cap=round,
+	shorten/.style={shorten <=3pt,shorten >=3pt}]
+	\coordinate (a) at (60:1cm);
+	\coordinate (b) at (0,0);
+	\coordinate(c) at (0:1cm);
+	\coordinate(d) at ([xshift=1cm]a);
+	\draw[shorten] (c) arc (-60:240:1cm);
+	\draw[shorten] (c) arc (-60:-120:1cm);
+	\draw[shorten] (a) arc (60:120:1cm);
+	\draw[shorten] (a) arc (60:-240:1cm);
+	\draw[shorten] (d) arc (60:240:1cm);
+	\draw[shorten] (d) arc (60:-120:1cm);
+\end{tikzpicture}
+\end{document}

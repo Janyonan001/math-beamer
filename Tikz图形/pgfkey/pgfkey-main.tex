@@ -1,0 +1,49 @@
+\documentclass[a4paper,doc2]{ltxdoc}
+
+\usepackage[version=latest]{pgf}
+
+\usepackage{xkeyval,calc,listings,tikz,fp}
+\usepackage{ctex}
+\usepackage{imakeidx}
+\makeindex
+\usepackage{hyperref}
+\hypersetup{%
+	colorlinks=true, % use true to enable colors below:
+	linkcolor=cyan,%red,
+	filecolor=blue,%magenta,
+	urlcolor=blue,%cyan,
+	citecolor=blue,
+	pdfborder=0 0 0,
+}
+
+% We need lots of libraries...
+\usetikzlibrary{
+	3d,	arrows,	arrows.spaced,arrows.meta,bending,babel,calc,fit,patterns,
+	patterns.meta,plotmarks,shapes.geometric,shapes.misc,shapes.symbols,
+	shapes.arrows,shapes.callouts,shapes.multipart,shapes.gates.logic.US,
+	shapes.gates.logic.IEC,circuits.logic.US,circuits.logic.IEC,
+	circuits.logic.CDH,	circuits.ee.IEC,datavisualization,
+	datavisualization.polar,datavisualization.formats.functions,
+	er,	automata,backgrounds,chains,topaths,trees,petri,mindmap,matrix,
+	calendar,folding,fadings,shadings,spy,through,turtle,positioning,
+	scopes,	decorations.fractals,decorations.shapes,decorations.text,
+	decorations.pathmorphing,decorations.pathreplacing,	decorations.footprints,
+	decorations.markings,shadows,lindenmayersystems,intersections,fixedpointarithmetic,
+	fpu,svg.path,external,graphs,graphs.standard,quotes,math,angles,views,animations,
+	rdf,perspective,}
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.5cm,bottom=2.5cm,nohead]{geometry}
+\usepackage{amsmath,amssymb}
+%\usepackage{xxcolor}
+%\usepackage{pifont}
+
+\input{pgfmanual-zh-macros}
+
+\begin{document}
+	
+
+	\input{pgfkey-body.tex}
+	\input{pgfmanual-en-pgfkeys}
+\printindex	
+\end{document}
+
+

@@ -1,0 +1,1085 @@
+
+
+\documentclass{exam-zh}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{tkz-base,tkz-euclide}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\examsetup{
+	paren/show-paren=true,
+	paren/show-answer=true, 
+	paren/text-color=red,
+	solution/text-color=red,
+	solution/show-qed=false,
+	solution/show-solution=show-stay,	%hide|show-stay|show-move
+	solution/label-content=\textcolor{red}{解析:},
+	}
+\examsetup{
+  page = {
+    size            = a4paper,
+    show-columnline = false
+  },
+  style/fullwidth-stop = catcode,
+  sealline = {
+    show        = false,
+    scope       = mod-2,
+    circle-show = false,
+    line-type   = solid,
+    odd-info-content = {
+      {\heiti \zihao{4}姓名} {\underline{\hspace*{8em}}},
+      {\heiti \zihao{4}准考证号} {\examsquare{9}},
+      {\heiti \zihao{4}考场号} {\examsquare{2}},
+      {\heiti \zihao{4}座位号} {\examsquare{2}},
+    },
+    odd-info-xshift = 12mm,
+    text = {此卷只装订不密封},
+    text-width = 0.98\textheight,
+    text-format  = \zihao{-3}\sffamily,
+    text-xshift = 20mm
+  },
+  square = {
+    x-length = 1.8em,
+    y-length = 1.6em
+  }
+}
+
+
+% 行内公式统一按照行间的样式
+\everymath{\displaystyle}
+
+\title{2025 年普通高等学校招生全国统一考试}
+
+\subject{数学}
+
+
+\begin{document}
+    
+
+\tableofcontents
+
+\chapter{2025 年普通高等学校招生全国统一考试 \\ 数学试题I卷}
+
+
+
+\section{%
+    选择题：本题共 8 小题，每小题 5 分，共 40 分。
+    在每小题给出的四个选项中，只有一项是符合题目要求的。
+}
+
+% 1.
+\begin{question}
+    $(1+5\iu)\iu$的虚部为\paren[C]
+    \begin{choices}
+        \item $-1$
+        \item $0$
+        \item $1$
+        \item $6$
+    \end{choices}
+   	\begin{solution}
+   		$(1+5\iu)\iu=-5+\iu$，故虚部为1，选C.
+   	\end{solution}
+\end{question}
+
+% 2.
+\begin{question}
+    集合$U=\{1,2,3,4,5,6,7,8,9\}$，$A=\{1,3,5\}$，则$\complement_UA$中的元素个数为 \paren[C]
+    \begin{choices}
+        \item $0$
+        \item $3$
+        \item $5$
+        \item $8$
+    \end{choices}
+    \begin{solution}
+    	$\complement_UA=\{2,4,6,7,8\}$，5个元素，选C.
+    \end{solution}
+\end{question}
+
+% 3.
+\begin{question}
+    若双曲线$C$虚轴长是实轴长的$\sqrt{7}$倍，则$C$的离心率为 \paren[D]
+    \begin{choices}
+        \item $\sqrt{2}$
+        \item $2$
+        \item $\sqrt{7}$
+        \item $2 \sqrt{2}$
+    \end{choices}
+    \begin{solution}
+    	$b=\sqrt{7}a \Rightarrow b^2=7a^2,\Rightarrow e^2=\frac{c^2}{a^2}=8 \Rightarrow e=2\sqrt{2}$.选D.
+    \end{solution}
+\end{question}
+
+% 4.
+\begin{question}
+    若点$(a,0)(a>0)$是函数$y=2\tan (x-\frac{\pi }{3})$的图像的一个对称中心，则$a$的最小值为 \paren[C]
+    \begin{choices}
+        \item $\frac{\uppi}{6} $
+        \item $\frac{ \uppi}{3}$
+        \item $\frac{\uppi}{2}$
+        \item $\frac{4\uppi}{3}$
+    \end{choices}
+    \begin{solution}
+    	函数$y=2\tan\left(x-\frac{\pi}{3}\right)$的对称中心为$\frac{\pi}{3}+\frac{k\pi}{2},k\in Z$，因为$a>0$，所以$a_{min}=\frac{\pi}{3}$.选C.
+    \end{solution}
+\end{question}
+
+% 5.
+\begin{question}
+    设 $f(x)$ 是定义在$R$上且周期为2的偶函数，当$2\leqslant x \leqslant 3$时，$f(x)=5-2x$，则$f\left(-\frac{3}{4}\right)=$  \paren[A]
+    \begin{choices}
+        \item $-\frac{1}{2}$
+        \item $-\frac{1}{4}$
+        \item $\frac{1}{4}$
+        \item $\frac{1}{2}$
+    \end{choices}
+    \begin{solution}
+    	$f\left(-\frac{3}{4}\right)=f\left(2-\frac{3}{4}\right)=f\left(\frac{5}{4}\right)=f\left(-\frac{5}{4}\right)=f\left(4-\frac{5}{4}\right)=f\left(\frac{11}{4}\right)=5-2\times \frac{11}{4}=-\frac{1}{2}$.选A.
+    \end{solution}
+\end{question}
+
+% 6.
+\begin{question}
+    帆船比赛中，运动员可借助风力计测定风速的大小和方向，测出的结果在航海学中称为视风风速，视风风速对应的向量，是真风风速对应的向量与船行风速对应的向量之和，其中船行风速对应的向量与船速对应的向量大小相等，方向相反，图1给出了部分风力等级、名称与风速大小的对应关系。已知某帆船运动员在某时刻测得的视风风速对应的向量与船速对应的向量如图2(风速的大小和向量的大小相同，单位$m/s$)，则真风为， \paren[A]
+    \begin{choices}
+        \item 轻风
+        \item 微风
+        \item 和风
+        \item 劲风
+    \end{choices}
+    \begin{figure}[h]  
+        \hspace*{8em}
+        \begin{minipage}[b]{0.45\textwidth}
+            \begin{tabularx}{\textwidth}{|*{3}{>{\centering\arraybackslash}X|}}
+                \hline
+                等级	&	风速大小	&	名称	\\
+                \hline
+                2		&	1.1 $\sim*$ 3.3	&	轻风	\\
+                \hline
+                3		&	3.4 $\sim*$ 5.4	&	微风	\\
+                \hline
+                4		&	5.5 $\sim*$ 7.9	&	和风	\\
+                \hline
+                5		&	8.0 $\sim*$ 10.1	&	劲风	\\
+                \hline      
+            \end{tabularx}
+            \caption{}
+        \end{minipage}
+        \hspace{1em}
+        \begin{minipage}[b]{0.45\textwidth}
+            \input{6t}
+            \caption{}
+        \end{minipage}
+    \end{figure}
+    \begin{solution}
+    	船风速$(-1,-3)$，视风速$(-3,-1)$，真风速$(-2,2)$，所以$V_{\text{真}}=2\sqrt{2}<3.3$.为轻风。选A.
+    \end{solution}
+\end{question}
+
+% 7.
+\begin{question}
+    若圆$x^2+(y+2)^2=r^2(r>0)$上到直线$y=\sqrt{3}x+2$的距离为1的点有且仅有2个，则$r$的取值范围是\paren[B]
+    \begin{choices}
+        \item $(0,1)$
+        \item $(1,3)$
+        \item $(3,+\infty)$
+        \item $(0,+\infty)$
+    \end{choices}
+    \begin{solution}
+    	设与直线$y=\sqrt{3}x+2$距离为1的平行直线的方程为$y=\sqrt{3}x+c$，由$\frac{|c-2|}{2}=1$得$c=0$或4，则$l_1:y=\sqrt{3}x,l_2:y=\sqrt{3}x+4$，则圆与$l_1,l_2$共两个交点，由于圆心$(0,-2)$位于直线$l_1$下方，故圆只能与$l_1$相交且与$l_2$不相交，所以$\frac{|\sqrt{3}\times 0-(-2)|}{2}<r<\frac{|\sqrt{3}\times 0-(-2)+4|}{2}$，即$1<r<3$.选B.
+    \end{solution}
+
+\end{question}
+
+% 8.
+\begin{question}
+    若实数$x,y,z$满足$2+\log_2x=3+\log_3y=5+\log_5z$，则$x,y,z$的大小关系不可能为 \paren[B]
+    \begin{choices}
+        \item $x>y>z$
+        \item $x>z>y$
+        \item $y>x>z$
+        \item $y>z>x$
+    \end{choices}
+    \begin{solution}        	
+    	由题意知$\log_2x-1=\log_3y=\log_5z+2=k$.所以$x=2^{k+1},y=3^k,z=5^{k-2}$.
+    	
+    	当$k=-1$时，$x=1,y=\frac{1}{3},z=\frac{1}{125}$,此时，$x>y>z$，$A$可能正确；
+    	
+    	当$k=2$时，$x=8,y=9,z=1$，此时$y>x>z$，$C$可能正确;
+    	
+    	当$k=5$时，$x=2^6=64,y=3^5=243,z=5^3=125$，此时，$y>z>x$，$D$可能正确。
+    	
+    	选B.    
+    \end{solution}
+    
+\end{question}
+
+
+
+\section{%
+    选择题：本题共 3 小题，每小题 6 分，共 18 分。
+    在每小题给出的选项中，有多项符合题目要求。
+    全部选对的得6 分，部分选对的得部分分，有选错的得 0 分。
+}
+
+% 9.
+\begin{question}
+    在正三棱柱$ABC-A_1B_1C_1$中，$D$为$BC$中点，则 \paren[BD]
+    \begin{choices}
+        \item $AD\perp A_1C$
+        \item $BC\perp $平面$AA_1D$
+        \item $CC_1\parallel $平面$AA_1D$
+        \item $AD \parallel A_1B_1$
+    \end{choices}
+    \begin{solution}
+    	\textfigure{\color{red}
+    	取$B_1C_1$中点$D_1$,
+    	
+    	A:若$AD\perp A_1C$，已知$AD\perp AA_1$，则$AD \perp $面$ACA_1$，$\Rightarrow AD \perp AC_1$，矛盾！A错误。
+    	
+    	B:$AD \perp BC$,$BC \perp AA_1 \Rightarrow BC \perp $面$AA_1D$，B正确；
+    	
+    	C:若$AD \parallel A_1B_1$，则$A_1B_1 \parallel A_1D_1$，矛盾！C错误；
+    	
+    	D:$CC_1 \parallel AA_1,CC_1 \subsetneq $面$AA_1D \Rightarrow CC_1 \parallel $面$AA_1D$，D正确；综上，故选BD.}{    	
+    	  \raggedleft
+    	\begin{tikzpicture}
+    		\tkzDefPoints{0/0/A,1.4/-0.8/B,2.5/0.7/C,0/-2/A_1}
+    		\tkzDefPointsBy[translation=from A to A_1](B,C){B_1,C_1}
+    		\tkzDefMidPoint(B,C)
+    		\tkzGetPoint{D}
+    		\tkzDefMidPoint(B_1,C_1)
+    		\tkzGetPoint{D_1}
+    		\tkzDrawPolygon[thick](A,B,C)
+    		\tkzDrawSegments[thick](A,A_1 B,B_1 C,C_1 A_1,B_1 B_1,C_1 A,D)
+    		\tkzDrawSegments[dashed](A_1,C_1)
+    		\tkzDrawSegments[dashed,red](A_1,D_1)
+    		\tkzDrawSegments[red](D,D_1)
+    		\tkzLabelPoints(A_1,B_1)
+    		\tkzLabelPoints[above](A,C)
+    		\tkzLabelPoints[below right](B,D,D_1)
+    		\tkzLabelPoints[right](C_1)
+    	\end{tikzpicture}
+    }
+    \end{solution}
+\end{question}
+
+% 10.
+\begin{question}
+    设抛物线$C:y^2=6x$的焦点为$F$，过$F$的直线交$C$于$A$、$B$，过$F$垂直于$AB$的直线交$l:y=-\frac{3}{2}x$于$E$，则 \paren[ACD]
+    \begin{choices}
+        \item $|AD|=|AF|$
+        \item $|AE|=|AB|$
+        \item $|AB|\geqslant 6$
+        \item $|AE|\cdot |BE|\geqslant 18 $
+    \end{choices}
+    \begin{solution}
+    	\textfigure{\color{red}
+    	由抛物线定义可知：$|AD|=|AF|$，故A正确；
+    	
+    	当$AB \perp x$轴，易知$A(\frac{3}{2},3),B(-\frac{3}{2},3)$，所以$AB=6,AE=3\sqrt{2}\neq AB$，故B错误；
+    	
+    	当$AB$不与$x$轴垂直时，设$AB:y=k(x-\frac{3}{2})$，则$EF:y=-\frac{1}{k}\left(x-\frac{3}{2}\right)$，所以$E\left(-\frac{3}{2},\frac{3}{k}\right)$，联立
+    	$\left\{\begin{array}{ll}
+    			y=k\left(x-\frac{3}{2}\right)\\
+    			y^2=6x\\
+    	\end{array}\right.$，
+    	可得$k^2x^2-(3k^2+6)x+\frac{9}{4}k^2=0$，由韦达定理得：$x_1+x_2=\frac{3k^2+6}{k^2},x_1x_2=\frac{9}{4}$，所以$|AB|>18$，若$AB \perp x$轴，可取等，故综上D正确。故选择:$ACD$
+    }{\raggedleft    	
+    \begin{tikzpicture}
+    			\begin{axis}
+    				[
+    				xlabel =$x$,
+    				ylabel=$y$,
+    				axis lines=center,
+    				xmin=-3,xmax=10,
+    				ytick=\empty,	%y轴无刻度
+    				xtick=\empty,
+    				color=red,
+    				]
+    				\addplot[domain=0:8,samples=100,name path=cur1] {sqrt(6)*sqrt(x)};
+    				\addplot[domain=0:8,samples=100,name path=cur2] {-sqrt(6)*sqrt(x)};
+    				\addplot [name path=border]
+    				coordinates {(-3/2,-6) (-3/2,6) } ;
+    				\addplot[mark=*] coordinates {(3/2,0)}node[below]{$F$};
+    				\addplot[domain=-2:6,name path=line1] {1.5*(x-3/2)};
+    				\addplot[domain=-2:7,name path=line2]{-1.3*(x-3/2)};
+    				\draw[name intersections={of=line1 and cur1,by=a}] (a) -- (a -|-3/2,0)node[left]{$D$};
+    				\node at (a) [below]{$A$};
+    				\path[name intersections={of=line1 and cur2,by=b}](b)node[below]{$B$};
+    				\path[name intersections={of=line2 and border,by=c}](c)node[left]{$E$};
+    				\node[below left] at (0,0) {$O$};
+    			\end{axis}    			
+    	\end{tikzpicture} }  		
+    		
+    \end{solution}
+\end{question}
+
+% 11.
+\begin{question}
+    已知$\triangle ABC$的面积为$\frac{1}{4}$，若$\cos 2A +\cos 2B + 2\sin C =2 $，$\cos A \cos B \sin C = \frac{1}{4}$，则 \paren[ABC]
+    \begin{choices}
+        \item $\sin C = \sin ^2 A + \sin ^2 B$
+        \item $AB=\sqrt{2}$
+        \item $\sin A +\sin B =\frac{\sqrt{6}}{2}$
+        \item $AC^2 + BC ^2 =3$
+    \end{choices}
+    \begin{solution}
+    	$\cos 2A +\cos 2B + 2\sin C =2 \Rightarrow 2\sin C =1- \cos 2A +1- \cos 2B \Rightarrow 2\sin C =2 \sin ^2A + \sin ^2 B$，故A正确；
+    	
+    	$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R,a^2+b^2=c\cdot 2R \geqslant c^2$，若$a^2+b^2>c^2$，即$\triangle ABC$为锐角三角形，则$A+B>\frac{\pi}{2} \Rightarrow A>\frac{\pi}{2}-B$，则$\sin A>\sin \left(\frac{\pi}{2}-B\right)$，即$\sin A>\cos B$，代入 $\sin C=\sin ^2A+\sin ^2B$，有$\sin C = \sin ^2A+\sin ^2B>\cos ^2B +\sin ^2B=1$，矛盾，故$a^2+b^2=c^2$，即$\cos (A+B)=\sqrt{2},\frac{c}{\sin C}=2R=\sqrt{2} \Rightarrow c=\sqrt{2}$，故B正确；
+    	
+    	$(\sin A+ \sin B)^2=\sin ^2A +\sin ^2B +2\sin A \sin B =\sin C +\frac{1}{2} = \frac{3}{2} \Rightarrow \sin A +\sin B =\frac{\sqrt{6}}{2}$，故C正确；
+    	
+    	$|AC|^2+|BC|^2=|AB|^2=c^2=2$，故D错误。故选择$ABC$
+    \end{solution}
+\end{question}
+
+\section{填空题：本题共3 小题，每小题 5 分，共 15 分。}
+
+% 12.
+\begin{question}
+    若直线$y=2x+5$是曲线$y=\upe ^x+x+a$的切线，则$a=$\fillin .
+    \begin{solution}
+    	设$f(x)=\eu ^x +x+a$，$f^\prime (x)=\eu ^x +1 =2 \Rightarrow x=0$.
+    	
+    	$f(x)$在$x=0$处切线为$y=2x+f(0)=2x+1+a$，
+    	
+    	故$1+a=5 \Rightarrow a=4$.
+    \end{solution}
+\end{question}
+
+
+%13.
+\begin{question}
+    若一个等比数列的前4项和为4，前8项和为68，则该等比数列的公比为\fillin.
+    \begin{solution}
+    	设等比数列$\{a_n\}$的公比为$q$，前4项和为$S_4=a_1(1+q+q^2+q^3)=4$，
+    	
+    	$S_8=a_1+a_2+a_3+\cdots +a_8 =(a_1+a_2+a_3+a_4)+(a_1+a_2+a_3+a_4)q^4=68,\Rightarrow 4+4q^4=48,\Rightarrow q^4=16$，因正项等比数列，则$q>0$，故$q=2$。
+    \end{solution}
+\end{question}
+
+% 14.
+\begin{question}
+    一个箱子里有5个球，分别以1 $\sim*$ 5标号，若有放回取3次，记至少取出一次的球的个数$X$，则$E(X)=$\fillin.
+    \begin{solution}
+    	$X$的所有可能取值为1，2，3.
+    	
+    	则$P(X=1)=C^2_5\cdot \left(\frac{1}{5}\right)^3=\frac{1}{25}$，
+    	
+    	$P(X=2)=C_5^2\cdot C_2^1\cdot C_3^2\cdot \left(\frac{1}{5}\right)^3=\frac{12}{25}$,
+    	
+    	$P(X=3)=A_5^3\cdot \left(\frac{1}{5}\right)^3=\frac{12}{25}$，
+    	
+    	所以$E(X)=1\times \frac{1}{25} +2 \times \frac{12}{25} +3\times \frac{12}{25}=\frac{61}{25}$。
+    	
+    	故答案为$\frac{61}{25}$.
+    \end{solution}
+\end{question}
+
+\section{解答题：本题共5小题，共77分。解答应写出文字说明、证明过程或演算步骤。}
+% 15.
+\begin{question}
+    为研究某疾病与超声波检查的关系，从做过超声波检查的人群中随机调查了1000人，得到如下的列联表：
+    \begin{center}
+        \begin{tabularx}{0.7\textwidth}{|>{\raggedright\arraybackslash}X|*{3}{>{\centering\arraybackslash}X|}}
+            \hline
+            &	正常	&	不正常	&	合计	\\
+            \hline
+            患该疾病	&	20	&	180	& 200	\\
+            \hline
+            未患该疾病	& 780	&	20	&	800		\\
+            \hline
+            合计	& 800	& 200	& 1000	\\
+            \hline
+        \end{tabularx}
+    \end{center}
+    \begin{enumerate}
+        \item 记超声波检查结果不正常者患有该疾病的概率为$p$，求$p$的估计值；
+        \item 根据小概率值$\alpha=0.001$的独立性检验，分析超声波检查结果是否与患该疾病有关。
+        
+        附：$\chi^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}$,
+        \begin{tabular}{c|ccc}
+            $P(\chi^2\geqslant k)$	&	0.050	&	0.010	&	0.001	\\
+            \hline
+            $k$	&	3.841	&	6.635	&	10.828	\\
+        \end{tabular}
+    \end{enumerate}
+    \begin{solution}
+    	\begin{enumerate}
+    		\item 超声波检查结果不正常者患该疾病的概率$P=\frac{180}{200}=\frac{9}{10}$;
+    		\item 由题意知：$\chi ^2=\frac{1000 \times (20 \times 20 -180 \times 780)}{800 \times 200 \times 800 \times 200}=765.625 >10.828$，所以，根据小概率值$\alpha =0.001$的独立性检验，超声波检查结果与患该疾病有关。
+    	\end{enumerate}
+    \end{solution}
+    
+\end{question}
+\newpage
+% 16.
+\begin{question}
+    设数列$\{a_n\}$满足$a_1=3$,$\frac{a_{n+1}}{n}=\frac{a_n}{n+1}+\frac{1}{n(n+1)}$.
+    \begin{enumerate}
+        \item 证明：$\{na_n\}$为等差数列；
+        \item 设$f(x)=a_1x+a_2x^2+\cdots +a_mx^m$，求$f^\prime (-2)$。
+    \end{enumerate}
+    \begin{solution}
+    	\begin{enumerate}
+    		\item 	
+    	因为$\frac{a_{n+1}}{n}=\frac{a_n}{n+1}+\frac{1}{n(n+1)}$，所以$(n+1)a_{n+1}-na_n=1$.
+    	
+    	由等差数列的定义可得数列$\{na_n\}$为等差数列。
+    	\item 即令$b_n=na_n$，可得$b_{n+1}-b_n=1$,
+    	
+    	即$\{b_n\}$是以$1\cdot a_1=3$为首项，1为公差的等差数列，可算得$b_n=n+2=na_n$，
+    	
+    	又因为$f(x)=a_1x+a_2x^2+\cdots +a_mx^m$，所以$f^\prime (x)=a_1+2a_2x+3a_3x^2+\cdots +ma_mx^{m-1}$,
+    	
+    	所以$f^\prime (x)=b_1+b_2x+\cdots +b_mx^{m-1}$，
+    	
+    	将$x=-2$与$b_n=n+2$代入上式可得$f^\prime (-2)=3+4\cdot (-2)+5\cdot (-2)^2 + \cdots +(m_2)(-2)^{m-1}$，
+    	
+    	令$S_m=f^\prime (-2)=3+4\cdot (-2) +5\cdot (-2)^2+\cdots +(m+2)(-2)^{m-1}$，
+    	
+    	有$-2\cdot S_m=3\cdot (-2) +4\cdot (-2)^2 +5\cdot (-2)^3+\cdots +(m+2)(-2)^m$，
+    	
+    	所以$3S_m=3+(-2)+(-2)^2+(-2)^3+\cdots +(-2)^{m-1}-(m+2)\cdot (-2)^m$，
+    	
+    	$3S_m=3+(-2)\frac{1-(-2)^{m-1}}{1-(-2)}-(m+2)\cdot (-2)^m$，
+    	
+    	所以$f^\prime (-2)=S_m=\frac{7}{9}-\left(\frac{3m+7}{9}\right)(-2)^m$。
+    	\end{enumerate}
+    \end{solution}
+\end{question}
+
+
+\vfill
+
+
+% 17.
+\begin{problem}[points = 15]
+    如图所示的四棱锥$P-ABCD$中，$PA\perp $平面$ABCD$，$BC\parallel AD$，$AB\perp AD$。
+    
+    \begin{enumerate}
+        \item 证明：平面$PAB\perp $平面$PAD$；
+        \item 若$PA=AB=\sqrt{2},AD=\sqrt{3}+1$，$BC=2$，$P,B,C,D$在同一个球面上，设该球面的球心为$O$。
+        \begin{enumerate}[label=(\roman*)]
+            \item 证明：$O$在平面$ABCD$上；
+            \item 求直线$AC$与直线$PO$所成角的余弦值。
+        \end{enumerate}
+    \end{enumerate}
+    
+    \begin{flushright}  
+        \input{17t}
+    \end{flushright}
+    \begin{solution}
+    	(1)证明：$PA\perp $平面$ABCD \Rightarrow PA \perp AB_1$，又$AB\perp AD$，则$AB \perp $面$PAD$，则平面$PAB \perp $平面$PAD$。
+    	
+    	(2)如图，建系，由题意可知，$B(\sqrt{2},0,0),C(\sqrt{2},2,0),D(0,\sqrt{3}+1,0),P(0,0,\sqrt{2})$.
+    	
+    	(i)设$\triangle BCD$外接圆圆心为$O_1$，易知$BC$中垂线为$y=1$，$BD$中垂线为$y=\frac{\sqrt{2}}{\sqrt{3}+1}x+1$，联立解得$O_1(0,1,0)$，由于$PO_1=\sqrt{3}$，$BO_1=\sqrt{3}$，所以$PO_1=BO_1$，此时$O$与$O_1$重合，故$O$在平面 $ABCD$上。
+    	
+    	(ii)易知$\overrightarrow{PO}=(0,1,-\sqrt{2}),\overrightarrow{AC}=(\sqrt{2},2,0)$，设直线$AC$与直线$PO$所成角为$\theta$，则$\cos \theta = \frac{|\overrightarrow{PO}\cdot \overrightarrow{AC}|}{|\overrightarrow{PO}|\cdot|\overrightarrow{AC}|}=\frac{2}{\sqrt{3}\cdot \sqrt{6}} =\frac{\sqrt{2}}{3}$，故直线$AC$与直线$PO$所成角余弦值为$\frac{\sqrt{2}}{3}$。
+    	
+    	\begin{tikzpicture}    
+    		\tkzDefPoint(0,0){B}
+    		\tkzDefShiftPoint[B](1.5,0){C}
+    		\tkzDefShiftPoint[B](30:1){A}
+    		\tkzDefShiftPoint[A](2.5,0){D}
+    		\tkzDefShiftPoint[A](0,2){P}
+    		\tkzDrawSegments(P,B P,C P,D B,C C,D)
+    		\tkzDrawSegments[dashed](P,A A,B A,D)
+    		\tkzLabelPoints(B,C,D)
+    		\tkzLabelPoints[above left](P)
+    		\tkzLabelPoints[above right](A)
+    		\tkzDefShiftPoint[P](0,1){z}
+    		\tkzDefPointOnLine[,pos=1.5](A,B)
+    		\tkzGetPoint{x}
+    		\tkzDefPointOnLine[pos=1.3](A,D)
+    		\tkzGetPoint{y}
+    		\tkzDrawSegments[-stealth,red](P,z B,x D,y) 
+    		\tkzLabelPoints[left,red](z,x) 
+    		\tkzLabelPoints[above,red](y) 
+    		\tkzDefPointOnLine[pos=0.3](A,D)
+    		\tkzGetPoint{O}
+    		\tkzLabelPoint[above right](O){$O$}
+    		\tkzDrawSegments[dashed,red](P,O O,B)
+    	\end{tikzpicture}
+    \end{solution} 
+\end{problem}
+\vfill
+\newpage
+% 18.
+\begin{problem}[points = 17]
+    设椭圆$C:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$，记$A$为椭圆下端点，$|AB|=\sqrt{10}$，且椭圆$C$的离心率为$\frac{2\sqrt{2}}{3}$。
+    \begin{enumerate}[,label=(\arabic*)]
+        \item 求椭圆的标准方程；
+        \item 设点$P(m,n)$.
+        \begin{enumerate}[label=(\roman*)]
+            \item 若$P$不在$y$轴上，设$R$是射线$AP$上一点，$|AR|\cdot |AP|=3$，用$m,n$表示点$R$的坐标;
+            \item 设直线$OQ$的斜率为$k_1$，直线$OP$的斜率为$k_2$，若$k_1=3k_2$，$M$为椭圆上一点，求$|PM|$的最大值。
+        \end{enumerate}
+    \end{enumerate}
+    \begin{solution}
+    	(1) 由题意得，$A(0,-b),B(a,0)$，所以，$|AB|=\sqrt{a^2+b^2}=\sqrt{10}$。
+    	因为$\upe = \frac{c}{a} =\frac{2\sqrt{2}}{3}$，所以，$a^2=b^2+c^2$，得$a=3,b=1$，所以椭圆方程为$\frac{x^2}{9}+y^2=1$。
+    	
+    	(2)(i)由题意可知直线$AP$斜率存在，设其为$k$，则直线$AP$的方向向量为$(1,k)$，故可设$\overrightarrow{AP}=\lambda _1(1,k)$，$\overrightarrow{AR}=\lambda _2(1,k)$.
+    	
+    	因为点$R$在射线$AP$上，故$\lambda _1 \lambda_2>0$，所以$\overrightarrow{AP}\cdot \overrightarrow{AR}=\lambda_1\lambda_2(1+k^2)=3,\overrightarrow{AP}=(m,n+1),\overrightarrow{AR}=(x_R,y_R)$，
+    	
+    	$\left\{\begin{array}{l}
+    		m=\lambda_1 \\
+    		n+1=\lambda_1k \\
+    		x_R=\lambda_2 \\
+    		y_R+1=\lambda _2k \\
+    		\lambda_1\lambda_2(1+k^2)=3\\
+    	\end{array}\right.
+    	\Rightarrow \left\{\begin{array}{l}
+    		\lambda_1 =m\\
+    		k=\frac{m+1}{m} \\
+    		\lambda _2=\frac{3}{\lambda _1(1+k^2)}
+    	\end{array}\right.=
+    	\frac{3}{m\left[1+\left(\frac{m+1}{m}\right)^2\right]}=\frac{3m}{m^2+(n+1)^2}=\frac{3m}{m^2+(n+1)^2} \Rightarrow
+    	x_R=\frac{3m}{m^2+(n+1)^2},y_R=\frac{3(n+1)}{m^2+(n+1)^2}-1$.
+    	
+    	所以$R$的坐标为$\left(\frac{3m}{m^2+(n+1)^2},\frac{3(n+1)}{m^2+(n+1)^2}-1\right)$.
+    	
+    	(ii) $k_{OP}=\frac{y_R}{x_R}=3k_{OP}=\frac{3n}{m}=\frac{\frac{3(n+1)}{m^2+(n+1)^2}-1}{\frac{3m}{m^2+(n+1)^2}}=\frac{3(n+1)-[m^2+(n+1)^2]}{3m} \Rightarrow m^2+(n+4)^2=18$，
+    	
+    	即$P$在以$G(0,-4)$为圆心，半径为$r=3\sqrt{2}$的圆上运动，所以$|PQ|\leqslant|PG|+|QG|=3\sqrt{2} + |QG|$，$Q$在椭圆$C$上，故可设为$(3\cos \theta,\sin \theta ),|QG|^2=9\cos ^2\theta + (\sin \theta +4)^2=-8\sin ^2\theta +8\sin \theta +25 =-8 \left(\sin \theta -\frac{1}{2}\right)^2+27 \leqslant 27$。当$\sin \theta =\frac{1}{2}$，即$Q$为$\left(\pm \frac{3\sqrt{3}}{2},\frac{1}{2}\right)$，且$P,Q,G$三点共线且$P$在$QG$射线上时取到最大值，此时$|PQ|_{max}=3(\sqrt{2}+\sqrt{3})$。
+    \end{solution}
+\end{problem}
+
+\vfill
+% 19.
+\begin{problem}[points = 17]
+    设函数$f(x)=5\cos x -\cos 5x$.
+    \nopagebreak
+    \begin{enumerate}
+        \item 求$f(x)$在$\left[0,\frac{\pi}{4}\right]$上的最大值；
+        \item 给定$\theta \in (0,\pi)$，$a$为给定实数，证明：存在$y\in [a-\theta,a+\theta]$，使得$\cos y \leqslant \cos \theta$；
+        \item 若存在$\varphi$，使得对任意$x$，都有$5\cos x - \cos (5x+\varphi)\leqslant b $对$x \in R$恒成立，求$b$的最小值。
+    \end{enumerate}
+    \begin{solution}
+    	(1) $f^\prime (x) =5(\sin 5x -\sin x)=5[\sin (3x+2x)-\sin (3x-2x)]=10\cos 3x \cdot \sin 2x $，所以$f(x)$在$\left(0,\frac{\pi}{6}\right)$递增，在$\left(\frac{\pi}{6},\frac{\pi}{4}\right)$递减，所以$f(x)_{max}=f\left(\frac{\pi}{6}\right)=3\sqrt{3}$。
+    	
+    	(2) 若$\theta \in \left(0,\frac{\pi}{2}\right]$，则$(\cos y)_{min}\leqslant \frac{\cos (a-\theta )+\cos (a+\theta )}{2}=\cos a \cos \theta \leqslant \cos \theta $。若$\theta \in \left(\frac{\pi}{2},\pi \right)$，所以$\cos (a +\theta )<\cos (2\pi -\theta ) =\cos \theta $。令$y=a-\theta$即可知存在 $y\in [a-\theta,a+\theta]$，使得$\cos y \leqslant \cos \theta $，综上，存在$y\in [a-\theta,a+\theta]$，使得$\cos y \leqslant \cos \theta $，证毕。
+    	
+    	(3)不妨$\varphi \in [0,2\pi]$，令$g(x)=5\cos x -\cos (5x+\varphi)$,
+    	
+    	$g^\prime (x)=5[\sin (5x+\varphi)-\sin x]=10\cos \left(3x+\frac{\varphi}{2}\right)\sin \left(2x+\frac{\varphi }{2}\right)$，
+    	
+    	所以$g(x)$的极值点为$x=-\frac{\varphi}{4}+\frac{k\pi}{2},-\frac{\varphi}{6}+\frac{(2k+1)\pi}{6},k \in Z$，结合$g(x+\pi)=-g(x)$，可知代入$k=0,1,2$即可得极值为$\pm 4\sin \frac{\varphi}{4},\pm4 \cos \frac{\varphi}{4},\pm 6\sin \frac{\varphi}{6},\pm 6\cos \left(\frac{\pi}{6}+\frac{\varphi}{6}\right)$，所以$g(x)_{\max}=\max\left\{4\sin \frac{\varphi}{4},4\cos \frac{\varphi}{4},6\sin \left(\frac{\pi}{6}-\frac{\varphi}{6}\right),6\cos\left(\frac{\pi}{6}-\frac{\varphi}{6}\right)\right\}\geqslant 3\sqrt{3}$，当$\varphi =0$取等号，综上$\min_{\varphi \in R}\left(\max_{x \in R}g(x)\right)=3\sqrt{3}$，所以$b_{\min}=3\sqrt{3}$。
+    	
+    	【解析二】(1)$f^\prime (x)=-5 \sin x +5 \sin 5x =5[\sin (3x+2x)-\sin (3x - 2x)] = 10\cos 3x \sin 2x$，
+    	
+    	令$f^\prime (x) =0,x=\frac{\pi}{6}$，当$x \in \left(0,\frac{\pi}{6}\right)$时，$f^\prime (x)>0,x \in \left(\frac{\pi}{6},\frac{\pi}{4}\right)$时，$f^\prime (x)<0$，
+    	
+    	所以$f(x)$在$\left(0,\frac{\pi}{6}\right)$上单调递增，在$\left(\frac{\pi}{6},\frac{\pi}{4}\right)$上单调递减，所以$f(x)_{\max}=f\left(\frac{\pi}{6}\right)=3\sqrt{3}$。
+    	
+    	(2)反证：若$\forall y \in [a-\theta,a+\theta]$，有$\cos y>\cos \theta$，则$y \in (-\theta+2k\pi,\theta+2k\pi),k\in Z$，不妨设$a \in [0,2\pi]$，则$a-\theta>-\pi,a+\theta<3\pi$，则$[a-\theta,a+\theta] \subset (2k\pi-\theta,2k\pi+\theta)$.故$a=2k\pi$。矛盾！故得证。
+    	
+    	(3)证明：令$h(x)=5\cos x -\cos (5x+\varphi),h^\prime (x)=-5\sin x + 5\sin (5x+\varphi)$，由于$h(x)$周期为$2\pi$，不妨设$x\in [-\pi,\pi],\varphi \in [-\pi,\pi]$,因为$h(x)$连续且处处可导，所以$h(x)$最大值在极大值处取到，
+    	
+    	令$h^\prime (x)=0,\sin (5x+\varphi)=\sin x$，所以$5x+\varphi =x +2k_1\pi$或$5x+\varphi =\pi -x +2k_2\pi$，所以$x=-\frac{\varphi}{4}+\frac{k_1\pi}{2}$时，$h(x)=5\cos x - \cos x =4 \cos x =4 \cos \left(-\frac{\varphi}{4}+\frac{k_1}{2}\pi \right)$.
+    	
+    	当$x=\frac{\pi}{6}-\frac{\varphi}{6}+\frac{k_2\pi}{3},h(x)=5\cos x -\cos (\pi -x + 2k\pi)=6\cos x =6\cos \left(\frac{\pi}{6}-\frac{\varphi}{6}+\frac{k_2}{3}\pi \right)$.
+    	
+    	所以$h(x)_{\max}=\max \left\{4\cos \left(-\frac{\varphi}{4}+\frac{k_1}{2}\pi \right),6\cos \left(\frac{\pi}{6}-\frac{\varphi}{6}+\frac{k_2}{3}\pi \right)\right\}$，
+    	
+    	显然$4\cos \left(-\frac{\varphi}{4}+\frac{k_2}{2}\pi \right)\leqslant 4$，记$q(x)=6\cos \left(\frac{\pi}{6}-\frac{\varphi }{6},p\left(\frac{\pi}{6}-\frac{\varphi }{6}\right)\right)$为起点，横坐标以$\frac{\pi}{3}$为跨度，往后总共取6个点，由$p(x)$图像可知$\varphi =0$时，$q(\varphi)$取最小值$3\sqrt{3},3\sqrt{3}>4$.
+    	
+    	所以$b\geqslant 5\cos x -\cos (5x+\varphi)$，所以$b\geqslant q(\varphi)_{\min}=3\sqrt{3}$，
+    	
+    	此时$h(x)\leqslant 3\sqrt{3}$恒成立，且$x=\pm \frac{\pi}{6}$时取等号，所以$b$的最小值为$3\sqrt{3}$。
+    \end{solution}
+\end{problem}
+\vfill
+
+
+
+
+\chapter{2025 年普通高等学校招生全国统一考试\\数学试题II卷}
+
+
+本试卷共 4 页，19 题。全卷满分 150 分。考试用时 120 分钟。
+
+
+\section{%
+  选择题：本题共 8 小题，每小题 5 分，共 40 分。
+  在每小题给出的四个选项中，只有一项是符合题目要求的。
+}
+
+% 1.
+\begin{question}
+  样本数据2，8，14，16，20的平均数为 \paren[C]
+
+  \begin{choices}
+    \item 8
+    \item 9
+    \item 12
+    \item 18
+  \end{choices}
+  \begin{solution}
+  	答案：C
+  \end{solution}
+\end{question}
+
+% 2.
+\begin{question}
+  已知 $z=1+\upi $，则$\frac{1}{z-1}=$ \paren[A]
+  \begin{choices}
+    \item $-\upi$
+    \item $\upi$
+    \item $-1$
+    \item $1$
+  \end{choices}
+  \begin{solution}
+  	答案：A
+  \end{solution}
+\end{question}
+
+% 3.
+\begin{question}
+  已知集合$A=\{-4,0,1,2,8\}$，$B=\{x|x^3=x\}$，则$A\cap B=$ \paren[D]
+  \begin{choices}
+    \item $\{0,1,2\}$
+    \item $\{1,2,8\}$
+    \item $\{2,8\}$
+    \item $\{0,1\}$
+  \end{choices}
+  \begin{solution}
+  	答案：D
+  \end{solution}
+\end{question}
+
+% 4.
+\begin{question}
+  不等式$\frac{x-4}{x-1}\geqslant 2$的解集是 \paren[C]
+  \begin{choices}
+    \item $\{x|-2\leqslant x \leqslant 1\}$
+    \item $\{x|x\leqslant -2\}$
+    \item $\{x|-2\leqslant x <1 \}$
+    \item $\{x|x>1\}$
+  \end{choices}
+  \begin{solution}
+  	$\frac{x-4}{x-1}-2=-\frac{x+2}{x-1}\geqslant 0 \Leftrightarrow -2\leqslant x < 1$.答案：C
+  \end{solution}
+\end{question}
+
+% 5.
+\begin{question}
+  在$\triangle ABC$中，$BC=2,AC=1+\sqrt{3},AB=\sqrt{6}$，则$A=$ \paren[A]
+  \begin{choices}
+    \item $45^\circ$
+    \item $60^\circ$
+    \item $120^\circ$
+    \item $135^\circ$
+  \end{choices}
+  \begin{solution}
+  	答案：A
+  \end{solution}
+\end{question}
+
+% 6.
+\begin{question}
+  设抛物线$C:y^2=2px(p>0)$的焦点为$F$，点$A$在$C$上，过$A$作$C$的准线的垂线，垂足为$B$，若直线$BF$的方程为$y=-2x+2$，则$|AF|=$ \paren[C]
+  \begin{choices}
+    \item $3$
+    \item $4$
+    \item $5$
+    \item $6$
+  \end{choices}
+  \begin{solution}
+  	答案：C
+  \end{solution}
+\end{question}
+
+% 7.
+\begin{question}
+  记$S_n$为等差数列$\{a_n\}$的前$n$项和，若$S_3=6,S_5=-5$，则$S_6=$ \paren[B]
+  \begin{choices}
+    \item $-20$
+    \item $-15$
+    \item $-10$
+    \item $-5$
+  \end{choices}
+  \begin{solution}
+  	由$S_3 = 3a_2 =6,S_5 =5a_3 =-5$，得$a_2 =2,a_3= -1,d=-3$，所以$a_6=a_3+3d=-10$，故$S_6=S_5-10=-15$。
+  	
+  	答案:B
+  \end{solution}
+\end{question}
+
+% 8.
+\begin{question}
+  已知$0<\alpha <\pi$，$\cos \frac{\alpha}{2}=\frac{\sqrt{5}}{5}$，则$\sin \left(\alpha-\frac{\pi}{4}\right)=$ \paren[D]
+  \begin{choices}
+    \item $\frac{\sqrt{2}}{10}$
+    \item $\frac{\sqrt{2}}{5}$
+    \item $\frac{3\sqrt{2}}{10}$
+    \item $\frac{7\sqrt{2}}{10}$
+  \end{choices}
+  \begin{solution}
+  	$\cos \frac{\alpha}{2}=\frac{1}{\sqrt{5}} \Rightarrow \sin \frac{\alpha}{2}=\frac{2}{\sqrt{5}} \Rightarrow \sin \alpha =2 \sin \frac{\alpha}{2} \cos \frac{\alpha}{2} =\frac{4}{5},\cos \alpha =2\cos ^2\frac{\alpha}{2}-1=-\frac{3}{5}$ $\Rightarrow \sin \left(\alpha -\frac{\pi}{4}\right) =\frac{\sqrt{2}}{2}(\sin \alpha -\cos \alpha) =\frac{7}{10}\sqrt{2}$
+  	
+  	答案：D
+  	\end{solution}
+\end{question}
+
+
+
+\section{%
+  选择题：本题共 3 小题，每小题 6 分，共 18 分。
+  在每小题给出的选项中，有多项符合题目要求。
+  全部选对的得 6 分，部分选对的得 2 分，有选错的得 0 分。
+}
+
+% 9.
+\begin{question}
+  记$S_n$为等比数列$\{a_n\}$的前$n$项和，$q$为$\{a_n\}$的公比，$q>0$，若$S_3=7,a_3=1$，则 \paren[AD]
+  \begin{choices}
+    \item $q=\frac{1}{2}$
+    \item $a_5=\frac{1}{9}$
+    \item $S_5=8$
+    \item $a_n+S_n=8$
+  \end{choices}
+  \begin{solution}
+  	A对：$S_3=\frac{a_3}{a^2}+\frac{a_3}{q}+a_3=\frac{1}{q^2}+\frac{1}{q}+1=7=4+2+1 \Rightarrow q=\frac{1}{2}$
+  	
+  	B错：$a_5=a_3q^2=\frac{1}{4}$
+  	
+  	C错：$S_5=4+2+1+\frac{1}{2}+\frac{1}{4}$显然不是8
+  	
+  	D对：$a_3q^{n-3}=2^{3-n},S_n=\frac{4\left(1-\frac{1}{2^n}\right)}{1-\frac{1}{2}}=8-2^{3-n}\Rightarrow a_n+S_n=8$
+  \end{solution}
+\end{question}
+
+% 10.
+\begin{question}
+  已知$f(x)$是定义在$R$上的奇函数，且当$x>0$时，$f(x)=(x^2-3)\upe ^x+2$，则 \paren[ABD]
+  \begin{choices}
+    \item $f(0)=0$
+    \item 当$x<0$时，$f(x)=-(x^2-3)\upe ^{-x}+2$
+    \item $f(x)\geqslant 2$当且仅当$x\geqslant \sqrt{3}$
+    \item $x=-1$是$f(x)$的极大值点
+  \end{choices}
+  \begin{solution}
+  	A对
+  	
+  	B对：当$x<0$时，$f(x)=-f(-x)=-((-x)^2-3)\upe ^{-x}-2$
+  	
+  	C错：反例：$f(-1)=2(\upe -1)>2$
+  	
+  	D对：当$x>0$时$f^\prime (x)=\upe ^x(x+3)(x-1)$，所以$x=1$是极小值，于是由对称性知$x=-1$是极大值。
+  	
+  \end{solution}
+\end{question}
+
+% 11.
+\begin{question}
+  双曲线$C:\frac{x^2}{a^2}-\frac{y^2}{b^2}=1(a>0,b>0)$的左、右焦点分别是$F_1$、$F_2$，左、右顶点分别是$A_1$、$A_2$，以$F_1F_2$为直径的圆与$C$的一条渐近线交于$M,N$两点，且$\angle NA_1M=\frac{5\pi}{6}$，则 \paren[ACD]
+  \begin{choices}
+    \item $\angle A_1MA_2=\frac{\pi}{6}$
+    \item $|MA_1|=2|MA_2|$
+    \item $C$的离心率为$\sqrt{13}$
+    \item 当 $a=\sqrt{2}$时，四边形$NA_1MA_2$的面积为$8\sqrt{3}$
+  \end{choices}
+  \begin{solution}
+  	A对，B错：不妨设那条渐近线为$y=\frac{b}{a}x$，不妨设$M$在第一象限，则由$OM=ON=c$易知$M(a,b),N(-a,-b)$，于是$MA_1NA_2$是平行四边形且$MA_2$和$NA_1$垂直于$x$轴，所以$\angle A_1MA_2 =\pi - \angle NA_1M =\frac{\pi}{6}$，即A对，且显然B错；
+  	
+  	C对：由A对知$\frac{2a}{b}=\tan \frac{\pi}{6}=\frac{1}{\sqrt{3}} \Rightarrow \upe =\frac{c}{a} =\sqrt{1+\frac{b^2}{a^2}}=\sqrt{1+(2\sqrt{3})^2}=\sqrt{13}$
+  	
+  	D对：$MA_1NA_2$面积$S=2ab=4\sqrt{3}a^2=8\sqrt{3}$
+  	
+  \end{solution}
+\end{question}
+
+
+
+
+
+\section{填空题：本题共3 小题，每小题 5 分，共 15 分。}
+
+% 12.
+\begin{question}
+  已知平面向量$\overrightarrow{a}=(x,1),\overrightarrow{b}=(x-1,2x)$，若$\overrightarrow{a}\perp (\overrightarrow{a}-\overrightarrow{b})$，则$|\overrightarrow{a}|=$\fillin.
+  \begin{solution}
+  	$0=a^2-a\cdot b =x^2+1-x(x-1)-2x=1-x \Rightarrow x=1$，所以$|a|=\sqrt{2}$
+  	
+  	【答案】$\sqrt{2}$
+  \end{solution}
+\end{question}
+
+
+
+% 13.
+\begin{question}
+  若$x=2$是函数$f(x)=(x-1)(x-2)(x-a)$的极值点，则$f(0)=$\fillin.
+  \begin{solution}
+  	$f'(x)=\left((x-2)(x-1)(x-a)\right)'=(x-1)(x-a)+(x-2)\left((x-1)(x-a)\right)'$
+  	
+  	所以$f'(2)=2-a$，即$a=2$，所以$f(0)=-4$
+  	
+  	【答案】$-4$
+  \end{solution}
+\end{question}
+
+% 14.
+\begin{question}
+  一个底面半径为4cm,高为9cm的封闭圆柱形容器(容器壁厚度忽略不计)内有两个半径相等的铁球，则铁球半径的最大值为\fillin cm.
+  \begin{solution}
+  	作出轴截面如下：
+  
+  \begin{tikzpicture}
+  	\draw (0,0) circle (1cm);
+  	\draw (60:2cm) circle (1cm);
+  	\draw (-1,-1) rectangle (2,2.732);
+  	\draw (-1,-1) -- (0,0) -- (60:2cm) -- ++(1,1);
+  	\fill (0,0) circle(2pt) (60:2cm)circle(2pt);
+  	\node at (-1.2,0.8) {9};
+  	\node at (0.5,-1.3) {8};
+  	\draw[dashed] (0,0) -| (60:1cm);
+  \end{tikzpicture}
+  
+  由于半径相等，则上图两圆的切点显然是矩形的中心，设球半径为$r$，则有
+  
+  $(4-r)^2 +\left(\frac{9}{2}-r\right)^2=r^2$，解得$r=\frac{5}{2}$或$r=\frac{29}{2}$，
+  
+  后者显然过大舍去，所以最大值为$\frac{5}{2}$.
+\end{solution}
+\end{question}
+
+
+
+
+
+
+\section{解答题：本题共 5 小题，共 77 分。解答应写出文字说明、证明过程或演算步骤。}
+
+% 15.
+\begin{problem}[points = 13]
+  已知函数$f(x)=\cos (2x+\varphi)(0\geqslant \varphi<\pi)$，$f(0)=\frac{1}{2}$.
+
+  \begin{enumerate}
+    \item 求$\varphi$；
+    \item 设函数$g(x)=f(x)+f\left(x-\frac{\pi}{6}\right)$，求$g(x)$的值域和单调区间。
+  \end{enumerate}
+  \begin{solution}
+  	(1) $f(0)=\cos \varphi =\frac{1}{2}$，因为$0\leqslant \varphi < \pi $，所以$\varphi =\frac{\pi}{3}$，
+  	
+  	所以$f(x) = \cos \left( 2x +\frac{\pi}{3}\right)$。
+  	
+  	(2) $g(x) = \cos \left( 2x +\frac{\pi}{3}\right) + \cos 2x = \frac{1}{2} \cos 2x - \frac{\sqrt{3}}{2} \sin 2x + \cos 2x = \sqrt{3} \left( \frac{\sqrt{3}}{2} \cos 2x - \frac{1}{2} \sin 2x\right) =\sqrt{3} \cos \left( 2x + \frac{\pi}{6}\right)$.
+  	
+  	因为$x \in R$，所以当$\cos \left( 2x +\frac{\pi }{6}\right)=1$时，$g(x)_{\max} = \sqrt{3}$，当$\cos \left( 2x + \frac{ \pi }{6}\right)= -1$时，$g(x)_{\min}=-\sqrt{3}$，
+  	
+  	所以$g(x)$的值域为$\left[-\sqrt{3},\sqrt{3}\right]$；
+  	
+  	由$2k\pi \leqslant 2x +\frac{\pi}{5} \leqslant \pi +2k\pi,k \in Z$，得$-\frac{\pi}{12} + k\pi \leqslant x \leqslant \frac{5\pi}{12} + k\pi ,k \in Z$，
+  	
+  	根据复合函数的单调性得$g(x)$的单调递减区间为$\left[ -\frac{\pi}{12} +k\pi ,\frac{5\pi}{12} +k\pi\right],k \in Z$，
+  	
+  	同理可得：$g(x)$的单调区间为$\left[\frac{5\pi}{12} + k\pi,\frac{11\pi}{12} + k\pi \right],k \in Z$。
+  \end{solution}
+\end{problem}
+\newpage
+% 16.
+\begin{problem}[points = 15]
+  已知椭圆$C:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$的离心率为$\frac{\sqrt{2}}{2}$，长轴长为4.
+
+  \begin{enumerate}
+    \item 求$C$的方程；
+    \item 过点$(0,2)$的直线$l$与$C$交于$A,B$两点，$O$为坐标原点。若$\triangle OAB$的面积为$\sqrt{2}$，求$|AB|$.
+  \end{enumerate}
+  \begin{solution}
+  	(1) $2a =4,a=2,\upe =\frac{c}{a}=\frac{\sqrt{2}}{2},c=\sqrt{2},b=\sqrt{a^2-c^2}=\sqrt{2}$，
+  	
+  	C:$\frac{x^2}{4}+\frac{y^2}{4}=1$;
+  	
+  	(2)设直线$AB$为$y=kx - 2$，与$C$联立消$y$得$\frac{x^2}{4} + \frac{(kx-2)^2}{2}=1$，整理为
+  	
+  	$(2k^2+1)x^2 -8kx +4 =0$，设$A,B$的横坐标分别为$x_1,x_2$，则
+  	
+  	$S_{\triangle OAB}=\left|S_{\triangle OAP} - S_{\triangle OBP}\right| = \left|\frac{1}{2} OP \cdot x_1 - \frac{1}{2} OP \cdot x_2\right| = |x_1 -x_2|=\sqrt{2}$，则
+  	
+  	$2 =(x_1 -x_2)^2 = (x_1 +x_2)^2 -4x_1 x_2 =\left(\frac{8k}{2k^2+1}\right)^2 - \frac{16}{2k^2+1} =\frac{16(2k^2 -1)}{(2k^2+1)^2}$,
+  	
+  	解得$k^2=\frac{3}{2}$，则$|AB|=\sqrt{1+k^2}|x_1-x_2|=\sqrt{1+\frac{3}{2}\sqrt{2}}=\sqrt{5}$.
+  \end{solution}
+\end{problem}
+\vfill
+% 17.
+\begin{problem}[points = 15]
+  如图，在四边形$ABCD$中，$AB\parallel CD$，$\angle DAB=90^\circ$，$F$为$CD$的中点，点$E$在$AB$上，$EF\parallel AD$，$AB=3AD,CD=2AD$，将四边形$EFDA$沿$EF$翻折至四边形$EFD^\prime A^\prime $，使得面$EFD^\prime A^\prime $与面$EFCB$所成的二面角为$60^\circ$.
+  \nopagebreak
+  \begin{enumerate}
+    \item 证明：$A^\prime B \parallel $平面$CD^\prime A^\prime $所成的二面角的正弦值；
+    \item 若 $AD = 2 DC$，求 $\cos\angle ABC$。
+  \end{enumerate}
+  \begin{flushright}
+      \begin{tikzpicture}
+          \tkzDefPoint[](0,0){A}
+          \tkzDefShiftPoint[A](4,0){B}
+          \tkzDefShiftPoint[A](45:1){D}
+          \tkzDefShiftPoint[D](2,0){C}
+          \tkzDefMidPoint(C,D)
+          \tkzGetPoint{E}
+          \tkzDefShiftPoint[A](1,0){F}
+          \tkzDefShiftPoint[E](70:2){D'}
+          \tkzDefShiftPoint[F](70:2){A'}
+          \tkzDrawSegments(A,D A,B D',A' A',F A',B B,D')          
+          \tkzInterLL(D,C)(A',F)
+          \tkzGetPoint{m}
+          \tkzDrawSegments(D,m)
+          \tkzDrawSegments[dashed](F,E E,D' C,B m,C C,D')
+          \tkzLabelPoints(A,F,B,E,C)
+          \tkzLabelPoints[above left](D,A',D')          
+      \end{tikzpicture}
+  \end{flushright}
+  \begin{solution}
+  	(1)证明：因为$EB \parallel FC,FC \subset $面 $FCD'$,
+  	
+  	故$EB \parallel $面$FCD'$
+  	
+  	有$A'E \parallel P'F,D'F \subset $面$FCD'$
+  	
+  	故$A'E \parallel $面$D'FC$
+  	
+  	$A'E \cap EB =\{E\}$
+  	
+  	故面$A'EB \parallel $面$CFD'$
+  	
+  	$A'B \subset $面$A'EB$
+  	
+  	$A'B \parallel $面$CD'F$
+  	
+  	(2) 延长$EF$交$BC$延长线于$C_1$
+  	
+  	面$EFDA$与面$EFCB$二面角$60^\circ$
+  	
+  	即$\angle D'FC = 60^\circ$
+  	
+  	设$DF=FC=1,EF=1,BE=2$
+  	
+  	故$FC_1=1,V_{C_1-D'-FC} = 1-\frac{\sqrt{3}}{4}\cdot \frac{1}{3} =\frac{\sqrt{3}}{12}$
+  	
+  	且$D'C_1-\sqrt{2},D'C=1,C_1C=\sqrt{2},S_{\triangle D'C_1C} = \frac{\sqrt{7}}{4}$
+  	
+  	则$F$到面$D'C_1C$距离$h=\frac{\frac{\sqrt{3}}{12}}{\frac{\sqrt{7}}{12}}$
+  	
+  	$F$到$D'C_1$距离$d=\frac{\sqrt{2}}{2}$
+  	
+  	故正弦值$\sin \theta =\frac{h}{d} =\frac{\sqrt{42}}{7}$
+  \end{solution}
+\end{problem}
+\vfill
+\newpage
+% 18.
+\begin{problem}[points = 17]
+  已知函数$f(x)=\ln (1+x)-x+\frac{1}{2}x^2-kx^3$，其中$0<k<\frac{1}{3}$.
+    \begin{enumerate}
+      \item 证明：$f(x)$在区间$(0,+\infty)$存在唯一的极值点和唯一的零点；
+      \item 设$x_1,x_2$分别为$F(x)$在区间$(0,+\infty)$的极值点和零点，
+      \begin{enumerate}[label=(\roman*)]
+         \item 设函数$g(t)=f(x_1+t)-f(x_1-t)$，证明：$g(t)$在区间$(0,x_1)$单调递减；
+         \item 比较$2x_1$与$x_2$的大小，并证明你的结论。
+       \end{enumerate}
+    \end{enumerate}
+    \begin{solution}
+    	方法一：(1) $f'(x)=x^2\left(\frac{1}{x+1}-3k\right)$,
+    	
+    	$0 < x <\frac{1}{3k} -1,f'(x)>0,f(x)$单调递增；$x>\frac{1}{3k}-1,f'(x)<0,f(x)$单调递减，
+    	
+    	$f\left(\frac{1}{3k}-1\right) >f(0) =0,f\left(\frac{1}{2k}\right)<0$，存在唯一$x_3 \in \left(\frac{1}{3k}-1,\frac{1}{2k}\right)$使得$f(x_3)=0$;
+    	
+    	(2) (i)由(1)知$x_1=\frac{1}{3k} -1,x_2=x_3$，
+    	
+    	$g'(t) =(x_1 +t)^2 \left(\frac{1}{x_1+t+1}  - 3k\right) +(x_1-t)^2\left(\frac{1}{x_1-t+1}-3k\right)$
+    	
+    	=$\frac{t}{x_1+1}\left[\frac{-2t}{(x_1-t+1)(x_1+t+1)}\right]<0$,
+    	
+    	$g(t)$在区间$(0,x_1)$内单调递减。
+    	
+    	(ii) 由(2) (i) 知$g(t)$在$(0,x_1)$单调递减，则$g(x_1)<g(0)=0$，
+    	
+    	又因$g(0)=f(x_1+0) - f(x_1-0)=0,g(x_1)=f(2x_1) - f(0) <0$,
+    	
+    	而$f(x_2)=0$，故$2x_1>x_2$。
+    	
+    	方法二：(1) $f'(x)=\frac{1}{x+1}-1 +x -3kx^2 =-\frac{(3kx +3k -1)x^2}{x+1}$
+    	
+    	那么$f(x)$在$x>0$上的零点，显然只有$x=\frac{1}{3k} -1$
+    	
+    	而且是个极大值点，故$f(x)$先增后减。
+    	
+    	另一方面，显然$f(0)=0$，而$\lim _{x\rightarrow +\infty}f(x)=-\infty $，再加上先增后减，故
+    	
+    	$f\left(\frac{1}{3k}-1\right) > f(0) =0$，所以在$x >\frac{1}{3k}-1$时有且只有一个零点。
+    	
+    	(2)根据前面的结果，显然$x_1=\frac{1}{3k}-1$
+    	
+    	(i) 此时有 $g(t)=f(x_1+t) -f(x_1-t) =-2kt(t^2+3)+\ln \left(\frac{1}{3k} +t\right) -\ln \left(\frac{1}{3k}-t\right)$
+    	
+    	$g'(t)=\frac{6kt^2(1-9k^2(1+t^2))}{9k^2t^2-1}$
+    	
+    	把$k=\frac{1}{3(x_1+1)}$代入上式，得
+    	
+    	$g'(t)=-\frac{2t^2(t^2-(x_1+1)^2+1)}{(x_1+1)(t^2-(x_1+1)^2)}$
+    	
+    	当$0<t<x_1$时，$t^2+1-(x_1+1)^2<0,t^2-(x_1+1)^2<0$，那么
+    	
+    	$g'(t)<0$
+    	
+    	(ii)因为$x_2$位于递减区间上，所以只需比较$f(x_1)$和$f(x_2)$的值，这里$f(x_2)=0$已知，只需考察$f(2x_1)$，有
+    	
+    	$f(2x_1)=f\left(\frac{2}{3k}-1\right)+8k + \frac{2}{3k} -\frac
+    	{2}{27k^2}-4$
+    	
+    	令上式为$h(k)$，对$k$求导，得
+    	
+    	$h'(k)=\frac{8(1+3k)(1-3k)^3}{27k^3(23k)}$
+    	
+    	因为$0<k<\frac{1}{3}$，故$h'(k)>0$，说明$h(k)$单调递增，
+    	
+    	所以$h(k)<h\left(\frac{1}{3}\right)=0$
+    	
+    	即$f(2x_1)<0=f(x_2)$
+    	
+    	因此 $2x_1>x_2$.
+    \end{solution}
+\end{problem}
+
+\vfill
+% 19.
+\begin{problem}[points = 17]
+  甲、乙两人进行乒乓球练习，每个球胜者得1分，负者得0分。设每个球甲胜的概率为$p\left(\frac{1}{2}<p<1\right)$，乙胜的概率为$q$，$p+q=1$，且各球的胜负相互独立。对正整数$k\geqslant 2$，记$p_k$为打完$k$个球后甲比乙至少多得2分的概率，$q_k$为打完$k$个球后乙比甲至少多得2分的概率。
+  \begin{enumerate}
+    \item 求 $p_3,p_4$(用$p$表示)；
+    \item 若$\frac{p_4-p_3}{q_4-q_3}=4$，求$p$;
+    \item 证明：对任意正整数$m$，$p_{2m+1}-q_{2m+1}<p_{2m}-q_{2m}<p_{2m+2}-q_{2m+2}$.
+  \end{enumerate}
+  \begin{solution}
+  	方法一：(1)  不妨令$X_n$表示$n$局以后甲的得分，那么显然乙的得分即为$n-X_n$，然后显然$X_n \sim* BIN(n,p)$.既然要甲比乙至少多2分，就得$p_k =P(X_n -(n-X_n)\geqslant 2) = P(2X_n-n\geqslant 2) = P\left(X_n \geqslant 1+\frac{n}{2}\right)$
+  	
+  	这样 $p_3 = P\left(X_3 \geqslant \frac{5}{2}\right) = P(X_3=3) =p^3$
+  	
+  	以及 $p_4=P(X_4\geqslant 3)=P(X_4=3) + P(X_4=4) = C_4^3p^3(1-p) + p^4 =(4-3p)p^3$
+  	
+  	(2) 与（1）的方法同理，得 $q_3=q^3,q_4=(4-3q)q^3$
+  	
+  	而 $p_4 -p_3 =(4-3p)p^3 -p^3 =3(1-p)p^3 =3qp^3$
+  	
+  	同理 $q_4 -q_3 =(4-3q)q^3 -q^3 =3pq^3$
+  	
+  	这样，$\frac{p_4 -p_3}{q_4 -q_3} = \frac{3qp^3}{3pq^3} = \frac{p^2}{q^2}=\frac{p^2}{(1-p)^2} = 4$
+  	
+  	$\frac{p}{1-p} =2$,所以$p=\frac{2}{3}$.
+  	
+  	(3) 
+  \end{solution}
+\end{problem}
+\vfill
+
+
+\end{document}

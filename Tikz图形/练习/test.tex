@@ -1,0 +1,126 @@
+\documentclass{article}\usepackage{tikz}
+\usepackage{ctex}
+\usepackage{amsmath,array}
+\usepackage{enumitem,enumerate}
+\newlist{steps}{enumerate}{2}
+\setlist[steps,1]{label=(\arabic*)}
+
+\newlist{examplelist}{enumerate}{2}
+\setlist[examplelist,1]{label=(\arabic{examplelisti})}
+
+\begin{document}	
+	\begin{steps}
+		\item   fds
+	\end{steps}
+	\begin{examplelist}
+		\item ldjsf
+	\end{examplelist}
+	\char73\char74\char75\char35
+	
+	\chardef\abc=78\chardef\%=37
+	
+	\abc\abc\%
+
+	
+	
+\def\item#1{\par\leavevmode
+	\llap{#1\enspace}\ignorespaces}
+\item{a/}one line \item{b/} another line \item{c/}
+yet another
+	
+\makeatletter
+\title{Babe Ruth as Cultural Progenitor: a Atavistic Approach}
+\author{Smith \\ Jones \\ Robinson\thanks{Railroad tracking grant.}}
+
+\renewenvironment{description}
+{\list{}{\labelwidth\z@ \itemindent-\leftmargin
+		\let\makelabel\descriptionlabel}}
+{\endlist}
+\renewcommand*\descriptionlabel[1]{\hspace\labelsep
+	\normalfont\bfseries #1}
+
+\the\abovedisplayskip	
+\[x^2+y^2=1\]
+
+\renewcommand*\l@part[2]{%
+	\ifnum \c@tocdepth >-2\relax
+	\addpenalty\@secpenalty
+	\addvspace{2.25em \@plus\p@}%
+	\setlength\@tempdima{3em}%
+	\begingroup
+	\parindent \z@ \rightskip \@pnumwidth%\@pnumwidth放页码框的宽度
+	\parfillskip -\@pnumwidth
+	{\leavevmode
+		\large \bfseries #1\hfil
+		\hb@xt@\@pnumwidth{\hss #2%\hb@xt@ 即\hbox to
+			\kern-\p@\kern\p@}}\par
+		\nobreak
+		\if@compatibility
+		\global\@nobreaktrue
+		\everypar{\global\@nobreakfalse\everypar{}}%
+		\fi
+		\endgroup
+		\fi}
+\makeatother		
+\setlength\abovedisplayskip {20pt plus 5pt minus 5pt}
+
+\begin{equation*}
+	\chi(x) =
+	\left|
+	\begin{array}{ccc}% vertical bar fence
+		x-a		&-b		&-c		\\
+		-d		&x-e 	&-f		\\
+		-g		&-h		&x-i
+	\end{array}
+	\right|
+\end{equation*}
+
+\the\abovedisplayskip	
+
+\[x^2+y^2=1\]
+	
+Name:~\makebox[2in]{\hrulefill}
+
+⟨leaders⟩⟨box or rule⟩⟨vertical/horizontal/mathematical skip⟩
+
+\hbox to 5cm{from here\leaders\hrule\hfil to there}
+\renewcommand{\hrulefill}{%
+	\leavevmode\leaders\hrule height 1pt\hfill\kern0pt }
+\renewcommand{\dotfill}{%
+	\leavevmode\cleaders\hbox to 1.00em{\hss .\hss }\hfill\kern0pt }
+
+\noindent John Aubrey, RN \dotfill{} Melbury Lodge
+
+\noindent \hrulefill \null
+
+\vbox{\hbox to 4cm{\fontsize{30}{25}\selectfont  数学必修}\hrule height 1pt  }
+
+
+
+\begin{tabular}{rl}
+	\textsc{Integral}
+	&\textsc{Value}
+	\\
+	\hline
+	$\int_0^x t\, dt$
+	&$x^2/2$
+	\rule{0em}{0.5ex} \\%这里\rule 起了支撑的作用。
+	$\int_0^x t^2\, dt$ &$x^3/3$
+	\rule{0em}{5ex}
+\end{tabular}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

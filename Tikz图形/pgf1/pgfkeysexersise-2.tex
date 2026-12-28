@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{tikz}
+\newcommand*{\doublecircleset}{\pgfqkeys{/double circle}}
+\makeatletter
+\doublecircleset{
+	/double circle/.code={\pgfqkeys{/double circle}{#1}},
+	color/.initial=red, 
+	height/.initial=0, 
+	diameter/.store in=\doublecircle@diameter, 
+	diameter=1,                               
+	%add to height/.style={height/.expanded=\pgfkeysvalueof{/double circle/height}+#1}
+%与上一行有相同的功能。
+	add to height/.style={height/.evaluated=\pgfkeysvalueof{/double circle/height}+#1},		
+}
+\newcommand{\doublecircle}[1][]{%
+	\scope[/double circle={#1}, radius=(\doublecircle@diameter)/2] 
+	\pgfkeysgetvalue{/double circle/height}\doublecircle@height 
+	\fill[color=\pgfkeysvalueof{/double circle/color}]           
+	(0,{\doublecircle@height}) circle [] 
+	(xyz cs: x={(\doublecircle@diameter)/2},                  
+	y={\doublecircle@height}) circle [];
+	\endscope
+}%这里用scope环境不能用tikzpicture环境，是因为这一命令要用在tikzpicture环境里面
+\makeatother
+
+
+\begin{document}
+
+
+
+
+
+	\begin{tikzpicture}[y=-1cm]
+		\doublecircle[color=magenta]
+		\doublecircleset{add to height=5}
+		\doublecircle[diameter=2]
+		\doublecircleset{add to height=6}
+		\doublecircle[diameter=3, height=2*(2+3), color=green]
+	\end{tikzpicture}
+	
+\end{document}

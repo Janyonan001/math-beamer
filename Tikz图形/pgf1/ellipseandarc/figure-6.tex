@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name path =line 2] (0,0) -- (-1,-2);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\path [name intersections={of= line 2 and ellipse 1,by=B},fill] (B) circle(1.5pt) coordinate[label=below left:$B$] ;
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(X);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=X--O--A};
+	\draw [blue,very thick] let \p1=(A), \p2=(B),\n1={atan2(2*\y1,\x1)},\n2={atan(2*\y2/\x2)-180}
+	in (\x1,\y1) arc(\n1:\n2:2 and 1);
+\end{tikzpicture}

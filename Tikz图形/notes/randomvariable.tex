@@ -1,0 +1,450 @@
+\section{随机变量及其分布}
+\label{sec:randomvarialbe}
+\Topic{条件概率}
+设$A,B$为两个随机事件，且$P(A)>0$，则称
+\begin{center}
+	\tcbox[colframe=cyan,sharp corners,colback=white]{$P(B|A)=\frac{P(AB)}{P(A)}$}	
+\end{center}
+为事件$A$发生的条件下，事件$B$发生的条件概率。简称条件概率(conditional probability).
+\Topic{概率的乘法公式} 对任意两个事件$A$与$B$，若$P(A)>0$，则
+\begin{formulabox}[width=.5\textwidth]
+	$P(AB)=P(A)P(B|A)$
+\end{formulabox}
+称为概率的乘法公式。
+\Topic{全概率公式} 设$A_1,A_2,\cdots,A_n$是一组两两互斥的事件，$A_1\cup A_2\cup\cdots\cup A_n=\Omega$，且$P(A_i)>0,i=1,2,\cdots,n$，则对任意的事件$B\subseteq\Omega$，有
+\begin{formulabox}[width=.5\textwidth]
+	$P(B)=\sum_{i=1}^nP(A_i)P(B|A_i)$.
+\end{formulabox}
+我们称上面的公式为全概率公式。
+
+\begin{example}
+	某学校有$A,B$两家餐厅，王同学第1天午餐时随机地选择一家餐厅用餐。如果第1天去$A$餐厅，那么第2天去$A$餐厅的概率为0.6；如果第1天去$B$餐厅，那么第2天去$A$餐厅的概率为0.8.计算王同学第2天去$A$餐厅用餐的概率。
+\end{example}
+\begin{analyze}
+	第2天去哪家餐厅用餐的概率受第1天在哪家餐厅用餐的影响，可根据第1天可能去的餐厅，将样本空间表示为：“第1天去$A$餐厅”和“第1天去$B$餐厅”两个事件的并，利用全概率公式求解。
+\end{analyze}
+
+\begin{solve}
+	设$A_1$=“第1天去$A$餐厅用餐”，$B_1$=“第1天去$B$餐厅用餐”，$A_2$=“第2天去$A$餐厅用餐”，则$\Omega =A_1\cup B_1$，且$A_1$与$B_1$互斥。根据题意得
+	\[P(A_1)=P(B_1)=0.5,P(A_2|A_1)=0.6,P(A_2|B_1)=0.8.\]
+	由全概率公式，得
+	\[\begin{array}{ll}
+		P(A_2)&=P(A_1)P(A_2|A_1)+P(B_1)P(A_2|B_1)\\
+		&=0.5\times 0.6 +0.5\times 0.8\\
+		&=0.7
+	\end{array}\]
+	因此，王同学第2天去$A$餐厅用餐的概率为0.7.
+\end{solve}
+
+\begin{example}
+	有3台车床加工同一型号的零件，第1台加工的次品率为6\%，第2，3台加工的次品率均为5\%，加工出来的零件混放在一起。已知第1，2，3台车床加工的零件数分别占总数的25\%，30\%，45\%.
+	\begin{examplelist}
+		\item 任取一个零件，计算它是次品的概率；
+		\item 如果取到的零件是次品，计算它是第$i(i=1,2,3)$台车床加工的概率。
+	\end{examplelist}
+\end{example}
+\begin{wrapfigure}{r}{0.4\textwidth}
+	\raggedleft
+	\begin{tikzpicture}
+		\draw (0,0) ellipse (3cm and 2cm);
+		\draw (0,0) ellipse (1.5cm and 1cm);
+		\draw (0cm,2cm) -- (0,0) -- (3cm,0cm) (0,0) -- ({3*cos(-100)},{2*sin(-100)});
+		\fill[blue,opacity=0.3] (0,0) -- (1.5,0) arc(0:90:1.5 and 1) -- cycle;
+		\fill[red,opacity=0.3] (0,0) -- (0,1) arc(90:260:1.5 and 1) -- cycle;
+		\fill[green,opacity=0.3] (0,0) -- (1.5,0) arc(0:-100:1.5 and 1) -- cycle;
+		\node (a) at (0.5,0.3){$A_1B$};
+		\node (b) at (-0.7,0.1){$A_3B$};
+		\node (c) at (0.4,-0.5){$A_2B$};
+		\node  at (1.3,1.3){$A_1$};
+		\node  at (-2.2,0){$A_3$};
+		\node  at (0.5,-1.5){$A_2$};
+		\node[pin={[pin edge={red,stealth-,thick}]-30:$B$},inner sep=0pt] at ({1.5*cos(-30)},{sin(-30)}){};
+	\end{tikzpicture}
+	\caption{}
+	\label{total probability}
+\end{wrapfigure}
+
+\begin{analyze}	
+	取到的零件可能来自第1台车床，也可能来自第2台车床或第3台车床，有3种可能。设$B$=“任取一零件为次品”，$A_i$=“零件为第$i$台车床加工”$(i=1,2,3)$,如图\ref{total probability}所示，可将事件$B$表示为3个两两互斥事件的并，利用全概率公式可以计算出事件$B$的概率。
+\end{analyze}
+\begin{solve}
+	设$B$=“任取一个零件为次品”，$A_i$=“零件为第$i$台车床加工”$(i=1,2,3)$，则$\Omega=A_1\cup A_2\cup A_3$，且$A_1$，$A_2$，$A_3$两两互斥。根据题意得
+	
+	$P(A_1)=0.25,P(A_2)=0.3,P(A_3)=0.45$
+	
+	$P(B|A_1)=0.06,P(B|A_2)=P(B|A_3)=0.05$
+	
+	(1)由全概率公式，得
+	\[\begin{array}{ll}
+		P(B)&=P(A_1)P(B|A_1)+P(A_2)P(B|A_2)+P(A_3)P(B|A_3)\\
+		&=0.25\times 0.06+0.3\times 0.05+0.04\times 0.05\\
+		&=0.0525.
+	\end{array}\]
+	
+	(2)“如果取到的零件是次品，计算它是第$i(i=1,2,3)$台车床加工的概率”，就是计算在$B$发生的条件下，事件$A_i$发生的概率。
+	\[P(A_1|B)=\frac{P(A_1B)}{P(B)}=\frac{P(A_1)P(B|A_1)}{P(B)}=\frac{0.25\times 0.06}{0.0525}=\frac{2}{7}.\]
+	
+	类似地，可得
+	\[P(A_2|B)=\frac{2}{7},\;P(A_3|B)=\frac{3}{7}.\]	
+\end{solve}
+
+\Topic{贝叶斯公式} 设$A_1,A_2,\cdots,A_n$是一组两两互斥的事件，$A_1\cup A_2 \cup \cdots A_n=\Omega$，且$P(A_i)>0,i=1,2,\cdots,n$，则对任意的事件$B\subseteq \Omega$，$P(B)>0$，有
+\begin{formulabox}[width=0.8\textwidth]
+	$P(A_i|B)=\frac{P(A_i)P(B|A_i)}{P(B)}=\frac{P(A_i)P(B|A_i)}{\di\sum_{i=1}^nP(A_k)P(B|A_k)},\;i=1,2,\cdots,n.$
+\end{formulabox}
+
+\begin{example}
+	在数字通信中，信号是由数字$0$和$1$组成的序列，由于随机因素的干扰，发送的信号$0$或$1$有可能被错误地接收为$1$或$0$。已知发送信号$0$时，接收为$0$和$1$的概率分为为$0.9$和$0.1$；发送$1$时，接收为$1$和$0$的概率分别为$0.95$和$0.05$.假设发送信号$0$和$1$是等可能的。
+	\begin{examplelist}
+		\item 分别求接收的信号为$0$和$1$的概率；
+		\item 已知接收的信号为$0$，求发送的信号是$1$的概率。
+	\end{examplelist}
+	
+	
+	
+\end{example}
+\begin{analyze}
+	设$A$=“发送的信号为0”，$B$=“接收到的信号为0”。为便于求解，我们可将题目所包含的各种信息用图\ref{tx}直观表示。
+\end{analyze}
+
+\begin{wrapfigure}{r}{.5\textwidth}
+	\centering
+	\begin{tikzpicture}[every edge/.style={font=\small\color{red!75},draw=cyan,thick}]
+		\node [left]  (a) at (0,0) {发送0(A)};
+		\node [left]  (b) at (0,-3) {发送1($\overline{A}$)};
+		\node [right]  (c) at (5,0) {接收0(B)};
+		\node [right]  (d) at (5,-3) {接收1($\overline{B}$)};
+		\draw (a.east) edge node[above]{P($B|A$)=0.9} (c)
+		edge node[above=-2pt,sloped,pos=0.3] {P($\overline{B}|A)=0.1$} (d.west);
+		\draw (b.east) edge node[below=-2pt,sloped,pos=0.3]{P($B|\overline{A}$)=0.05} (c.west)
+		edge node[below,sloped] {P$(\overline{B}|\overline{A})=0.95$} (d.west);		
+	\end{tikzpicture}
+	\caption{}
+	\label{tx}
+\end{wrapfigure}
+\begin{solve}
+	设$A=$“发送的信号为0”，$B=$“接收到的信号为0”，则$\overline{A}=$“发送的信号为1”，$\overline{B}=$“接收到的信号为1”。由题意得
+	\begin{align*}
+		&P(A)=P(\overline{A})=0.5,P(B|A)=0.9,P(\overline{B}|A)=0.1,\\
+		&P(B|\overline{A})=0.05,P(\overline{B}|\overline{A})=0.95.
+	\end{align*}
+	
+	(1)			
+	$P(B)=P(A)P(B|A)+P(\overline{A})P(B|\overline{A})=0.5\times 0.9+0.5\times 0.05 =0.475,$
+	
+	$P(\overline{B})=1-P(B)=1-0.475=0.525.$
+	
+	\addvspace{5pt}
+	(2)$P(\overline{A}|B)=\frac{P(\overline{A})P(B|\overline{A})}{P(B)}=\frac{0.5\times 0.05}{0.475}=\frac{1}{19}.$
+\end{solve}
+
+\Topic{随机变量} 对于随机试验样本空间$\Omega$中的每个样本点$\omega$，都有唯一的实数$X(\omega)$与之对应，我们称$X$为随机变量。如果可能的取值为有限个或可以一一列举的随机变量，我们称为离散型随机变量。通常用大写英文字母表示随机变量，用小写英文字母表示随机变量的取值。
+
+\Topic{分布列}设离散型随机变量$X$的可能取值为$x_1,x_2,\cdots,x_n$，我们称$X$取每一个值$x_i$的概率\[P(X=x_i)=p_i,i=1,2,\cdots,n\]
+为$X$的概率分布，简称分布列。
+
+离散型随机变量的分布列具有如下两个性质：
+\begin{enumerate}[left=2em,]
+	\item $p_i\geqslant 0,i=1,2,\cdots,n;$
+	\item $p_1+p_2+\cdots+p_n=1$.
+\end{enumerate}
+
+\Topic{两点分布}对于只有两个可能结果的随机试验，用$A$表示“成功”，$\overline{A}$表示“失败”，定义
+\[X=\begin{cases}
+	1,\quad A\text{发生，}\\
+	0,\quad\overline{A}\text{发生。}
+\end{cases}\]
+如果$P(A)=p$，则$P(\overline{A})=1-p$，那么$X$的分布列如表\ref{lab:rad-1}所示：
+\begin{table}[h]
+	\centering
+	\begin{tabularx}{14em}{|>{\centering\columncolor{red!30}[6pt]}X|*{2}{>{\centering\arraybackslash}X|}}
+		\hline $X$	 &	0	&	1 \\
+		\hline	$P$	&	$1-p$	&	$p$\\
+		\hline
+	\end{tabularx}
+	\caption{}
+	\label{lab:rad-1}
+\end{table}
+我们称$X$服从两点分布或\textsf{0---1分布}。
+\Topic{随机变量的数学期望}若离散型随机变量$X$的分布列如表\ref{tab:mean}所示：
+
+\begin{table}[h]
+	\centering
+	\begin{tabularx}{.8\textwidth}{|*{5}{>{\centering \arraybackslash} X|}}
+		\hline X	&	$x_1$	&	$x_2$	&	$\cdots$	&	$x_n$	\\
+		\hline P	&	$p_1$	&	$p_2$	&	$\cdots$	&	$p_n$	\\
+		\hline
+	\end{tabularx}
+	\caption{}
+	\label{tab:mean}
+\end{table}
+则称
+\begin{formulabox}[width=0.5\textwidth]
+	\vspace{-15pt}
+	\begin{align*}
+		E(X)&=x_1p_1+x_2p_2+\cdots+x_np_n\\
+		&=\sum_{i=1}^nx_i\;p_i
+	\end{align*}
+\end{formulabox}
+随机变量$X$的\emph{均值}或\emph{数学期望}，简称为\emph{期望}。
+
+如果随机变量$X$服从两点分布，那么\[ E(X)=0 \times (1-p) +1 \times p = p. \]
+
+\Topic{离散型随机变量$X$的方差} 
+\begin{formulabox}[width=0.7\textwidth]
+	\vspace{-15pt}
+	\begin{align*}
+		D(x) &=(x_1-E(x))^2p_1+(x_2-E(X))^2+\cdots+(x_n-E(X))^2p_n\\
+		&=\sum_{i=1}^n(x_i-E(X))^2p_i\\
+		D(x) &=\sum_{i=1}^nx_i^2p_i-(E(X))^2\\
+		&=E(X^2)-(E(X))^2
+	\end{align*}
+\end{formulabox}
+\Topic{随机变量的标准差}$\sqrt{D(X)}$为随机变量$X$的标准差，常记为$\sigma (X)$.
+
+随机变量的方差和标准差都可以度量随机变量取值与其均值的偏离程度，反映了随机变量取值的离散程度，方差或标准差越小，随机变量的取值越集中；方差或标准差越大，随机变量的取值越分散。
+
+\Topic{随机变量函数的方差}
+\begin{center}
+	\vspace{-4em}
+	\begin{align*}
+		D(X+b)&=D(X)\\
+		D(aX)&=a^2 D(X)\\
+		D(aX+b)&=a^2 D(X).
+	\end{align*}
+\end{center}
+
+\Topic{伯努利试验}我们把只包含两个可能结果的试验叫做\textsf{伯努利试验}。将一个伯努利试验独立地重复进行$n$次所组成的随机试验称为\textsf{n重伯努利试验}。显然，$n$重伯努利试验具有如下共同特征：
+\begin{enumerate}[left=2em]
+	\item 同一个伯努利试验重复做$n$次；
+	\item 各次试验的结果相互独立。
+\end{enumerate}
+\Topic{二项分布} 在$n$重伯努利，设每次试验中事件$A$发生的概率为$p(0<p<1)$,用$X$表示事件$A$发生的次数，则$X$的分布列为
+\[P(X=k)= \textrm{C}_n^kp^k(1-p)^{n-k},k=0,1,2,\cdots,n\]
+如果随机变量$X$的分布列具有上述的形式，则称随机变量$X$服从\textsf{二项分布}(binomial distribution)，记作$X\thicksim B(n,p)$.
+
+并且可以证明：如果$X\thicksim B(n,p)$，那么，$E(X)=np,D(X)=np(1-p)$。
+
+证明如下：
+
+令$q=1-p$，由$k \textrm{C}_n^k=n \textrm{C}_{n-1}^{k-1}$，可得
+\[E(X)=\sum_{i=0}^n k \textrm{C}_n^kp^kq^{n-k}=\sum_{i=1}^n n \textrm{C}_{n-1}^{k-1}p^kq^{n-k}=np\sum_{i=1}^n \textrm{C}_{n-1}^{k-1}p^{k-1}q^{n-1-(k-1)}.\]
+令$k-1=m$，则
+\[E(X)=np \sum_{m=0}^{n-1} \textrm{C}_{n-1}^{m}p^m q^{n-1-m}=np(p+q)^{n-1}=np.\]
+
+\Topic{超几何分布} 假设一批产品共有$N$件，其中有$M$件次品，从$N$件产品中随机抽取$n$件(不放回)，用$X$表示抽取的$n$件产品中的次品数，则$X$的分布列为
+\[P(X=k)=\frac{ \textrm{C}_{M}^k \textrm{C}_{N-M}^{n-k}}{ \textrm{C}_N^n},k=m,m+1,m+2,\cdots,r.\]
+其中$n,N,M\in N^\star,M\leqslant N,m=\max{\{0,n-N+M\}},r=\min{\{n,M\}}$。如果随机变量$X$的分布列具有上式的形式，那么称随机变量$X$服从\textsf{超几何分布}(hypergeometric distribution).
+\Topic{超几何分布的数学期望} 设随机变量$X$服从超几何分布，则$X$可以解释为从包含$M$件次品的$N$件产品中，不放回地随机抽取$n$件产品中的次品数。令$p=\frac{M}{N}$，则$p$是$N$件产品的次品率，则$E(X)=np$。
+
+实际上，令$m=\max{\{0,n-N+M\}},r=\min{\{n,M\}}$，由随机变量均值的定义：
+
+当$m>0$时，
+\begin{equation} E(X)=\sum_{k=m}^r k \frac{ \textrm{C}_M^k \textrm{C}_{N-M}^{n-k}}{ \textrm{C}_N^n}=M\sum_{k=m}^r\frac{ \textrm{C}_{M-1}^{k-1} \textrm{C}_{N-M}^{n-k}}{ \textrm{C}_N^n.}
+	\label{eq:hypergeometric}
+\end{equation}
+因为$\sum_{k=m}^r \textrm{C}_{M-1}^{k-1} \textrm{C}_{N-M}^{n-k}= \textrm{C}_{N-1}^{n-1}$，所以
+\[E(X)=\frac{M}{ \textrm{C}_N^n}\sum_{k=m}^r \textrm{C}_{M-1}^{k-1} \textrm{C}_{N-M}^{n-k}=\frac{M \textrm{C}_{N-1}^{n-1}}{ \textrm{C}_N^n}=\frac{nM}{N}=np,\]
+
+当$m=0$时，注意到(\ref{eq:hypergeometric})式中间求和的第一项为0，类似可以证明结论依然成立。
+
+%定理：对超几何分布$X \thicksim H(N,M,n)$ ，随机变量$X$的数学期望$E(X)=\frac{nM}{N}$。
+%
+%引理一：(1) $k\textrm{C}_M^k=M\textrm{C}_{M-1}^{k-1}(M,k\in N^*,M\geqslant k,M\geqslant 2)$；
+%
+%(2) $\frac{\textrm{C}_{N-1}^{n-1}}{\textrm{C}_N^n}=\frac{n}{N}(N,n \in N^*,N>n,N>2)$；
+%
+%引理二：(1) $\sum_{k=1}^{\min{\{M,n\}}}\textrm{C}_{M-1}^{k-1}\textrm{C}_{N-M}^{n-k}=\textrm{C}_{N-1}^{n-1}(n\leqslant N-M)$；
+%
+%(2) $\sum_{k=n-N+M}^{\min{\{M,n\}}}\textrm{C}_{M-1}^{k-1}\textrm{C}_{N-M}^{n-k}=\textrm{C}_{N-1}^{n-1}(n>N-M)$.
+
+\begin{example}
+	一个袋子中有100个大小相同的球，其中有40个黄球、60个白球，从中随机地摸出20个球作为样本。用$X$表示样本中黄球的个数。
+	\begin{examplelist}
+		\item 分别就有放回摸球和不放回摸球，求$X$的分布列；
+		\item 分别就有放回摸球和不放回摸球，用样本中黄球的比例估计总体中黄球的比例，求误差的绝对值不超过0.1的概率。
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	因为只有两种颜色的球，若采用有放回摸球，每次摸球都是一个伯努利试验。摸出20个球，采用有放回摸球，各次试验的结果相互独立，$X\thicksim B(20,0.4)$；而采用不放回摸球，各次试验的结果不独立，$X$服从超几何分布。
+\end{analyze}
+\begin{solve}
+	(1) 对于有放回摸球，每次摸到黄球的概率为0.4，且各次试验之间的结果是独立的，因此，$X \thicksim B(20,0.4)$，$X$的分布列为
+	\[p_{1k}=P(X=k)=C_{20}^k\times 0.4^k\times 0.6^{20kk},k=0,1,2,\cdots,20.\]
+	对于不放回摸球，各次试验的结果不独立，$X$服从超几何分布，$X$的分布列为
+	\[p_{2k}=P(X=k)=\frac{C_{40}^kC_{60}^{20-k}}{C_{100}^{20}},k=0,1,2,\cdots,20.\]
+	(2)样本中黄球的比例$f_{20}=\frac{X}{20}$是一个随机变量，用样本中黄球的比例估计总体中黄球的比例，误差的绝对值不超过0.1的概率为
+	
+	有放回摸球：$P(|f_{20}-0.4|\leqslant 0.1)=P(6\leqslant X \leqslant 10) \approx 0.7469.$
+	
+	不放回摸球: $P(|f_{20}-0.4|\leqslant 0.1)=P(6\leqslant X \leqslant 10) \approx 0.7986.$
+\end{solve}
+
+两种分布的概率分布如图\ref{fig:HyperGeom}所示：
+\begin{figure}[h]
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[gray!20] (0,0) grid[xstep=0pt] (11,5);
+			\draw [->](0,0) -- (11,0) node[below]{$X$};
+			\draw [->](0,0) -- (0,6) node[left]{$P$};		
+			\foreach \x[evaluate=\x as \ttt using 20*\x] in {0,0.05,0.10,0.15,0.20,0.25} \draw (0,\ttt) node [left]  {$\x$};
+			\foreach \y in {0,1,...,20}\draw(\y/2+0.5,0) node [below] {$\y$};
+			\foreach \t / \b / \h in {
+				%	/	b			/	h	
+				0	/	0.00004 	/	0.00001 	,
+				1	/	0.00049 	/	0.00015 	,
+				2	/	0.00309 	/	0.00135 	,
+				3	/	0.01235 	/	0.00714 	,
+				4	/	0.03499 	/	0.02551 	,
+				5	/	0.07465 	/	0.06530 	,
+				6	/	0.12441 	/	0.12422 	,
+				7	/	0.16588 	/	0.17972 	,
+				8	/	0.17971 	/	0.20078 	,
+				9	/	0.15974 	/	0.17483 	,
+				10	/	0.11714 	/	0.11924 	,
+				11	/	0.07099 	/	0.06376 	,
+				12	/	0.03550 	/	0.02667 	,
+				13	/	0.01456 	/	0.00867 	,
+				14	/	0.00485 	/	0.00217 	,
+				15	/	0.00129 	/	0.00041 	,
+				16	/	0.00027 	/	0.00006 	,
+				17	/	0.00004 	/	0.00001 	,
+				18	/	0.00000 	/	0.00000 	,
+				19	/	0.00000 	/	0.00000 	,
+				20	/	0.00000 	/	0.00000 	
+			}		
+			{\draw[ycomb,line width=5pt,red!80] plot coordinates{(\t/2+0.5,\b*20)};	%二项分布
+				\draw[ycomb,line width=5pt,blue!80,xshift=5pt] plot coordinates{(\t/2+0.5,\h*20)};} %超几何分布
+			\node[anchor=west,fill=white,text width=6em] at (7,4) {\tikz\fill[red!80] (0,0) rectangle (1ex,1ex); 二项分布};
+			\node [anchor=west] at (7,3.5) {\tikz\fill[blue!80] (0,0) rectangle (1ex,1ex); 超几何分布};
+		\end{tikzpicture}
+	\end{center}
+	\caption{}
+	\label{fig:HyperGeom}
+\end{figure}
+
+\Topic{正态分布} 函数$f(x)=\frac{1}{\sigma \sqrt{2\pi}}\mathrm{e}^{-\frac{(x-\mu)^2}{2\sigma ^2}},x\in R.$其中$\mu \in R,\sigma > 0$为参数，称为\textsf{正态密度函数}，它的图象称为\textsf{正态密度曲线}，简称\textsf{正态曲线}。若随机变量$X$的概率分布密度函数为$f(x)$，则称随机变量$X$服从\textsf{正态分布}(normal distribution)，记为$X\thicksim N(\mu,\sigma ^2)$。特别地，当$\mu=0,\sigma=1$时，称随机变量$X$服从\textsf{标准正态分布}。
+
+正态曲线有如下特点：
+\begin{enumerate}[left=2em]
+	\item 曲线是单峰的，它关于直线$x=\mu$对称；
+	\item 曲线在$x=\mu$处达到峰值$\frac{1}{\sigma \sqrt{2\pi}}$；
+	\item 当$|x|$无限增大时，曲线无限接近$x$轴。
+\end{enumerate}
+
+下面图\ref{fig:normal-2}是正态曲线在$\mu=1,\sigma=0.5,1,2$时的图象。
+
+\begin{figure}[ht]
+	\begin{minipage}[b]{0.45\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=.6]
+				\def\sgm{2}
+				\def\miu{1}
+				\def\nordis{{1/exp((\x-\miu)^2/(2*\sgm^2))*(\sgm*sqrt(2*pi))}}
+				\begin{scope}[xshift=2cm]				
+					\filldraw[domain=-5:-0.5, fill opacity=.3,fill=blue] (-5,0)--  plot (\x,\nordis) --(-0.5,0)--cycle;
+					\filldraw[red,domain=2:4,fill opacity=.3] (2,0)--  plot (\x,\nordis) --(4,0)--cycle;
+					\draw[domain=-5:7,samples=100,red,thick,name path=curve] plot (\x,\nordis);
+					\draw[domain=1:1]plot(\x,\nordis)coordinate(A);%vertex of curve
+				\end{scope}
+				\draw[->] (-3.5,0) -- (9.5,0) node[below]{$x$};
+				\draw[->] (0,-.8) -- (0,6.5) node[left]{$y$};
+				\node[below left] (0,0) {$O$};
+				\node at (0.5,1){$A$};
+				\node at (5,1) {$B$};
+				\draw[dashed] (3,0)node[below]{$\mu$} -- (A) -- +(-3,0)node[left]{$\frac{1}{\sigma \sqrt{2\pi}}$};
+				\foreach \x / \y in {1.5/x,4/a,6/b} \node[below]at (\x,0) {$\y$};
+			\end{tikzpicture}
+			\caption{}
+			\label{fig:normal-1}
+		\end{center}
+	\end{minipage}\hspace{.5cm}
+	\begin{minipage}[b]{0.45\textwidth}
+		\begin{center}
+			\begin{tikzpicture}[scale=.9,y=5cm,pin distance=.3cm]	
+				\def\miu{1}
+				\def\nordis{{1/(exp((\x-\miu)^2/(2*\sgm^2))*(\sgm*sqrt(2*pi)))}}
+				%	\draw[gray!10] (-3.5,0) grid (5.5,0.85);
+				%	
+				\begin{scope}[pin edge={<-,blue},blue,>=stealth]
+					\def\sgm{2}
+					\draw[domain=-3:5,samples=100,very thick] plot (\x,\nordis);
+					\draw[domain=4:4] plot (\x,\nordis)node[pin={60:$\sigma=2$ }]{};
+				\end{scope}
+				%	
+				\begin{scope}[pin edge={<-,red},red,>=stealth]
+					\def\sgm{1}
+					\draw[domain=-1.5:3.5,samples=100,very thick] plot (\x,\nordis);
+					\draw[domain=2:2] plot (\x,\nordis)node[pin={60:$\sigma=1$ }]{};
+				\end{scope}
+				%	
+				\begin{scope}[pin edge={<-,purple},purple,>=stealth]
+					\def\sgm{0.5}
+					\draw[domain=-.5:2.5,samples=100,very thick] plot (\x,\nordis);
+					\draw[domain=1.5:1.5] plot (\x,\nordis)node[pin={60:$\sigma=0.5$ }]{};
+				\end{scope}
+				%	
+				\draw[->] (-3.6,0) -- (5.6,0) node[below]{$x$};
+				\draw[->] (0,-.1) -- (0,.9) node[left]{$y$};
+				\node[below left] (0,0) {$O$};
+				\foreach \y in {0.4,0.8} {\node[left] at (0,\y) {\y};\draw(0,\y)-- +(0.05,0);}
+				\foreach \x in {-3,-2,-1,1,2,3,4,5}{\node[below] at (\x,0) {\x};\draw(\x,0)-- +(0,0.01);}
+				\node at (-2,0.65) {$f(x)=\frac{1}{\sigma \sqrt{2\pi}}\mathrm{e}^{-\frac{(x-\mu)^2}{2\sigma ^2}}$};
+				\node at (3.5,0.75) {$\mu=1$};	
+			\end{tikzpicture}
+			\caption{}
+			\label{fig:normal-2}
+		\end{center}
+	\end{minipage}
+\end{figure}
+
+可以证明，若$X\thicksim N(\mu,\sigma ^2)$，则$E(X)=\mu,D(X)=\sigma ^2$。参数$\mu$反映了正态分布的集中位置，$\sigma$反映了随机变量的分布相对于均值$\mu$的离散程度。
+
+若$X\thicksim N(\mu,\sigma^2)$，则如图所示，$X$取值不超过$x$的概率$P(X\leqslant x)$为图中区域$A$的面积，而$P(a\leqslant X \leqslant b)$为图\ref{fig:normal-1}中区域$B$的面积。
+
+正态分布的$3\sigma-$原则如图\ref{fig:nor-3sigm}所示。
+
+\begin{figure}[htp]
+	\centering
+	\begin{tikzpicture}[>=stealth]	
+		\begin{axis}[
+			width=12cm,height=8cm, %图形宽度，高度
+			xmin=5,xmax=55,ymin=-0.03,ymax=0.06, %最小/大刻度
+			xtick={\miu,\miu-\sgm,\miu-2*\sgm,\miu-3*\sgm,\miu+\sgm,\miu+2*\sgm,\miu+3*\sgm},		%x轴刻度线
+			xticklabels={$\mu$,$\mu-\sigma$,$\mu-2\sigma$,$\mu-3\sigma$,$\mu+\sigma$,$\mu+2\sigma$,$\mu+3\sigma$},
+			xticklabel style={font=\normalsize,yshift=2pt},
+			ytick={0.1},		%刻度标签
+			axis lines=center,	%坐标轴位置 box|left|middle|center|right|none
+			axis y line=none,
+			xlabel style={yshift=-1.2em},
+			tick align=inside,	%刻度位置 inside|center|outside
+			xlabel=$x$, %坐标轴标签
+			enlarge x limits={0.05},
+			enlarge y limits={0.1}
+			]
+			\def\miu{30}
+			\def\sgm{6}
+			\def\nordis{{exp(-((x-\miu)^2)/(2*\sgm^2))/(\sgm*sqrt(2*pi))}}
+			
+			\addplot[domain=8:52,samples=100,color=red!80!black,thick,name path=aa,yshift=0.3mm] {\nordis};
+			
+			\path [name path=bb](0,0) -- (50,0);
+			\addplot[orange,opacity=0.5] fill between [of=aa and bb,soft clip={domain=\miu-\sgm:\miu+\sgm}];
+			\addplot[orange,opacity=0.4,blend group=screen] fill between [of=aa and bb,soft clip={domain=\miu-2*\sgm:\miu+2*\sgm}];
+			\addplot[orange,opacity=0.4,blend group=screen] fill between [of=aa and bb,soft clip={domain=\miu-3*\sgm:\miu+3*\sgm}];
+			
+			\begin{scope}[dashed,cyan]
+				\draw (\miu-\sgm,0) -- (\miu-\sgm,-0.014) (\miu+\sgm,0) -- (\miu+\sgm,-0.014) ;
+				\draw (\miu-2*\sgm,0) -- (\miu-2*\sgm,-0.024) (\miu+2*\sgm,0) -- (\miu+2*\sgm,-0.024) ;
+				\draw (\miu-3*\sgm,0) -- (\miu-3*\sgm,-0.034) (\miu+3*\sgm,0) -- (\miu+3*\sgm,-0.034) ;
+				\draw[<->] (\miu-\sgm,-0.010) -- (\miu+\sgm,-0.010)node[pos=0.5,text=red,fill=white,inner ysep=0pt]{0.6827};
+				\draw[<->] (\miu-2*\sgm,-0.018) -- (\miu+2*\sgm,-0.018)node[pos=0.5,text=red,fill=white,inner ysep=0pt]{0.9545};
+				\draw[<->] (\miu-3*\sgm,-0.028) -- (\miu+3*\sgm,-0.028)node[pos=0.5,text=red,fill=white,inner ysep=0pt]{0.9973};
+			\end{scope}
+			
+			\addplot[samples at =\miu,dashed,cyan] {\nordis} --(\miu,0);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:nor-3sigm}
+\end{figure}

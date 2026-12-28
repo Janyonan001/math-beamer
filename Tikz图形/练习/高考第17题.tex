@@ -1,0 +1,21 @@
+%\documentclass[margin=4mm,tikz]{standalone}
+\documentclass{article}\usepackage{tikz}
+\usepackage{ctex}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tasks}
+\usepackage{amsmath,amssymb}
+\settasks{label=\Alph*.}
+
+
+\begin{document}
+	
+	\begin{tikzpicture}
+	\draw (0,0)node[left]  {$A$} --(-20:1.4)node[below]{$B$} --(2.3,0)node[right]{$C$};
+	\draw[dashed] (2.3,0) --(1.1,.4)node[above right=-4pt]{$D$}--(0,0);
+	\draw (0,0) -- (0,2)node[above] {$P$} --(-20:1.4);
+	\draw [dashed] (0,2) -- (1.1,.4) (0,0) -- (2.3,0);
+	\draw (0,2) -- (2.3,0);
+				
+	\end{tikzpicture}
+
+\end{document}

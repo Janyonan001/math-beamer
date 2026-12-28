@@ -1,0 +1,309 @@
+\documentclass[a4paper,doc2]{ltxdoc}
+\def\xcolorversion{2.00}
+\usepackage{ctex}
+\usepackage[version=latest]{pgf}
+\usepackage{xkeyval,calc,listings,tikz,fp}
+
+% We need lots of libraries...
+\usetikzlibrary{
+	arrows.meta,
+	calc,
+	intersections,
+	quotes,
+	angles,
+	animations,
+}
+
+\usepackage[a4paper,left=2.25cm,right=2.25cm,top=2.5cm,bottom=2.5cm,nohead]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xxcolor}
+\title{用\tikzname 绘制椭圆弧遇到的一些问题及解决办法}
+\author{金永权}
+\date{\today}
+\input{pgfmanual-zh-macros}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\maketitle
+
+\section{椭圆弧的绘制}
+用\tikzname 绘制一个中心在原点，长轴在$x$轴上，长半轴长为2，短半轴长为1的椭圆，可用如下指令绘制出来：
+\begin{codeexample}[]
+	\tikz\draw (0,0) ellipse (2 and 1);
+\end{codeexample}
+
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(B);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=B--O--A};	 
+\end{tikzpicture}
+
+在椭圆上任取一点，比如$A$，它与原点的连线的倾斜角为30度，从该点出发，沿着椭圆逆时针旋转到左顶点即$(-2,0)$的弧，使用指令
+\begin{codeexample}[code only]
+	\tikz\draw (A) arc (30:180:2 and 1);
+\end{codeexample}
+绘制之后却不能与原椭圆完全重合。
+
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(B);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=B--O--A};
+	\draw[red,thick] (A) arc (30:180:2 and 1);	 
+\end{tikzpicture}
+
+究其原因，是点$A$相应的参数角却不是30度，也就是说相应的起始角度设置错误。如何确定点$A$相应的参数角呢？设点$A$的坐标为$(x_0,y_0)$，用参数可表示为$(2\cos \theta,\sin \theta)$，则$x_0=2\cos \theta,y_0=\sin \theta$。这样$\frac{y_0}{x_0}=\frac{\sin\theta}{2\cos\theta}=\frac{1}{2}\tan\theta$，故$\theta=\arctan\frac{2y_0}{x_0}$。由此，点$A$的起始角不是30度，而是$\arctan\frac{2y_A}{x_A}$，所以把代码修改为
+\begin{codeexample}[code only ]
+	\tikz \draw (A) let \p1=(A), \n1={atan(2*\y1/\x1)}	in  arc(\n1:180:2 and 1);
+\end{codeexample}
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];	
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(B);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=B--O--A};	
+	\draw [red,thick] let \p1=(A), \n1={atan(2*\y1/\x1)}
+	in (A) arc(\n1:180:2 and 1);
+\end{tikzpicture}
+
+就能和椭圆很好的吻合了。
+
+用这样的办法就可以轻松作出连接椭圆上任意两点之的间的椭圆弧了。比如在椭圆上任取两点$A,B$，就可以做出连接这两点之间的椭圆弧了如图。
+
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name path =line 2] (0,0) -- (-3,-2);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\path [name intersections={of= line 2 and ellipse 1,by=B},fill] (B) circle(1.5pt) coordinate[label=below left:$B$] ;
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(B);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=B--O--A};	 
+\end{tikzpicture}
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name path =line 2] (0,0) -- (-1,-2);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\path [name intersections={of= line 2 and ellipse 1,by=B},fill] (B) circle(1.5pt) coordinate[label=below left:$B$] ;
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(X);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=X--O--A};
+	\draw [red,thick] let \p1=(A), \p2=(B),\n1={atan2(2*\y1,\x1)},\n2={atan(2*\y2/\x2)+180}
+	in (\x1,\y1) arc(\n1:\n2:2 and 1);
+\end{tikzpicture}
+\begin{tikzpicture}
+	\draw[name path = ellipse 1] (0,0) ellipse (2 and 1);
+	\path[name path = line 1,] (0,0) -- (30:3cm);
+	\path[name path =line 2] (0,0) -- (-1,-2);
+	\path[name intersections={of=line 1 and ellipse 1,by=A},fill] (A) circle(1.5pt) coordinate[label=above right:$A$];
+	\path [name intersections={of= line 2 and ellipse 1,by=B},fill] (B) circle(1.5pt) coordinate[label=below left:$B$] ;
+	\fill (0,0)  circle(1.5pt)coordinate["below:$O$"](O);
+	\draw (A) --(0,0) -- +(2.5,0) coordinate(X);
+	\pic["$30^\circ$",angle eccentricity=2,draw]{angle=X--O--A};
+	\draw [blue,very thick] let \p1=(A), \p2=(B),\n1={atan2(2*\y1,\x1)},\n2={atan(2*\y2/\x2)-180}
+	in (\x1,\y1) arc(\n1:\n2:2 and 1);
+\end{tikzpicture}
+在这里使用了\texttt{let}操作，在计算点$A,B$的参数角时，利用了数学函数\texttt{atan()}与\texttt{atan2()}，要注意这两个函数所计算角的范围：反正切函数\texttt{atan()}计算出的角度范围是$(-90,90)$，单位是度，向量方向角函数\texttt{atan2()}计算出角的范围是$(-180,180)$，单位是度。
+
+\section{利用坐标变换绘制任意椭圆(弧)}
+利用\texttt{ellipse,arc}操作绘制的椭圆与(椭)圆弧的长短轴都是水平竖直的，如何让椭圆或(椭)圆弧的轴不是水平竖直的呢？可以使用平移，旋转等选项。比如
+\begin{codeexample}[width=.25\textwidth]
+	\begin{tikzpicture}
+	\draw[help lines] (-2.5,-1.5) grid (2.5,1.5);
+	\draw[red](0:2)coordinate (X) --(0,0)coordinate(O) -- (30:2.5)coordinate (T);
+	\pic["$30^\circ$",angle eccentricity=2,red,draw]{angle=X--O--T};
+	\draw[rotate=30,thick] (0,0) ellipse (2 and 1);
+	
+	\end{tikzpicture}
+\end{codeexample}
+绘制一个以(0,0)为中心，长轴与水平线的夹角是30度的椭圆(长半轴长2cm，短半轴长1cm)。
+
+\begin{codeexample}[,width=.25\textwidth]
+	\begin{tikzpicture}
+		\draw[help lines] (-2.5,-1.5) grid (2.5,1.5);
+		\draw[red,shift={(2,1)}](0:2)coordinate (X) --(0,0)coordinate(O) -- (30:2.5)coordinate (T);
+		\pic["$30^\circ$",angle eccentricity=2,red,draw]{angle=X--O--T};
+		\draw[rotate around={30:(2,1)},thick] (2,1) ellipse (2 and 1);
+		\fill (0,0) circle (1.5pt)node[below] {(0,0)};
+		\fill (2,1) circle (1.5pt)node[below] {(2,1)};
+	\end{tikzpicture}
+\end{codeexample}
+这样可绘制出一个中心在$(2,1)$倾斜30度的椭圆。如果只想绘制右半边的椭圆弧，可以使用下面的代码：
+
+\begin{codeexample}[,width=.25\textwidth]
+	\begin{tikzpicture}
+		\draw[help lines] (-2.5,-1.5) grid (2.5,1.5);
+		\draw[red,shift={(2,1)}](0:2)coordinate (X) --(0,0)coordinate(O) -- (30:2.5)coordinate (T);
+		\pic["$30^\circ$",angle eccentricity=2,red,draw]{angle=X--O--T};
+		\draw[rotate around={30:(2,1)},thick] (2,0) arc (-90:90:2 and 1);
+		\fill (0,0) circle (1.5pt)node[below] {(0,0)};
+		\fill (2,1) circle (1.5pt)node[below] {(2,1)};
+	\end{tikzpicture}
+\end{codeexample}
+注意画椭圆与画弧的当前点不同，椭圆的是中心点，椭圆弧的是起始位置的点。
+
+要绘制下面的图形,可以采用不同的方法
+
+\begin{tikzpicture}[thick,magenta]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw (1,0) arc(-45:135:{sqrt(2)/2}) 
+	arc(45:225:{sqrt(2)/2})
+	arc(135:315:{sqrt(2)/2})
+	arc(-135:45:{sqrt(2)/2});
+	\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+	{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+\end{tikzpicture}
+
+代码如下：
+\begin{codeexample}[code only,multipage]
+	\begin{tikzpicture}[thick,magenta,scale=2]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (2,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (1,0) arc(-45:135:{sqrt(2)/2}) 
+		arc(45:225:{sqrt(2)/2})
+		arc(135:315:{sqrt(2)/2})
+		arc(-135:45:{sqrt(2)/2});
+		\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+		{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+	\end{tikzpicture}
+\end{codeexample}
+这一画法是分别画四段圆弧来构成这一封闭图形的。注意第一段弧的起始点$(1,0)$相对于圆心的方向角是$-45$度。连续四段圆弧也可使用\texttt{foreach}句法来实现：比如把
+\begin{codeexample}[code only]
+	\draw (1,0) arc(-45:135:{sqrt(2)/2}) 
+	arc(45:225:{sqrt(2)/2})
+	arc(135:315:{sqrt(2)/2})
+	arc(-135:45:{sqrt(2)/2});
+\end{codeexample}
+替换为
+\begin{codeexample}[code only]
+	\draw (1,0)  foreach \x in {-45,45,135,-135}{arc(\x:\x+180:{sqrt(2)/2})};
+\end{codeexample}
+或者只画出第一段圆弧，后面三段采用坐标变换的方式来得到，也就是分别作第一段圆弧关于$y$轴、$y$轴、原点对称的方式来得到。替换为如下的代码：
+\begin{codeexample}[code only]
+	\draw (1,0) arc(-45:135:{sqrt(2)/2}) ;
+	\draw[rotate around x=180] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+	\draw[rotate around y=180] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+	\draw[rotate around={180:(0,0)}] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+\end{codeexample}
+
+若是把圆弧替换为椭圆弧得到下面的图形，就可以分别画出四段椭圆弧，注意每一段椭圆弧都要通过旋转的方式来得到。每一段椭圆弧都是绕它的起始点进行旋转的，(当然，旋转也可用绕椭圆的中心来进行)
+
+\begin{codeexample}[]
+	
+
+\begin{tikzpicture}[thick,magenta]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw[rotate around={-45:(1,0)}] (1,0) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,1)}] (0,1) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={-45:(-1,0)}](-1,0) arc(-180:0:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,-1)}](0,-1) arc(-180:0:{sqrt(2)/2} and  2);
+\end{tikzpicture}
+\end{codeexample}
+
+也可以把第一段椭圆弧绕原点依次旋转$90^\circ,180^\circ,270^\circ$来得到余下的四段弧。只不过第二次画弧的时候使用了嵌套的\texttt{scope}环境。
+\begin{codeexample}[]
+\begin{tikzpicture}[thick,magenta]
+\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+	\draw (-2,0) -- (2,0) node[below] {$x$};
+	\draw (0,-2) -- (0,2) node[left] {$y$};
+	\coordinate[label=below left:$O$] (O) at (0,0) ;
+\end{scope}
+
+\begin{scope}
+	\draw[rotate around={-45:(1,0)}] (1,0) arc(0:180:{sqrt(2)/2} and  2);
+\end{scope}
+
+\foreach \x in {90,180,270}{
+\begin{scope}[rotate around={\x:(0,0)}]
+	\begin{scope}
+		\draw[rotate around={-45:(1,0)}] (1,0) arc(0:180:{sqrt(2)/2} and  2);
+	\end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{codeexample}
+
+下面是利用坐标变换做出的几个图形，附代码。
+
+\begin{codeexample}[multipage,execute code,ignorespaces]
+	\begin{tikzpicture}[rotate = 30]
+		\draw [name path=p1] (0,0) ellipse (2 and 1);
+		\draw [name path=p2] (2.5,-1.3) ellipse (2 and 1);
+		\path [name intersections={of=p1 and p2,by={A,B}}];
+		\coordinate (A') at($(A)-(2.5,-1.3)$);
+		\coordinate (B') at($(B)-(2.5,-1.3)$);
+		\draw [red,line width=2pt]
+		let \p1=(A), \p2=(B)
+		in
+		(A) arc [start angle={atan((2*\y1)/\x1)}, end angle={atan((2*\y2)/\x2)+360},
+		x radius=2cm, y radius=1cm];
+		\draw [cyan,line width=2pt]
+		let \p1=(A), \p2=(B)
+		in
+		(A) arc [start angle={atan(2*\y1/\x1)}, end angle={atan(2*\y2/\x2)},
+		x radius=2cm, y radius=1cm];
+		\draw [green,line width=2pt]
+		let \p1=(A'), \p2=(B')
+		in
+		(A) arc [start angle={atan2(2*\y1,\x1)}, end angle={atan2(2*\y2,\x2)-360},
+		x radius=2cm, y radius=1cm];
+		\draw [orange,line width=2pt]
+		let \p1=(A'), \p2=(B')
+		in
+		(A) arc [start angle={atan2(2*\y1,\x1)}, end angle={atan2(2*\y2,\x2)},
+		x radius=2cm, y radius=1cm];
+		\fill (A) circle (2pt) node [right] {$A$}
+		(B) circle (2pt) node [right] {$B$};		
+	\end{tikzpicture}
+\end{codeexample}
+
+\begin{codeexample}[execute code]
+	\begin{tikzpicture}
+		\draw[black!10] (-3,-3) grid (3,3);
+		\coordinate (O) at (0,0);
+		\draw[name path=l1] (0,0) ellipse (2 and 1);
+		\path[name path=l2] (0,0) -- (-30:3);
+		\fill [name intersections={of= l1 and l2,by={A}}] (A) circle(2pt);
+		\path 
+		let \p1=(A),\n1={2*\y1/\x1}
+		in 	
+		\pgfextra
+		\xdef\rato{2*\y1/\x1}
+		\endpgfextra;
+		%使用\pgfextra命令，可以将某些值、坐标转存到一些宏中，可以用在其它地方,使用\xdef定义的宏可以用在其它路径中或环境外。
+		\draw [red,thick,fill=red!20,fill opacity=.5,] 	
+		(0,0)-- (A) arc (atan(\rato):atan(\rato)+90:2cm and 1cm) --cycle;
+		%椭圆上一点(x_0,y_0)	对应的参数角度=arctan(ay_0/bx_0).	
+		\draw [blue,thick,fill=blue!20,fill opacity=.5,] 			
+		([xshift=1cm]0,0)-- ([xshift=1cm]A) arc (atan(\rato):atan(\rato)+90:2cm and 1cm) --cycle; 
+	\end{tikzpicture}
+\end{codeexample}
+
+总之，在作图中要注意每一个指令的用法，多思考，一定会找到解决问题的办法。
+
+
+
+
+	
+
+\end{document}
+
+
+

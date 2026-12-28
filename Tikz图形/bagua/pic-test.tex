@@ -1,0 +1,15 @@
+\documentclass{ctexart}
+\usepackage{tikz}
+\tikzset{pics/red cross/.style={
+		code={
+			\begin{scope}[line width=10pt,red,line cap=round]			
+			\draw (0,2) -- (#1,0);
+			\draw (0,0) -- (#1,2);
+			\end{scope}
+			}
+		}
+	}
+\newcommand{\cha}{\tikz[baseline={(0,0)}]\pic{red cross=2};}
+\begin{document}
+	\cha \cha \cha aa \cha bb \cha 
+\end{document}

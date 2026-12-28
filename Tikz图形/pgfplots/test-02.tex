@@ -1,0 +1,53 @@
+\documentclass[border=2mm,tikz]{standalone}
+\usepackage{ctex}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\tikzset{
+	every pin/.style={
+%		fill=yellow!50!white,rectangle,
+%		rounded corners=3pt,
+		font=\small,
+		pin edge={white},
+		pin distance=-3pt,
+		opacity=0.9,},
+	small dot/.style={fill=black,circle,scale=0.2},
+}
+
+\begin{document}
+
+
+
+\begin{tikzpicture}
+	\begin{axis}[
+		xlabel =$x$,
+		ylabel=$y$,
+		axis lines=center,
+		no markers,
+		ymin=-9.9,ymax=9.9,xmin=-3.2,xmax=3.2,
+		ytick=\empty,	%y轴无刻度
+		xtick={-2,1,2,3}, %\empty|data|{⟨coordinate list⟩}
+		xticklabel style={font={\small\itshape},red!70!black},%x轴刻度标签样式
+		xtick align=inside,  %inside|center|outside
+		%xtick pos=, %=lower|upper|bottom|top|left|right|both,This option is only useful for boxed axes.
+		xtick=\empty,
+		xtick style={color=green,thick,},%刻度线样式
+		tickwidth=2pt, %设置刻度线长度 同 major tick length={⟨dimension⟩}
+		%subtickwidth={⟨dimension⟩}，		
+		%xlabel style={red,xshift=5pt}, %x轴标签样式
+		width=4cm,	%图片宽度
+		height=6cm,	%图片高度
+%		legend entries={$y=x^2$},  %加入图例
+%		legend pos=outer north east,		%图例位置
+		]
+		\addplot+[domain=-3:3] {x^3};
+%		\draw[dashed] (-2,0) |- (0,4);	%|-也可用于\addplot 中
+%		\node[small dot,at={(-2,4)},pin=60:${(-2,4)}$]{};
+		\node[small dot,pin=-60:$O$] at (0,0) {};
+	
+	\end{axis}
+	
+\end{tikzpicture}	
+
+\end{document}

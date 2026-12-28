@@ -1,0 +1,317 @@
+\documentclass[12pt,a4paper]{ctexart}
+
+% ================= 宏包与基础设置 =================
+\usepackage{amsmath, amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings} % 用于展示代码片段
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc} % 引入 calc 库
+\usepackage{verbatim}
+
+% 代码高亮样式配置
+\lstset{
+	language=[LaTeX]TeX,
+	basicstyle=\small\ttfamily,
+	keywordstyle=\color{blue},
+	commentstyle=\color{gray},
+	stringstyle=\color{red},
+	breaklines=true,
+	frame=single,
+	backgroundcolor=\color{gray!10},gobble=16
+}
+
+\title{\textbf{LaTeX 绘图进阶：从坐标计算到几何可视化}}
+\author{技术笔记整理}
+\date{\today}
+
+\begin{document}
+	
+	\maketitle
+	
+	
+	
+	\section{共轭半径的定义}
+	在椭圆中，若两条半径（从中心到椭圆上点的线段）的方向满足：其中一条半径的方向与另一条半径所在点处的切线方向平行，则这两条半径称为\textbf{共轭半径}。
+	
+	设椭圆方程为 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2}\rule[20pt]{0pt}{0pt} = 1 \ (a > b > 0)$，其参数方程为：
+	\begin{equation}
+		\begin{cases}
+			x = a \cos\theta \\
+			y = b \sin\theta
+		\end{cases} \quad (\theta \in [0, 2\pi))
+	\end{equation}
+	
+	取椭圆上两点 $P_1(a\cos\alpha, b\sin\alpha)$ 和 $P_2(a\cos\beta, b\sin\beta)$，对应的半径为 $OP_1$ 和 $OP_2$。若 $OP_1$ 与 $OP_2$ 为共轭半径，则需满足：
+	\begin{equation}
+		\beta = \alpha \pm \frac{\pi}{2}
+	\end{equation}
+	
+	即两点对应的离心角相差 $90^\circ$。此时可记 $P_2$ 的坐标为 $(-a\sin\alpha,\, b\cos\alpha)$（取 $\beta = \alpha + \frac{\pi}{2}$ 的情形）。
+	
+	\section{共轭半径的核心性质}
+	
+	\subsection{性质一：阿波罗尼奥斯第一定理（长度关系）}
+	设共轭半径的长度分别为 $r_1 = |OP_1|$ 和 $r_2 = |OP_2|$，则：
+	\begin{equation}
+		r_1^2 + r_2^2 = a^2 + b^2
+	\end{equation}
+	
+	\begin{proof}
+		\begin{align}
+			r_1^2 + r_2^2 &= (a^2\cos^2\alpha + b^2\sin^2\alpha) + (a^2\sin^2\alpha + b^2\cos^2\alpha) \notag \\
+			&= a^2(\cos^2\alpha + \sin^2\alpha) + b^2(\sin^2\alpha + \cos^2\alpha) \notag \\
+			&= a^2 + b^2
+		\end{align}
+	\end{proof}
+	
+	\subsection{性质二：阿波罗尼奥斯第二定理（面积关系）}
+	设共轭半径 $OP_1$ 与 $OP_2$ 所夹的三角形面积为 $S$，则：
+	\begin{equation}
+		S = \frac{1}{2}|OP_1||OP_2|\sin\varphi = \frac{1}{2}ab
+	\end{equation}
+	其中 $\varphi$ 为两共轭半径的夹角。
+	
+	\begin{proof}
+		利用向量叉积计算三角形面积：
+		\begin{align}
+			S &= \frac{1}{2}\left| x_1 y_2 - x_2 y_1 \right| \notag \\
+			&= \frac{1}{2}\left| a\cos\alpha \cdot b\cos\alpha - (-a\sin\alpha) \cdot b\sin\alpha \right| \notag \\
+			&= \frac{1}{2}\left| ab\cos^2\alpha + ab\sin^2\alpha \right| \notag \\
+			&= \frac{1}{2}ab
+		\end{align}
+	\end{proof}
+	
+	\subsection{性质三：切线平行性}
+	共轭半径 $OP_2$ 的方向与点 $P_1$ 处的切线方向平行。
+	
+	\begin{proof}
+		点 $P_1$ 处的切线斜率为：
+		\begin{equation}
+			k_{\text{切}} = -\frac{b\cos\alpha}{a\sin\alpha}
+		\end{equation}
+		
+		半径 $OP_2$ 的斜率为：
+		\begin{equation}
+			k_{OP_2} = \frac{b\cos\alpha}{-a\sin\alpha} = -\frac{b\cos\alpha}{a\sin\alpha}
+		\end{equation}
+		
+		两者相等，故 $OP_2 \parallel$ 点 $P_1$ 处的切线。
+	\end{proof}
+	
+	\section{可视化实现}
+	以下代码使用 \texttt{pgfplots} 绘制椭圆，并可视化一对共轭半径及其切线平行关系：
+	
+	\begin{center}
+		\begin{tikzpicture}
+			% 定义参数
+			\def\a{3}       % 长半轴
+			\def\b{2}       % 短半轴
+			\def\alpha{35}  % 离心角 (度)
+			
+			\begin{axis}[
+				width=10cm, height=7cm,
+				axis lines=center,
+				xmin=-4, xmax=4,
+				ymin=-3, ymax=3,
+				xlabel=$x$, ylabel=$y$,
+				axis equal,
+				axis on top,
+				declare function={
+					ex(\t) = \a * cos(\t);
+					ey(\t) = \b * sin(\t);
+				},
+				after end axis/.code={%标记点，使所标记不被剪切
+				\node[above right] at (axis cs:\xone, \yone) {$P_1(a\cos\alpha,\, b\sin\alpha)$};
+				\node[above left]  at (axis cs:\xtwo, \ytwo) {$P_2(-a\sin\alpha,\, b\cos\alpha)$};}
+				]
+				
+				% 绘制椭圆
+				\addplot[domain=0:360, samples=100, blue!60!black, thick] ({ex(x)}, {ey(x)});
+				
+				% 计算共轭半径端点坐标
+				\pgfmathsetmacro{\xone}{\a * cos(\alpha)}
+				\pgfmathsetmacro{\yone}{\b * sin(\alpha)}
+				\pgfmathsetmacro{\xtwo}{-\a * sin(\alpha)}
+				\pgfmathsetmacro{\ytwo}{\b * cos(\alpha)}
+				
+				% 绘制共轭半径 OP1 和 OP2
+				\addplot[red!70!black, thick, ->] coordinates {(0,0) ({\xone}, {\yone})};
+				\addplot[orange!80!black, thick, ->] coordinates {(0,0) ({\xtwo}, {\ytwo})};
+				
+				% 绘制过 P1 的切线（方向与 OP2 平行）
+				\pgfmathsetmacro{\ktan}{-(\b * cos(\alpha)) / (\a * sin(\alpha))}
+				\addplot[green!60!black, dashed, thick] coordinates {
+					({\xone - 1.2}, {\yone + \ktan * (-1.2)})
+					({\xone + 1.2}, {\yone + \ktan * (1.2)})
+				};
+									
+				% 标记夹角
+				\draw[->, thick] (axis cs:0.7,0) arc (0:{atan(\b*\alpha)/\a}:0.7)		node[pos=0.1]  {$\theta$};
+				
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	
+	\section{总结}
+	\begin{itemize}
+		\item \textbf{参数化优势}：利用离心角相差 $\pi/2$ 的参数化表达，共轭半径的坐标可直接写出，避免了繁琐的联立方程求解。
+		\item \textbf{不变量}：阿波罗尼奥斯两定理揭示了共轭半径的平方和与所夹面积均为常数，与离心角 $\alpha$ 的取值无关。
+		\item \textbf{几何直观}：在 \texttt{TikZ} 中，通过 \texttt{declare function} 定义参数方程后，共轭半径的绘制仅需两组三角函数计算，配合 \texttt{calc} 库可轻松延伸切线。
+	\end{itemize}
+	
+	\section*{向量叉积的定义}
+	向量叉积（Cross Product），又称外积或矢积，是三维向量空间中的一种二元运算。与点积不同，其运算结果是一个向量。
+	\subsection*{1. 几何定义}
+	向量叉积 $\vec{a} \times \vec{b}$ 的结果是一个向量，定义包含模长和方向：
+	\begin{itemize}
+		\item \textbf{模长}：$|\vec{a} \times \vec{b}| = |\vec{a}| |\vec{b}| \sin\theta$，其中 $\theta$ 为两向量夹角（$0^\circ \le \theta \le 180^\circ$）。
+		\item \textbf{方向}：垂直于 $\vec{a}$ 和 $\vec{b}$ 所在的平面，具体指向由\textbf{右手定则}确定。
+	\end{itemize}
+	\subsection*{2. 坐标表示}
+	在三维笛卡尔坐标系中，设 $\vec{a} = (a_x, a_y, a_z)$，$\vec{b} = (b_x, b_y, b_z)$，$\mathbf{i}, \mathbf{j}, \mathbf{k}$ 为坐标轴单位向量，则叉积可通过三阶行列式计算：
+	\begin{equation}
+		\vec{a} \times \vec{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_x & a_y & a_z \\ b_x & b_y & b_z \end{vmatrix}
+	\end{equation}
+	展开后得到坐标形式：
+	\begin{equation}
+		\vec{a} \times \vec{b} = (a_y b_z - a_z b_y)\mathbf{i} + (a_z b_x - a_x b_z)\mathbf{j} + (a_x b_y - a_y b_x)\mathbf{k}
+	\end{equation}
+	\subsection*{3. 几何意义与性质}
+	\begin{itemize}
+		\item \textbf{面积意义}：模长 $|\vec{a} \times \vec{b}|$ 等于以 $\vec{a}$ 和 $\vec{b}$ 为邻边的平行四边形面积。对应的三角形面积为 $\frac{1}{2}|\vec{a} \times \vec{b}|$。
+		\item \textbf{反交换律}：$\vec{a} \times \vec{b} = - (\vec{b} \times \vec{a})$。
+		\item \textbf{平行零化}：若两非零向量共线，则 $\vec{a} \times \vec{b} = \vec{0}$。
+	\end{itemize}
+	
+	\subsection*{二维向量的叉积坐标表示}
+	
+	在二维平面直角坐标系中，向量叉积的运算结果是一个标量（即三维叉积在 $z$ 轴上的投影分量）。
+	设两个二维向量分别为 $\vec{a} = (x_1, y_1)$ 和 $\vec{b} = (x_2, y_2)$，它们的叉积坐标表示公式为：
+	\begin{equation}
+		\vec{a} \times \vec{b} = x_1 y_2 - x_2 y_1
+	\end{equation}
+	
+	\paragraph{理论推导}
+	将二维向量视为 $z=0$ 平面上的三维向量，即 $\vec{a} = (x_1, y_1, 0)$，$\vec{b} = (x_2, y_2, 0)$。代入三维叉积行列式：
+	\begin{equation}
+		\vec{a} \times \vec{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ x_1 & y_1 & 0 \\ x_2 & y_2 & 0 \end{vmatrix} = (0, 0, x_1 y_2 - x_2 y_1)
+	\end{equation}
+	由于结果向量完全落在 $z$ 轴上，二维运算中直接提取其 $z$ 分量作为标量结果。
+	
+	\paragraph{几何意义}
+	二维叉积的结果代表\textbf{有向面积}：
+	\begin{itemize}
+		\item \textbf{面积计算}：以 $\vec{a}$ 和 $\vec{b}$ 为邻边的平行四边形面积为 $|x_1 y_2 - x_2 y_1|$，对应的三角形面积为 $\frac{1}{2}|x_1 y_2 - x_2 y_1|$。
+		\item \textbf{方向判断}：若结果为正，$\vec{b}$ 在 $\vec{a}$ 的逆时针方向；若为负，$\vec{b}$ 在 $\vec{a}$ 的顺时针方向；若为零，则两向量共线（平行）。
+	\end{itemize}
+	
+	
+	\section{利用 \texttt{calc} 库简化坐标计算}
+	在 TikZ 和 \texttt{pgfplots} 的复杂几何作图中，频繁使用 \verb+\pgfmathsetmacro+ 定义中间变量容易导致代码冗长，且极易触发 TeX 底层的宏定义陷阱（如宏名带数字导致的 \verb+Use of \tx doesn't match its definition+ 报错）。
+	
+	TikZ 的 \texttt{calc} 库提供了一种基于已知点推导新坐标的直观语法 \verb+$ (表达式) $+。例如，在绘制过点 \verb+$P(\px, \py)$+ 的切线时，我们可以直接以 $P$ 为基准点，通过向量偏移来生成端点，从而彻底抛弃繁琐的中间变量。
+	
+	\begin{lstlisting}
+		% 引入 calc 库
+		\usetikzlibrary{calc}
+		
+		% 在 pgfplots 环境中的坐标偏移应用示例
+		\addplot[green!60!black, dashed, thick] coordinates {
+			({\px - 1.5}, {\py + \ktan * (-1.5)}) 
+			({\px + 1.5}, {\py + \ktan * (1.5)})
+		};
+	\end{lstlisting}
+	
+	\section{图层控制：让坐标轴标签置顶}
+	在 \texttt{pgfplots} 中，默认情况下坐标轴标签（如 \verb+xlabel+）会被绘制在底层。如果椭圆的曲线或填充区域覆盖了这些位置，标签就会被遮挡。
+	
+	最优雅的解决方案是使用 \texttt{pgfplots} 的图层机制。只需在 \verb+axis+ 环境中添加 \verb+axis on top+ 选项，即可强制将坐标轴（\texttt{axis lines}）和标签（\texttt{axis descriptions}）提取到最顶层的图层中，确保文字绝对不被任何数学图形污染。
+	
+	\begin{lstlisting}
+		\begin{axis}[
+			width=10cm, height=7cm,
+			axis lines=center,
+			xlabel=$x$, ylabel=$y$,
+			axis equal,
+			axis on top, % 核心修改：强制坐标轴和标签在最上层
+			]
+			% 绘图内容...
+		\end{axis}
+	\end{lstlisting}
+	
+	\section{椭圆参数方程与离心角的几何构造}
+	对于标准椭圆 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \ (a > b > 0)$，其参数方程为：
+	\begin{equation}
+		\begin{cases}
+			x = a \cos\theta \\
+			y = b \sin\theta
+		\end{cases} \quad (\theta \in [0, 2\pi))
+	\end{equation}
+	
+	这里的参数 $\theta$ 被称为\textbf{离心角}，它并非点 $P(x,y)$ 的极角，而是辅助圆上的圆心角。通过“双圆投影法”可以直观地构造出椭圆上的点：
+	\begin{enumerate}
+		\item 以原点为圆心，作半径为 $a$ 的大圆和半径为 $b$ 的小圆。
+		\item 作过原点的射线，交大圆于 $A(a\cos\theta, a\sin\theta)$，交小圆于 $B(b\cos\theta, b\sin\theta)$。
+		\item 过 $A$ 作 $x$ 轴垂线，过 $B$ 作 $y$ 轴垂线，两垂线交点即为椭圆上的点 $P$。
+	\end{enumerate}
+	
+	\subsection{可视化实现}
+	以下代码结合了 \texttt{pgfplots} 的参数方程绘制与 \texttt{calc} 库的几何直观性，完整展示了椭圆及其离心角的构造过程：
+	
+	\begin{center}
+		\begin{tikzpicture}
+			% 定义参数
+			\def\a{3} % 长半轴
+			\def\b{2} % 短半轴
+			\def\theta{40} % 离心角 (度)
+			
+			\begin{axis}[
+				width=10cm, height=7cm,
+				axis lines=center,
+				xmin=-4, xmax=4,
+				ymin=-3, ymax=3,
+				xlabel=$x$, ylabel=$y$,
+				axis equal, 
+				axis on top, 
+				declare function={
+					ex(\t) = \a * cos(\t);
+					ey(\t) = \b * sin(\t);
+					bigx(\t) = \a * cos(\t);
+					bigy(\t) = \a * sin(\t);
+					smallx(\t) = \b * cos(\t);
+					smally(\t) = \b * sin(\t);
+				}
+				]
+				
+				% 1. 绘制椭圆与辅助圆
+				\addplot[domain=0:360, samples=100, blue!60!black, thick] ({ex(x)}, {ey(x)});
+				\addplot[domain=0:360, samples=100, gray!40, dashed] ({bigx(x)}, {bigy(x)}); 
+				\addplot[domain=0:360, samples=100, gray!40, dashed] ({smallx(x)}, {smally(x)}); 
+				
+				% 2. 绘制离心角构造线
+				\pgfmathsetmacro{\px}{\a * cos(\theta)}
+				\pgfmathsetmacro{\py}{\b * sin(\theta)}
+				\pgfmathsetmacro{\ax}{\a * cos(\theta)}
+				\pgfmathsetmacro{\ay}{\a * sin(\theta)}
+				\pgfmathsetmacro{\bx}{\b * cos(\theta)}
+				\pgfmathsetmacro{\by}{\b * sin(\theta)}
+				
+				\addplot[red!70!black, ->] coordinates {(0,0) ({\ax}, {\ay})};
+				\addplot[green!60!black, dashed] coordinates {({\ax}, {\ay}) ({\px}, {\py})};
+				\addplot[green!60!black, dashed] coordinates {({\bx}, {\by}) ({\px}, {\py})};
+				
+				% 3. 标记点与离心角
+				\node[above right] at (axis cs:\ax, \ay) {$A$};
+				\node[below right] at (axis cs:\bx, \by) {$B$};
+				\node[above right] at (axis cs:\px, \py) {$P(a\cos\theta, b\sin\theta)$};
+				
+				\draw[->, thick] (axis cs:0.5,0) arc (0:\theta:0.5);
+				\node[below right] at (axis cs:0.6,0.1) {$\theta$};
+				
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{ctex}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+	
+	\begin{tikzpicture}
+		\begin{scope}[every node/.style={draw=cyan}]
+			\node[text width=4em] (a) {任意角与弧度制、单位圆};
+			\node [right=3em of  a,text width=4em] (b) {任意角的三角函数};
+			\node [right=3em of b,text width=4em] (c) {三角函数的图象和性质};
+			\node [right=3em of c,text width=4em] (d) {简单的三角恒等变换};
+			\node [right=2em of d,] (e) {函数$y=A\sin (\omega x +\varphi)$};
+			\node [right=2em of e,text width=4em] (f) {三角函数模型的简单应用};
+			\node [below=3em of b,xshift=-2em,text width=3em] (b1) {同角三角函数的基本关系式};
+			\node [below=3em of b,xshift=2em,text width=1em] (b2) {诱导公式};
+			\node [below=2em of c,text width=5em] (c1) {周期性、单调性、奇偶性、最大(小)值};
+			\node[below=2em of d,xshift=-3em,text width=1em] (d1){差角余弦公式};
+			\node[below=2em of d,text width=1em] (d2){和差角公式};
+			\node[below=2em of d,xshift=3em,text width=1em] (d3){倍角公式};
+		\end{scope}
+		\begin{scope}[draw=cyan,>=stealth,->]
+			\draw (a)--(b);
+			\draw (b)--(c);
+			\draw (c)--(d);
+			\draw (d)--(e);
+			\draw (e)--(f);
+			\draw (b.south)--++(0em,-1em)-|(b1.north);
+			\draw (b.south)--++(0em,-1em)-|(b2.north);
+			\draw (c.south)--(c1.north);
+			\draw (d.south)--++(0em,-1em)-|(d1.north);
+			\draw (d.south)--++(0em,-1em)-|(d2.north);
+			\draw (d.south)--++(0em,-1em)-|(d3.north);
+		\end{scope}
+		\begin{scope}[draw=cyan,->]
+			
+		\end{scope}
+		
+	\end{tikzpicture}
+	
+	
+	
+	
+	
+	
+	
+\end{document}

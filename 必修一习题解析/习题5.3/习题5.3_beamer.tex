@@ -1,4 +1,4 @@
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,fleqn]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -24,9 +24,9 @@
 
 \title[习题5.3]{习题 5.3　诱导公式}
 \subtitle{复习巩固 \& 综合运用 \& 拓广探索}
-\author{}
+\author[好好学习，天天向上]{}
 \institute{}
-\date{2026-10-16}
+\date{2026-12-28}
 
 \begin{document}
 
@@ -79,10 +79,13 @@
 利用“$360^\circ-\alpha$ 与 $-\alpha$ 终边相同”以及公式三：
 \vspace{0.3em}
 (1) $\sin(360^\circ-\alpha)=\sin(-\alpha)=\alert{-\sin\alpha}$；
+
 \vspace{0.3em}
 (2) $\cos(360^\circ-\alpha)=\cos(-\alpha)=\alert{\cos\alpha}$；
+
 \vspace{0.3em}
 (3) $\tan(360^\circ-\alpha)=\tan(-\alpha)=\alert{-\tan\alpha}$。
+
 \vspace{0.3em}
 \small（即“函数名不变，符号看 $360^\circ-\alpha$ 所在象限”，与公式四一致。）
 \end{tcolorbox}
@@ -100,14 +103,19 @@
 \begin{frame}[t]{复习巩固 3 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 (1) $\sin(\alpha-2\pi)=\sin\alpha$，$\sin(\pi+\alpha)=-\sin\alpha$，$\cos^2(-\alpha)=\cos^2\alpha$。
-\[
-\text{原式}=1+\sin\alpha(-\sin\alpha)-2\cos^2\alpha
-=1-\sin^2\alpha-2\cos^2\alpha
-=\cos^2\alpha-2\cos^2\alpha=\alert{-\cos^2\alpha}.
-\]
+\begin{align*}
+	\text{原式}&=1+\sin\alpha(-\sin\alpha)-2\cos^2\alpha
+	=1-\sin^2\alpha-2\cos^2\alpha
+	=\cos^2\alpha-2\cos^2\alpha\\
+	&=\alert{-\cos^2\alpha}.
+\end{align*}
+
 (2) $\sin(-1071^\circ)=-\sin(3\times360^\circ-9^\circ)=-\sin(-9^\circ)=\sin9^\circ$；
+
 $\sin99^\circ=\sin(90^\circ+9^\circ)=\cos9^\circ$；
+
 $\sin(-171^\circ)=-\sin(180^\circ-9^\circ)=-\sin9^\circ$；
+
 $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 \[
 \text{原式}=\sin9^\circ\cos9^\circ+(-\sin9^\circ)\cos9^\circ=\alert{0}.
@@ -137,11 +145,13 @@ $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 由 $P\!\left(-\dfrac35,\dfrac45\right)$ 在单位圆上，得
 \[
 \cos\alpha=-\frac35,\qquad \sin\alpha=\frac45.
-\]
+\]%
 \vspace{0.3em}
 \textbf{角 $\pi+\alpha$：}\quad $\sin(\pi+\alpha)=-\sin\alpha=\alert{-\dfrac45}$，\ $\cos(\pi+\alpha)=-\cos\alpha=\alert{\dfrac35}$。
+
 \vspace{0.3em}
 \textbf{角 $-\alpha$：}\quad $\sin(-\alpha)=-\sin\alpha=\alert{-\dfrac45}$，\ $\cos(-\alpha)=\cos\alpha=\alert{-\dfrac35}$。
+
 \vspace{0.3em}
 \textbf{角 $\dfrac{\pi}{2}+\alpha$：}\quad $\sin\!\left(\dfrac{\pi}{2}+\alpha\right)=\cos\alpha=\alert{-\dfrac35}$，\ $\cos\!\left(\dfrac{\pi}{2}+\alpha\right)=-\sin\alpha=\alert{-\dfrac45}$。
 \end{tcolorbox}
@@ -200,12 +210,16 @@ $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 \begin{frame}[t]{综合运用 6 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 由 $\sin(\pi+\alpha)=-\sin\alpha=-\dfrac12$，得 $\sin\alpha=\dfrac12$，$|\cos\alpha|=\dfrac{\sqrt3}{2}$。
+
 \vspace{0.3em}
 (1) $\sin(5\pi-\alpha)=\sin(\pi-\alpha)=\sin\alpha=\alert{\dfrac12}$；
+
 \vspace{0.3em}
 (2) $\sin\!\left(\dfrac{\pi}{2}+\alpha\right)=\cos\alpha=\alert{\pm\dfrac{\sqrt3}{2}}$（象限未定，符号不确定）；
+
 \vspace{0.3em}
 (3) $\cos\!\left(\alpha-\dfrac{3\pi}{2}\right)=\cos\!\left(\dfrac{3\pi}{2}-\alpha\right)=-\sin\alpha=\alert{-\dfrac12}$；
+
 \vspace{0.3em}
 (4) $\tan\!\left(\dfrac{\pi}{2}-\alpha\right)=\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}=\alert{\pm\sqrt3}$。
 \end{tcolorbox}
@@ -225,12 +239,16 @@ $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 \begin{frame}[t]{综合运用 7 解答}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 在 $\triangle ABC$ 中 $A+B+C=\pi$，故 $A+B=\pi-C$，$\dfrac{A+B}{2}=\dfrac{\pi}{2}-\dfrac{C}{2}$。
+
 \vspace{0.3em}
 (1) $\cos(A+B)=\cos(\pi-C)=-\cos C$，与 $\cos C$ 一般不等，\alert{不成立}；
+
 \vspace{0.3em}
 (2) $\sin(A+B)=\sin(\pi-C)=\sin C$，\alert{成立}；
+
 \vspace{0.3em}
 (3) $\sin\dfrac{A+B}{2}=\sin\!\left(\dfrac{\pi}{2}-\dfrac{C}{2}\right)=\cos\dfrac{C}{2}$，与 $\sin\dfrac{C}{2}$ 一般不等，\alert{不成立}；
+
 \vspace{0.3em}
 (4) $\cos\dfrac{A+B}{2}=\cos\!\left(\dfrac{\pi}{2}-\dfrac{C}{2}\right)=\sin\dfrac{C}{2}$，与 $\cos\dfrac{C}{2}$ 一般不等，\alert{不成立}。
 \end{tcolorbox}
@@ -241,8 +259,9 @@ $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 \textbf{8.} 已知 $\sin\!\left(\dfrac{\pi}{3}-x\right)=\dfrac13$，且 $0<x<\dfrac{\pi}{2}$，求 $\sin\!\left(\dfrac{\pi}{6}+x\right)$ 和 $\cos\!\left(\dfrac{2\pi}{3}+x\right)$ 的值。
 \end{frame}
 
-\begin{frame}[t]{综合运用 8 解答}
-\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
+\begin{frame}[t]
+	\vspace{-1.5em}
+\begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{综合运用 8 解答}]
 注意到 $\left(\dfrac{\pi}{3}-x\right)+\left(\dfrac{\pi}{6}+x\right)=\dfrac{\pi}{2}$，
 \[
 \sin\!\left(\frac{\pi}{6}+x\right)
@@ -274,7 +293,7 @@ $\sin(-261^\circ)=-\sin(180^\circ+81^\circ)=\sin81^\circ=\cos9^\circ$。
 \end{enumerate}
 \end{frame}
 
-\begin{frame}[t]{拓广探索 9 解答}
+\begin{frame}[t]{拓广探索 9 解答}\vspace{-2em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解：按 $n$ 被 $4$ 除的余数分类}]
 (1)
 \[

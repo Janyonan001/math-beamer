@@ -1,0 +1,409 @@
+\documentclass{article}
+
+\usepackage{tikz}
+
+
+%%%选择题选项的自动排版
+\usepackage{expl3}
+\usepackage{xparse}
+\ExplSyntaxOn   % 开启 LaTeX3 编程环境
+\dim_new:N \l__examzh_choices_column_sep_dim  %声明column_sep变量
+\int_new:N \l__examzh_choices_columns_int    %设定选项的列数columns_int变量
+\tl_new:N \l__examzh_choices_label_pos_tl	%设定标签位置label_pos变量
+\dim_new:N \l__examzh_choices_label_sep_dim	%设定标签sep，label_sep变量
+\dim_new:N \l__examzh_choices_label_width_dim %设定标签宽度label_width变量
+\int_new:N \l__examzh_choices_max_columns_int	%声明选项最大栏数max_columns变量
+
+\keys_define:nn { exam-zh }
+{ choices .meta:nn = { exam-zh / choices } {#1} } 
+%\keys_define:nn {⟨module⟩} {⟨keyval list⟩}
+%choices.meta:nn={<path>}{<keyval list>}
+%⟨key⟩ .choices:nn = {⟨choices⟩} {⟨code⟩}
+%将⟨key⟩设置为一个选择键，并定义一系列⟨choices⟩，这些⟨choices⟩使用⟨code⟩来实现。在⟨code⟩内部，
+%\l_keys_choice_tl将是所做选择的名称，
+%并且\l_keys_choice_int将是⟨choices⟩列表中选择的位置（从1开始索引）
+
+\keys_define:nn { exam-zh / choices }   %定义键
+{
+	column-sep  .dim_set:N = \l__examzh_choices_column_sep_dim ,
+	columns     .int_set:N = \l__examzh_choices_columns_int ,
+	label-pos   .choices:nn =
+	{ auto , top-left , left , bottom }
+	{ \tl_set_eq:NN \l__examzh_choices_label_pos_tl \l_keys_choice_tl } ,
+	label-sep   .dim_set:N = \l__examzh_choices_label_sep_dim ,
+	label-width .dim_set:N = \l__examzh_choices_label_width_dim ,
+	max-columns .int_set:N = \l__examzh_choices_max_columns_int ,
+}
+
+\keys_set:nn { exam-zh / choices }  %设置键
+{
+	column-sep  = 2em ,
+	columns     = 0 ,
+	label-pos   = auto ,
+	label-sep   = .5em ,
+	label-width = 0pt ,
+	max-columns = 4 ,
+}
+
+%\NewDocumentCommand ⟨function⟩ {⟨arg spec⟩} {⟨code⟩} 声明命令
+%<function>是新建命令的名称,<arg spec>是参数指定，常见的有：m,o,O,s等，其中m是必选参数，
+%o是可选参数，O 给定为 O{⟨default⟩}，与 o 类似，但如果未给出值，则返回 ⟨default⟩。
+%s 一个可选的星号，如果存在星号则结果为 \BooleanTrue，否则为 \BooleanFalse.
+
+\NewDocumentCommand \setchoices { m }      %构建命令\setchoices
+{ \keys_set:nn { exam-zh / choices } {#1} }
+
+\dim_new:N \l__examzh_choices_total_width_dim   %声明变量：选项总宽度
+\seq_new:N \l__examzh_choices_seq		%声明变量：选项序列
+
+%\NewDocumentEnvironment {⟨environment⟩} {⟨arg spec⟩}{⟨start code⟩} {⟨end code⟩}
+%声明环境函数。<environment>是环境名称，<arg spec>是参数指定，常用的有o,O{},b，m等
+
+\NewDocumentEnvironment {choices} { O { } +b }
+%O{}是可选参数，大括号内是默认值。
+%b参数表示环境的主体，前缀“+”允许环境主体中有多个段落。
+{
+	\par \nopagebreak
+	% 严格禁止孤行和寡行
+	\int_set:Nn \clubpenalty { 10000 }
+	\int_set:Nn \widowpenalty { 10000 }
+	% 尽量避免在选项中间换行
+	\int_set:Nn \interlinepenalty { 301 }
+	%\setlength\parindent{-2em}
+	\noindent
+	\dim_set_eq:NN \l__examzh_choices_total_width_dim \linewidth 
+	%将total_width_dim设定为行宽。
+	\int_zero:N \l__examzh_choices_columns_int 	%将栏数设置为0
+	\dim_zero:N \l__examzh_choices_label_width_dim	%将label_width设定为0
+	\keys_set:nn { exam-zh / choices } {#1}		%#1是键值列表。
+}
+{
+	%\seq_set_split:Nnn ⟨seq var⟩ {⟨delimiter⟩} {⟨token list⟩}
+	%将⟨凭据表⟩拆分为⟨分隔符delimiter⟩分隔的⟨项⟩，并将结果赋给⟨seq var⟩。
+	%每个⟨item⟩两边的空格被忽略，然后移除一组外括号（如果有的话）
+	\seq_set_split:Nnn \l__examzh_choices_seq { \item } {#2}%这里的#2是环境的主体部分
+	%把环境主体以\item作为分隔符创建序列。
+	
+	\seq_if_empty:NF\l__examzh_choices_seq
+	{ \seq_pop_left:NN \l__examzh_choices_seq \l_tmpa_tl }	
+	%\seq_use:Nn \l__examzh_choices_seq { , }\par %将选项内容列出来。
+	%将第一个\item 前的空内容pop出去，储存在临时变量\l_tmpa_tl中。
+	%这时已将各选项内容做成了sequences(序列)\l__examzh_choices_seq.
+	
+	% 计算标签和选项内容的最大自然宽度
+	\__examzh_choices_calc_max_width:N \l__examzh_choices_seq
+	% label-pos = auto 时自动选择标签位置
+	\__examzh_choices_set_auto_label_pos:
+	% 如果用户没有声明列数，计算合适的列数
+	\int_compare:nNnT { \l__examzh_choices_columns_int } < {1}
+	{ \__examzh_choices_calc_columns: }
+	% 计算每个选项内容的宽度 \l__examzh_choices_item_width_dim
+	\__examzh_choices_calc_item_width:
+	% 输出选项
+	\__examzh_print_choices:N \l__examzh_choices_seq
+}
+
+
+\dim_new:N \l__examzh_choices_item_width_dim
+\dim_new:N \l__examzh_choices_item_min_height_dim
+
+% 计算标签和选项内容的最大宽度，选项内容的最小高度
+% 分别保存到 \l__examzh_choices_label_width_dim 和 \l__examzh_choices_item_width_dim和\l__examzh_choices_item_min_height_dim 
+% #1: \l__examzh_choices_seq
+\cs_new:Npn \__examzh_choices_calc_max_width:N #1
+{
+	\dim_zero:N \l__examzh_choices_item_width_dim      %选项宽度初始值为0
+	\dim_set_eq:NN \l__examzh_choices_item_min_height_dim \c_max_dim  %选项最小高度初始值取最大。
+	%
+	%\seq_map_indexed_inline:Nn ⟨seq var⟩ {⟨inline function⟩}
+	%循环：对⟨seq var⟩中的每个条目应用⟨inline function⟩。
+	%⟨inline函数⟩应该由⟨index⟩的代码组成，该代码接收两个参数，条目索引⟨index⟩（即第一个条目为1%，然后为2，等等）为#1，而⟨item⟩为#2。
+	\seq_map_indexed_inline:Nn #1 	%这里的#1仍然是序列变量\l__examzh_choices_seq.
+	{
+		% 标签
+		\hbox_set:Nn \l_tmpa_box { \int_to_Alph:n {##1} . } %这里##1是seq列表里的项目序号。将条目索引序号转化为大写字母，并放入临时盒子\l_tmpa_box.
+		\dim_set:Nn \l_tmpa_dim { \box_wd:N \l_tmpa_box } %获得盒子宽度，并临时存放在\l_tmpa_dim中。
+		\dim_compare:nNnT   %如果条目序号盒子宽度大于原来的标签宽度则将标签宽度设置为条目序号盒子宽度。
+		{ \l_tmpa_dim } > { \l__examzh_choices_label_width_dim }
+		{ \dim_set_eq:NN \l__examzh_choices_label_width_dim \l_tmpa_dim }
+		% 选项内容
+		\hbox_set:Nn \l_tmpa_box {##2}  %这里##2是seq序列中的项，将选项内容送入盒子\l_tmpa_box。
+		\dim_set:Nn \l_tmpa_dim { \box_wd:N \l_tmpa_box }  %获取盒子宽度，并临时存储在\l_tmpa_dim中。
+		%将获取的盒子宽度与原来的条目内容宽度比较，将较大者存入条目宽度变量
+		\dim_compare:nNnT
+		{ \l_tmpa_dim } > { \l__examzh_choices_item_width_dim }
+		{
+			\dim_set_eq:NN \l__examzh_choices_item_width_dim
+			\l_tmpa_dim
+		}
+		% 找到最小高度，目的是判断是否以图形方式figure mode排版
+		\dim_set:Nn \l_tmpb_dim { \box_ht:N \l_tmpa_box } %获取条目盒子内容高度并临时存入\l_tmpb_dim中
+		\dim_compare:nNnT  %比较盒子条目高度与原来高度，取较小者存入最小高度变量。
+		{ \l_tmpb_dim } < { \l__examzh_choices_item_min_height_dim }
+		{ \dim_set_eq:NN \l__examzh_choices_item_min_height_dim \l_tmpb_dim }
+		\box_clear:N \l_tmpa_box %清空临时盒子。
+	}
+}
+
+
+% 超过这一高度阈值的选项视为插图模式
+% 注意使用 tl
+\tl_new:N \l__examzh_choices_figure_mode_threshold_tl
+\tl_set:Nn \l__examzh_choices_figure_mode_threshold_tl { 2 \baselineskip }
+%baselineskip是一个长度命令，用于指定段落中两个连续行底部之间的最小空间。
+
+\cs_new:Npn \__examzh_choices_set_auto_label_pos: %自动获取标签位置函数定义：
+{
+	\tl_if_eq:NnT \l__examzh_choices_label_pos_tl { auto }
+	{
+		% 若最小高度超过阈值，推测其中包含插图，将标签位置改为底部居中
+		\dim_compare:nNnTF
+		{ \l__examzh_choices_item_min_height_dim } >
+		{ \l__examzh_choices_figure_mode_threshold_tl }
+		{ \tl_set:Nn \l__examzh_choices_label_pos_tl { left } }
+		{ \tl_set:Nn \l__examzh_choices_label_pos_tl { top-left } }
+	}
+}
+
+
+\int_new:N \l__examzh_tmp_int
+
+% 计算选项的合适列数，存到 \l__examzh_choices_columns_int
+\cs_new:Npn \__examzh_choices_calc_columns:
+{
+	% 若标签不在底部，将 label-width 和 label-sep 算进来
+	\tl_if_eq:NnF \l__examzh_choices_label_pos_tl { bottom }
+	{
+		\dim_add:Nn \l__examzh_choices_item_width_dim
+		{ \l__examzh_choices_label_width_dim + \l__examzh_choices_label_sep_dim }
+	}
+	\int_set:Nn \l__examzh_choices_columns_int
+	{
+		%\int_div_truncate:nn {⟨int expr1⟩} {⟨int expr2⟩}
+		%计算两个⟨int expr⟩，然后将第一个值除以第二个值，并将结果舍入到零。
+		%请注意，使用/的除法会舍入到最接近的整数。在两次展开之后，
+		%结果以⟨整数表示⟩的形式留在输入流中。
+		\int_div_truncate:nn
+		{ \l__examzh_choices_total_width_dim + \l__examzh_choices_column_sep_dim }
+		{ \l__examzh_choices_item_width_dim + \l__examzh_choices_column_sep_dim }
+	}
+	\int_compare:nNnTF { \l__examzh_choices_columns_int } = {0}
+	{ \int_set:Nn \l__examzh_choices_columns_int {1} }
+	% 从允许的最大列数开始，每次除以 2，直到行宽允许排下
+	\int_set_eq:NN \l__examzh_tmp_int \l__examzh_choices_max_columns_int
+	\int_while_do:nNnn
+	{ \l__examzh_tmp_int } > { \l__examzh_choices_columns_int } 
+	%比如设定每行最多排四列，计算出结果每行只能排3列，则将设定的最大列数除以2
+	{
+		\int_set:Nn \l__examzh_tmp_int
+		{ \int_div_truncate:nn { \l__examzh_tmp_int } {2} }
+	}
+	\int_set_eq:NN \l__examzh_choices_columns_int \l__examzh_tmp_int
+}
+
+
+% 计算选项的最终宽度，保存到 \l__examzh_choices_item_width_dim
+\cs_new:Npn \__examzh_choices_calc_item_width:
+{
+	\dim_set:Nn \l__examzh_choices_item_width_dim
+	{
+		( \l__examzh_choices_total_width_dim
+		- \l__examzh_choices_columns_int \l__examzh_choices_column_sep_dim
+		+ \l__examzh_choices_column_sep_dim
+		) / \l__examzh_choices_columns_int
+	}
+	% 若标签不在底部，将 label-width 和 label-sep 算进来
+	\tl_if_eq:NnF \l__examzh_choices_label_pos_tl { bottom }
+	{
+		%\dim_sub:Nn ⟨dimension⟩ {⟨dim expr⟩}
+		%从⟨dimension⟩的当前内容中减去⟨dim expr⟩的结果。
+		\dim_sub:Nn \l__examzh_choices_item_width_dim
+		{ \l__examzh_choices_label_width_dim + \l__examzh_choices_label_sep_dim }
+	}
+}
+
+
+\int_new:N \l__examzh_choices_current_col_int
+
+% #1: \l__examzh_choices_seq
+\cs_new:Npn \__examzh_print_choices:N #1
+{
+	\int_zero:N \l__examzh_choices_current_col_int
+	\seq_map_indexed_inline:Nn \l__examzh_choices_seq
+	{
+		\int_incr:N \l__examzh_choices_current_col_int
+		% 当前列号重置为 1
+		\int_compare:nNnT
+		{ \l__examzh_choices_current_col_int } > { \l__examzh_choices_columns_int }
+		{
+			% \par \noindent
+			\newline
+			\int_set:Nn \l__examzh_choices_current_col_int {1}
+		}
+		\int_compare:nNnT { \l__examzh_choices_current_col_int } > {1}
+		{
+			\skip_horizontal:N \l__examzh_choices_column_sep_dim
+			% 增加一点弹性
+			\skip_horizontal:n {0pt plus 1pt minus 1pt}
+		}
+		\__examzh_print_single_choice:nn {##1} {##2}
+	}
+	\par
+}
+
+
+\coffin_new:N \l__examzh_choices_item_coffin
+\coffin_new:N \l__examzh_choices_label_coffin
+
+\cs_new:Npn \__examzh_print_single_choice:nn #1#2
+{
+	% 选项标签
+	\__examzh_choices_make_label_coffin:n {#1}
+	% 选项内容
+	\__examzh_choices_make_item_coffin:n {#2}
+	% 合并选项的标签和内容
+	\str_case:Vn \l__examzh_choices_label_pos_tl
+	{
+		{ top-left }
+		{
+			\coffin_join:NnnNnnnn
+			\l__examzh_choices_item_coffin  {l} {H}
+			\l__examzh_choices_label_coffin {r} {H}  %左上
+			{ - \l__examzh_choices_label_sep_dim }
+			{ 0pt }
+		}
+		{ left }
+		{
+			\coffin_join:NnnNnnnn
+			\l__examzh_choices_item_coffin  {l} {vc}
+			\l__examzh_choices_label_coffin {r} {vc} %居中左右对齐
+			{ - \l__examzh_choices_label_sep_dim }
+			{ 0pt }
+		}
+		{ bottom }
+		{
+			\coffin_join:NnnNnnnn
+			\l__examzh_choices_item_coffin  {hc} {b}
+			\l__examzh_choices_label_coffin {hc} {t} %居中上下对齐
+			{ 0pt }
+			% { - \l__examzh_choices_label_sep_dim }
+			{-5pt }
+		}
+	}
+	% 输出合并后
+	\coffin_typeset:Nnnnn \l__examzh_choices_item_coffin {l} {H} {0pt} {0pt}
+	\coffin_clear:N \l__examzh_choices_item_coffin
+	\coffin_clear:N \l__examzh_choices_label_coffin
+}
+
+% 将标签内容存入 coffin
+\cs_new:Npn \__examzh_choices_make_label_coffin:n #1
+{
+	\hcoffin_set:Nn \l__examzh_choices_label_coffin
+	{
+		\vcoffin_set:Nnn \l_tmpa_coffin
+		{ \l__examzh_choices_label_width_dim }
+		{ \noindent \hfill \int_to_Alph:n {#1} . \strut }
+		\coffin_typeset:Nnnnn \l_tmpa_coffin {l} {T} {0pt} {0pt}
+		\coffin_clear:N \l_tmpa_coffin
+	}
+}
+
+\bool_new:N \l__examzh_choices_figure_mode_bool
+
+% 将选项内容存入 coffin
+\cs_new:Npn \__examzh_choices_make_item_coffin:n #1  %#1为选项内容
+{
+	\hcoffin_set:Nn \l__examzh_choices_item_coffin
+	{
+		% 优先尝试使用 hbox，这是因为在 \vcoffin_set 外部能保留原来的 \linewidth 和
+		% \textwidth，方便用户在 \includegraphics 中使用
+		\hbox_set:Nn \l_tmpa_box {#1}
+		% 若盒子的自然高度大于 2 行，且深度为 0pt，设置为插图模式
+		\bool_lazy_and:nnT
+		%\bool_lazy_and:nnTF {⟨boolexpr1⟩} {⟨boolexpr2⟩} {⟨true code⟩} {⟨false code⟩}
+		%在两个布尔表达式之间实现“与”操作，如果两者都为真，则为真
+		{
+			\dim_compare_p:nNn { \box_ht:N \l_tmpa_box } >
+			{ \l__examzh_choices_figure_mode_threshold_tl }
+		}
+		{ \dim_compare_p:nNn { \box_dp:N \l_tmpa_box } < { 1pt } }
+		{ \bool_set_true:N \l__examzh_choices_figure_mode_bool }
+		
+		\vcoffin_set:Nnn \l_tmpa_coffin
+		{ \l__examzh_choices_item_width_dim }
+		{
+			\dim_set_eq:NN \parskip \c_zero_dim
+			\dim_set_eq:NN \parindent \listparindent
+			\noindent
+			% \strut
+			% 若标签在底部，将图片居中对齐。
+			\tl_if_eq:NnT \l__examzh_choices_label_pos_tl { bottom }
+			{ \centering }
+			\dim_compare:nNnTF
+			{ \box_wd:N \l_tmpa_box } > { \l__examzh_choices_item_width_dim }
+			{ #1 }
+			{ \box_use_drop:N \l_tmpa_box }
+			%\box_use_drop:N ⟨box⟩
+			%将⟨box⟩的当前内容插入到当前列表中以供排版，然后删除该框的内容。
+			
+			% 使用 \strut 将行距撑开，防止跟下一行选项的间距过小
+			\mode_if_horizontal:T { \strut }
+		}
+		\dim_set:Nn \l_tmpa_dim { \coffin_ht:N \l_tmpa_coffin }
+		\bool_if:NT \l__examzh_choices_figure_mode_bool
+		{
+			\coffin_set_horizontal_pole:Nnn \l_tmpa_coffin {T}
+			{ \l_tmpa_dim - 0.7 \baselineskip }
+		}
+		\coffin_typeset:Nnnnn \l_tmpa_coffin {l} {T} {0pt} {0pt}
+		\coffin_clear:N \l_tmpa_coffin
+	}
+}
+\ExplSyntaxOff  % 关闭 LaTeX3 编程环境
+\begin{document}
+	\begin{choices}
+		\item adbgggggggggggggggggggggggggg
+		\item addgggggggggggggggggggggggggg
+		\item dfld
+		\item djsf
+	\end{choices}
+	
+	\vspace{3em}
+
+	\ExplSyntaxOn
+	% 设置水平与垂直排版盒子
+	\coffin_new:N\l_tmpc_coffin
+	\hcoffin_set:Nn \l_tmpc_coffin 
+		{
+			\vcoffin_set:Nnn \l_tmpa_coffin {5em}
+	    	{
+	    	\noindent
+			\tikz\fill[red!20] (0,0) rectangle (5em,5em);}
+			\coffin_typeset:Nnnnn \l_tmpa_coffin {l}{b}{0em}{0pt}
+		    } 
+		
+	\vcoffin_set:Nnn \l_tmpb_coffin { 5em } 
+	{ \color_select:n {black!30} \noindent \rule[0ex]{5em}{5em} }
+	
+	% 添加水平杆
+	\coffin_set_horizontal_pole:Nnn \l_tmpc_coffin { A } { \coffin_ht:N\l_tmpc_coffin -1em }
+%	 调试输出各handle位置
+	\begin{choices}%[label-pos=bottom]
+	\item . \coffin_display_handles:Nn \l_tmpc_coffin { red }
+%	. \rule{6em}{0ex}  %水平支撑
+	\item . \coffin_display_handles:Nn \l_tmpb_coffin { blue }
+	\end{choices}
+	\int_from_alph:n{h}%把字母转化为数字，大小写字母的效果 
+	\par
+	\vspace{1cm}
+	\coffin_join:NnnNnnnn 
+	\l_tmpc_coffin {r} {b} 
+	\l_tmpb_coffin {l} {b}
+	{0pt} {0pt}
+	\coffin_typeset:Nnnnn \l_tmpc_coffin { l } {b}{0pt}{0pt}  
+	\int_div_truncate:nn {5}{5}
+	
+	\ExplSyntaxOff
+	
+\end{document}

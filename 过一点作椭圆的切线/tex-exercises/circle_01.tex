@@ -3,6 +3,9 @@
 \usepackage{xcolor}
 \usepackage{tkz-euclide}
 \usepackage{tkz-elements}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
 \usepackage{ctex}
 
 \begin{document}
@@ -41,7 +44,6 @@ thick](PA.path)
 
 \end{tikzpicture}
 
-<<<<<<< HEAD
 
 \directlua{
 init_elements()
@@ -312,48 +314,267 @@ cyan](PA.curve)
 \tkzLabelPoints[above](U,V)
 \tkzDrawLine[](U,V)
 \end{tikzpicture}
-\end{document}
-=======
-%\directlua{
-%init_elements()
-%z.A = point(-2, -1)
-%z.B = point(4, 0)
-%z.F = point(1, 3)
-%L.dir = line(z.A, z.B)
-%CO.PA = conic(z.F, L.dir, 1)
-%PA.curve = CO.PA:points(-4, 3, 50)
-%z.K = CO.PA.K
-%z.S = CO.PA.vertex
-%L.AF = line(z.A, z.F)
-%L.BF = line(z.B, z.F)
-%z.U = intersection(CO.PA, L.AF) --[[直线AF与抛物线的交点为z.U]]
-%z.V = intersection(CO.PA, L.BF)
-%--[[下面一行和前面的内容重复]]
-%--[[part = CO.PA:points(-4, 3, 50)]]
-%z.HU = L.dir:projection(z.U) --[[z.HU是z.U在准线上的投影]]
-%z.HV = L.dir:projection(z.V)
-% ta = tkz.length(z.HU, z.K) --[[ta是点z.HU到点z.K的距离，用来构造抛物线上z.U和z.V之间的曲线]]
-%local tb = tkz.length(z.HV, z.K)
-%PA.curvered = CO.PA:points(-ta, tb, 20)
-%format = string.char(37) .. ".2f" --[[格式输出]]
-%% format = "\\percentchar" .. ".2f" --[[这种写法错误]]
-%}
+
 \directlua{
 init_elements()
-dofile("parabola.lua")}
-\begin{tikzpicture}
-	\tkzGetNodes
-	\tkzDrawCoordinates[smooth,->](PA.curve)
-	\tkzDrawCoordinates[smooth,red,
-	thick](PA.curvered)
-	\tkzDrawLines(A,B K,F)
-	\tkzDrawPoints(A,B,F,K,S,HU,HV)
-	\tkzDrawPoints[red](U,V)
-	\tkzLabelPoints[red](U,V)
-	\tkzLabelPoints(A,B,F,K,S,HU,HV)
-	\tkzDrawSegments[dashed,cyan](F,A F,B U,HU V,HV)
-	\tkzText[color=red,below=1em](HU){\tkzUseLua{string.format(format,ta)}}
+z.F = point(1, -1)
+z.G = point(4, 3)
+z.M = point(2, 4)
+z.C = tkz.midpoint(z.F, z.G)
+local a = (tkz.length(z.F, z.M) + tkz.length(z.G, z.M)) / 2
+CO.EL = conic(EL_bifocal(z.F, z.G, z.M))
+PA.curve = CO.EL:points(0, 1, 100)
+L.dir = CO.EL.directrix
+z.K = CO.EL.K
+z.Kp = z.C:symmetry(z.K)
+z.u, z.v = CO.EL.minor_axis:get()
+z.r, z.s = CO.EL.directrix:get()}
+\begin{tikzpicture}[scale = .5]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzDrawLines[add = .5 and .5](K,K' u,v r,s)
+\tkzDrawSegments[dashed](M,F M,G)
+\tkzDrawPoints(C,F,K,K',G,M)
+\tkzLabelPoints(C,F,K,K',G,M)
 \end{tikzpicture}
-	
+
+\directlua{
+init_elements()
+z.C = point(1, -1)
+z.V = point(4, 3)
+z.W = (z.C - z.V):orthogonal(3):at(z.C)
+local a = tkz.length(z.C, z.V)
+local b = tkz.length(z.C, z.W)
+local c = math.sqrt(a ^ 2 - b ^ 2)
+local e = c / a
+axis = line(z.C, z.V)
+% foci
+z.F = axis:report(c, z.C)
+z.G = z.C:symmetry(z.F)
+% directrix
+z.K = axis:report(b ^ 2 / c, z.F)
+z.Kp = axis:report(-b ^ 2 / c, z.G)
+% major_axis
+z.u = (z.C - z.K):orthogonal(2):at(z.K)
+z.v = (z.C - z.K):orthogonal(-2):at(z.K)
+L.dir = line(z.u, z.v)
+% axis:ortho_from (z.K)
+z.r = (z.C - z.Kp):orthogonal(2):at(z.Kp)
+z.s = (z.C - z.Kp):orthogonal(-2):at(z.Kp)
+% CO = conic(z.F,L.dir,e)
+CO.EL = conic(EL_points(z.C, z.V, z.W))
+PA.curve = CO.EL:points(0, 1, 100)}
+\begin{tikzpicture}[gridded]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzDrawLines(u,v r,s K,K')
+\tkzDrawLine(C,V)
+\tkzDrawPoints(V,W,C,F,K,K',G)
+\tkzLabelPoints(V,W,C,F,K,K',G)
+\end{tikzpicture}
+
+\directlua{
+z.A = point(0, 0)
+z.B = point(6, 0)
+z.C = point(1, 5)
+T.ABC = triangle(z.A, z.B, z.C)
+z.H = T.ABC.orthocenter
+z.O = T.ABC.circumcenter
+T.orthic = T.ABC:orthic()
+z.K = T.ABC:symmedian_point()
+z.Ha, z.Hb, z.Hc = T.orthic:get()
+z.a, z.b, z.c = T.ABC:tangential():get()
+z.p, z.q, z.r = T.ABC:circumcevian(z.H):get()
+z.Sa, z.Sb = z.K:symmetry(z.Ha,z.Hb)
+local coefficients = search_ellipse("Ha", "Hb", "Hc", "Sa", "Sb")
+local center, ra, rb, angle = ellipse_axes_angle(coefficients)
+CO.EL = conic(EL_radii(center, ra, rb, angle))
+% or CO.EL = conic(EL_radii(ellipse_axes_angle(coefficients)))
+PA.curve = CO.EL:points(0, 1, 100)}
+\begin{center}
+\begin{tikzpicture}[gridded,scale =1.20]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,red](PA.curve)
+\tkzDrawPolygons[red](A,B,C)
+\tkzDrawPoints(A,B,C,K,Ha,Hb,Hc)
+\tkzDrawSegments[red](C,Hc B,Hb A,Ha)
+\tkzDrawPolygons[blue](Ha,Hb,Hc)
+\tkzLabelPoints(A,B)
+\tkzLabelPoints[above](C)
+\tkzLabelPoints[font=\small,left](Hb)
+\tkzLabelPoints[font=\small](Hc)
+\tkzLabelPoints[font=\small](Ha)
+\end{tikzpicture}
+\end{center}
+
+\directlua{
+init_elements()
+CO.EL = conic(EL_from_equation(5, 4, 8, -32, -56, 80))
+z.W = CO.EL.center
+z.V = CO.EL.vertex
+z.Fa = CO.EL.Fa
+z.Fb = CO.EL.Fb
+PA.curve = CO.EL:points(0, 1, 100)
+}
+\begin{center}
+\begin{tikzpicture}[gridded]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,red,thick](PA.curve)
+\tkzDrawSegment[blue](W,V)
+\tkzDrawPoints(W,V,Fa,Fb)
+\tkzLabelPoints(W,Fa,Fb)
+\tkzLabelPoints[right](V)
+\end{tikzpicture}
+\end{center}
+
+\begin{tikzpicture}
+    % 定义椭圆参数
+    \def\a{3}
+    \def\b{2}
+    % 定义点P的参数角 (例如 30度)
+    \def\theta{30}
+    
+    \begin{axis}[
+        width=10cm, height=7cm,
+        axis lines=center,
+        xmin=-4, xmax=4,
+        ymin=-3, ymax=3,
+        xtick={-3,-2,-1,1,2,3},
+        ytick={-2,-1,1,2},
+        xticklabel style={fill=white, inner sep=1pt,outer sep=0pt},
+        axis on top = true,% 图层机制，坐标轴在图形上方。
+        xlabel=$x$, ylabel=$y$,
+        axis equal, % 保证x,y轴比例一致，几何形状不失真
+        declare function={
+            ellipse_x(\t) = \a * cos(\t);
+            ellipse_y(\t) = \b * sin(\t);
+        }
+    ]
+    
+    % 1. 绘制椭圆
+    \addplot[domain=0:360, samples=100, blue!60!black, thick] 
+        ({ellipse_x(x)}, {ellipse_y(x)});
+        
+    % 2. 计算 P 和 Q 的坐标 (Q的参数角为 \theta + 90)
+    \pgfmathsetmacro{\px}{\a * cos(\theta)}
+    \pgfmathsetmacro{\py}{\b * sin(\theta)}
+    \pgfmathsetmacro{\qx}{\a * cos(\theta + 90)}
+    \pgfmathsetmacro{\qy}{\b * sin(\theta + 90)}
+    
+    % 3. 绘制共轭半径 OP 和 OQ
+    \addplot[red, thick, ->] coordinates {(0,0) ({\px}, {\py})} node[above right] {$P$};
+    \addplot[red, thick, ->] coordinates {(0,0) ({\qx}, {\qy})} node[above left] {$Q$};
+    
+    % 4. 绘制过 P 点的切线 (验证平行于 OQ)
+    % 切线方程: (x0*x)/a^2 + (y0*y)/b^2 = 1
+    % 转化为斜截式: y = (-b^2*x0)/(a^2*y0) * x + b^2/y0
+    \pgfmathsetmacro{\ktan}{- (\b^2 * \px) / (\a^2 * \py)}% 切线斜率
+    \pgfmathsetmacro{\btan}{\b^2 / \py}% 切线截距
+    
+    % 取切线上两点绘制线段
+    \pgfmathsetmacro{\txa}{\px - 1.5}
+    \pgfmathsetmacro{\tya}{\ktan * \txa + \btan}
+    \pgfmathsetmacro{\txb}{\px + 1.5}
+    \pgfmathsetmacro{\tyb}{\ktan * \txb + \btan}
+    
+    \addplot[green!60!black, dashed, thick] coordinates {({\txa}, {\tya}) ({\txb}, {\tyb})};
+    
+    % 标记原点
+    \node[below left] at (axis cs:0,0) {$O$};
+    
+    \end{axis}
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+    % 定义参数
+    \def\a{3} % 长半轴
+    \def\b{2} % 短半轴
+    \def\theta{40} % 离心角 (度)
+    
+    \begin{axis}[
+        width=10cm, height=7cm,
+        axis lines=center,
+        xmin=-4, xmax=4,
+        ymin=-3, ymax=3,
+        xlabel=$x$, ylabel=$y$,
+        axis equal, % 确保几何形状不失真
+        axis on top, % 确保坐标轴在最上层
+        declare function={
+            % 定义椭圆参数方程
+            ex(\t) = \a * cos(\t);
+            ey(\t) = \b * sin(\t);
+            % 定义辅助圆
+            bigx(\t) = \a * cos(\t);
+            bigy(\t) = \a * sin(\t);
+            smallx(\t) = \b * cos(\t);
+            smally(\t) = \b * sin(\t);
+        },
+        after end axis/.code={\node at (axis cs:\px, \py) 
+        [below,anchor = west] {$P(a\cos\theta, b\sin\theta)$};},% 使用after end axis在绘制完所有图形后标记点P，而不被剪切。
+    ]
+    
+    % 1. 绘制椭圆与辅助圆
+    \addplot[domain=0:360, samples=100, blue!60!black, thick] ({ex(x)}, {ey(x)});
+    \addplot[domain=0:360, samples=100, gray, dashed] ({bigx(x)}, {bigy(x)}); % 大圆
+    \addplot[domain=0:360, samples=100, gray, dashed] ({smallx(x)}, {smally(x)}); % 小圆
+    
+    % 2. 绘制离心角构造线
+    \pgfmathsetmacro{\px}{\a * cos(\theta)}
+    \pgfmathsetmacro{\py}{\b * sin(\theta)}
+    \pgfmathsetmacro{\ax}{\a * cos(\theta)}
+    \pgfmathsetmacro{\ay}{\a * sin(\theta)}
+    \pgfmathsetmacro{\bx}{\b * cos(\theta)}
+    \pgfmathsetmacro{\by}{\b * sin(\theta)}
+    
+    % 射线 OA
+    \addplot[red!70!black, ->] coordinates {(0,0) ({\ax}, {\ay})};
+    % 投影线 A -> P
+    \addplot[green!60!black, dashed] coordinates {({\ax}, {\ay}) ({\px}, {0})};
+    % 投影线 B -> P
+    \addplot[green!60!black, dashed] coordinates {({\px}, {\py}) ({0}, {\py})};
+    \addplot[green!60!black, dashed] coordinates {({\bx}, {\by}) ({\bx}, {0})};
+    % 3. 标记点
+    \node[above right] at (axis cs:\ax, \ay) {$A$};
+    \node[below ] at (axis cs:\bx, \by) {$B$};
+    %\node[below,anchor=west] at (axis cs:\px, \py) {$P(a\cos\theta, b\sin\theta)$};
+    
+    % 标记离心角
+    \draw[->, thick] (axis cs:0.5,0) arc (0:\theta:0.5);
+    \node[below right] at (axis cs:0.6,0.5) {$\theta$};
+    
+    \end{axis}
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(-2, -1)
+z.B = point(4, 0)
+L.AB = line(z.A, z.B)
+z.F = point(0, -3)
+CO.HY
+= conic(z.F, L.AB, 2)
+curve= CO.HY:points(-5, 5, 50)
+curveb = CO.HY:points(-5, 5, 50, "swap")% "swap " 要记得加引号
+z.K = CO.HY.K
+z.S = CO.HY.vertex
+z.O = CO.HY.center
+z.X = CO.HY:point(1)
+L.A1, L.A2 = CO.HY:asymptotes()
+z.u1, z.v1 = L.A1:get()
+z.u2, z.v2 = L.A2:get()
+}
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,cyan](curve)
+\tkzDrawCoordinates[smooth,cyan](curveb)
+\tkzDrawPoint[mark=ball,ball color=red](X)
+\tkzDrawLines[purple](A,B F,K)
+\tkzDrawLines[red,thick,add=0 and 1](u1,v1 u2,v2)
+\tkzDrawPoints(A,B,F,K,S)
+\tkzLabelPoints(A,B,F,K,S)
+\end{tikzpicture}
+
+
+
 \end{document}
->>>>>>> 9d5d8900df88980951291f40140d66d7247dc9de

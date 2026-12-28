@@ -1,0 +1,342 @@
+\documentclass[a4paper]{article}
+\usepackage{tikz}
+\usepackage{ctex}
+\usetikzlibrary{intersections,calc,quotes,arrows.meta,angles}
+
+
+\begin{document}
+	
+	
+	\begin{tikzpicture}[thick,magenta]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2.5,0) -- (2.5,0) node[below] {$x$};
+			\draw (0,-1.5) -- (0,2) node[left] {$y$};
+			\coordinate[label=below right:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw[name path=ellipse 1] (0,0) ellipse ({sqrt(3)} and 1);
+		\draw [name path= line 1,domain=-2.5:.5] plot (\x,{sqrt(6)*\x/3+3/2});
+		\fill[name intersections={of=line 1 and ellipse 1,by={M,N}}]
+		(M) circle (1pt) node[above left]{$M$}
+		(N) circle (1pt) node[above]{$N$};
+		\fill (0,-1) circle(1pt) coordinate["below right:$A$"](A);
+		\draw[thin,dashed] (M)-- (A) -- (N);
+		
+	\end{tikzpicture}
+	
+	
+		\begin{tikzpicture}[thick,magenta]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-1,0) -- (4,0) node[below] {$x$};
+			\draw (0,-3) -- (0,3) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw[domain=-2.6:2.6,name path= line 2] plot({pow(\x,2)/2},\x);
+		\path[name path=line 1] (2.5,{sqrt(5)}) --(0,0)-- +([turn]90:3cm) ; 
+		\fill [name intersections={of = line 1 and line 2,name=i}] foreach \x/\y/\c in {1/ /right ,2/A/above,3/B/below} {(i-\x) circle(1pt) coordinate["\c:$\y$"]};
+		\draw (i-1) -- (i-2) --(i-3)--cycle;
+		
+	\end{tikzpicture}
+
+	
+	\begin{tikzpicture}[thick,magenta,scale=2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	
+	\begin{scope}[rotate around={45:(0,0)},cyan]
+	\draw[rotate around x=180] (1,0) arc(0:180:1 and  2);
+	\draw (1,0) arc(0:180:1 );
+	\end{scope}
+	
+	\begin{scope}[rotate around ={90:(0,0)}]
+		\begin{scope}[rotate around={45:(0,0)}]
+			\draw[rotate around x=180] (1,0) arc(0:180:1 and  2);
+			\draw (1,0) arc(0:180:1 );
+		\end{scope}
+	\end{scope}
+	\draw (1,2) --(2,4) --(3,1) --cycle;
+	\draw[rotate around y=180] (1,2) --(2,4) --(3,1) --cycle;
+\end{tikzpicture}
+
+	\begin{tikzpicture}[thick,magenta,scale=2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw[rotate around={-45:(1,0)}] (1,0) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,1)}] (0,1) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={-45:(-1,0)}](-1,0) arc(-180:0:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,-1)}](0,-1) arc(-180:0:{sqrt(2)/2} and  2);
+\end{tikzpicture}
+
+	\begin{tikzpicture}[thick,magenta,scale=2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw[rotate around={-45:(1,0)}] (1,0) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,1)}] (0,1) arc(0:180:{sqrt(2)/2} and  2);
+	\draw[rotate around={-45:(-1,0)}](-1,0) arc(-180:0:{sqrt(2)/2} and  2);
+	\draw[rotate around={45:(0,-1)}](0,-1) arc(-180:0:{sqrt(2)/2} and  2);
+\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,magenta,scale=2]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (2,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (1,0) arc(-45:135:{sqrt(2)/2}) ;
+		\draw[rotate around x=180] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+		\draw[rotate around y=180] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+		\draw[rotate around={180:(0,0)}] (1,0) arc(-45:135:{sqrt(2)/2}) ;
+		\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+		{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,magenta,scale=2]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (2,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (1,0)  foreach \x in {-45,45,135,-135}{arc(\x:\x+180:{sqrt(2)/2})};		
+		\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+		{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+	\end{tikzpicture}
+	
+\begin{tikzpicture}[thick,magenta,scale=2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2,0) -- (2,0) node[below] {$x$};
+		\draw (0,-2) -- (0,2) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw (1,0) arc(-45:135:{sqrt(2)/2}) 
+		arc(45:225:{sqrt(2)/2})
+		arc(135:315:{sqrt(2)/2})
+		arc(-135:45:{sqrt(2)/2});
+	\foreach \x/\y in {45/1,135/2,225/3,-45/4}
+	{\fill (\x:{sqrt(2)/2}) circle(1pt) coordinate [label=\x:$C_\y$];}
+\end{tikzpicture}
+
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-1,0) -- (4.5,0) node[below] {$x$};
+		\draw (0,-3) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw [domain=-2.5:2.5] plot ({1/2*pow(\x,2)},\x)	;
+	\draw [domain=-.5:3,cyan] plot (\x,{sqrt(2)/2*(\x+1)}) ;
+	\draw [domain=.5:3,cyan] plot (\x,{-sqrt(2)*(\x-2)});
+	\fill (1/2,0) circle(1.5pt) coordinate["$F$"below](F);
+	\fill (1,{sqrt(2)}) circle(1.5pt) coordinate["above:$M$" ](M);
+	\fill (2,0) circle (1.5pt) coordinate["below:$N$"] (N);
+	\draw (F) -- (M) -- +(2,0) coordinate["above:$H$"] (H);
+	\end{tikzpicture}
+
+
+
+	\begin{tikzpicture}[scale=2];
+		
+		\draw[help lines] (0,0) grid (3,2);
+		\pgfsetlinewidth{2pt}
+		\pgfsetstrokecolor{red}
+		\pgfsetfillcolor{blue!20}
+		\pgfpathmoveto{\pgfpointorigin}
+		\pgfpathlineto{\pgfpoint{0cm}{1cm}}
+		\pgfpatharc{180}{90}{.5cm}
+		\pgfpathlineto{\pgfpoint{2cm}{1.5cm}}
+		\pgfpatharc{90}{-45}{.5cm}
+		\pgfpathclose
+		\pgfusepath{fill,stroke}
+		\fill[blue] (0,0) circle(1pt) node[label=-90:{(0,0)}]{};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[scale=2]
+		\draw[help lines] (-1,-1) grid (4,3);
+		\fill (0,0) circle(1pt) coordinate[label=below:${(0,0)}$](O);
+		\pgfsetlinewidth{2pt}
+		\pgfsetfillcolor{red!20}
+		\pgfpathmoveto{\pgfpointpolar{60}{3cm and 2cm}}
+		\pgfpatharcto{3cm}{2cm}{0}{0}{0}{\pgfpoint{3cm}{0cm}}
+		\pgfpathlineto{\pgfpointorigin}
+		\pgfpathclose
+		\pgfusepath{stroke,fill}
+		
+		\pgfsetstrokecolor{cyan}
+		\pgfpathmoveto{\pgfpointpolar{0}{2cm and 1.5cm }}
+		\pgfpatharc{0}{90} {2cm and 1.5cm}
+		\pgfusepath{stroke}
+		
+	\end{tikzpicture}
+	
+	
+	\begin{tikzpicture}[scale=5]
+		\pgfsetlinewidth{2pt}
+		\fill (0,0) circle(.5pt) coordinate[label=-130:start] (O);
+		\fill (20pt,10pt) circle(.5pt) coordinate[label=30:end] (O);
+		% Flags 0 0: red 小弧 逆时针
+		\pgfsetstrokecolor{red}
+		\pgfpathmoveto{\pgfpointorigin}
+		\pgfpatharcto{20pt}{10pt}{0}{0}{0}{\pgfpoint{20pt}{10pt}}
+		\pgfusepath{stroke}
+		% Flags 0 1: blue 小弧 顺时针
+		\pgfsetstrokecolor{blue}
+		\pgfpathmoveto{\pgfpointorigin}
+		\pgfpatharcto{20pt}{10pt}{0}{0}{1}{\pgfpoint{20pt}{10pt}}
+		\pgfusepath{stroke}
+		% Flags 1 0: orange  大弧 逆时针
+		\pgfsetstrokecolor{orange}
+		\pgfpathmoveto{\pgfpointorigin}
+		\pgfpatharcto{20pt}{10pt}{0}{1}{0}{\pgfpoint{20pt}{10pt}}
+		\pgfusepath{stroke}
+		% Flags 1 1: black 大弧 顺时针
+		\pgfsetstrokecolor{black}
+		\pgfpathmoveto{\pgfpointorigin}
+		\pgfpatharcto{20pt}{10pt}{0}{1}{1}{\pgfpoint{20pt}{10pt}}
+		\pgfusepath{stroke}
+	\end{tikzpicture}
+	
+	
+	%任意截取椭圆上的弧
+	\begin{tikzpicture}
+		\draw[black!10] (-3,-3) grid (3,3);
+		\coordinate (O) at (0,0);
+		\draw[name path=l1] (0,0) ellipse (2 and 1);
+		\path[name path=l2] (0,0) -- (-30:3);
+		\fill [name intersections={of= l1 and l2,by={A}}] (A) circle(2pt);
+		\path 
+			let \p1=(A),\n1={2*\y1/\x1}
+			in 	
+				\pgfextra
+				\xdef\rato{2*\y1/\x1}
+				\endpgfextra;
+				%使用\pgfextra命令，可以将某些值、坐标转存到一些宏中，可以用在其它地方,使用\xdef定义的宏可以用在其它路径中或环境外。
+		\draw [red,thick,fill=red!20,fill opacity=.5,] 	
+			(0,0)-- (A) arc (atan(\rato):atan(\rato)+90:2cm and 1cm) --cycle;
+				%椭圆上一点(x_0,y_0)	对应的参数角度=arctan(ay_0/bx_0).	
+		\draw [blue,thick,fill=blue!20,fill opacity=.5,] 			
+			 ([xshift=1cm]0,0)-- ([xshift=1cm]A) arc (atan(\rato):atan(\rato)+90:2cm and 1cm) --cycle; 
+		\node at (0,-2) {\rato};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[rotate = 30]
+		\draw [name path=p1] (0,0) ellipse (2 and 1);
+		\draw [name path=p2] (2.5,-1.3) ellipse (2 and 1);
+		\path [name intersections={of=p1 and p2,by={A,B}}];
+		\coordinate (A') at($(A)-(2.5,-1.3)$);
+		\coordinate (B') at($(B)-(2.5,-1.3)$);
+		\draw [red,line width=2pt]
+		let \p1=(A), \p2=(B)
+		in
+		(A) arc [start angle={atan((2*\y1)/\x1)}, end angle={atan((2*\y2)/\x2)+360},
+		x radius=2cm, y radius=1cm];
+		\draw [cyan,line width=2pt]
+		let \p1=(A), \p2=(B)
+		in
+		(A) arc [start angle={atan(2*\y1/\x1)}, end angle={atan(2*\y2/\x2)},
+		x radius=2cm, y radius=1cm];
+		\draw [green,line width=2pt]
+		let \p1=(A'), \p2=(B')
+		in
+		(A) arc [start angle={atan2(2*\y1,\x1)}, end angle={atan2(2*\y2,\x2)-360},
+		x radius=2cm, y radius=1cm];
+		\draw [orange,line width=2pt]
+		let \p1=(A'), \p2=(B')
+		in
+		(A) arc [start angle={atan2(2*\y1,\x1)}, end angle={atan2(2*\y2,\x2)},
+		x radius=2cm, y radius=1cm];
+		\fill (A) circle (2pt) node [right] {$A$}
+		(B) circle (2pt) node [right] {$B$};
+		
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,magenta,baseline={(0,0)}]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (3,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2.5) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (-1/2,-1.5) -- (-1/2,2);
+		
+		\fill (1/2,0)   circle(1.5pt) coordinate["$F$"{below right,label distance=-3pt}] (F);
+		\draw[domain=-2:2,name path=parabola 1] plot ({pow(\x,2)/2},\x);
+		\draw[domain=-1.2:2.2,name path=line 1] plot (\x/2+.5,\x);
+		\fill[name intersections={of=parabola 1 and line 1,by={A,B}}]
+		(A) circle(1.5pt)node[right] {$A$} 
+		(B) circle(1.5pt)node[above left=-3pt]{$B$};
+		\coordinate ["$C$"right] (C) at ($(B)!1/2!(A)$);		
+		\path let \p1=(A),\p2=(B),\p3=(C)
+			in
+			coordinate["$A'$"left] (A') at (-0.5,\y1) 
+			coordinate["$B'$"left] (B') at (-.5,\y2) 
+			coordinate["$C'$"left] (C') at (-.5,\y3) ;	
+				
+		\coordinate ["$K$"below left](K) at (-.5,0);
+		
+		\fill (C) circle(1.5pt);
+		\fill (K) circle(1.5pt);		
+		\draw (B)--(B') (A) -- (A');
+		\draw[cyan!80!blue]  (C)--(C');
+		\coordinate (G) at (3,0);
+		\pic[at=(F),draw=cyan,"$\alpha$",angle radius=2.5mm,angle eccentricity=1.5] {angle=G--F--B};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (2,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (-1,-2) -- (-1,2);
+		\fill (1,0) circle(1.5pt)node[below]{$F$};
+		\draw[domain=-2:2] plot ({pow(\x,2)/4},\x);
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-3,0) -- (3.8,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+	\draw[domain=-pi/4:pi/4,samples=50] plot (\x r:{(sqrt(8*cos(2*\x r))) });
+	\draw[domain=-pi/4:pi/4,samples=50] plot (\x r:{-(sqrt(8*cos(2*\x r))) });
+	\fill (2,0) circle(1.5pt)node[below]{$F_2$};
+	\fill (-2,0) circle(1.5pt)node[below]{$F_1$};
+	\end{tikzpicture}
+	
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-0.5,0) -- (3.8,0) node[below] {$x$};
+		\draw (0,-.5) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\coordinate ["$A$"below](A) at (2,0);
+	\coordinate ["$B$"right](B) at (3,1);
+	\coordinate ["$C$"above](C) at (2,2);
+	\coordinate ["$D$"left](D) at (1,1);
+	\draw (A)--(B)--(C)--(D)--cycle;	
+\end{tikzpicture}
+
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2.5,0) -- (3,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2.5) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\path let \n1={sqrt(3)},\n2=1,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2);
+		\fill (0,-1) circle(1.5pt) node[label=below right:$A$]{};
+		\draw[name path=line1] (.5,{1.5+sqrt(6)/6}) -- (-2.5,{-5*sqrt(6)/6+1.5});
+		\fill [name intersections={of=ellipse1 and line1,by={M,N}}] (M) circle(1.5pt)node[above]{$M$}
+		(N) circle(1.5pt)node[above left=-2pt]{$N$};
+		\coordinate[label=right:$P$] (P) at ($(M)!1/2!(N)$);
+		\fill (P) circle(1.5pt);
+		\draw[dashed] (P) -- (0,-1);				
+	\end{tikzpicture}
+	
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{listings,verbatim}
+\usepackage[,dvipsnames,svgnames]{xcolor}
+\usepackage{calc}
+
+
+
+\lstset{escapechar=`, extendedchars=false,
+	backgroundcolor=\color{Lavender}, basicstyle=\small\ttfamily, 
+	language=[LaTeX]TeX, keywordstyle=\color{blue},
+	frame=single, rulecolor=\color{Silver}, 
+	firstnumber=1, stepnumber=2, breaklines=true
+}
+
+\let\oldfboxsep=\fboxsep
+\newlength{\demosep}
+\setlength{\demosep}{3pt}
+\newsavebox{\mybox}
+\newwrite{\file}
+\makeatletter
+\newcommand{\demo@start}[0]{
+	\begingroup% keep the changes local
+	\@bsphack
+	\immediate\openout\file=\jobname.exa
+	\let\do\@makeother\dospecials
+	\catcode`\^^M\active
+	\def\verbatim@processline{
+		\immediate\write\file{\the\verbatim@line}
+	}
+	\verbatim@start
+}
+
+\newcommand{\demo@end}[0]{
+	\immediate\closeout\file 
+	\@esphack
+	\endgroup
+}
+
+\newcommand{\demo@code}[2][\jobname.exa]{% file, width
+	\makebox[#2]{%
+		\begin{minipage}[c]{#2-6pt-.8pt}% listings framesep=3pt, framerule=0.4pt
+			\vspace{6pt}%
+			\lstinputlisting{#1}
+		\end{minipage}%
+	}%
+}
+
+\newcommand{\demo@out}[2][\jobname.exa]{% file, width
+	\setlength{\fboxsep}{5pt}%
+	\framebox[#2]{%
+		\begin{minipage}[c]{#2-2\fboxsep-2\fboxrule}
+			\input{#1}
+		\end{minipage}%
+	}%
+	\setlength{\fboxsep}{\oldfboxsep}%
+}
+
+\newenvironment{Code}[1][numbers=none]{%
+	\ignorespaces
+	\lstset{#1}% endgroup of newenvironment doesn't accept arguments
+	\demo@start
+}{
+	\demo@end
+	\noindent
+	\demo@code{\textwidth}
+	\ignorespacesafterend
+}
+
+\newenvironment{Demo}{
+	\demo@start
+}{
+	\demo@end
+	\noindent
+	\demo@out{\textwidth}%
+}
+\makeatother
+
+\begin{document}
+	
+	
+	\begin{Code}[]
+	\begin{document}
+		\itshape lfjdsf
+	\end{document}
+	\end{Code}
+\end{document}

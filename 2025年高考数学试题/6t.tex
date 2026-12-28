@@ -1,0 +1,13 @@
+ 
+  \begin{tikzpicture}[baseline=1em]
+    \tkzSetUpAxis[ticka=2pt,tickb=0pt,line width=0.6pt]
+    \tkzInit[xmax=3,ymax=3]
+    \draw [dashed,help lines](0,0) grid (3,3);
+    \tkzDrawXY
+    \tkzLabelXY[orig=false]
+    \tkzDefPoints{0/2/A,3/3/B,2/0/C}
+    \tkzDrawSegments[-Stealth,thick](B,A C,B)
+    \tkzText(0.8,2.7){视风风速}
+    \tkzText(2.6,0.5){船速} 
+    \tkzText(-0.2,-0.2){$O$}     
+\end{tikzpicture}

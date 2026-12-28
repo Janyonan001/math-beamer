@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{xcolor}
+\usepackage{makeidx}
+\makeindex
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+
+\def\Com{\futurelet\te\MaybeOptArgCom}
+\def\MaybeOptArgCom{\ifx[\te \let\next\OptArgCom
+	\else \let\next\NoOptArgCom \fi \next}
+\def\OptArgCom[#1]#2{ #2,{\color{red}#1 }}\def\NoOptArgCom#1{ #1 }
+
+\def\Comm{\futurelet\tee\MaybeOptArgComm}
+\def\MaybeOptArgComm{\ifx\tee\bgroup \let\mee\OptArgComm
+	\else \let\mee\NoOptArgComm \fi \mee}
+\def\OptArgComm#1{ {\color{red}#1 }\index{{\color{red}#1}}}\def\NoOptArgComm#1{ #1}
+
+\def\Commm{asdd\futurelet\teex\MaybeOptArgCommm}
+\def\MaybeOptArgCommm{\ifx\teex\bgroup \let\meer\OptArgCommm
+	\else \let\meer\NoOptArgCommm \fi \meer}
+\def\OptArgCommm#1{m {\color{red}#1m }\index{{\color{red}#1}}}
+\def\NoOptArgCommm#1{ n#1\teex\teex\teex\teex\teex M}
+
+\def\noer{\futurelet\testaas\bcdd}
+\def\bcdd#1{\ifx\testaas\bgroup my #1 \index{#1}\else this #1\fi}
+
+\def\declare{\afterassignment\pdeclare\let\next=}
+\def\pdeclare{\ifx\next\bgroup\bgroup\color{red!75!black}\else{\color{blue!75!black}\next}\fi}
+\usepackage{array}
+\usepackage{amsmath}
+\ExplSyntaxOn
+\keys_define:nn{rectangle}
+{
+	width.dim_set:N        = \l_width_dim,
+	width.default:n        = 1cm,
+	width.initial:n        = 1cm,
+	height.dim_set:N       = \l_height_dim,
+	height.default:n       = 1cm,
+	height.initial:n       = 1cm,
+	linewidth.dim_set:N    = \l_linewidth_dim,
+	linewidth.default:n    = 1pt,
+	linewidth.initial:n    = 1pt,
+	color.tl_set:N         = \l_color_tl,
+	color.default:n        = cyan,
+	color.initial:n        =cyan
+}
+\NewDocumentCommand{\rectangle}{O{}}
+{
+	\group_begin: 
+	\keys_set:nn{rectangle}{#1}
+	\begin{tikzpicture}
+		\draw[line~width = \dim_use:N \l_linewidth_dim,draw = \tl_use:N     \l_color_tl](0,0)rectangle(\dim_use:N \l_width_dim,\dim_use:N \l_height_dim);
+	\end{tikzpicture}
+	\group_end:
+}
+
+\ExplSyntaxOff
+\newenvironment{myen}{\par\large\ttfamily\addvspace{4.5ex plus 1ex}%
+	\vskip -\parskip
+	\noindent\hspace{-\leftmargini}%
+	\begin{tabular}{|l|}\hline\ignorespaces}%
+	{\\\hline\end{tabular}\nobreak\par\nobreak
+	\vspace{2.3ex}\vskip -\parskip}
+	
+\newenvironment{myenviro}{\if@nobreak
+	\vskip-\lastskip
+	\vspace*{-2.5ex}%
+	\fi\myen}{\endmyen}
+	\makeatletter
+\newcommand{\topic}{\@ifnextchar\bgroup{\topoo}{}}
+\def\topoo#1{{\ttfamily\huge\color{magenta}TH #1}\quad\index{#1}}
+
+\def\mycolor#1#2{TH \syc#1 \xx \syd This #2\xx#1 {} YY}
+\def\syc#1\xx{{\color{red}#1}}
+\def\syd#1\xx#2t{{\color{blue}#1}\textcolor{orange}{#2}}
+
+\makeatother
+\begin{document}
+	
+	
+
+	
+
+	
+	
+\mycolor{meat}{mice}
+\rectangle \hspace{1em} \rectangle
+[
+width = .5cm,
+height =.5cm,
+color = red
+]
+	
+\declare{my smile.}
+	\begin{myenviro}
+		abcd\\
+		gfdg\\
+		gfd my bidrd
+	\end{myenviro}
+	\topic{theorem}fds
+	\topic asd
+	
+	
+\noer  {moon}
+
+	c
+\Com{argument}
+	
+\Com[optional]{argument}
+	
+	
+	abc
+	
+	\Comm{my abc,your abc.我的数学}
+	
+	\Comm def
+	
+		\Comm{my abc,your abc.我的语文}
+	
+	\index{k kdkdkdk}
+	
+	\Commm {1abc}
+	
+	\Commm bac
+\printindex
+\end{document}

@@ -1,0 +1,30 @@
+%\documentclass[margin=4mm,tikz]{standalone}
+\documentclass{article}\usepackage{tikz}
+\usepackage{ctex}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{tasks}
+\usepackage{amsmath,amssymb}
+\settasks{label=\Alph*.}
+
+\begin{document}
+\newbox \mybox
+\setbox\mybox=\hbox to 5em{aaaaAAAA} \box\mybox bbbb
+\setbox0=\hbox{aa} \setbox1=\hbox{\copy0 \hskip-\wd0}
+
+
+	造型
+	\tikz[scale=0.08,baseline=-4pt]	\draw [domain=-2:2,samples=100] plot ({2*sqrt(2)*cos(\x r)},{2*sin(2*\x r)/(sqrt(2)*cos(\x r)+1)});
+可以做成美丽的丝带，将其看作图中的曲线$C$的一部分，记已知$C$过坐标原点$O$，且$C$上的点满足横坐标大于$-2$，到点$F(2,0)$的距离与到定直线$x=a(a<0)$的距离之积为4，则
+
+\begin{minipage}[b]{8cm}
+\begin{tasks}
+	\task $a=-2$;
+	\task 点$(2\sqrt{2},0)$在$C$上;
+	\task $C$在第一象限的点的纵坐标的最大值为1;
+	\task 当点$x_0,y_0$在$C$上时，$y_0 \leqslant \displaystyle \frac{4}{x_0+2}$.
+\end{tasks}
+\end{minipage}
+
+
+
+\end{document}
