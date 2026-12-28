@@ -1,20 +1,94 @@
 % !TeX TS-program = lualatex
 
 \documentclass{article}
+\usepackage{xcolor}
 \usepackage[mini]{tkz-euclide}
 \usepackage{tkz-elements}
 \usepackage{amsmath}
-\usepackage{concmath-otf}
+\usepackage{concmath-otf}% 数学符号
 \setmathfont{Concrete-Math.otf}[math-style = ISO,Style=upint]
+\usepackage{pifont}
+\newcommand{\cmark}{\colorbox{green}{\textcolor{white}{\ding{51}}}}% 对号
+\newcommand{\xmark}{\colorbox{red}{\textcolor{white}{\ding{55}}}}% 错号
+\usepackage{exam-zh-choices}% 编排选择题选项
 
-\makeatletter\let\percentchar\@percentchar\makeatother
+\makeatletter\let\percentchar\@percentchar\makeatother %百分号
 \def\luaveclen#1#2{%
 	\directlua{tex.print(string.format(
 	'\percentchar.2f',math.sqrt((#1)*(#1)+(#2)*(#2))))
 	}}
 \let\pmpn\pgfmathprintnumber
 
+\usepackage[most]{tcolorbox}
+\newtcolorbox{mybox}[1][cyan]{
+  enhanced,
+  boxrule=1pt,frame hidden,
+  borderline west={3pt}{0pt}{#1!75!black},
+  colback=lightgray!10!white,
+  sharp corners,
+}
+
+\newtcolorbox{myredbox}{
+	enhanced,
+	boxrule=1pt,frame hidden,
+	borderline west={3pt}{0pt}{red!75!black},
+	colback=lightgray!10!white,
+	sharp corners
+}
 \begin{document}
+\begin{choices}[label=\circlednumber*]
+\item jlfs
+\item lsljgsl
+\item igls
+\item igel
+\item jgls 
+\end{choices}
+\cmark \quad \xmark \percentchar\%
+\begin{myredbox}
+  z.A = point(0, 0)
+  z.B = point(5, 2)
+  z.C = point(0, 1)
+  z.D = point(4, 5)
+  z.P = point(2, 1.5)
+\end{myredbox}
+\begin{mybox}[green]
+  lsljgsl
+
+\end{mybox}
+\begin{mybox}
+  lfdslkgs
+\end{mybox}
+
+\directlua{
+  z.O = point(0,0)
+  local a = math.sqrt(8)
+  local b = (math.sqrt(34) - math.sqrt(2)) / 2
+  local tan = 0 --[[主轴斜率为0，表示主轴水平]]
+  CO.EL = conic(EL_radii(z.O,a,b,tan))
+  myEl = CO.EL:points(0,1,100)
+  z.A = CO.EL.covertex
+  z.B = z.O:symmetry(z.A)
+  z.F = CO.EL.Fa
+  z.E = CO.EL.Fb
+  L.AE = line(z.A,z.E)
+  z.P = intersection(L.AE,CO.EL)  
+}
+\begin{tikzpicture}[line width=.8pt,color=teal]
+  \tkzGetNodes
+  \tkzInit[xmin=-3.2,xmax=3.2,ymax=2.6,ymin=-2.8]
+  \tkzSetUpLine[red,thick]
+  \tkzSetUpPoint[color=blue,size=2]
+  \tkzDrawX[thick]
+  \tkzDrawY[thick]
+  \tkzDrawCoordinates(myEl)
+  \tkzDrawSegments(A,F B,F A,P F,P)
+  \tkzDrawPoints(E,O,F,A,B,P)
+  \tkzLabelPoints[above right](A,F,O)
+  \tkzLabelPoints[above left](E)
+  \tkzLabelPoints[below left](P)
+  \tkzLabelPoints[below right](B)
+\end{tikzpicture}
+
 \directlua{
   z.A = point(0, 0)
   z.B = point(5, 2)
@@ -32,6 +106,28 @@
   \tkzDrawCircles[thick,red](w1,t1 w2,t2)
   \tkzDrawPoints(A,B,C,D,P)
   \tkzLabelPoints(A,B,C,D,P)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.F = point(1, -1)
+z.G = point(4, 3)
+z.M = point(6, 2)
+z.C = tkz.midpoint(z.F,z.G)
+CO.HY = conic(HY_bifocal(z.G, z.F, z.M))
+PA.curve = CO.HY:points(-3, 3, 50)
+z.K = CO.HY.K
+PA.curveb = CO.HY:points(-
+3, 3, 50, "swap")}
+\begin{tikzpicture}[scale = .5]
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,red](PA.curve)
+\tkzDrawCoordinates[smooth,red](PA.curveb)
+\tkzDrawSegments[dashed](M,F M,G)
+\tkzDrawLine(F,G)
+\tkzDrawPoints[red](M)
+\tkzDrawPoints(C,F,G,K)
+\tkzLabelPoints(C,F,G,K)
 \end{tikzpicture}
 
 \end{document}

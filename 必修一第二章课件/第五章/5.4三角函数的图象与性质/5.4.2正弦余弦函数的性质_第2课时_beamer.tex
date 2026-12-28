@@ -1,0 +1,632 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.4.2 正弦函数、余弦函数的性质（一）
+%%  第 2 课时：周期性、奇偶性（含“探究与发现” T=2π/ω）
+%%  编译：xelatex（两遍）；样式：mybeamertemplate.sty；小题：exam-zh-choices
+%% =====================================================================
+\documentclass[12pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+\input{common.tex}
+\hypersetup{pdftitle={5.4.2 正弦、余弦函数的性质（一）周期性与奇偶性（第2课时）}}
+
+\title[5.4.2 性质（一）：周期、奇偶]{5.4.2\ 正弦函数、余弦函数的性质（一）\\[2pt]\large 周期性与奇偶性}
+\subtitle{第五章\quad 三角函数\quad 第 2 课时（共 4 课时）}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ============================ 学习目标 ============================
+\begin{frame}[t]{本课时学习目标}
+\begin{keybox}[学习目标]
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item 理解周期函数、周期、最小正周期的概念，能求正弦、余弦型函数的周期；
+  \item 掌握 $y=A\sin(\omega x+\varphi)$、$y=A\cos(\omega x+\varphi)$ 的周期公式 $T=\dfrac{2\pi}{\omega}$；
+  \item 理解正弦函数是奇函数、余弦函数是偶函数，能判断简单三角函数的奇偶性；
+  \item 体会利用周期性、奇偶性把问题“化整为零、推广到全局”的研究方法。
+\end{enumerate}
+\end{keybox}
+\vspace{0.35em}
+\begin{notebox}[本课时脉络]
+\footnotesize
+图象 $\xrightarrow{\text{观察}}$ 周期性（“周而复始”）$\to$ 奇偶性（对称）；再由周期、奇偶性简化单调性与最值的研究。
+\end{notebox}
+\end{frame}
+
+% ============================ 探究引入 ============================
+\section{一、探究：研究哪些性质}
+
+\begin{frame}[t]{类比以往经验：研究三角函数的哪些性质？}
+\begin{thinkbox}[探究]
+\small
+类比以往对函数性质的研究，你认为应研究正弦函数、余弦函数的哪些性质？观察它们的图象，你能发现它们具有哪些性质？
+\end{thinkbox}
+\vspace{0.5em}
+\small
+根据研究函数的经验，我们要研究正弦、余弦函数的\alert{单调性、奇偶性、最大（小）值}等。另外，三角函数是刻画“周而复始”现象的数学模型，与此对应的\alert{周期性}性质就特别重要。
+\vspace{0.5em}
+\begin{keybox}[本课时内容]
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{1. 周期性}：周期函数的定义，求周期；
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{2. 奇偶性}：正弦奇、余弦偶。
+\end{column}
+\end{columns}
+\end{keybox}
+\end{frame}
+
+% ============================ 周期性定义（一） ============================
+\section{二、周期性}
+
+\begin{frame}[t]{1. 周期函数的概念（一）}
+\small
+观察正弦函数的图象，横坐标每隔 $2\pi$ 个单位长度，就会出现纵坐标相同的点，这就是正弦函数值“周而复始”的变化规律。它也可由诱导公式
+\[
+\sin(x+2k\pi)=\sin x\quad(k\in\mathbf Z)
+\]
+得到：自变量 $x$ 的值增加 $2\pi$ 整数倍时，对应的函数值与 $x$ 所对应的函数值相等。
+\vspace{0.5em}
+\begin{keybox}[周期函数的定义]
+\footnotesize
+一般地，设函数 $f(x)$ 的定义域为 $D$，如果存在一个\alert{非零常数 $T$}，使得对每一个 $x\in D$ 都有 $x+T\in D$，且
+\[
+f(x+T)=f(x),
+\]
+那么函数 $f(x)$ 就叫做\alert{周期函数}，非零常数 $T$ 叫做这个函数的\alert{周期}（period）。
+\end{keybox}
+\end{frame}
+
+% ============================ 周期性定义（二） ============================
+\begin{frame}[t]{1. 周期函数的概念（二）：周期与最小正周期}
+\begin{notebox}[周期不止一个]
+\footnotesize
+周期函数的周期不止一个。例如 $2\pi,4\pi,6\pi,\ldots$ 以及 $-2\pi,-4\pi,-6\pi,\ldots$ 都是正弦函数的周期。事实上，$\forall k\in\mathbf Z,\ k\ne0$，常数 $2k\pi$ 都是它的周期。
+\end{notebox}
+\vspace{0.5em}
+\begin{keybox}[最小正周期]
+\footnotesize
+如果在周期函数 $f(x)$ 的所有周期中存在一个\alert{最小的正数}，那么这个最小正数就叫做 $f(x)$ 的\alert{最小正周期}。
+
+\vspace{0.25em}
+\alert{注}：周期函数不一定有最小正周期（如常数函数）；正弦、余弦函数都有，且最小正周期均为 $2\pi$。
+\end{keybox}
+\end{frame}
+
+% ============================ 正弦余弦周期图 ============================
+\begin{frame}[t]{正弦、余弦函数的周期}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{keybox}[结论]
+\footnotesize
+\alert{正弦函数}是周期函数，$2k\pi\ (k\in\mathbf Z,\ k\ne0)$ 都是它的周期，最小正周期是 $\alert{2\pi}$。
+
+\vspace{0.5em}
+\alert{余弦函数}也是周期函数，$2k\pi\ (k\in\mathbf Z,\ k\ne0)$ 都是它的周期，最小正周期是 $\alert{2\pi}$。
+
+\vspace{0.35em}
+\alert{约定}：今后不加特别说明的“周期”，一般指\alert{最小正周期}。
+\end{keybox}
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=5.7cm,height=3.9cm,
+  xmin=-2*pi-1.1,xmax=4*pi+1.1,ymin=-1.5,ymax=1.5,
+  xtick={-2*pi,0,2*pi,4*pi},
+  xticklabels={$-2\pi$,$O$,$2\pi$,$4\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$},
+  xticklabel style={font=\scriptsize}]
+  \fill[figb!10] (axis cs:0,-1.4) rectangle (axis cs:2*pi,1.4);
+  \fill[figg!12] (axis cs:2*pi,-1.4) rectangle (axis cs:4*pi,1.4);
+  \addplot[figp,very thick,domain=-2*pi:4*pi,samples=300] {sin(x)};
+  \draw[figo,->,thick] (axis cs:pi/2,1.28) -- (axis cs:5*pi/2,1.28)
+    node[midway,above,font=\scriptsize]{$T=2\pi$};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.2em}\\
+{\footnotesize 相邻阴影段形状完全相同，平移 $2\pi$ 重合}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 例2 题目 ============================
+\begin{frame}[t]{例 2：求下列函数的周期}
+\small
+\textbf{例 2}\quad 求下列函数的周期：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=8pt,linesep=10pt]
+  \item $y=3\sin x,\quad x\in\mathbf R$；
+  \item $y=\cos 2x,\quad x\in\mathbf R$；
+  \item $y=2\sin\left(\dfrac12x-\dfrac{\pi}{6}\right),\quad x\in\mathbf R$。
+\end{choices}
+\vspace{0.8em}
+\begin{notebox}[分析]
+\footnotesize
+通常利用三角函数的周期性，通过代数变形得出等式 $f(x+T)=f(x)$，从而求出相应的周期。下面逐题解答。
+\end{notebox}
+\end{frame}
+
+% ============================ 例2 解(1) ============================
+\begin{frame}[t]{例 2 解答（1）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad 对任意 $x\in\mathbf R$，有
+\[
+3\sin(x+2\pi)=3\sin x.
+\]
+即
+\[
+f(x+2\pi)=f(x).
+\]
+由周期函数的定义，函数 $y=3\sin x$ 的周期为
+\[
+\alert{T=2\pi}.
+\]
+\end{ansbox}
+\vspace{0.4em}
+{\footnotesize 注：乘以常数 $3$ 只改变振幅（值域变为 $[-3,3]$），不改变周期。}
+\end{frame}
+
+% ============================ 例2 解(2) ============================
+\begin{frame}[t]{例 2 解答（2）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(2)}\quad 令 $z=2x$。由 $x\in\mathbf R$ 得 $z\in\mathbf R$，且 $y=\cos z$ 的周期为 $2\pi$，即
+\[
+\cos(z+2\pi)=\cos z.
+\]
+于是
+\[
+\cos(2x+2\pi)=\cos 2x,
+\]
+也就是
+\[
+\cos\bigl[2(x+\pi)\bigr]=\cos 2x,\qquad x\in\mathbf R.
+\]
+由周期函数的定义，函数 $y=\cos 2x$ 的周期为
+\[
+\alert{T=\pi}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 例2 解(3) ============================
+\begin{frame}[t]{例 2 解答（3）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(3)}\quad 令 $z=\dfrac12x-\dfrac{\pi}{6}$。由 $x\in\mathbf R$ 得 $z\in\mathbf R$，且 $y=2\sin z$ 的周期为 $2\pi$，即
+\[
+2\sin(z+2\pi)=2\sin z.
+\]
+于是
+\[
+2\sin\left(\frac12x-\frac{\pi}{6}+2\pi\right)
+=2\sin\left(\frac12x-\frac{\pi}{6}\right),
+\]
+即
+\[
+2\sin\left[\frac12(x+4\pi)-\frac{\pi}{6}\right]
+=2\sin\left(\frac12x-\frac{\pi}{6}\right).
+\]
+由周期函数的定义，函数的周期为
+\[
+\alert{T=4\pi}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 思考过渡 ============================
+\begin{frame}[t]{思考：周期与解析式中的哪些量有关？}
+\begin{thinkbox}[思考]
+\small
+回顾例 2 的解答过程，你能发现这些函数的周期与解析式中哪些量有关吗？
+\end{thinkbox}
+\vspace{0.6em}
+\begin{columns}[T]
+\begin{column}{0.33\textwidth}
+\centering
+\begin{keybox}[（1）]
+\footnotesize $y=3\sin x$\\$T=2\pi$
+\end{keybox}
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering
+\begin{keybox}[（2）]
+\footnotesize $y=\cos 2x$\\$T=\pi$
+\end{keybox}
+\end{column}
+\begin{column}{0.33\textwidth}
+\centering
+\begin{keybox}[（3）]
+\footnotesize $y=2\sin\!\left(\frac12x-\frac{\pi}{6}\right)$\\$T=4\pi$
+\end{keybox}
+\end{column}
+\end{columns}
+\vspace{0.5em}
+\centering\footnotesize 振幅系数 $A$ 不影响周期；周期由 $x$ 前面的系数 $\omega$ 决定，下面给出一般公式。\par
+\end{frame}
+
+% ============================ 探究与发现（一） ============================
+\section{三、探究与发现：$T=\dfrac{2\pi}{\omega}$}
+
+\begin{frame}[t]{\texorpdfstring{函数 $y=A\sin(\omega x+\varphi)$ 的周期（一）}{函数 y=A sin(ωx+φ) 的周期（一）}}
+\small
+从前面的例子可以看出，函数
+\[
+y=A\sin(\omega x+\varphi),\qquad y=A\cos(\omega x+\varphi)
+\]
+（其中 $A,\omega,\varphi$ 为常数，且 $A\ne0,\ \omega>0$）的周期仅与自变量的系数有关。
+\vspace{0.4em}
+\begin{keybox}[推导：换元]
+\footnotesize
+令 $z=\omega x+\varphi$。由 $x\in\mathbf R$ 得 $z\in\mathbf R$，且 $y=A\sin z$、$y=A\cos z$ 的周期都是 $2\pi$。因为
+\[
+z+2\pi=(\omega x+\varphi)+2\pi
+=\omega\left(x+\frac{2\pi}{\omega}\right)+\varphi,
+\]
+所以当自变量 $x$ 增加 $\dfrac{2\pi}{\omega}$ 时，新的 $z$ 恰好增加 $2\pi$。
+\end{keybox}
+\end{frame}
+
+% ============================ 探究与发现（二） ============================
+\begin{frame}[t]{\texorpdfstring{函数 $y=A\sin(\omega x+\varphi)$ 的周期（二）}{函数 y=A sin(ωx+φ) 的周期（二）}}
+\begin{keybox}[推导：最小性]
+\footnotesize
+因此，自变量 $x$ 增加 $\dfrac{2\pi}{\omega}$，函数值就重复出现；并且增加量小于 $\dfrac{2\pi}{\omega}$ 时，函数值不会重复出现。即
+\[
+\alert{T=\frac{2\pi}{\omega}}
+\]
+是使下列等式成立的最小正数：
+\[
+A\sin\!\left[\omega(x+T)+\varphi\right]=A\sin(\omega x+\varphi),\quad
+A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
+\]
+\vspace{0.2em}
+\alert{周期公式}：$y=A\sin(\omega x+\varphi)$、$y=A\cos(\omega x+\varphi)$（$A\ne0,\ \omega>0$）的最小正周期为 $\displaystyle T=\frac{2\pi}{\omega}$，只与 $\omega$ 有关，与 $A,\varphi$ 无关。
+\end{keybox}
+\end{frame}
+
+% ============================ 推广 ============================
+\begin{frame}[t]{结论推广：$y=f(\omega x)$ 的周期}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{thinkbox}[想一想]
+\footnotesize
+上述求周期的方法能否推广到一般周期函数？即命题“如果函数 $y=f(x)$ 的周期是 $T$，那么函数 $y=f(\omega x)\ (\omega>0)$ 的周期是 $\dfrac{T}{\omega}$”是否成立？
+\end{thinkbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{ansbox}[结论]
+\footnotesize
+\alert{成立}（当 $T$ 是 $f(x)$ 的\alert{最小正周期}时，$\dfrac{T}{\omega}$ 是 $f(\omega x)$ 的最小正周期）。
+\end{ansbox}
+\vspace{0.4em}
+\begin{notebox}[说明]
+\footnotesize
+若 $T$ 只是 $f(x)$ 的某个周期而非最小正周期，则 $\dfrac{T}{\omega}$ 仍是 $f(\omega x)$ 的一个周期，但未必最小。
+\end{notebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 奇偶性（一） ============================
+\section{四、奇偶性}
+
+\begin{frame}[t]{2. 奇偶性（一）：定义与证明}
+\small
+观察正弦曲线和余弦曲线，可以看到：正弦曲线关于原点 $O$ 对称，余弦曲线关于 $y$ 轴对称。这个事实也可由诱导公式得到：
+\[
+\sin(-x)=-\sin x,\qquad \cos(-x)=\cos x.
+\]
+\vspace{0.4em}
+\begin{keybox}[结论]
+\centering\large
+\alert{正弦函数是奇函数，余弦函数是偶函数。}
+\end{keybox}
+\vspace{0.4em}
+{\footnotesize 判断依据：定义域均为 $\mathbf R$（关于原点对称），再由 $f(-x)=-f(x)$（奇）或 $f(-x)=f(x)$（偶）判定。}
+\end{frame}
+
+% ============================ 奇偶性（二）图象 ============================
+\begin{frame}[t]{2. 奇偶性（二）：图象验证}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.1cm,height=4.3cm,
+  xmin=-2*pi-0.4,xmax=2*pi+0.4,ymin=-1.4,ymax=1.4,
+  xtick={-2*pi,-pi,0,pi,2*pi},
+  xticklabels={$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figp,very thick,domain=-2*pi:2*pi,samples=300] {sin(x)};
+  \node[figp,font=\scriptsize] at (axis cs:1.9,1.2){$y=\sin x$};
+\end{axis}
+\end{tikzpicture}
+\\{\footnotesize 关于原点对称 $\Rightarrow$ 奇函数}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.1cm,height=4.3cm,
+  xmin=-2*pi-0.4,xmax=2*pi+0.4,ymin=-1.4,ymax=1.4,
+  xtick={-2*pi,-pi,0,pi,2*pi},
+  xticklabels={$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figb,very thick,domain=-2*pi:2*pi,samples=300] {cos(x)};
+  \node[figb,font=\scriptsize] at (axis cs:1.7,1.2){$y=\cos x$};
+\end{axis}
+\end{tikzpicture}
+\\{\footnotesize 关于 $y$ 轴对称 $\Rightarrow$ 偶函数}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 思考帮助 ============================
+\begin{frame}[t]{思考：周期性与奇偶性有什么帮助？}
+\begin{thinkbox}
+\small
+知道一个函数具有周期性和奇偶性，对研究它的图象与性质有什么帮助？
+\end{thinkbox}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[周期性]
+\footnotesize
+只需研究\alert{一个周期}内的图象与性质，再利用周期平移推广到整个定义域。
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[奇偶性]
+\footnotesize
+只需研究\alert{对称轴一侧（如 $x\ge0$）}的图象与性质，再利用对称性得到另一侧。
+\end{keybox}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+{\footnotesize 方法体会：这正是“化整为零、以简驭繁”的策略——抓住一个周期、半侧图象，就能把握全局。}
+\end{frame}
+
+% ============================ 课堂小结 ============================
+\section{五、课堂小结}
+
+\begin{frame}[t]{本课时小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[知识要点]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 周期函数定义：$f(x+T)=f(x)$，$T\ne0$；
+  \item 正弦、余弦最小正周期均为 $2\pi$；
+  \item $y=A\sin(\omega x+\varphi)$、$y=A\cos(\omega x+\varphi)$ 的周期 $T=\dfrac{2\pi}{\omega}\ (\omega>0)$；
+  \item $\sin x$ 奇，$\cos x$ 偶。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[方法思想]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 求周期：化为标准形式，或令 $z=\omega x+\varphi$；
+  \item 判断奇偶：先看定义域是否关于原点对称，再验证 $f(-x)=\pm f(x)$；
+  \item 利用周期与对称，把全局问题化归为一个周期、半侧区间。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 课后练习 P203 ============================
+\section{六、课后练习（教材 P203，每题附详细解答）}
+
+% ---------- 练习1 题目 ----------
+\begin{frame}[t]{练习 1：周期概念辨析}
+\small
+\textbf{1.} 等式
+\[
+\sin\left(\frac{\pi}{6}+\frac{2\pi}{3}\right)=\sin\frac{\pi}{6}
+\]
+是否成立？如果这个等式成立，能否说 $\dfrac{2\pi}{3}$ 是正弦函数 $y=\sin x,\ x\in\mathbf R$ 的一个周期？为什么？
+\end{frame}
+
+% ---------- 练习1 解答（一） ----------
+\begin{frame}[t]{练习 1 解答（一）：等式是否成立}
+\begin{ansbox}[解]
+\footnotesize
+先计算左边：
+\[
+\sin\left(\frac{\pi}{6}+\frac{2\pi}{3}\right)
+=\sin\frac{5\pi}{6}=\frac12,
+\qquad \sin\frac{\pi}{6}=\frac12.
+\]
+所以
+\[
+\sin\left(\frac{\pi}{6}+\frac{2\pi}{3}\right)=\sin\frac{\pi}{6}
+\]
+\alert{成立}。但这只是对 $x=\dfrac{\pi}{6}$ 这一个特殊值成立，能否作为周期，下一页继续判断。
+\end{ansbox}
+\end{frame}
+
+% ---------- 练习1 解答（二） ----------
+\begin{frame}[t]{练习 1 解答（二）：能否称为周期}
+\begin{ansbox}[解]
+\footnotesize
+\alert{不能}说 $\dfrac{2\pi}{3}$ 是正弦函数的周期。
+
+周期的定义要求：对定义域内\alert{每一个} $x$，都有 $f(x+T)=f(x)$。这里只对 $x=\dfrac{\pi}{6}$ 这一个特殊值成立，不具有一般性。例如取 $x=0$，则
+\[
+\sin\left(0+\frac{2\pi}{3}\right)=\frac{\sqrt3}{2}\ne 0=\sin 0.
+\]
+即存在 $x=0$ 使 $f\!\left(x+\dfrac{2\pi}{3}\right)\ne f(x)$，故 $\dfrac{2\pi}{3}$ 不是 $y=\sin x$ 的周期。
+\end{ansbox}
+\end{frame}
+
+% ---------- 练习2 题目 ----------
+\begin{frame}[t]{练习 2：求周期（并画图检验）}
+\small
+\textbf{2.} 求下列函数的周期，并借助信息技术画出图象进行检验：
+\begin{choices}[label=(\arabic*),columns=2,top-sep=8pt,linesep=10pt]
+  \item $y=\sin\dfrac34x,\ x\in\mathbf R$；
+  \item $y=\cos 4x,\ x\in\mathbf R$；
+  \item $y=\dfrac12\cos\left(2x-\dfrac{\pi}{3}\right),\ x\in\mathbf R$；
+  \item $y=\sin\left(\dfrac13x+\dfrac{\pi}{4}\right),\ x\in\mathbf R$。
+\end{choices}
+\end{frame}
+
+% ---------- 练习2 解答：周期 ----------
+\begin{frame}[t]{练习 2 解答：周期计算}
+\begin{ansbox}[解]
+\footnotesize
+由周期公式 $T=\dfrac{2\pi}{\omega}$（$\omega>0$）：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=4pt,linesep=5pt]
+  \item $\omega=\dfrac34$，故 $T=\dfrac{2\pi}{3/4}=\alert{\dfrac{8\pi}{3}}$；
+  \item $\omega=4$，故 $T=\dfrac{2\pi}{4}=\alert{\dfrac{\pi}{2}}$；
+  \item $\omega=2$，$A=\dfrac12$、$\varphi=-\dfrac{\pi}{3}$ 不影响周期，故 $T=\dfrac{2\pi}{2}=\alert{\pi}$；
+  \item $\omega=\dfrac13$，故 $T=\dfrac{2\pi}{1/3}=\alert{6\pi}$。
+\end{choices}
+\end{ansbox}
+\vspace{0.25em}
+{\footnotesize 下页图象检验：每隔一个周期 $T$，图象完全重复。}
+\end{frame}
+
+% ---------- 练习2 图象检验 ----------
+\begin{frame}[t]{练习 2 解答：图象检验}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\centering\footnotesize (1) $y=\sin\frac34x$，$T=\frac{8\pi}{3}$
+\begin{tikzpicture}
+\begin{axis}[mini,xmin=-8*pi/3,xmax=8*pi/3,ymin=-1.3,ymax=1.3,
+  xtick={-8*pi/3,0,8*pi/3},xticklabels={$-\frac{8\pi}{3}$,$O$,$\frac{8\pi}{3}$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figp,very thick,domain=-8*pi/3:8*pi/3,samples=200] {sin(3/4*x)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.3em}
+
+\centering\footnotesize (2) $y=\cos4x$，$T=\frac{\pi}{2}$
+\begin{tikzpicture}
+\begin{axis}[mini,xmin=-pi,xmax=pi,ymin=-1.3,ymax=1.3,
+  xtick={-pi,0,pi},xticklabels={$-\pi$,$O$,$\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figb,very thick,domain=-pi:pi,samples=300] {cos(4*x)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering\footnotesize (3) $y=\frac12\cos(2x-\frac{\pi}{3})$，$T=\pi$
+\begin{tikzpicture}
+\begin{axis}[mini,xmin=-pi,xmax=pi,ymin=-0.8,ymax=0.8,
+  xtick={-pi,0,pi},xticklabels={$-\pi$,$O$,$\pi$},
+  ytick={-0.5,0.5},yticklabels={$-\frac12$,$\frac12$}]
+  \addplot[figg,very thick,domain=-pi:pi,samples=300] {0.5*cos(2*x-pi/3)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.3em}
+
+\centering\footnotesize (4) $y=\sin(\frac13x+\frac{\pi}{4})$，$T=6\pi$
+\begin{tikzpicture}
+\begin{axis}[mini,xmin=-6*pi,xmax=6*pi,ymin=-1.3,ymax=1.3,
+  xtick={-6*pi,0,6*pi},xticklabels={$-6\pi$,$O$,$6\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figo,very thick,domain=-6*pi:6*pi,samples=300] {sin(x/3+pi/4)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 练习3 题目 ----------
+\begin{frame}[t]{练习 3：判断奇函数、偶函数}
+\small
+\textbf{3.} 下列函数中，哪些是奇函数？哪些是偶函数？
+\begin{choices}[label=(\arabic*),columns=2,top-sep=10pt,linesep=12pt]
+  \item $y=2\sin x$；
+  \item $y=1-\cos x$；
+  \item $y=x+\sin x$；
+  \item $y=-\sin x\cos x$。
+\end{choices}
+\vspace{0.8em}
+\begin{notebox}[判断步骤]
+\footnotesize
+① 先看定义域是否关于原点对称（本题均为 $\mathbf R$）；② 计算 $f(-x)$，与 $f(x)$、$-f(x)$ 比较。
+\end{notebox}
+\end{frame}
+
+% ---------- 练习3 解答 ----------
+\begin{frame}[t]{练习 3 解答}
+\begin{ansbox}[解]
+\footnotesize
+\begin{choices}[label=(\arabic*),columns=1,top-sep=4pt,linesep=8pt]
+  \item $f(-x)=2\sin(-x)=-2\sin x=-f(x)$，故为\alert{奇函数}；
+  \item $f(-x)=1-\cos(-x)=1-\cos x=f(x)$，故为\alert{偶函数}；
+  \item $f(-x)=(-x)+\sin(-x)=-x-\sin x=-(x+\sin x)=-f(x)$，故为\alert{奇函数}；
+  \item $f(-x)=-\sin(-x)\cos(-x)=\sin x\cos x=-[-\sin x\cos x]=-f(x)$，故为\alert{奇函数}。
+\end{choices}
+\vspace{0.4em}
+综上：\alert{（1）（3）（4）是奇函数，（2）是偶函数}。
+\end{ansbox}
+\end{frame}
+
+% ---------- 练习4 题目 ----------
+\begin{frame}[t]{练习 4：利用周期求函数值}
+\small
+\textbf{4.} 设函数 $f(x)\ (x\in\mathbf R)$ 是以 $2$ 为最小正周期的周期函数，且当 $x\in[0,2]$ 时，
+\[
+f(x)=(x-1)^2.
+\]
+求 $f(3)$，$f\left(\dfrac72\right)$ 的值。
+\end{frame}
+
+% ---------- 练习4 解答 ----------
+\begin{frame}[t]{练习 4 解答}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{ansbox}[解]
+\footnotesize
+由周期为 $2$，可把自变量减去 $2$ 的整数倍化到 $[0,2]$：
+
+\vspace{0.4em}
+$f(3)=f(3-2)=f(1)=(1-1)^2=\alert{0}$。
+
+\vspace{0.6em}
+$f\left(\dfrac72\right)=f\left(\dfrac72-2\right)=f\left(\dfrac32\right)$，
+\[
+f\left(\frac32\right)=\left(\frac32-1\right)^2
+=\left(\frac12\right)^2=\alert{\frac14}.
+\]
+\end{ansbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.0cm,height=4.4cm,
+  xmin=-0.4,xmax=6.4,ymin=-0.35,ymax=1.3,
+  xtick={0,1,2,3,3.5,4,6},
+  xticklabels={$O$,$1$,$2$,$3$,$\frac72$,$4$,$6$},
+  xticklabel style={font=\tiny},
+  ytick={0,1},yticklabels={$0$,$1$}]
+  \foreach \k in {-1,0,1,2,3}{
+    \addplot[figp,thick,domain=2*\k:2*\k+2,samples=40] {(x-2*\k-1)^2};
+  }
+  \addplot[only marks,mark=*,mark size=2.2pt,figb] coordinates {(3,0)(3.5,0.25)};
+  \node[figb,font=\tiny,anchor=center] at (axis cs:3,0.66){$f(3)=0$};
+  \node[figb,font=\tiny,anchor=west] at (axis cs:3.62,0.32){$f(\frac72)=\frac14$};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.2em}\\
+{\footnotesize 每隔 $2$ 重复一次}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 结束页 ============================
+\begin{frame}[c]
+  \centering
+  {\Large 本课时结束}\\[0.6em]
+  \small 下节课：5.4.2\ 正弦、余弦函数的性质（二）——单调性与最大（小）值
+\end{frame}
+
+\end{document}

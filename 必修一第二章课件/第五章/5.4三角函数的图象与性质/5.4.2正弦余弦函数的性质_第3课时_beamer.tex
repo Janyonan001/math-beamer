@@ -1,0 +1,611 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.4.2 正弦函数、余弦函数的性质（二）
+%%  第 3 课时：单调性、最大值与最小值（例3—例5，练习1—5）
+%%  编译：xelatex（两遍）；样式：mybeamertemplate.sty；小题：exam-zh-choices
+%% =====================================================================
+\documentclass[12pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+\input{common.tex}
+\hypersetup{pdftitle={5.4.2 正弦、余弦函数的性质（二）单调性与最值（第3课时）}}
+
+\title[5.4.2 性质（二）：单调、最值]{5.4.2\ 正弦函数、余弦函数的性质（二）\\[2pt]\large 单调性与最大（小）值}
+\subtitle{第五章\quad 三角函数\quad 第 3 课时（共 4 课时）}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ============================ 目标 ============================
+\begin{frame}[t]{本课时学习目标}
+\begin{keybox}[学习目标]
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item 借助图象与周期性，掌握正弦、余弦函数的单调区间（含 $k\in\mathbf Z$）；
+  \item 理解正弦、余弦函数的最大（小）值及取得最值时自变量的集合；
+  \item 能利用单调性比较同名三角函数值的大小，会求简单复合函数的单调区间与最值；
+  \item 进一步体会“由一个周期推广到全体定义域”“换元转化”的思想。
+\end{enumerate}
+\end{keybox}
+\vspace{0.35em}
+\begin{notebox}[本课时脉络]
+\footnotesize
+单调性（一个周期内的升降）$\to$ 周期推广到全局 $\to$ 最值 $\to$ 例 3—例 5 与课后练习。
+\end{notebox}
+\end{frame}
+
+% ============================ 引入 ============================
+\section{一、单调性}
+
+\begin{frame}[t]{研究思路：先看一个周期，再推广}
+\begin{thinkbox}[问题]
+\small
+根据正弦函数的周期性，我们可以先在它的一个周期区间（如 $\left[-\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$）上讨论单调性，再利用周期性将单调性扩展到整个定义域。
+\end{thinkbox}
+\vspace{0.15em}
+\begin{keybox}[观察图象（图 5.4-8）]
+\footnotesize
+在一个周期内，曲线“先上升、后下降”：
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item 当 $x$ 由 $-\dfrac{\pi}{2}$ 增大到 $\dfrac{\pi}{2}$ 时，曲线逐渐上升，$\sin x$ 由 $-1$ 增大到 $1$；
+  \item 当 $x$ 由 $\dfrac{\pi}{2}$ 增大到 $\dfrac{3\pi}{2}$ 时，曲线逐渐下降，$\sin x$ 由 $1$ 减小到 $-1$。
+\end{itemize}
+\end{keybox}
+\end{frame}
+
+% ============================ 正弦图象 ============================
+\begin{frame}[t]{正弦函数的单调性（一）：图象}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{keybox}[图 5.4-8]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item \textcolor{figg}{\textbf{绿色段}}：曲线上升，$\sin x$ 单调递增；
+  \item \textcolor{figp}{\textbf{品红段}}：曲线下降，$\sin x$ 单调递减。
+\end{itemize}
+\end{keybox}
+\vspace{0.4em}
+{\footnotesize 区间端点处函数值相同，单调区间一般写成\alert{闭区间}。}
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.2cm,height=4.3cm,
+  xmin=-pi/2-0.7,xmax=3*pi/2+0.7,ymin=-1.45,ymax=1.45,
+  xtick={-pi/2,pi/2,3*pi/2},
+  xticklabels={$-\frac{\pi}{2}$,$\frac{\pi}{2}$,$\frac{3\pi}{2}$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[gray!40,thin,domain=-pi/2:3*pi/2,samples=200] {sin(x)};
+  \addplot[figg,very thick,domain=-pi/2:pi/2,samples=120] {sin(x)};
+  \addplot[figp,very thick,domain=pi/2:3*pi/2,samples=120] {sin(x)};
+  \node[figg,font=\small] at (axis cs:0,1.22){增};
+  \node[figp,font=\small] at (axis cs:pi,1.22){减};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 正弦表与结论 ============================
+\begin{frame}[t]{正弦函数的单调性（二）：表 5.4-2 与结论}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+$x$ & $-\frac{\pi}{2}$ & $\nearrow$ & $0$ & $\nearrow$ & $\frac{\pi}{2}$ & $\nearrow$ & $\pi$ & $\nearrow$ & $\frac{3\pi}{2}$\\
+\hline
+$\sin x$ & $-1$ & $\nearrow$ & $0$ & $\nearrow$ & $1$ & $\searrow$ & $0$ & $\searrow$ & $-1$
+\end{tabular}
+\vspace{0.7em}
+\begin{keybox}[正弦函数的单调区间（$k\in\mathbf Z$）]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 在每一个闭区间 $\alert{\left[-\dfrac{\pi}{2}+2k\pi,\ \dfrac{\pi}{2}+2k\pi\right]}$ 上都单调\alert{递增}，其值从 $-1$ 增大到 $1$；
+  \item 在每一个闭区间 $\alert{\left[\dfrac{\pi}{2}+2k\pi,\ \dfrac{3\pi}{2}+2k\pi\right]}$ 上都单调\alert{递减}，其值从 $1$ 减小到 $-1$。
+\end{itemize}
+\end{keybox}
+\end{frame}
+
+% ============================ 余弦图象 ============================
+\begin{frame}[t]{余弦函数的单调性（一）：图象}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.2cm,height=4.3cm,
+  xmin=-pi-0.7,xmax=pi+0.7,ymin=-1.45,ymax=1.45,
+  xtick={-pi,0,pi},
+  xticklabels={$-\pi$,$O$,$\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[gray!40,thin,domain=-pi:pi,samples=200] {cos(x)};
+  \addplot[figg,very thick,domain=-pi:0,samples=120] {cos(x)};
+  \addplot[figp,very thick,domain=0:pi,samples=120] {cos(x)};
+  \node[figg,font=\small] at (axis cs:-pi/2,1.22){增};
+  \node[figp,font=\small] at (axis cs:pi/2,1.22){减};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{keybox}[观察：区间 $-\pi$ 到 $\pi$]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+  \item 当 $x$ 由 $-\pi$ 增大到 $0$ 时，曲线上升，$\cos x$ 由 $-1$ 增大到 $1$；
+  \item 当 $x$ 由 $0$ 增大到 $\pi$ 时，曲线下降，$\cos x$ 由 $1$ 减小到 $-1$。
+\end{itemize}
+\end{keybox}
+\vspace{0.4em}
+{\footnotesize 绿色递增、品红递减。}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 余弦表与结论 ============================
+\begin{frame}[t]{余弦函数的单调性（二）：表 5.4-3 与结论}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c}
+$x$ & $-\pi$ & $\nearrow$ & $-\frac{\pi}{2}$ & $\nearrow$ & $0$ & $\nearrow$ & $\frac{\pi}{2}$ & $\nearrow$ & $\pi$\\
+\hline
+$\cos x$ & $-1$ & $\nearrow$ & $0$ & $\nearrow$ & $1$ & $\searrow$ & $0$ & $\searrow$ & $-1$
+\end{tabular}
+\vspace{0.7em}
+\begin{keybox}[余弦函数的单调区间（$k\in\mathbf Z$）]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 在每一个闭区间 $\alert{\left[-\pi+2k\pi,\ 2k\pi\right]}$ 上都单调\alert{递增}，其值从 $-1$ 增大到 $1$；
+  \item 在每一个闭区间 $\alert{\left[2k\pi,\ \pi+2k\pi\right]}$ 上都单调\alert{递减}，其值从 $1$ 减小到 $-1$。
+\end{itemize}
+\end{keybox}
+\end{frame}
+
+% ============================ 总表 ============================
+\begin{frame}[t]{正弦、余弦函数单调区间一览（$k\in\mathbf Z$）}
+\centering\footnotesize
+\begin{tabular}{c|c|c}
+\toprule
+函数 & 单调递增区间 & 单调递减区间\\
+\midrule
+$y=\sin x$ &
+$\left[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi\right]$ &
+$\left[\frac{\pi}{2}+2k\pi,\frac{3\pi}{2}+2k\pi\right]$\\[6pt]
+$y=\cos x$ &
+$\left[-\pi+2k\pi,2k\pi\right]$ &
+$\left[2k\pi,\pi+2k\pi\right]$\\
+\bottomrule
+\end{tabular}
+\vspace{0.8em}
+\begin{notebox}[记忆方法]
+\footnotesize
+相邻的“最高点—最低点”之间为递减段，“最低点—最高点”之间为递增段；区间端点可取闭，也可按教材写成相应的开区间形式，关键是\alert{区间要连续、周期平移不要漏 $2k\pi$}。
+\end{notebox}
+\end{frame}
+
+% ============================ 最值 ============================
+\section{二、最大值与最小值}
+
+\begin{frame}[t]{正弦、余弦函数的最大值与最小值}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[$y=\sin x$]
+\footnotesize
+当且仅当 $x=\dfrac{\pi}{2}+2k\pi\ (k\in\mathbf Z)$ 时取得最大值 $\alert{1}$；当且仅当 $x=-\dfrac{\pi}{2}+2k\pi\ (k\in\mathbf Z)$ 时取得最小值 $\alert{-1}$。
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[$y=\cos x$]
+\footnotesize
+当且仅当 $x=2k\pi\ (k\in\mathbf Z)$ 时取得最大值 $\alert{1}$；当且仅当 $x=\pi+2k\pi\ (k\in\mathbf Z)$ 时取得最小值 $\alert{-1}$。
+\end{keybox}
+\end{column}
+\end{columns}
+\vspace{0.35em}
+\begin{notebox}[值域]
+\footnotesize
+$\sin x$、$\cos x$ 的值域都是 $[-1,1]$；在“最高点”取最大、“最低点”取最小，最值每隔 $2\pi$ 重复。
+\end{notebox}
+\end{frame}
+
+% ============================ 例3 题目 ============================
+\begin{frame}[t]{例 3：求最大值、最小值及自变量集合}
+\small
+\textbf{例 3}\quad 下列函数有最大值、最小值吗？如果有，请写出取最大值、最小值时自变量 $x$ 的集合，并求出最大值、最小值。
+\begin{choices}[label=(\arabic*),columns=1,top-sep=10pt,linesep=12pt]
+  \item $y=\cos x+1,\quad x\in\mathbf R$；
+  \item $y=-3\sin 2x,\quad x\in\mathbf R$。
+\end{choices}
+\vspace{0.6em}
+\begin{notebox}[思路]
+\footnotesize
+把复杂函数化为 $\sin z$、$\cos z$，利用其值域 $[-1,1]$ 及取最值的条件，再由 $z$ 反解 $x$。
+\end{notebox}
+\end{frame}
+
+% ============================ 例3(1) ============================
+\begin{frame}[t]{例 3 解答（1）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad 函数 $y=\cos x+1$ 有最大值、最小值。
+
+使 $y=\cos x+1$ 取得最大值的 $x$ 的集合，就是使 $\cos x$ 取得最大值 $1$ 的 $x$ 的集合：
+\[
+\{x\mid x=2k\pi,\ k\in\mathbf Z\}.
+\]
+此时最大值为 $1+1=\alert{2}$。
+
+使它取得最小值的 $x$ 的集合，就是使 $\cos x$ 取得最小值 $-1$ 的 $x$ 的集合：
+\[
+\{x\mid x=(2k+1)\pi,\ k\in\mathbf Z\}.
+\]
+此时最小值为 $-1+1=\alert{0}$。
+\end{ansbox}
+\end{frame}
+
+% ============================ 例3(2) ============================
+\begin{frame}[t]{例 3 解答（2）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(2)}\quad 令 $z=2x$，则 $y=-3\sin z$。
+
+使 $y=-3\sin z$ 取得最大值的 $z$ 的集合，就是使 $\sin z$ 取得最小值 $-1$ 的 $z$ 的集合：
+\[
+\{z\mid z=-\tfrac{\pi}{2}+2k\pi,\ k\in\mathbf Z\}.
+\]
+由 $2x=z=-\dfrac{\pi}{2}+2k\pi$，得 $x=-\dfrac{\pi}{4}+k\pi$，故取最大值的 $x$ 的集合为
+\[
+\left\{x\mid x=-\frac{\pi}{4}+k\pi,\ k\in\mathbf Z\right\},
+\]
+最大值为 $\alert{3}$。
+
+同理，取最小值的 $x$ 的集合为
+\[
+\left\{x\mid x=\frac{\pi}{4}+k\pi,\ k\in\mathbf Z\right\},
+\]
+最小值为 $\alert{-3}$。
+\end{ansbox}
+\end{frame}
+
+% ============================ 例4 题目 ============================
+\section{三、利用单调性比较大小}
+
+\begin{frame}[t]{例 4：不通过求值，比较大小}
+\small
+\textbf{例 4}\quad 不通过求值，比较下列各组数的大小：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=10pt,linesep=12pt]
+  \item $\sin\left(-\dfrac{\pi}{18}\right)$ 与 $\sin\left(-\dfrac{\pi}{10}\right)$；
+  \item $\cos\left(-\dfrac{23\pi}{5}\right)$ 与 $\cos\left(-\dfrac{17\pi}{4}\right)$。
+\end{choices}
+\vspace{0.5em}
+\begin{notebox}[分析]
+\footnotesize
+利用单调性比较两个\alert{同名}三角函数值的大小：先用诱导公式把角化到\alert{同一个单调区间}内，再比较角的大小。
+\end{notebox}
+\end{frame}
+
+% ============================ 例4(1) ============================
+\begin{frame}[t]{例 4 解答（1）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad 因为
+\[
+-\frac{\pi}{2}<-\frac{\pi}{10}<-\frac{\pi}{18}<0,
+\]
+且正弦函数 $y=\sin x$ 在区间 $\left[-\dfrac{\pi}{2},0\right]$ 上单调递增，所以
+\[
+\boxed{\ \sin\left(-\frac{\pi}{18}\right)>\sin\left(-\frac{\pi}{10}\right)\ }.
+\]
+\end{ansbox}
+\vspace{0.5em}
+{\footnotesize 说明：角 $-\dfrac{\pi}{18}$ 比 $-\dfrac{\pi}{10}$ 更靠近 $0$，在递增区间上函数值更大。}
+\end{frame}
+
+% ============================ 例4(2) ============================
+\begin{frame}[t]{例 4 解答（2）}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(2)}\quad 先用诱导公式化到 $[0,\pi]$ 内：
+\[
+\begin{aligned}
+\cos\left(-\frac{23\pi}{5}\right)&=\cos\frac{23\pi}{5}=\cos\frac{3\pi}{5},\\
+\cos\left(-\frac{17\pi}{4}\right)&=\cos\frac{17\pi}{4}=\cos\frac{\pi}{4}.
+\end{aligned}
+\]
+因为 $0<\dfrac{\pi}{4}<\dfrac{3\pi}{5}<\pi$，且 $y=\cos x$ 在 $[0,\pi]$ 上单调递减，所以
+\[
+\boxed{\ \cos\left(-\frac{17\pi}{4}\right)>\cos\left(-\frac{23\pi}{5}\right)\ }.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 例5 题目分析 ============================
+\section{四、复合函数的单调区间}
+
+\begin{frame}[t]{例 5：求复合函数的单调递增区间}
+\small
+\textbf{例 5}\quad 求函数
+\[
+y=\sin\left(\frac12x+\frac{\pi}{3}\right),\qquad x\in[-2\pi,2\pi]
+\]
+的单调递增区间。
+\vspace{0.4em}
+\begin{notebox}[分析：换元]
+\footnotesize
+令 $z=\dfrac12x+\dfrac{\pi}{3}$。当 $x$ 增大时 $z$ 也随之增大，因此若 $y=\sin z$ 在某区间上单调递增，则原函数在相应的 $x$ 区间上也单调递增（\alert{同增}）。
+\end{notebox}
+\end{frame}
+
+% ============================ 例5 解答+图 ============================
+\begin{frame}[t]{例 5 解答}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{ansbox}[解]
+\footnotesize
+令 $z=\dfrac12x+\dfrac{\pi}{3}$，由 $x\in[-2\pi,2\pi]$ 得 $z\in\left[-\dfrac{2\pi}{3},\dfrac{4\pi}{3}\right]$；其中 $\sin z$ 的递增段为 $\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$。令
+\[
+-\frac{\pi}{2}\le \frac12x+\frac{\pi}{3}\le\frac{\pi}{2},
+\]
+解得 $-\dfrac{5\pi}{3}\le x\le\dfrac{\pi}{3}$。故所求递增区间为
+\[
+\boxed{\left[-\frac{5\pi}{3},\ \frac{\pi}{3}\right]}.
+\]
+\end{ansbox}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=5.7cm,height=4.3cm,
+  xmin=-2*pi-0.5,xmax=2*pi+0.5,ymin=-1.4,ymax=1.4,
+  xtick={-5*pi/3,pi/3},
+  xticklabels={$-\frac{5\pi}{3}$,$\frac{\pi}{3}$},
+  xticklabel style={font=\tiny},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[gray!40,thin,domain=-2*pi:2*pi,samples=300] {sin(x/2+pi/3)};
+  \addplot[figg,very thick,domain=-5*pi/3:pi/3,samples=200] {sin(x/2+pi/3)};
+  \node[figg,font=\tiny] at (axis cs:-2*pi/3,1.2){递增段};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.1em}\\
+{\tiny 绿色段即所求递增区间}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 例5 思考 ============================
+\begin{frame}[t]{思考：$y=\sin\left(-\dfrac12x+\dfrac{\pi}{3}\right)$ 的递增区间}
+\begin{ansbox}[解]
+\footnotesize
+令 $u=-\dfrac12x+\dfrac{\pi}{3}$。当 $x\in[-2\pi,2\pi]$ 时，$u\in\left[-\dfrac{2\pi}{3},\dfrac{4\pi}{3}\right]$；但 $u$ 随 $x$ 增大而\alert{减小}。要使 $y=\sin u$ 随 $x$ 增大而增大，应让 $\sin u$ 关于 $u$ 单调\alert{递减}（\alert{异减}）。
+
+在该范围内，$\sin u$ 的递减段为 $\left[\dfrac{\pi}{2},\dfrac{4\pi}{3}\right]$。令
+\[
+\frac{\pi}{2}\le -\frac12x+\frac{\pi}{3}\le\frac{4\pi}{3},
+\]
+解得
+\[
+\boxed{x\in\left[-2\pi,\ -\frac{\pi}{3}\right]}.
+\]
+\end{ansbox}
+\vspace{0.3em}
+{\footnotesize 方法：内层为减函数时，外层取相反的单调性，即“同增异减”。}
+\end{frame}
+
+% ============================ 小结 ============================
+\section{五、课堂小结}
+
+\begin{frame}[t]{本课时小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[知识要点]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 正弦、余弦的单调区间（见一览表，$k\in\mathbf Z$）；
+  \item 值域 $[-1,1]$，最值及取最值时的 $x$ 集合；
+  \item 比较大小：化到同一单调区间；
+  \item 复合函数：换元 $z=\omega x+\varphi$，用“同增异减”。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[易错提醒]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 写单调区间不要漏 $2k\pi$，且区间要连续；
+  \item 求最值注意系数 $A$ 的正负（如 $-3\sin 2x$ 最值互换）；
+  \item 带定义域的复合函数，先确定内层变量 $z$ 的范围；
+  \item 角度先化到同一单调区间再比较。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 练习1 题目 ============================
+\section{六、课后练习（教材 P207，每题附详细解答）}
+
+\begin{frame}[t]{练习 1：函数值为正、为负的区间}
+\small
+\textbf{1.} 观察正弦曲线和余弦曲线，写出满足下列条件的 $x$ 所在的区间：
+\begin{choices}[label=(\arabic*),columns=2,top-sep=10pt,linesep=12pt]
+  \item $\sin x>0$；
+  \item $\sin x<0$；
+  \item $\cos x>0$；
+  \item $\cos x<0$。
+\end{choices}
+\vspace{0.6em}
+\begin{notebox}[提示]
+\footnotesize
+曲线在 $x$ 轴上方时函数值为正，下方时为负；由一个周期推广到全体（$k\in\mathbf Z$）。
+\end{notebox}
+\end{frame}
+
+% ============================ 练习1 解答 ============================
+\begin{frame}[t]{练习 1 解答}
+\begin{ansbox}[解]
+\footnotesize
+\begin{choices}[label=(\arabic*),columns=1,top-sep=3pt,linesep=7pt]
+  \item $\sin x>0$：$\displaystyle x\in\bigl(2k\pi,(2k+1)\pi\bigr)$；
+  \item $\sin x<0$：$\displaystyle x\in\bigl((2k+1)\pi,(2k+2)\pi\bigr)$；
+  \item $\cos x>0$：$\displaystyle x\in\left(-\frac{\pi}{2}+2k\pi,\ \frac{\pi}{2}+2k\pi\right)$；
+  \item $\cos x<0$：$\displaystyle x\in\left(\frac{\pi}{2}+2k\pi,\ \frac{3\pi}{2}+2k\pi\right)$。
+\end{choices}
+\vspace{0.3em}
+其中 $k\in\mathbf Z$。区间端点处函数值为 $0$，故用开区间。
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习2 题目 ============================
+\begin{frame}[t]{练习 2：求最值及自变量集合}
+\small
+\textbf{2.} 求使下列函数取得最大值、最小值的自变量的集合，并求出最大值、最小值。
+\begin{choices}[label=(\arabic*),columns=1,top-sep=10pt,linesep=12pt]
+  \item $y=2\sin x,\quad x\in\mathbf R$；
+  \item $y=2-\cos\dfrac{x}{3},\quad x\in\mathbf R$。
+\end{choices}
+\end{frame}
+
+% ============================ 练习2 解答 ============================
+\begin{frame}[t]{练习 2 解答}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad 当 $x=\dfrac{\pi}{2}+2k\pi\ (k\in\mathbf Z)$ 时，$\sin x=1$，$y_{\max}=\alert{2}$；
+
+当 $x=-\dfrac{\pi}{2}+2k\pi\ (k\in\mathbf Z)$ 时，$\sin x=-1$，$y_{\min}=\alert{-2}$。
+
+\vspace{0.5em}
+\textbf{(2)}\quad 因为 $-1\le\cos\dfrac{x}{3}\le1$，所以 $1\le 2-\cos\dfrac{x}{3}\le3$。
+
+当 $\cos\dfrac{x}{3}=-1$，即 $\dfrac{x}{3}=\pi+2k\pi$，亦即 $x=3\pi+6k\pi$ 时，$y_{\max}=\alert{3}$；
+
+当 $\cos\dfrac{x}{3}=1$，即 $x=6k\pi$ 时，$y_{\min}=\alert{1}$。
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习3 题目 ============================
+\begin{frame}[t]{练习 3：单项选择题}
+\small
+\textbf{3.} 下列关于函数 $y=4\sin x,\ x\in[0,2\pi]$ 的单调性的叙述，正确的是（\quad）。
+\begin{choices}[label=(\Alph*),columns=1,top-sep=7pt,linesep=7pt]
+  \item 在 $[0,\pi]$ 上单调递增，在 $[\pi,2\pi]$ 上单调递减；
+  \item 在 $\left[0,\dfrac{\pi}{2}\right]$ 上单调递增，在 $\left[\dfrac{3\pi}{2},2\pi\right]$ 上单调递减；
+  \item 在 $\left[0,\dfrac{\pi}{2}\right]$ 及 $\left[\dfrac{3\pi}{2},2\pi\right]$ 上单调递增，在 $\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$ 上单调递减；
+  \item 在 $\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$ 上单调递增，在 $\left[0,\dfrac{\pi}{2}\right]$ 及 $\left[\dfrac{3\pi}{2},2\pi\right]$ 上单调递减。
+\end{choices}
+\end{frame}
+
+% ============================ 练习3 解答 ============================
+\begin{frame}[t]{练习 3 解答}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{ansbox}[解]
+\footnotesize
+$4>0$，故 $y=4\sin x$ 与 $\sin x$ 单调性相同。在 $[0,2\pi]$ 上：
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 递增：$\left[0,\dfrac{\pi}{2}\right]$ 和 $\left[\dfrac{3\pi}{2},2\pi\right]$；
+  \item 递减：$\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$。
+\end{itemize}
+故选 $\alert{\mathrm{C}}$。
+\end{ansbox}
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.1cm,height=4.4cm,
+  xmin=-0.4,xmax=2*pi+0.4,ymin=-4.8,ymax=4.8,
+  xtick={0,pi/2,pi,3*pi/2,2*pi},
+  xticklabels={$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  xticklabel style={font=\tiny},
+  ytick={-4,4},yticklabels={$-4$,$4$}]
+  \addplot[gray!40,thin,domain=0:2*pi,samples=300] {4*sin(x)};
+  \addplot[figg,very thick,domain=0:pi/2,samples=100] {4*sin(x)};
+  \addplot[figp,very thick,domain=pi/2:3*pi/2,samples=200] {4*sin(x)};
+  \addplot[figg,very thick,domain=3*pi/2:2*pi,samples=100] {4*sin(x)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.1em}\\
+{\tiny 绿增、红减}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 练习4 题目 ============================
+\begin{frame}[t]{练习 4：比较大小}
+\small
+\textbf{4.} 不通过求值，比较下列各组中两个三角函数值的大小：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=12pt,linesep=14pt]
+  \item $\cos\dfrac{2\pi}{7}$ 与 $\cos\left(-\dfrac{3\pi}{5}\right)$；
+  \item $\sin 250^\circ$ 与 $\sin 260^\circ$。
+\end{choices}
+\end{frame}
+
+% ============================ 练习4 解答 ============================
+\begin{frame}[t]{练习 4 解答}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad $\cos\left(-\dfrac{3\pi}{5}\right)=\cos\dfrac{3\pi}{5}$。因为 $0<\dfrac{2\pi}{7}<\dfrac{3\pi}{5}<\pi$，且 $\cos x$ 在 $[0,\pi]$ 上单调递减，所以
+\[
+\boxed{\cos\frac{2\pi}{7}>\cos\frac{3\pi}{5}=\cos\left(-\frac{3\pi}{5}\right)}.
+\]
+\vspace{0.3em}
+\textbf{(2)}\quad $250^\circ,260^\circ\in[90^\circ,270^\circ]=\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$，而 $\sin x$ 在该区间单调递减；又 $250^\circ<260^\circ$，故
+\[
+\boxed{\sin 250^\circ>\sin 260^\circ}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习5 题目 ============================
+\begin{frame}[t]{练习 5：求单调递减区间}
+\small
+\textbf{5.} 求函数
+\[
+y=3\sin\left(2x+\frac{\pi}{4}\right),\qquad x\in[0,\pi]
+\]
+的单调递减区间。
+\vspace{0.6em}
+\begin{notebox}[提示]
+\footnotesize
+令 $z=2x+\dfrac{\pi}{4}$，先求 $z$ 的范围，再在其中找 $\sin z$ 的递减段，最后反解 $x$。
+\end{notebox}
+\end{frame}
+
+% ============================ 练习5 解答 ============================
+\begin{frame}[t]{练习 5 解答}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{ansbox}[解]
+\footnotesize
+令 $z=2x+\dfrac{\pi}{4}$，由 $x\in[0,\pi]$ 得 $z\in\left[\dfrac{\pi}{4},\dfrac{9\pi}{4}\right]$；其中 $\sin z$ 的递减段为 $\left[\dfrac{\pi}{2},\dfrac{3\pi}{2}\right]$。令
+\[
+\frac{\pi}{2}\le 2x+\frac{\pi}{4}\le\frac{3\pi}{2},
+\]
+解得 $\dfrac{\pi}{8}\le x\le\dfrac{5\pi}{8}$。故所求递减区间为
+\[
+\boxed{\left[\frac{\pi}{8},\ \frac{5\pi}{8}\right]}.
+\]
+\end{ansbox}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=5.7cm,height=4.3cm,
+  xmin=-0.2,xmax=pi+0.2,ymin=-3.7,ymax=3.7,
+  xtick={pi/8,5*pi/8},
+  xticklabels={$\frac{\pi}{8}$,$\frac{5\pi}{8}$},
+  xticklabel style={font=\tiny},
+  ytick={-3,3},yticklabels={$-3$,$3$}]
+  \addplot[gray!40,thin,domain=0:pi,samples=300] {3*sin(2*x+pi/4)};
+  \addplot[figp,very thick,domain=pi/8:5*pi/8,samples=200] {3*sin(2*x+pi/4)};
+  \node[figp,font=\tiny] at (axis cs:pi/2,3.1){递减段};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.1em}\\
+{\tiny 品红段即所求递减区间}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 结束 ============================
+\begin{frame}[c]
+  \centering
+  {\Large 本课时结束}\\[0.6em]
+  \small 下节课：5.4.3\ 正切函数的性质与图象
+\end{frame}
+
+\end{document}

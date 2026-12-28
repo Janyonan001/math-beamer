@@ -1,0 +1,92 @@
+%% =====================================================================
+%%  common.tex —— 5.4 三角函数的图象与性质 四个课时课件的共享导言区
+%%  依赖：xelatex + ctex + mybeamertemplate.sty + exam-zh-choices
+%%  用法：\documentclass[12pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+%%        \input{common.tex}
+%%        \title{...}  然后 \begin{document}
+%% =====================================================================
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}
+\usepackage{mybeamertemplate}
+\usepackage{exam-zh-choices}
+\setchoices{label=(\arabic*),columns=2,top-sep=5pt,linesep=4pt}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,intersections}
+\usepackage{hyperref}
+\hypersetup{
+  pdfauthor={金永权},
+  pdfsubject={第五章 三角函数},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=xyyg,
+}
+
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.08}
+
+% beamer 的 \normalsize/\small/\footnotesize 会重置显示公式间距，
+% 这里在各字号命令末尾重新锁定为紧凑值，保证帧内不被大间距撑高。
+\makeatletter
+\newcommand{\tightdisplayskips}{%
+  \setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{1pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}}
+\apptocmd{\normalsize}{\tightdisplayskips}{}{}
+\apptocmd{\small}{\tightdisplayskips}{}{}
+\apptocmd{\footnotesize}{\tightdisplayskips}{}{}
+\apptocmd{\scriptsize}{\tightdisplayskips}{}{}
+\AtBeginEnvironment{frame}{\tightdisplayskips}
+\makeatother
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][解答]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcolorbox{keybox}[1][要点]{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcolorbox{notebox}[1][说明]{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcolorbox{thinkbox}[1][思考]{colback=xyyg_dirt!16,colframe=xyyg_dirt,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2pt,bottom=2pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+\definecolor{figo}{RGB}{230,140,20}
+
+% ---------- pgfplots 公共样式 ----------
+\pgfplotsset{
+  compat=1.18,
+  trig format plots=rad,
+  trigax/.style={
+    axis lines=middle,
+    axis line style={-{Stealth[length=1.8mm]},thin},
+    every tick label/.append style={font=\scriptsize,inner sep=1pt},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={font=\scriptsize,at={(current axis.right of origin)},anchor=west},
+    ylabel style={font=\scriptsize,at={(current axis.above origin)},anchor=south},
+    clip=false,
+  },
+  mini/.style={
+    trigax,
+    width=5.9cm,height=3.3cm,
+    every tick label/.append style={font=\tiny},
+    xlabel style={font=\tiny},ylabel style={font=\tiny},
+  },
+}
+
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-28}

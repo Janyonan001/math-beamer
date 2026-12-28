@@ -1,0 +1,732 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.4 三角函数的图象与性质
+%%  第 1 课时：5.4.1 正弦函数、余弦函数的图象
+%%  编译：xelatex（两遍），样式：mybeamertemplate.sty
+%%  图形：tikz / pgfplots 绘制（单位圆描点、五点法、正弦/余弦曲线、图象变换）
+%%  体例：情境引入 + 新知探究 + 例题 + 课堂小结 + 课后练习（题目帧 / 解答帧分离）
+%% =====================================================================
+\documentclass[12pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+
+\usepackage[fontset=none, scheme=plain]{ctex}
+\usepackage{yhmath}
+\usepackage{mybeamertemplate}
+\usepackage{exam-zh-choices}
+\setchoices{label=(\arabic*),columns=2,top-sep=5pt,linesep=4pt}
+\usepackage{caption}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage{hyperref}
+\hypersetup{
+  pdfauthor={金永权},
+  pdftitle={5.4.1 正弦函数、余弦函数的图象（第1课时）},
+  pdfsubject={第五章 三角函数},
+  colorlinks=true,linkcolor=black,citecolor=black,urlcolor=xyyg,
+}
+
+\setbeamercolor{section in toc}{fg=black,bg=white}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamercolor{section in head/foot}{fg=white,bg=xyyg}
+\setbeamercolor{section in head/foot shaded}{fg=white!75!xyyg,bg=xyyg}
+
+\setlength{\abovedisplayskip}{2pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.08}
+
+% ---------- 提示框 ----------
+\newtcolorbox{ansbox}[1][解答]{colback=xyyg!7,colframe=xyyg,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.8pt,arc=2pt,
+  left=5pt,right=5pt,top=2.5pt,bottom=2.5pt}
+\newtcolorbox{keybox}[1][要点]{colback=xyyg_gold!14,colframe=xyyg_gold,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2.5pt,bottom=2.5pt}
+\newtcolorbox{notebox}[1][说明]{colback=xyyg_blue!9,colframe=xyyg_blue,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2.5pt,bottom=2.5pt}
+\newtcolorbox{thinkbox}[1][思考]{colback=xyyg_dirt!16,colframe=xyyg_dirt,
+  title=\textbf{#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=2.5pt,bottom=2.5pt}
+
+% ---------- 图形配色 ----------
+\definecolor{figg}{RGB}{0,160,90}
+\definecolor{figp}{RGB}{228,0,127}
+\definecolor{figb}{RGB}{0,120,210}
+\definecolor{figo}{RGB}{230,140,20}
+
+% ---------- pgfplots 公共样式 ----------
+\pgfplotsset{
+  compat=1.18,
+  trig format plots=rad,
+  trigax/.style={
+    axis lines=middle,
+    axis line style={-{Stealth[length=1.8mm]},thin},
+    every tick label/.append style={font=\scriptsize,inner sep=1pt},
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={font=\scriptsize,at={(current axis.right of origin)},anchor=west},
+    ylabel style={font=\scriptsize,at={(current axis.above origin)},anchor=south},
+    clip=false,
+  },
+}
+
+\title[5.4.1 正弦、余弦函数的图象]{5.4\ 三角函数的图象与性质（一）\\[2pt]\large 5.4.1\ 正弦函数、余弦函数的图象}
+\subtitle{第五章\quad 三角函数\quad 第 1 课时（共 4 课时）}
+\author[好好学习，努力向上]{}
+\institute{}
+\date{2026-12-28}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ============================ 学习目标 ============================
+\begin{frame}[t]{本课时学习目标}
+\begin{keybox}[学习目标]
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item 了解利用\alert{单位圆}描点画正弦函数图象的方法，认识正弦曲线；
+  \item 掌握用\alert{“五点法”}画正弦、余弦函数简图的步骤；
+  \item 理解余弦曲线与正弦曲线的\alert{平移关系}，会用图象变换画简单函数简图；
+  \item 能借助图象分析 $y=1+\sin x$、$y=-\cos x$ 的图象及水平直线交点个数问题。
+\end{enumerate}
+\end{keybox}
+\vspace{0.3em}
+\begin{notebox}[学习路径]
+\footnotesize
+研究思路：\alert{定义 $\to$ 图象 $\to$ 性质}（定义域、值域、周期性、奇偶性、单调性、最值）。三角函数“周而复始”，先研究一个周期，再平移推广到全局。
+\end{notebox}
+\end{frame}
+
+% ============================ 一、引入 ============================
+\section{一、问题引入}
+
+\begin{frame}[t]{从定义出发研究三角函数}
+\small
+前面我们给出了三角函数的定义。类比已有的研究方法，可以先画出函数图象，通过观察图象特征，获得函数性质的一些结论。
+\vspace{0.5em}
+
+我们知道，单位圆上任意一点在圆周上旋转一周就回到原来的位置，这一现象可以用公式
+\[
+\sin(x\pm 2\pi)=\sin x,\qquad \cos(x\pm 2\pi)=\cos x
+\]
+来表示。这说明：自变量每增加（减少）$2\pi$，正弦函数值、余弦函数值将\alert{重复出现}。
+\vspace{0.5em}
+
+因此，只需先研究 $y=\sin x$ 在一个周期区间 $[0,2\pi]$ 上的图象。
+\end{frame}
+
+\begin{frame}[t]{思考：如何画出点 $T(x_0,\sin x_0)$？}
+\begin{thinkbox}
+\small
+在 $[0,2\pi]$ 上任取一个值 $x_0$，如何利用正弦函数的定义确定 $\sin x_0$，并画出点 $T(x_0,\sin x_0)$？
+\end{thinkbox}
+\vspace{0.45em}
+\small
+如图，画出以原点 $O$ 为圆心的单位圆，它与 $x$ 轴正半轴交于 $A(1,0)$。将点 $A$ 绕点 $O$ 旋转 $x_0$ 弧度至点 $B$。由正弦函数定义，点 $B$ 的纵坐标
+\[
+y_0=\sin x_0.
+\]
+于是以 $x_0$ 为横坐标、$y_0$ 为纵坐标画点，即得函数图象上的点
+\[
+T(x_0,\sin x_0).
+\]
+\end{frame}
+
+% ============================ 描点原理图 5.4-1 ============================
+\begin{frame}[t]{单位圆描点原理（图 5.4-1）}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.32]
+  \draw[->] (-1.75,0)--(7.05,0) node[right]{$x$};
+  \draw[->] (0,-1.5)--(0,1.55) node[above]{$y$};
+  \draw[figb,thick] (0,0) circle (1);
+  \node[below left=1pt] at (0,0){$O$};
+  \fill (1,0) circle (1.4pt) node[above right=2pt and -3pt]{$A(1,0)$};
+  \node[left=2pt] at (0,1){$1$};
+  \node[left=2pt] at (0,-1){$-1$};
+  \coordinate (B) at ({cos(150)},{sin(150)});
+  \coordinate (M) at ({cos(150)},0);
+  \coordinate (T) at ({5*pi/6},{sin(150)});
+  \draw[figp,thick] (0,0)--(B);
+  \draw[figp,thick] (B)--(M) node[midway,left=2pt]{$y_0$};
+  \fill (B) circle (1.5pt) node[above left=1pt]{$B$};
+  \fill (M) circle (1.2pt) node[below=2pt]{$M$};
+  \draw[figb!65,dashed,thick] (B)--(T);
+  \draw[figb!65,dashed,thick] (T)--({5*pi/6},0);
+  \fill[figp] (T) circle (1.7pt) node[above right=1pt]{$T(x_0,\sin x_0)$};
+  \draw[figp,-stealth] (0.34,0) arc[start angle=0,end angle=150,radius=0.34]
+        node[midway,above right=-4pt]{$x_0$};
+  \foreach \x/\lab in {1.5708/$\frac{\pi}{2}$, 2.618/$x_0$, 3.1416/$\pi$, 4.7124/$\frac{3\pi}{2}$, 6.2832/$2\pi$}{
+    \draw (\x,0.05)--(\x,-0.05);
+    \node[below=2pt,inner sep=1pt] at (\x,-0.06){\lab};
+  }
+\end{tikzpicture}
+
+\vspace{0.35em}
+{\footnotesize 单位圆上点 $B$ 的纵坐标 $\sin x_0$，通过水平、竖直投影“搬”到以 $x_0$ 为横坐标的位置，得到图象上的点 $T$.}
+\end{frame}
+
+% ============================ 12 等分 图 5.4-2 ============================
+\begin{frame}[t]{“十二等分”描点法（图 5.4-2）}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=1.12]
+  \draw[->] (-1.75,0)--(7.0,0) node[right]{$x$};
+  \draw[->] (0,-1.55)--(0,1.6) node[above]{$y$};
+  \draw[figb,thick] (0,0) circle (1.1);
+  \node[below left=1pt] at (0,0){$O$};
+  \node[below right=1pt] at (1.1,0){$A$};
+  \node[above left=2pt] at (0,1.1){$1$};
+  \node[below left=2pt] at (0,-1.1){$-1$};
+  \foreach \k in {0,...,12}{
+    \pgfmathsetmacro\th{\k*30}
+    \coordinate (C\k) at ({1.1*cos(\th)},{1.1*sin(\th)});
+    \coordinate (P\k) at ({\k*pi/6},{1.1*sin(\th)});
+    \draw[figp!55,thin] (0,0)--(C\k);
+    \fill[figp] (C\k) circle (1.2pt);
+    \ifnum\k>0
+      \ifnum\k<12
+        \draw[gray!55,dashed,thin] (C\k)--(P\k);
+        \draw[figb!60,dashed,thin] ({\k*pi/6},0)--(P\k);
+      \fi
+    \fi
+    \fill[figp] (P\k) circle (1.5pt);
+  }
+  \draw[figp,very thick] plot[domain=0:2*pi,samples=160] (\x,{1.1*sin(\x r)});
+  \foreach \x/\lab in {1.5708/$\frac{\pi}{2}$, 3.1416/$\pi$, 4.7124/$\frac{3\pi}{2}$, 6.2832/$2\pi$}{
+    \draw (\x,0.05)--(\x,-0.05);
+    \node[below=2pt,inner sep=1pt] at (\x,-0.06){\lab};
+  }
+\end{tikzpicture}
+
+\vspace{0.2em}
+{\footnotesize 把 $x$ 轴上 $0\sim2\pi$ 分成 12 等份（$x_0=0,\frac{\pi}{6},\frac{\pi}{3},\frac{\pi}{2},\ldots,2\pi$），
+单位圆同步 12 等分，按投影方法画出相应的点 $T(x_0,\sin x_0)$。}
+\end{frame}
+
+% ============================ 精确描点 图 5.4-3 ============================
+\begin{frame}[t]{信息技术辅助：得到精确图象（图 5.4-3）}
+\begin{columns}[T]
+\begin{column}{0.36\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,scale=0.92]
+  \draw[->] (-1.5,0)--(1.65,0) node[right]{$x$};
+  \draw[->] (0,-1.5)--(0,1.6) node[above]{$y$};
+  \draw[figb,thick] (0,0) circle (1.2);
+  \foreach \k in {0,...,59}{
+    \draw[figp!50,thin] (0,0)--({1.2*cos(\k*6)},{1.2*sin(\k*6)});
+  }
+  \fill[figp] (1.2,0) circle (1.3pt) node[below right=1pt]{$A$};
+  \node[below left=1pt] at (0,0){$O$};
+\end{tikzpicture}
+\vspace{0.3em}\\
+{\footnotesize 单位圆上取足够密的点}
+\end{column}
+\begin{column}{0.64\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=8.0cm,height=4.7cm,
+  xmin=-0.35,xmax=2*pi+0.35,ymin=-1.45,ymax=1.45,
+  xtick={0,pi/2,pi,3*pi/2,2*pi},
+  xticklabels={$0$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[draw=none,fill=figb!12,domain=0:2*pi,samples=140] {sin(x)} \closedcycle;
+  \addplot[figb!55,dashed,thin] coordinates {(1.5708,0)(1.5708,1)};
+  \addplot[figb!55,dashed,thin] coordinates {(3.1416,0)(3.1416,0)};
+  \addplot[figb!55,dashed,thin] coordinates {(4.7124,0)(4.7124,-1)};
+  \addplot[figb!55,dashed,thin] coordinates {(6.2832,0)(6.2832,0)};
+  \addplot[figp,very thick,domain=0:2*pi,samples=160] {sin(x)};
+  \addplot[only marks,mark=*,mark size=1.6pt,figp]
+    coordinates {(0,0)(pi/2,1)(pi,0)(3*pi/2,-1)(2*pi,0)};
+  \node[figp,font=\scriptsize] at (axis cs:2.5,1.25){$T(x_0,\sin x_0)$};
+  \addplot [no markers]coordinates {(0,0) (2*pi,0)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.2em}\\
+{\footnotesize 光滑连接各点，得 $y=\sin x,\ x\in[0,2\pi]$ 的图象}
+\end{column}
+\end{columns}
+\end{frame}
+% ============================ 正弦曲线全 R 图 5.4-4 ============================
+\begin{frame}[t]{正弦曲线（图 5.4-4）}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=12.6cm,height=4.35cm,
+  xmin=-4*pi-0.4,xmax=4*pi+0.4,ymin=-1.55,ymax=1.55,
+  xtick={-4*pi,-7*pi/2,-3*pi,-5*pi/2,-2*pi,-3*pi/2,-pi,-pi/2,0,pi/2,pi,3*pi/2,2*pi,5*pi/2,3*pi,7*pi/2,4*pi},
+  xticklabels={$-4\pi$,$-\frac{7\pi}{2}$,$-3\pi$,$-\frac{5\pi}{2}$,$-2\pi$,$-\frac{3\pi}{2}$,$-\pi$,$-\frac{\pi}{2}$,$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$,$\frac{5\pi}{2}$,$3\pi$,$\frac{7\pi}{2}$,$4\pi$},
+  xticklabel style={font=\tiny,inner sep=0.5pt},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figb!45,dashed,thin,domain=-4*pi:4*pi,samples=2] {1};
+  \addplot[figb!45,dashed,thin,domain=-4*pi:4*pi,samples=2] {-1};
+  \addplot[figp,very thick,domain=-4*pi:4*pi,samples=500] {sin(x)};
+  \node[figp,font=\small] at (axis cs:3.3*pi,1.28){$y=\sin x,\ x\in\mathbf R$};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.15em}
+\begin{keybox}[正弦曲线]
+\footnotesize
+由诱导公式一，区间 $[2k\pi,2(k+1)\pi]$（$k\in\mathbf Z,\ k\ne0$）上的图象与 $[0,2\pi]$ 上形状完全一致。将 $[0,2\pi]$ 上的图象不断向左、向右平移（每次移动 $2\pi$ 个单位长度），得到 $y=\sin x,\ x\in\mathbf R$ 的图象，叫做\alert{正弦曲线}，它是一条“波浪起伏”的连续光滑曲线。
+\end{keybox}
+\end{frame}
+
+% ============================ 五点法 ============================
+\begin{frame}[t]{“五点法”画正弦函数简图}
+\small
+观察 $y=\sin x,\ x\in[0,2\pi]$ 的图象，以下五个点在确定图象形状时起关键作用：
+\[
+(0,0),\quad \left(\frac{\pi}{2},1\right),\quad (\pi,0),\quad
+\left(\frac{3\pi}{2},-1\right),\quad (2\pi,0).
+\]
+\begin{keybox}[五点法]
+\footnotesize
+描出这五个关键点，图象形状就基本确定了。精确度要求不高时，先找出这五个关键点，再用光滑曲线连接，即得正弦函数简图，这种近似的“五点（画图）法”非常实用。
+\vspace{0.2em}\\
+\alert{记忆}：起点（平衡位置）$\to$ 最高点 $\to$ 中点（平衡位置）$\to$ 最低点 $\to$ 终点（平衡位置），横坐标间隔均为 $\dfrac{\pi}{2}$。
+\end{keybox}
+\end{frame}
+
+% ============================ 余弦图象 图 5.4-5 ============================
+\begin{frame}[t]{余弦函数的图象：由正弦曲线平移得到}
+\small
+由诱导公式 $\cos x=\sin\left(x+\dfrac{\pi}{2}\right)$，得
+\[
+y=\cos x=\sin\left(x+\frac{\pi}{2}\right),\quad x\in\mathbf R.
+\]
+而 $y=\sin\left(x+\dfrac{\pi}{2}\right)$ 的图象，可由 $y=\sin x$ 的图象\alert{向左平移 $\dfrac{\pi}{2}$ 个单位长度}得到。
+\vspace{0.2em}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=12.4cm,height=5.2cm,
+  xmin=-4*pi-0.4,xmax=4*pi+0.4,ymin=-1.55,ymax=1.55,
+  xtick={-4*pi,-3*pi,-2*pi,-pi,0,pi,2*pi,3*pi,4*pi},
+  xticklabels={$-4\pi$,$-3\pi$,$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$,$3\pi$,$4\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$},
+  legend style={font=\scriptsize,at={(0.98,0.98)},anchor= east,
+    draw=figp!50,fill=white,fill opacity=0.85}]
+  \addplot[figp,very thick,domain=-4*pi:4*pi,samples=500] {cos(x)};
+  \addlegendentry{$y=\cos x,\ x\in\mathbf R$}
+  \addplot[figb,dashed,thick,domain=-4*pi:4*pi,samples=500] {sin(x)};
+  \addlegendentry{$y=\sin x,\ x\in\mathbf R$}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+% ============================ 余弦曲线 + 探究表 ============================
+\begin{frame}[t]{余弦曲线与“探究”：余弦的五个关键点}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+余弦函数 $y=\cos x,\ x\in\mathbf R$ 的图象叫做\alert{余弦曲线}（cosine curve）。它是与正弦曲线具有相同形状的“波浪起伏”的连续光滑曲线。
+\vspace{0.5em}
+\begin{keybox}[探究：在 $-\pi$ 到 $\pi$ 上用五点法]
+\footnotesize
+类似于“五点法”画正弦函数图象，找出余弦函数在区间 $[-\pi,\pi]$ 上相应的五个关键点，填入下表，再画出 $y=\cos x,\ x\in[-\pi,\pi]$ 的简图。
+\end{keybox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\footnotesize
+\begin{tabular}{c|ccccc}
+\hline
+$x$ & $-\pi$ & $-\dfrac{\pi}{2}$ & $0$ & $\dfrac{\pi}{2}$\rule[15pt]{0pt}{0pt}\rule[-10pt]{0pt}{0pt} & $\pi$\\ \hline
+$\cos x$ & $-1$ & $0$ & $1$ & $0$ & $-1$\\ \hline
+\end{tabular}
+\vspace{0.6em}
+
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.0cm,height=4.0cm,
+  xmin=-pi-0.4,xmax=pi+0.4,ymin=-1.4,ymax=1.4,
+  xtick={-pi,-pi/2,0,pi/2,pi},
+  xticklabels={$-\pi$,$-\frac{\pi}{2}$,$0$,$\frac{\pi}{2}$,$\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figp,very thick,domain=-pi:pi,samples=160] {cos(x)};
+  \addplot[only marks,mark=*,mark size=1.8pt,figp]
+    coordinates {(-pi,-1)(-pi/2,0)(0,1)(pi/2,0)(pi,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 例1(1) 列表 ============================
+\section{二、例题讲解}
+
+\begin{frame}[t]{例 1（1）：画 $y=1+\sin x$ 的简图}
+\small
+\textbf{例 1}\quad 画出下列函数的简图：
+\[
+(1)\ y=1+\sin x,\ x\in[0,2\pi];\qquad (2)\ y=-\cos x,\ x\in[0,2\pi].
+\]
+\vspace{0.3em}
+\textbf{解（1）}\quad 按五个关键点列表：
+\vspace{0.4em}
+\centering
+\footnotesize
+\begin{tabular}{c|ccccc}
+\hline
+$x$ & $0$ & $\dfrac{\pi}{2}$ & $\pi$ & $\dfrac{3\pi}{2}$\rule[15pt]{0pt}{0pt}\rule[-10pt]{0pt}{0pt} & $2\pi$\\ \hline
+$\sin x$ & $0$ & $1$ & $0$ & $-1$ & $0$\\\hline
+\rowcolor{xyyg!10}
+$1+\sin x$ & $1$ & $2$ & $1$ & $0$ & $1$\\ \hline
+\end{tabular}
+\vspace{0.5em}
+
+\begin{notebox}[图象变换]
+\footnotesize
+$y=1+\sin x$ 的图象可由 $y=\sin x$ 的图象\alert{向上平移 $1$ 个单位长度}得到；横坐标不变，纵坐标整体加 $1$。
+\end{notebox}
+\end{frame}
+
+% ============================ 例1(1) 图 5.4-6 ============================
+\begin{frame}[t]{例 1（1）图象（图 5.4-6）}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=12.2cm,height=5.2cm,
+  xmin=-0.4,xmax=2*pi+0.4,ymin=-1.4,ymax=2.5,
+  xtick={0,pi/2,pi,3*pi/2,2*pi},
+  xticklabels={$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-1,0,1,2},yticklabels={$-1$,$0$,$1$,$2$},
+  legend style={font=\scriptsize,at={(0.98,0.97)},anchor=north east,
+    draw=figp!50,fill=white,fill opacity=0.85}]
+  \addplot[figb,dashed,thick,domain=0:2*pi,samples=160] {sin(x)};
+  \addlegendentry{$y=\sin x,\ x\in[0,2\pi]$}
+  \addplot[figp,very thick,domain=0:2*pi,samples=160] {1+sin(x)};
+  \addlegendentry{$y=1+\sin x,\ x\in[0,2\pi]$}
+  \addplot[only marks,mark=*,mark size=1.8pt,figp]
+    coordinates {(0,1)(pi/2,2)(pi,1)(3*pi/2,0)(2*pi,1)};
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+% ============================ 例1(2) 表+图 5.4-7 ============================
+\begin{frame}[t]{例 1（2）：画 $y=-\cos x$ 的简图（图 5.4-7）}
+\begin{columns}[T]
+\begin{column}{0.40\textwidth}
+\small
+\textbf{解（2）}\quad 按五个关键点列表：
+\vspace{0.4em}
+\footnotesize
+\begin{tabular}{c|ccccc}
+\hline
+$x$ & $0$ & $\dfrac{\pi}{2}$ & $\pi$ & $\dfrac{3\pi}{2}$\rule[17pt]{0pt}{0pt}\rule[-10pt]{0pt}{0pt} & $2\pi$\\ \hline
+$\cos x$ & $1$ & $0$ & $-1$ & $0$ & $1$\\
+\rowcolor{xyyg!10}
+$-\cos x$ & $-1$ & $0$ & $1$ & $0$ & $-1$\\ \hline
+\end{tabular}
+\vspace{0.6em}
+\begin{notebox}[图象变换]
+\footnotesize
+$y=-\cos x$ 的图象与 $y=\cos x$ 的图象关于\alert{$x$ 轴对称}（纵坐标取相反数）。
+\end{notebox}
+\end{column}
+\begin{column}{0.60\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=7.4cm,height=5.0cm,
+  xmin=-0.4,xmax=2*pi+0.4,ymin=-1.45,ymax=1.45,
+  xtick={0,pi/2,pi,3*pi/2,2*pi},
+  xticklabels={$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$},
+  legend style={font=\scriptsize,at={(0.98,0.05)},anchor=north east,
+    draw=figp!50,fill=white,fill opacity=0.85}]
+  \addplot[figb,dashed,thick,domain=0:2*pi,samples=160] {cos(x)};
+  \addlegendentry{$y=\cos x$}
+  \addplot[figp,very thick,domain=0:2*pi,samples=160] {-cos(x)};
+  \addlegendentry{$y=-\cos x$}
+  \addplot[only marks,mark=*,mark size=1.8pt,figp]
+    coordinates {(0,-1)(pi/2,0)(pi,1)(3*pi/2,0)(2*pi,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 思考：变换 ============================
+\begin{frame}[t]{思考：图象之间的变换关系}
+\begin{thinkbox}
+\small
+你能利用函数 $y=\sin x,\ x\in[0,2\pi]$ 的图象，通过图象变换得到 $y=1+\sin x,\ x\in[0,2\pi]$ 的图象吗？
+同样地，利用 $y=\cos x,\ x\in[0,2\pi]$ 的图象，通过怎样的图象变换能得到 $y=-\cos x,\ x\in[0,2\pi]$ 的图象？
+\end{thinkbox}
+\vspace{0.25em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[上下平移]
+\footnotesize
+$y=f(x)\ \xrightarrow{\text{向上平移 }b\text{ 个单位}}\ y=f(x)+b$。
+\vspace{0.3em}\\
+故 $y=1+\sin x$ 由 $y=\sin x$ \alert{向上平移 $1$ 个单位}得到。
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[关于 $x$ 轴对称]
+\footnotesize
+$y=f(x)\ \xrightarrow{\text{关于 }x\text{ 轴对称}}\ y=-f(x)$。
+\vspace{0.3em}\\
+故 $y=-\cos x$ 与 $y=\cos x$ 关于 \alert{$x$ 轴对称}。
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 课堂小结 ============================
+\section{三、课堂小结}
+
+\begin{frame}[t]{本课时小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[知识要点]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 正弦曲线：单位圆描点 $\to$ 一个周期 $[0,2\pi]$ $\to$ 平移到 $\mathbf R$；
+  \item 余弦曲线：$y=\cos x=\sin\left(x+\frac{\pi}{2}\right)$，由正弦曲线\alert{左移 $\frac{\pi}{2}$}得到；
+  \item 五点法：抓最高点、最低点及三个平衡位置点；
+  \item 图象变换：上加下减、关于 $x$ 轴对称为纵坐标取反。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[方法思想]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item \alert{数形结合}：单位圆（几何）$\leftrightarrow$ 函数图象（代数）；
+  \item \alert{周期推广}：研究一个周期，平移得到全局；
+  \item \alert{转化化归}：余弦问题转化为正弦问题；
+  \item 画简图先定五个关键点，再光滑连接。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 课后练习 ============================
+\section{四、课后练习（教材 P200，每题附详细解答）}
+
+% ---------- 练习 1 题目 ----------
+\begin{frame}[t]{练习 1：同一坐标系中画两条曲线}
+\small
+\textbf{1.} 在同一直角坐标系中，画出函数
+\[
+y=\sin x,\ x\in[0,2\pi],\qquad
+y=\cos x,\ x\in\left[-\frac{\pi}{2},\frac{3\pi}{2}\right]
+\]
+的图象。通过观察两条曲线，说出它们的异同。
+\end{frame}
+
+% ---------- 练习 1 解答 ----------
+\begin{frame}[t]{练习 1 解答：图象与异同}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=7.5cm,height=4.4cm,
+  xmin=-pi/2-0.4,xmax=2*pi+0.4,ymin=-1.45,ymax=1.45,
+  xtick={-pi/2,0,pi/2,pi,3*pi/2,2*pi},
+  xticklabels={$-\frac{\pi}{2}$,$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$},
+  legend columns=2,
+  legend style={font=\scriptsize,at={(0.5,-0.20)},anchor=north,
+    draw=figp!50,fill=white,fill opacity=0.9}]
+  \addplot[figb,very thick,domain=0:2*pi,samples=200] {sin(x)};
+  \addlegendentry{$y=\sin x,\ [0,2\pi]$}
+  \addplot[figp,very thick,domain=-pi/2:3*pi/2,samples=200] {cos(x)};
+  \addlegendentry{$y=\cos x,\ [-\frac{\pi}{2},\frac{3\pi}{2}]$}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{ansbox}[异同]
+\footnotesize
+\textbf{相同点}：形状相同，都是“波浪起伏”的正弦型曲线；值域都是 $[-1,1]$，周期都是 $2\pi$，最大值为 $1$、最小值为 $-1$。
+
+\vspace{0.4em}
+\textbf{不同点}：在同一坐标系中水平位置错开 $\dfrac{\pi}{2}$：$\cos x$ 的图象由 $\sin x$ 的图象\alert{向左平移 $\dfrac{\pi}{2}$}得到。
+\end{ansbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 练习 2 题目 ----------
+\begin{frame}[t]{练习 2：五点法画 $[-\pi,\pi]$ 上的简图}
+\small
+\textbf{2.} 用五点法分别画下列函数在 $[-\pi,\pi]$ 上的图象：
+\begin{choices}[label=(\arabic*),columns=2,top-sep=6pt]
+  \item $y=-\sin x$；
+  \item $y=2-\cos x$。
+\end{choices}
+\vspace{0.8em}
+\begin{notebox}[作图提示]
+\footnotesize
+先在 $[-\pi,\pi]$ 上取五个关键点 $x=-\pi,-\dfrac{\pi}{2},0,\dfrac{\pi}{2},\pi$，计算对应函数值，再描点、光滑连线。
+\end{notebox}
+\end{frame}
+
+% ---------- 练习 2 解答 ----------
+\begin{frame}[t]{练习 2 解答：五点列表与图象}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\footnotesize
+\textbf{(1)} $y=-\sin x$ 的五点：
+\vspace{0.3em}
+\begin{tabular}{c|ccccc}
+\hline
+$x$ & $-\pi$ & $-\frac{\pi}{2}$ & $0$ & $\frac{\pi}{2}$ & $\pi$\\ \hline
+$-\sin x$ & $0$ & $1$ & $0$ & $-1$ & $0$\\ \hline
+\end{tabular}
+\vspace{0.5em}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.5cm,height=3.9cm,
+  xmin=-pi-0.4,xmax=pi+0.4,ymin=-1.4,ymax=1.4,
+  xtick={-pi,-pi/2,0,pi/2,pi},
+  xticklabels={$-\pi$,$-\frac{\pi}{2}$,$0$,$\frac{\pi}{2}$,$\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \addplot[figp,very thick,domain=-pi:pi,samples=160] {-sin(x)};
+  \addplot[only marks,mark=*,mark size=1.7pt,figp]
+    coordinates {(-pi,0)(-pi/2,1)(0,0)(pi/2,-1)(pi,0)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+\footnotesize
+\textbf{(2)} $y=2-\cos x$ 的五点：
+\vspace{0.3em}
+\begin{tabular}{c|ccccc}
+\hline
+$x$ & $-\pi$ & $-\frac{\pi}{2}$ & $0$ & $\frac{\pi}{2}$ & $\pi$\\ \hline
+$2-\cos x$ & $3$ & $2$ & $1$ & $2$ & $3$\\ \hline
+\end{tabular}
+\vspace{0.5em}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.5cm,height=3.9cm,
+  xmin=-pi-0.4,xmax=pi+0.4,ymin=0.5,ymax=3.5,
+  xtick={-pi,-pi/2,0,pi/2,pi},
+  xticklabels={$-\pi$,$-\frac{\pi}{2}$,$0$,$\frac{\pi}{2}$,$\pi$},
+  ytick={1,2,3},yticklabels={$1$,$2$,$3$}]
+  \addplot[figp,very thick,domain=-pi:pi,samples=160] {2-cos(x)};
+  \addplot[only marks,mark=*,mark size=1.7pt,figp]
+    coordinates {(-pi,3)(-pi/2,2)(0,1)(pi/2,2)(pi,3)};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 练习 3 题目 ----------
+\begin{frame}[t]{练习 3：$y=|\sin x|$ 与 $y=\sin x$ 的关系}
+\small
+\textbf{3.} 想一想函数 $y=|\sin x|$ 与 $y=\sin x$ 的图象及其关系，并借助信息技术画出函数的图象进行检验。
+\end{frame}
+
+% ---------- 练习 3 解答 ----------
+\begin{frame}[t]{练习 3 解答：“下翻上”的翻折变换}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=7.6cm,height=5.0cm,
+  xmin=-2*pi-0.4,xmax=2*pi+0.4,ymin=-1.4,ymax=1.4,
+  xtick={-2*pi,-pi,0,pi,2*pi},
+  xticklabels={$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$},
+  ytick={-1,1},yticklabels={$-1$,$1$},
+  legend style={font=\scriptsize,at={(0.98,0.04)},anchor=north east,
+    draw=figp!50,fill=white,fill opacity=0.85}]
+  \addplot[figb,dashed,thick,domain=-2*pi:2*pi,samples=300] {sin(x)};
+  \addlegendentry{$y=\sin x$}
+  \addplot[figp,very thick,domain=-2*pi:2*pi,samples=300] {abs(sin(x))};
+  \addlegendentry{$y=|\sin x|$}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{ansbox}[关系]
+\footnotesize
+当 $\sin x\ge 0$，即 $x\in[2k\pi,(2k+1)\pi]$ 时，$|\sin x|=\sin x$，两图象重合；
+
+\vspace{0.3em}
+当 $\sin x<0$，即 $x\in((2k+1)\pi,(2k+2)\pi)$ 时，$|\sin x|=-\sin x$，把 $y=\sin x$ 在 $x$ 轴\alert{下方的部分沿 $x$ 轴翻折到上方}。
+
+\vspace{0.4em}
+所以 $y=|\sin x|$ 的图象全部位于 $x$ 轴及其上方；翻折后周期由 $2\pi$ 变为 $\alert{\pi}$，最小值为 $0$。
+\end{ansbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------- 练习 4 题目（多选） ----------
+\begin{frame}[t]{练习 4：多项选择题}
+\small
+\textbf{4.}（多项选择题）函数 $y=1+\cos x$，$x\in\left(\dfrac{\pi}{3},2\pi\right)$ 的图象与直线 $y=t$（$t$ 为常数）的交点可能有（\quad）。
+\vspace{0.8em}
+\begin{choices}[label=(\Alph*),columns=5,max-columns=5,top-sep=8pt,column-sep=0.6em]
+  \item $0$ 个
+  \item $1$ 个
+  \item $2$ 个
+  \item $3$ 个
+  \item $4$ 个
+\end{choices}
+\vspace{1.2em}
+\begin{notebox}[审题提示]
+\footnotesize
+注意区间 $\left(\dfrac{\pi}{3},2\pi\right)$ 是\alert{开区间}：端点 $x=\dfrac{\pi}{3}$ 与 $x=2\pi$ 都不在定义域内，对应的函数值 $\dfrac32$ 与 $2$ 能否取到要特别核对。
+\end{notebox}
+\end{frame}
+
+% ---------- 练习 4 解答 ----------
+\begin{frame}[t]{练习 4 解答：分类讨论交点个数}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=7.3cm,height=4.5cm,
+  xmin=0,xmax=2*pi+0.35,ymin=-0.25,ymax=2.25,
+  xtick={pi/3,pi/2,pi,3*pi/2,5*pi/3,2*pi},
+  xticklabels={$\frac{\pi}{3}$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$\frac{5\pi}{3}$,$2\pi$},
+  xticklabel style={font=\tiny},
+  ytick={0,1,1.5,2},yticklabels={$0$,$1$,$\frac32$,$2$},
+  yticklabel style={font=\scriptsize}]
+  \addplot[figp,very thick,domain=pi/3:2*pi,samples=200] {1+cos(x)};
+  \addplot[only marks,mark=*,mark size=2pt,figp]
+    coordinates {(pi/2,1)(pi,0)(3*pi/2,1)(5*pi/3,1.5)};
+  \addplot[only marks,mark=o,mark size=2.4pt,fill=white,figp]
+    coordinates {(pi/3,1.5)(2*pi,2)};
+  \addplot[figb,thick,dashed,domain=0:2*pi,samples=2] {1};
+  \node[figb,font=\scriptsize] at (axis cs:5.5,1.12){$t=1$};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{ansbox}[分析]
+{\footnotesize\raggedleft
+在 $\left(\dfrac{\pi}{3},\pi\right]$ 上 $y$ 由 $\dfrac32$（不含）递减到 $0$（含）；在 $[\pi,2\pi)$ 上由 $0$（含）递增到 $2$（不含）。}
+\vspace{0.25em}
+\centering
+\scriptsize
+\begin{tabular}{c|c}
+\hline
+$t$ 的范围 & 交点个数\\ \hline
+$t<0$ 或 $t\ge 2$ & $0$ 个\\
+$0<t<\dfrac32$ & $2$ 个\\
+$t=0$ 或 $\dfrac32\le t<2$ & $1$ 个\\ \hline
+\end{tabular}
+\vspace{0.3em}
+
+\raggedright 故交点可能有 $0$、$1$、$2$ 个，不可能有 $3$、$4$ 个。\quad
+\alert{\textbf{答案：ABC}}
+\end{ansbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 结束页 ============================
+\begin{frame}[c]
+  \centering
+  {\Large 本课时结束}\\[0.6em]
+  \small 下节课：5.4.2\ 正弦函数、余弦函数的性质（一）——周期性、奇偶性
+\end{frame}
+
+\end{document}

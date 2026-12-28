@@ -1,0 +1,520 @@
+%% =====================================================================
+%%  必修第一册 第五章 三角函数 —— 5.4.3 正切函数的性质与图象
+%%  第 4 课时：正切函数的周期、奇偶、图象、单调、值域；例6；练习1—5
+%%  编译：xelatex（两遍）；样式：mybeamertemplate.sty；小题：exam-zh-choices
+%% =====================================================================
+\documentclass[12pt,aspectratio=169,serif,usepdftitle=false,fleqn]{beamer}
+\input{common.tex}
+\hypersetup{pdftitle={5.4.3 正切函数的性质与图象（第4课时）}}
+
+\title[5.4.3 正切函数的性质与图象]{5.4.3\ 正切函数的性质与图象\\[2pt]\large 第 4 课时（共 4 课时）}
+\subtitle{第五章\quad 三角函数}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ============================ 目标 ============================
+\begin{frame}[t]{本课时学习目标}
+\begin{keybox}[学习目标]
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item 理解定义域，掌握周期性（$T=\pi$）与奇偶性（奇函数）；
+  \item 会用“正切线”描点画 $[0,\frac{\pi}{2})$ 的图象，再由对称、平移得到正切曲线；
+  \item 掌握每个区间 $\left(-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right)$ 内单调递增，值域为 $\mathbf R$；
+  \item 会求 $y=\tan(\omega x+\varphi)$ 的定义域、周期与单调区间，会解简单不等式、比较大小。
+\end{enumerate}
+\end{keybox}
+\vspace{0.15em}
+\begin{notebox}[研究路径]
+\footnotesize
+从定义 $\tan x=\dfrac{\sin x}{\cos x}$ 出发研究性质 $\to$ 正切线画一个区间的图象 $\to$ 由奇偶性、周期性拓展到全局。
+\end{notebox}
+\end{frame}
+
+% ============================ 思考引入 ============================
+\begin{frame}[t]{思考：如何研究正切函数？}
+\begin{thinkbox}[思考]
+\footnotesize
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item 根据研究正弦、余弦函数的经验，应如何研究正切函数的图象与性质？
+  \item 你能用不同的方法研究正切函数吗？
+\end{enumerate}
+\end{thinkbox}
+\vspace{0.2em}
+\begin{keybox}[换个角度]
+\footnotesize
+可\alert{从定义 $\tan x=\dfrac{\sin x}{\cos x}$ 出发}研究性质，再利用性质研究图象：先考察 $y=\tan x,\ x\in\left[0,\frac{\pi}{2}\right)$ 的图象与性质，再由奇偶性、周期性拓展到全局。
+\end{keybox}
+\end{frame}
+
+% ============================ 周期性 ============================
+\section{一、周期性与奇偶性}
+
+\begin{frame}[t]{1. 周期性}
+\small
+由诱导公式
+\[
+\tan(x+\pi)=\tan x,\qquad x\in\mathbf R,\ \text{且 }x\ne\frac{\pi}{2}+k\pi,\ k\in\mathbf Z,
+\]
+可知：
+\begin{keybox}
+\centering\large
+\alert{正切函数是周期函数，周期是 $\pi$。}
+\end{keybox}
+\vspace{0.5em}
+\begin{notebox}[说明]
+\footnotesize
+与正弦、余弦不同，正切函数的最小正周期为 $\pi$（不是 $2\pi$）。一般地，$y=\tan(\omega x+\varphi)$（$\omega>0$）的周期为 $T=\dfrac{\pi}{\omega}$。
+\end{notebox}
+\end{frame}
+
+% ============================ 奇偶性 ============================
+\begin{frame}[t]{2. 奇偶性}
+\small
+由诱导公式
+\[
+\tan(-x)=-\tan x,\qquad x\in\mathbf R,\ \text{且 }x\ne\frac{\pi}{2}+k\pi,\ k\in\mathbf Z,
+\]
+可知：
+\begin{keybox}
+\centering\large
+\alert{正切函数是奇函数。}
+\end{keybox}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{notebox}[周期性的帮助]
+\footnotesize
+只需研究一个长度为 $\pi$ 的区间，再平移 $\pi$ 即可得到全局。
+\end{notebox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{notebox}[奇偶性的帮助]
+\footnotesize
+只需画出 $[0,\frac{\pi}{2})$ 上的图象，关于原点对称得到 $(-\frac{\pi}{2},0]$ 上的图象。
+\end{notebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 正切线原理 图5.4-9 ============================
+\section{二、正切函数的图象}
+
+\begin{frame}[t]{3. 图象（一）：正切线的原理（图 5.4-9）}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+设 $x\in\left[0,\dfrac{\pi}{2}\right)$，角 $x$ 的终边与单位圆交于 $B(x_0,y_0)$；过 $B$ 作 $x$ 轴垂线，垂足为 $M$；过点 $A(1,0)$ 作 $x$ 轴垂线，与角 $x$ 的终边交于 $T$。则
+{\footnotesize \[
+\tan x=\frac{y_0}{x_0}
+=\frac{MB}{OM}
+=\frac{AT}{OA}
+=AT.
+\]}
+\begin{keybox}
+\footnotesize
+当 $x\in\left[0,\dfrac{\pi}{2}\right)$ 时，线段 $AT$ 的长度就是相应角 $x$ 的正切值，$AT$ 称为角 $x$ 的\alert{正切线}。
+\end{keybox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=2.0,>=Stealth,font=\scriptsize]
+  \draw[->] (-1.35,0) -- (1.85,0) node[right]{$x$};
+  \draw[->] (0,-1.25) -- (0,1.5) node[above]{$y$};
+  \draw (0,0) circle (1);
+  \fill (0,0) circle (1.1pt) node[below left=1pt]{$O$};
+  \coordinate (A) at (1,0);
+  \fill (A) circle (1.1pt) node[below right=1pt]{$A(1,0)$};
+  \draw[figb,thin] (1,-0.18) -- (1,1.2);
+  \def\ang{33}
+  \coordinate (B) at (\ang:1);
+  \coordinate (T) at (1,{tan(\ang)});
+  \coordinate (M) at ({cos(\ang)},0);
+  \draw[figp,thick] (0,0) -- (T);
+  \draw[figg,very thick] (A) -- (T);
+  \draw[gray,thin] (B) -- (M);
+  \fill (B) circle (1.1pt) node[above left=1pt]{$B$};
+  \fill (T) circle (1.1pt) node[above right=1pt]{$T$};
+  \fill (M) circle (1.1pt) node[below=1pt]{$M$};
+  \node[figg,font=\tiny] at (1.12,0.33){$AT$};
+  \node[gray,font=\tiny] at (0.78,0.28){$MB$};
+  \draw (0.3,0) arc (0:\ang:0.3) node[midway,right,font=\tiny]{$x$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 描点 图5.4-10 ============================
+\begin{frame}[t]{图象（二）：用正切线描点（图 5.4-10）}
+\small
+当 $x\in\left[0,\dfrac{\pi}{2}\right)$ 时，随着 $x$ 增大，正切线 $AT$ 的长度也增大；当 $x$ 趋向于 $\dfrac{\pi}{2}$ 时，$AT$ 的长度趋向于无穷大。利用 $AT$ 的长度描点，可得 $y=\tan x$ 在 $\left[0,\dfrac{\pi}{2}\right)$ 上的图象（下图为示意）。
+\vspace{0.2em}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=12.2cm,height=4.5cm,
+  xmin=-0.1,xmax=pi/2+0.15,ymin=-0.6,ymax=5,
+  xtick={0,pi/6,pi/3,pi/2},
+  xticklabels={$O$,$\frac{\pi}{6}$,$\frac{\pi}{3}$,$\frac{\pi}{2}$},
+  xticklabel style={font=\scriptsize},
+  ytick={1,2,3,4},yticklabels={$1$,$2$,$3$,$4$},
+  ylabel style={at={(current axis.above origin)},anchor=south}]
+  \addplot[figp,very thick,domain=0:1.3734,samples=200] {tan(x)};
+  \draw[figb,dashed,thick] (axis cs:pi/2,-0.6) -- (axis cs:pi/2,5);
+  \addplot[only marks,mark=*,mark size=1.8pt,figg] coordinates {({pi/6},0.5774) ({pi/4},1) ({pi/3},1.7321)};
+  \draw[figg!55,dashed,thin] (axis cs:0,0.5774) -- (axis cs:{pi/6},0.5774) -- (axis cs:{pi/6},0);
+  \draw[figg!55,dashed,thin] (axis cs:0,1) -- (axis cs:{pi/4},1) -- (axis cs:{pi/4},0);
+  \draw[figg!55,dashed,thin] (axis cs:0,1.7321) -- (axis cs:{pi/3},1.7321) -- (axis cs:{pi/3},0);
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+% ============================ 正切曲线 图5.4-11 ============================
+\begin{frame}[t]{图象（三）：正切曲线（图 5.4-11）}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=12.4cm,height=4.5cm,
+  xmin=-5*pi/2-0.3,xmax=5*pi/2+0.3,ymin=-4.2,ymax=4.2,
+  xtick={-5*pi/2,-2*pi,-3*pi/2,-pi,-pi/2,0,pi/2,pi,3*pi/2,2*pi,5*pi/2},
+  xticklabels={$-\frac{5\pi}{2}$,$-2\pi$,$-\frac{3\pi}{2}$,$-\pi$,$-\frac{\pi}{2}$,$O$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$,$\frac{5\pi}{2}$},
+  xticklabel style={font=\tiny,inner sep=0.5pt},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \draw[figb,dashed,thin] (axis cs:-3*pi/2,-4.2) -- (axis cs:-3*pi/2,4.2);
+  \draw[figb,dashed,thin] (axis cs:-pi/2,-4.2) -- (axis cs:-pi/2,4.2);
+  \draw[figb,dashed,thin] (axis cs:pi/2,-4.2) -- (axis cs:pi/2,4.2);
+  \draw[figb,dashed,thin] (axis cs:3*pi/2,-4.2) -- (axis cs:3*pi/2,4.2);
+  \draw[figb,dashed,thin] (axis cs:5*pi/2,-4.2) -- (axis cs:5*pi/2,4.2);
+  \addplot[figp,very thick,domain=-2*pi-1.3382:-2*pi+1.3382,samples=90] {tan(x)};
+  \addplot[figp,very thick,domain=-pi-1.3382:-pi+1.3382,samples=90] {tan(x)};
+  \addplot[figp,very thick,domain=-1.3382:1.3382,samples=90] {tan(x)};
+  \addplot[figp,very thick,domain=pi-1.3382:pi+1.3382,samples=90] {tan(x)};
+  \addplot[figp,very thick,domain=2*pi-1.3382:2*pi+1.3382,samples=90] {tan(x)};
+\end{axis}
+\end{tikzpicture}
+\par\vspace{0.2em}
+{\centering\footnotesize 蓝色虚线为渐近线 $x=\dfrac{\pi}{2}+k\pi\ (k\in\mathbf Z)$；图象由无穷多支形状相同的曲线组成。\par}
+\end{frame}
+
+% ============================ 图象特征+单调性 ============================
+\begin{frame}[t]{4. 单调性}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{keybox}[图象特征]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item 被直线 $x=\dfrac{\pi}{2}+k\pi$ 隔开，由无穷多支形状相同的曲线组成；
+  \item 每支向左下、右上无限延伸，以这些直线为\alert{渐近线}；
+  \item 相邻两支相差一个周期 $\pi$。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{keybox}[单调性]
+\footnotesize
+在 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 上单调递增；由周期性，在每个区间
+\[
+\alert{\left(-\frac{\pi}{2}+k\pi,\ \frac{\pi}{2}+k\pi\right)}\ (k\in\mathbf Z)
+\]
+上都单调\alert{递增}。
+\end{keybox}
+\end{column}
+\end{columns}
+\vspace{0.2em}
+\begin{notebox}[注意]
+\footnotesize
+正切函数在整个定义域上\alert{不是}单调函数，只能说在每个上述区间内分别递增。
+\end{notebox}
+\end{frame}
+
+% ============================ 值域 ============================
+\begin{frame}[t]{5. 值域}
+\small
+当 $x\in\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 时，$\tan x$ 在 $(-\infty,+\infty)$ 内可以取到任意实数值，但没有最大值、最小值。
+\begin{keybox}
+\centering\large
+\alert{正切函数的值域是实数集 $\mathbf R$。}
+\end{keybox}
+\vspace{0.5em}
+\begin{notebox}[定义域回顾]
+\footnotesize
+\[
+D=\left\{x\mid x\ne\frac{\pi}{2}+k\pi,\ k\in\mathbf Z\right\}.
+\]
+在这些点处 $\cos x=0$，$\tan x$ 无意义，也是正切曲线的渐近线位置。
+\end{notebox}
+\end{frame}
+
+% ============================ 例6 题目 ============================
+\section{三、例题}
+
+\begin{frame}[t]{例 6：定义域、周期与单调区间}
+\small
+\textbf{例 6}\quad 求函数
+\[
+y=\tan\left(\frac{\pi}{2}x+\frac{\pi}{3}\right)
+\]
+的定义域、周期及单调区间。
+\vspace{0.5em}
+\begin{notebox}[分析]
+\footnotesize
+令 $z=\dfrac{\pi}{2}x+\dfrac{\pi}{3}$，利用正切函数的定义域、周期 $\pi$ 和单调区间，再通过代数变形求出 $x$。
+\end{notebox}
+\end{frame}
+
+% ============================ 例6 定义域 ============================
+\begin{frame}[t]{例 6 解答（1）：定义域}
+\begin{ansbox}[解]
+\footnotesize
+自变量 $x$ 的取值应满足
+\[
+\frac{\pi}{2}x+\frac{\pi}{3}\ne k\pi+\frac{\pi}{2},\qquad k\in\mathbf Z.
+\]
+移项得
+\[
+\frac{\pi}{2}x\ne k\pi+\frac{\pi}{6}
+\quad\Longrightarrow\quad
+x\ne 2k+\frac13,\qquad k\in\mathbf Z.
+\]
+所以函数的定义域是
+\[
+\boxed{\left\{x\mid x\ne 2k+\frac13,\ k\in\mathbf Z\right\}}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 例6 周期 ============================
+\begin{frame}[t]{例 6 解答（2）：周期}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{方法一（公式）}：$\omega=\dfrac{\pi}{2}$，故
+\[
+T=\frac{\pi}{\omega}=\frac{\pi}{\pi/2}=\alert{2}.
+\]
+
+\vspace{0.4em}
+\textbf{方法二（定义）}：设 $z=\dfrac{\pi}{2}x+\dfrac{\pi}{3}$，由 $\tan(z+\pi)=\tan z$，得
+\[
+\tan\left[\frac{\pi}{2}(x+2)+\frac{\pi}{3}\right]
+=\tan\left(\frac{\pi}{2}x+\frac{\pi}{3}\right).
+\]
+且对定义域内任意 $x$ 都成立，所以函数的周期为 $\alert{2}$。
+\end{ansbox}
+\end{frame}
+
+% ============================ 例6 单调区间 ============================
+\begin{frame}[t]{例 6 解答（3）：单调区间}
+\begin{ansbox}[解]
+\footnotesize
+由 $-\dfrac{\pi}{2}+k\pi<\dfrac{\pi}{2}x+\dfrac{\pi}{3}<\dfrac{\pi}{2}+k\pi$（$k\in\mathbf Z$），各边减去 $\dfrac{\pi}{3}$，再乘以 $\dfrac{2}{\pi}$，得
+\[
+\begin{aligned}
+-\frac{5\pi}{6}+k\pi&<\frac{\pi}{2}x<\frac{\pi}{6}+k\pi,\\
+-\frac53+2k&<x<\frac13+2k.
+\end{aligned}
+\]
+故单调递增区间为
+\[
+\boxed{\left(-\frac53+2k,\ \frac13+2k\right),\quad k\in\mathbf Z}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 小结 ============================
+\section{四、课堂小结}
+
+\begin{frame}[t]{本课时小结}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{keybox}[性质（$k\in\mathbf Z$）]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 定义域：$x\ne\dfrac{\pi}{2}+k\pi$；
+  \item 周期：$\pi$（$y=\tan(\omega x+\varphi)$ 为 $\dfrac{\pi}{\omega}$）；
+  \item 奇偶性：奇函数；
+  \item 单调性：每个 $\left(-\dfrac{\pi}{2}+k\pi,\dfrac{\pi}{2}+k\pi\right)$ 内递增；
+  \item 值域：$\mathbf R$，无最值。
+\end{itemize}
+\end{keybox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{keybox}[方法与易错]
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{3pt}
+  \item 作图：正切线描点 $\to$ 对称、平移；
+  \item 渐近线：$x=\dfrac{\pi}{2}+k\pi$；
+  \item 求复合函数：令 $z=\omega x+\varphi$，整体代入；
+  \item 不能说正切在整个定义域递增；
+  \item 解不等式先找一个周期区间，再推广。
+\end{itemize}
+\end{keybox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 练习1 题目 ============================
+\section{五、课后练习（教材 P213，每题附详细解答）}
+
+\begin{frame}[t]{练习 1：解正切不等式}
+\small
+\textbf{1.} 借助函数 $y=\tan x$ 的图象解不等式
+\[
+\tan x\ge -1,\qquad x\in\left[0,\frac{\pi}{2}\right)\cup\left(\frac{\pi}{2},\pi\right).
+\]
+\end{frame}
+
+% ============================ 练习1 解答 ============================
+\begin{frame}[t]{练习 1 解答}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{ansbox}[解]
+\footnotesize
+在 $\left[0,\dfrac{\pi}{2}\right)$ 上，$\tan x\ge0$，故全部满足；
+
+在 $\left(\dfrac{\pi}{2},\pi\right)$ 上，$\tan x$ 单调递增，且 $\tan\dfrac{3\pi}{4}=-1$，故 $\tan x\ge-1$ 等价于 $x\ge\dfrac{3\pi}{4}$。
+
+综上，解集为
+\[
+\boxed{\left[0,\frac{\pi}{2}\right)\cup\left[\frac{3\pi}{4},\pi\right)}.
+\]
+\end{ansbox}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[trigax,width=6.0cm,height=4.3cm,
+  xmin=-0.2,xmax=pi+0.2,ymin=-4.5,ymax=4.5,
+  xtick={0,pi/2,3*pi/4,pi},
+  xticklabels={$O$,$\frac{\pi}{2}$,$\frac{3\pi}{4}$,$\pi$},
+  xticklabel style={font=\tiny},
+  ytick={-1,1},yticklabels={$-1$,$1$}]
+  \draw[figb!70,dashed,thin] (axis cs:pi/2,-4.5) -- (axis cs:pi/2,4.5);
+  \addplot[gray!55,thick,domain=pi-1.3521:3*pi/4,samples=120] {tan(x)};
+  \addplot[figg,very thick,domain=0:1.3521,samples=120] {tan(x)};
+  \addplot[figg,very thick,domain=3*pi/4:pi,samples=120] {tan(x)};
+  \draw[figo,dashed,thick] (axis cs:0,-1) -- (axis cs:pi,-1);
+  \addplot[only marks,mark=*,mark size=2.2pt,figp] coordinates {(3*pi/4,-1)};
+\end{axis}
+\end{tikzpicture}
+\vspace{0.1em}\\
+{\tiny 绿色为满足条件的部分}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================ 练习2 题目 ============================
+\begin{frame}[t]{练习 2：正切值的符号区间}
+\small
+\textbf{2.} 观察正切曲线，写出满足下列条件的 $x$ 值的范围：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=12pt,linesep=14pt]
+  \item $\tan x>0$；
+  \item $\tan x=0$；
+  \item $\tan x<0$。
+\end{choices}
+\end{frame}
+
+% ============================ 练习2 解答 ============================
+\begin{frame}[t]{练习 2 解答}
+\begin{ansbox}[解]
+\footnotesize
+由正切曲线在每个周期区间 $\left(-\dfrac{\pi}{2}+k\pi,\dfrac{\pi}{2}+k\pi\right)$ 内递增，且在 $x=k\pi$ 处取 $0$：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=6pt,linesep=10pt]
+  \item $\tan x>0$：$\displaystyle x\in\left(k\pi,\ \frac{\pi}{2}+k\pi\right)$；
+  \item $\tan x=0$：$\displaystyle x=k\pi$；
+  \item $\tan x<0$：$\displaystyle x\in\left(-\frac{\pi}{2}+k\pi,\ k\pi\right)$。
+\end{choices}
+\vspace{0.3em}
+其中 $k\in\mathbf Z$；$x=\dfrac{\pi}{2}+k\pi$ 处正切无意义，故区间端点不取。
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习3 题目 ============================
+\begin{frame}[t]{练习 3：求定义域}
+\small
+\textbf{3.} 求函数 $y=\tan 3x$ 的定义域。
+\end{frame}
+
+% ============================ 练习3 解答 ============================
+\begin{frame}[t]{练习 3 解答}
+\begin{ansbox}[解]
+\footnotesize
+正切函数要求自变量（这里是 $3x$）不等于 $\dfrac{\pi}{2}+k\pi$，即
+\[
+3x\ne\frac{\pi}{2}+k\pi,\qquad k\in\mathbf Z.
+\]
+所以
+\[
+x\ne\frac{\pi}{6}+\frac{k\pi}{3},\qquad k\in\mathbf Z.
+\]
+定义域为
+\[
+\boxed{\left\{x\mid x\ne\frac{\pi}{6}+\frac{k\pi}{3},\ k\in\mathbf Z\right\}}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习4 题目 ============================
+\begin{frame}[t]{练习 4：求周期}
+\small
+\textbf{4.} 求下列函数的周期：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=12pt,linesep=14pt]
+  \item $y=\tan 2x,\quad x\ne\dfrac{\pi}{4}+\dfrac{k\pi}{2}\ (k\in\mathbf Z)$；
+  \item $y=5\tan\dfrac{x}{2},\quad x\ne(2k+1)\pi\ (k\in\mathbf Z)$。
+\end{choices}
+\end{frame}
+
+% ============================ 练习4 解答 ============================
+\begin{frame}[t]{练习 4 解答}
+\begin{ansbox}[解]
+\footnotesize
+由 $y=\tan(\omega x+\varphi)$（$\omega>0$）的周期 $T=\dfrac{\pi}{\omega}$：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=6pt,linesep=10pt]
+  \item $\omega=2$，故 $T=\dfrac{\pi}{2}$；
+  \item $\omega=\dfrac12$，故 $T=\dfrac{\pi}{1/2}=2\pi$（系数 $5$ 只改变振幅，不影响周期）。
+\end{choices}
+\vspace{0.4em}
+即
+\[
+\boxed{T_1=\frac{\pi}{2}},\qquad \boxed{T_2=2\pi}.
+\]
+\end{ansbox}
+\end{frame}
+
+% ============================ 练习5 题目 ============================
+\begin{frame}[t]{练习 5：比较正切值大小}
+\small
+\textbf{5.} 不通过求值，比较下列各组中两个正切值的大小：
+\begin{choices}[label=(\arabic*),columns=1,top-sep=12pt,linesep=14pt]
+  \item $\tan(-52^\circ)$ 与 $\tan(-47^\circ)$；
+  \item $\tan\dfrac{13\pi}{4}$ 与 $\tan\dfrac{17\pi}{5}$。
+\end{choices}
+\end{frame}
+
+% ============================ 练习5 解答 ============================
+\begin{frame}[t]{练习 5 解答}
+\begin{ansbox}[解]
+\footnotesize
+\textbf{(1)}\quad $-52^\circ,-47^\circ\in(-90^\circ,90^\circ)$，$\tan x$ 在该区间递增；因 $-52^\circ<-47^\circ$，故
+$\boxed{\tan(-52^\circ)<\tan(-47^\circ)}$。
+
+\vspace{0.3em}
+\textbf{(2)}\quad 先用周期化到 $\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$ 内：
+\[
+\tan\frac{13\pi}{4}=\tan\frac{\pi}{4},\qquad
+\tan\frac{17\pi}{5}=\tan\frac{2\pi}{5}.
+\]
+因 $0<\dfrac{\pi}{4}<\dfrac{2\pi}{5}<\dfrac{\pi}{2}$ 且正切递增，故
+$\boxed{\tan\dfrac{13\pi}{4}<\tan\dfrac{17\pi}{5}}$。
+\end{ansbox}
+\end{frame}
+
+% ============================ 结束 ============================
+\begin{frame}[c]
+  \centering
+  {\Large 本课时结束，5.4 三角函数的图象与性质全部完成}\\[0.6em]
+  \small 课后可完成教材 P213“习题 5.4 复习巩固”第 1—8 题
+\end{frame}
+
+\end{document}
