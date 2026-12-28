@@ -1,0 +1,158 @@
+\section{排列、组合与二项式定理}
+\label{sec:arrangement}
+\Topic{分类加法计数原理}
+完成一件事有两类不同方案，在第1类方案中有$m$种不同的方法，在第2类方案中有$n$种不同的方法，那么完成这件事共有$N=m+n$种不同的方法。
+
+\Topic{分步乘法计算原理}
+完成一件事需要两个步骤，做第1步有$m$种不同的方法，做第2步有$n$种不同的方法，那么完成这件事共的$N=m\times n$种不同的方法。
+
+\begin{example}
+	书架的第1层放有4本不同的计算机书，第2层放有3本不同的文艺书，第3层放有2本不同的体育书。
+	\begin{examplelist}
+		\item 从书架上任取一本书，有多少种不同取法？
+		\item 从书架的第2层、第2层、第3层各取1本书，有多少种不同的取法？
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	\begin{enumerate*}
+		\item 要完成的一件事是“从书架上取1本书”，可以分从第1层、第2层和第3层中取三类方案；
+		\item 要完成的一件事是“从书架的第1层、第2层、第3层各取1本书”，可以分三个步骤完成。
+	\end{enumerate*}
+\end{analyze}
+\begin{solve}
+	(1)从书架上任取1本书，有三类方案：第1类方案是从第1层取1本计算机书，有4种方法；第2类方案是从第2层取1本文艺书，有3种方法，第3类方案是从第3层取1本体育书，有2种方法。根据分类加法计数原理，不同取法的种数为
+	\[N=4+3+2=9.\]
+	(2) 从书架的第1层、第2层、第3层各取1本书，可以分为三个步骤完成：第1步，从第1层取1本计算机书，有4种方法；第2步，从第2层取一本文艺书，有3种方法；第3步，从第3层取1本体育书，有2种方法。根据分步乘法计数原理，不同取法的种数为
+	\[N=4\times 3 \times 2=24.\]
+\end{solve}
+
+\Topic{排列}
+从$n$个不同的元素中取出$m(m\leqslant n)$个元素，并按照一定的顺序排成一列，叫做从$n$个不同元素中取出$m$个元素的一个\emph{排列}。
+
+根据排列的定义，两个排列相同的充要条件是：两个排列的元素完全相同，且元素的排列顺序也相同。
+\Topic{排列数}从$n$个不同元素中取出$m(m\leqslant n)$个歹毒的所有排列的个数，叫做从$n$个不同元素中取出$m$个元素的\emph{排列数}，用符号$A_n^m$表示。
+\Topic{排列数公式}$A_n^m=n(n-1)(n-2)\cdots(n-m+1)$，这里，$m,n\in N^*$，并且$m\leqslant n$.
+
+特殊地，当$m=n$时有\[A_n^n=n\times (n-1) \times (n-2) \times \cdots \times 3 \times 2 \times \times 1.\]
+
+把从1到$n$的$n$个连续整数的连乘积叫做\emph{$n$的阶乘}，用$n!$表示。
+
+并规定$0!=1$.
+
+排列数公式还可以写成:
+\tcbox[nobeforeafter,box align=top,left skip=1cm,colframe=cyan,colback=white,sharp corners]{$A_n^m=\frac{n!}{(n-m)!}$}
+\begin{example}
+	化简或计算：
+	\begin{examplelist}
+		\item 化简：$1!+2\cdot 2!+3\cdot 3!+\cdots +n\cdot n!$
+		\item 计算：$\frac{1}{2!}+\frac{2}{3!} +\frac{3}{4!}+\cdots +\frac{n-1}{n!}\;(n\geqslant 2 \text{且} n\in N^*)$
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	(1)考虑通项$n\cdot n!$，可以化成$(n+1-1)\cdot n!=(n+1)\cdot n!-1\cdot n!=(n+1)！-n!$，然后使用裂项法求和。
+	(2)考虑通项$\frac{n-1}{n!}=\frac{n}{n!}-\frac{1}{n!}=\frac{1}{(n-1)!}-\frac{1}{n!}$，然后使用裂项法求和。
+\end{analyze}
+\begin{solve}
+	(略)
+\end{solve}
+\begin{textbox}
+	\headline{排列数公式的形式及选择方法}
+	
+	排列数公式有两种形式，一种是连乘积的形式，另一种是价乘的形式。若要计算含有数字的排列数的值，常用连乘积的形式进行计算，而要对含有字母的排列数的式子进行变形或作有关的论证时，一般用阶乘式。
+\end{textbox}
+
+\begin{example}
+	7名师生站成一排照相留念，其中有1名老师，4名男生，2名女生。分别求满足下列情况的不同站法的种数。
+	\begin{examplelist}
+		\item 老师必须站在中间或两端；
+		\item 2名女生必须相邻而站；
+		\item 4名男生互不相邻；
+		\item 若4名男生身高都不相等，按从高到低的顺序站。
+	\end{examplelist}
+\end{example}
+\begin{solve}
+	(1) 先考虑老师，有$A_3^1$种站法；再考虑其余6人，有$A_6^6$种站法，故不同站法的种数为$A_3^1A_6^6=2160$。
+	
+	(2)2名女生相邻而站，有$A_2^2$种站法，将她们视为一个整体并与余5人全排列，有$A_6^6$种站法，所以不同站法的种数为$A_2^2A_6^6=1440$。
+	
+	(3)先排老师和女生，有$A_3^3$种站法，再在老师和女生站位的空(含两端)中插入男生，每空1人，则插入方法有$A_4^4$种，所以不同站法的种数为$A_3^3A_4^4=144$。
+	
+	(4)在7人全排列的所有站法中，4名男生不考虑身高顺序的站法有$A_4^4$种，而从高到低顺序站有从左到右和从右到左2种，所以不同站法的种数为$2\times\frac{A_7^7}{A_4^4}=420$。
+\end{solve}
+\begin{textbox}
+	\begin{enumerate}[itemindent=4em]
+		\item \textsf{“捆绑法\index{捆绑法}”解决相邻问题}
+		
+		解决相邻问题一般用“捆绑法”。将$n$个不同的元素排成一列，其中$k(k\leqslant n)$个元素排在相邻的位置上，求不同排法的种数的方法如下：
+		\begin{enumerate*}[label=(\arabic*)]
+			\item 将这$k$个元素“捆绑”在一起，看成一个整体；
+			\item 把这个整体当成一个元素与其他元素一起排列，有$A_{n-k+1}^{n-k+1}$种排法；
+			\item “松绑”，即将“捆绑”在一起的元素进行内部排列，其排列方法有$A_k^k$种；
+			\item 由分步乘法计数原理知，符合条件的排法有$A_{n-k+1}^{n-k+1}\cdot A_k^k$种。
+		\end{enumerate*}
+		\item \textsf{“插空法”\index{插空法}解决不相邻问题}
+		
+		解决不相邻问题通常用“插空法”。将$n$个不同的元素排成一列，其中$k\;\Big($当$n$为奇数时，$k\leqslant \frac{n+1}{2}$；当$n$为偶数时，$n\leqslant \frac{n}{2}\Big)$个元素互不相邻，求不同排法的种数方法如下：
+		\begin{enumerate*}[label=(\arabic*)]
+			\item 将没有不相邻要求的$(n-k)$个元素排成一排，其排列方法有$A_{n-k}^{n-k}$种；
+			\item 将要求两两不相邻的$k$个元素插入$(n-k+1)$个空隙中，相当于从$(n-k+1)$个空隙是选出$k$个分别分配给两两不相邻的$k$个元素，其排列方法有$A_{n-k+1}^{k}$种；
+			\item 根据分步计数原理知，符合条件的排法有$A_{n-k}^{n-k}\cdot A_{n-k+1}^{k}$种。
+		\end{enumerate*}
+		\item \textsf{“定序”\index{定序}问题}
+		
+		在排列问题中，某些元素在题意中已排定了顺序，对这些元素进行排列时，不再考虑其顺序。在具体的计算过程中，可采用“除阶乘法”解决，即$n$个元素的全排列中有$m(m\leqslant n)$个元素的顺序固定，则满足题意的排列法有$\frac{A_n^n}{A_m^m}$种。
+	\end{enumerate}
+\end{textbox}
+
+\Topic{二项式定理}
+
+\tcbox[nobeforeafter,box align=top,left skip=1cm,colframe=cyan,colback=white,sharp corners,after skip=10pt]{
+$(a+b)^n=\textrm{C}_n^0a^n+\textrm{C}_n^1a^{n-1}b^1+\cdots+\textrm{C}_n^ka^{n-k}b^k+\cdots+\textrm{C}_n^nb^n,\;n\in N^*.$}
+
+上面的公式称为\emph{二项式定理}，右边的多项式叫做$(a+b)^n$的\emph{二项展开式}，其中各项的系数$\textrm{C}_N^k(k=0,1,2,\cdots,n)$叫做\emph{二项式系数}，式中的$\textrm{C}_n^ka^{n-k}b^k$叫做二项展开式的\emph{通项}，用$T_{k+1}$表示，即通项为展开式的第$k+1$项：
+\[T_{k+1}=\textrm{C}_n^ka^{n-k}b^k.\]
+
+\Topic{二项式系数的性质}
+\begin{enumerate}[itemindent=4em]
+	\item \textsf{对称性}
+	
+	与首末两端“等距离”的两个二项式系数相等。即：$\textrm{C}_n^m=\textrm{C}_n^{n-m}$.
+	\item \textsf{增减性与最大值}
+	
+因为\[\textrm{C}_n^k=\frac{n(n-1)\cdots(n-k+2)(n-k+1)}{(k-1)!k}=\textrm{C}_n^{k-1}\frac{n-k+1}{k},\]
+即\[\frac{\textrm{C}_n^k}{\textrm{C}_n^{k-1}}=\frac{n-k+1}{k}\]
+所以，当$\frac{n-k+1}{k}>1$，即$k<\frac{n+1}{2}$时，$\textrm{C}_n^k$随着$k$的增加而增大。由对称性知，二项式系数的后半部分，$\textrm{C}_n^k$随$k$的增加而减小。当$n$是偶数时，中间的一项$\textrm{C}_n^{\frac{n}{2}}$最得最大值；当$n$时奇数时，中间的两项$\textrm{C}_n^{\frac{n-1}{2}}$与$\textrm{C}_n^{\frac{n+1}{2}}$相等，且同时取得最大值。
+
+\item \textsf{各二项式系数的和}
+
+$(a+b)^n$展开式的各二项式系数的和等于$2^n$。即
+\[\textrm{C}_n^0+\textrm{C}_n^1+\textrm{C}_n^2+\cdots+\textrm{C}_n^n=2^n\]
+
+\item \textsf{二项展开式中奇偶项的二项式系数的和}
+
+在$(a+b)^n$的展开式中，奇数项的二项式系数的和等于偶数项的二项式系数的和。即
+\[\textrm{C}_n^0+\textrm{C}_n^2+\textrm{C}_n^4+\cdots
+=\textrm{C}_n^1+\textrm{C}_n^3+\textrm{C}_n^5+\cdots=2^{n-1}.\]
+\end{enumerate}
+\begin{example}
+	计算：$\textrm{C}_n^1+2\textrm{C}_n^2+3\textrm{C}_n^3+\cdots+m\textrm{C}_n^m+\cdots+n\textrm{C}_n^n$
+\end{example}
+\begin{solve}
+		解法1:	利用导数：
+		
+		因为$(1+x)^n=\textrm{C}_n^0+\textrm{C}_n^1x+\textrm{C}_n^2x^2+\cdots+\textrm{C}_n^nx^n$，
+		
+		两边求导，得$n(1+x)^{n-1}=\textrm{C}_n^1+2\textrm{C}_n^2x+\cdots +m\textrm{C}_n^mx^{m-1}+\cdots+n\textrm{C}_n^{n}x^{n-1}$,
+		
+		令$x=1$，得$n2^{n-1}=\textrm{C}_n^1+2\textrm{C}_n^2+\cdots+m\textrm{C}_n^m+\cdots+n\textrm{C}_n^n$.
+		
+		即$\textrm{C}_n^1+2\textrm{C}_n^2+\cdots+m\textrm{C}_n^m+\cdots+n\textrm{C}_n^n=n2^{n-1}$.
+	
+		解法2： 利用公式$m\textrm{C}_n^m=n\textrm{C}_{n-1}^{m-1}$.
+		
+		则原式$=n\textrm{C}_{n-1}^0+n\textrm{C}_{n-1}^1+n\textrm{C}_{n-1}^2+\cdots+n\textrm{C}_{n-1}^{m-1}+\cdots+n\textrm{C}_{n-1}^{n-1}$,
+		
+		\hspace{3.5em}$=n(\textrm{C}_{n-1}^0+\textrm{C}_{n-1}^1+\textrm{C}_{n-1}^2+\cdots+\textrm{C}_{n-1}^{n-1})$,
+		
+		\hspace{3.5em}$=n\cdot2^{n-1}.$
+\end{solve}

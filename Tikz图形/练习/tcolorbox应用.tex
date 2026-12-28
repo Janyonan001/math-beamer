@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{ctex}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usetikzlibrary{shadings}
+\newtcolorbox{mybox}[1][]{colback=cyan!20,%设置背景色
+	colframe=blue,%设置边框颜色
+	title=椭圆的性质,%设置标题内容
+	colbacktitle=white,%标题背景色
+	coltext=blue,%内容颜色
+	coltitle=magenta,%设置标题颜色
+	fonttitle=\Large\bfseries,%设置标题字号，字体等
+	titlerule=1pt,	
+	width=5cm,#1}
+\newtcolorbox{abc}{colback=white,
+	colframe=blue,
+	colbacktitle=cyan!20,
+	coltitle=cyan,
+	coltext=magenta,
+	left=0pt,
+	width=5cm,
+	frame hidden,
+	enhanced,
+	attach boxed title to top left={xshift=2em,yshift*=-0.7em},
+	title={[椭圆的性质]},
+	borderline={0.4pt}{0pt}{cyan,dashed},
+	sharp corners,
+	boxed title style={colframe=cyan,frame hidden,coltitle=blue,colback=white,left=0pt,right=0pt,boxsep=0pt}}
+\begin{document}
+	\begin{mybox}
+		可选择的事物！
+	\end{mybox}
+	
+%enhanced,外观增强
+\begin{mybox}[enhanced,attach boxed title to top left={yshift=2mm,xshift=2em},]
+	可选择的事物！
+\end{mybox}
+
+%\tcbset{skin=enhanced,fonttitle=\bfseries,
+%	frame style={upper left=blue,upper right=red,lower left=yellow,lower right=green},
+%	interior style={white,opacity=0.5},
+%	segmentation style={black,solid,opacity=0.2,line width=1pt}}
+\begin{tcolorbox}[title=Nice box in rainbow colors]
+	With the {enhanced} skin, it is quite easy to produce fancy looking effects.
+	\tcblower
+	Note that this is still a \texttt{tcolorbox}.
+\end{tcolorbox}
+
+\begin{abc}
+	椭圆是平面内到两定点距离之和为定值的点的集合。
+\end{abc}
+\end{document}

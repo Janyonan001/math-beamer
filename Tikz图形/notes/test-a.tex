@@ -1,0 +1,305 @@
+\documentclass{article}
+\usepackage{xcolor}
+\usepackage{imakeidx}
+\makeindex
+\usepackage{ctex}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usetikzlibrary{intersections}
+
+%   futurelet的应用
+\def\Com{\futurelet\te\MaybeOptArgCom}
+\def\MaybeOptArgCom{\ifx[\te \let\next\OptArgCom
+	\else \let\next\NoOptArgCom \fi \next}
+\def\OptArgCom[#1]#2{ #2,{\color{red}#1 }}
+\def\NoOptArgCom#1{ #1 }
+
+\def\Comm{\futurelet\tee\MaybeOptArgComm}
+\def\MaybeOptArgComm{\ifx\tee\bgroup \let\mee\OptArgComm
+	\else \let\mee\NoOptArgComm \fi \mee}
+\def\OptArgComm#1{ {\color{red}#1 }\index{{\color{red}#1}}}\def\NoOptArgComm#1{ \textcolor{blue}{#1 #1} #1}
+
+\def\Commm{asdd\futurelet\teex\MaybeOptArgCommm}
+\def\MaybeOptArgCommm{\ifx\teex\bgroup \let\meer\OptArgCommm
+	\else \let\meer\NoOptArgCommm \fi \meer}
+\def\OptArgCommm#1{m {\color{red}#1m }\index{{\color{red}#1}}}
+\def\NoOptArgCommm#1{ n#1\teex\teex\teex\teex\teex M}
+
+\def\noer{\futurelet\testaas\bcdd}
+\def\bcdd#1{\ifx\testaas\bgroup my #1 \index{#1}\else this #1\fi}
+
+\def\declare{\afterassignment\pdeclare\let\next=}
+\def\pdeclare{\ifx\next\bgroup\bgroup\color{red!75!black}\else{\color{blue!75!black}\next}\fi}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{shortvrb}
+
+
+\definecolor{opt}{RGB}{128,0,0}
+\ExplSyntaxOn
+\keys_define:nn{rectangle}
+{
+	width.dim_set:N        = \l_width_dim,
+	width.default:n        = 1cm,
+	width.initial:n        = 1cm,
+	height.dim_set:N       = \l_height_dim,
+	height.default:n       = 1cm,
+	height.initial:n       = 1cm,
+	linewidth.dim_set:N    = \l_linewidth_dim,
+	linewidth.default:n    = 1pt,
+	linewidth.initial:n    = 1pt,
+	color.tl_set:N         = \l_color_tl,
+	color.default:n        = cyan,
+	color.initial:n        =cyan
+}
+\NewDocumentCommand{\rectangle}{O{}}
+{
+	\group_begin: 
+	\keys_set:nn{rectangle}{#1}
+	\begin{tikzpicture}
+		\draw[line~width = \dim_use:N \l_linewidth_dim,draw = \tl_use:N  
+		\l_color_tl](0,0)rectangle(\dim_use:N \l_width_dim,\dim_use:N \l_height_dim);
+	\end{tikzpicture}
+	\group_end:
+}
+
+
+
+\ExplSyntaxOff
+\newenvironment{myen}{\par\Large\ttfamily\addvspace{4.5ex plus 1ex}%
+	\vskip -\parskip
+	\noindent%\hspace{-\leftmargini}%
+	\begin{tabular}{|l|}\hline\ignorespaces}%
+	{\\\hline\end{tabular}\nobreak\par\nobreak
+	\vspace{2.3ex}\vskip -\parskip}
+	
+\newenvironment{myenviro}{\if@nobreak
+	\vskip-\lastskip
+	\vspace*{-2.5ex}%
+	\fi\myen}{\endmyen\vspace{2em}}
+	\makeatletter
+	
+% \@ifnextchar 的应用
+\newcommand{\topic}{\@ifnextchar\bgroup{\topoo}{}}
+\def\topoo#1{{\ttfamily\huge\color{magenta}TH #1}\quad\index{#1}}
+
+
+% 宏定界参数
+\def\mycolor#1#2{TH \syc#1 \xx \syd This #2\xx#1 {} YY}
+\def\syc#1\xx{{\color{red}#1}}
+\def\syd#1\xx#2 {{\color{blue}#1}\textcolor{orange}{#2}}
+
+% \@ifstar 的应用
+\newrobustcmd*\opt{\@ifstar\ys@opt\y@opt}
+\def\y@opt#1{{\optstyle{#1}}}
+\def\ys@opt#1{{\optstyle{#1}}
+	#1
+%	\optpar{#1}	
+	}
+%\newrobustcmd*\optpar[1]{\marginpar{\hbox to \marginparwidth{\hss\y@opt{#1}}}}
+\def\optstyle{\normalfont\itshape\color{opt}}
+
+
+
+\newenvironment{decl}[1][]%
+{\par\small\addvspace{4.5ex plus 1ex}%
+	\vskip -\parskip
+	\ifx\relax#1\relax		
+	\fi
+	\noindent\hspace{-\leftmargini}%
+	\renewcommand\arraystretch{1.5}%设置表格行距
+	\begin{tabular}{|l|}\hline\ignorespaces}%
+	{\\\hline\end{tabular}\nobreak\par\nobreak
+	\vspace{2.3ex}\vskip -\parskip}
+
+\let\o@verbatim\verbatim
+\def\verbatim{%
+	\ifhmode\unskip\par\fi
+	% \nopagebreak              % Overridden by list penalty
+	\ifx\@currsize\normalsize
+	\small
+	\fi
+	\o@verbatim	}
+
+\renewcommand \verbatim@font {%
+	\normalfont \ttfamily
+	\catcode`\<=\active
+	\catcode`\>=\active	}
+
+
+\begingroup
+\catcode`\<=\active
+\catcode`\>=\active
+\gdef<{\@ifnextchar<\@lt\@meta}
+\gdef>{\@ifnextchar>\@gt\@gtr@err}
+\gdef\@meta#1>{\m{#1}}
+\gdef\@lt<{\char`\<}%大括号前的<符号起了定界符的作用.
+\gdef\@gt>{\char`\>}
+\endgroup
+
+\def\@gtr@err{}
+\def\verbatim@nolig@list{\do\`\do\,\do\'\do\-}
+
+\newcommand{\m}[1]{\mbox{$\langle$\it #1\/$\rangle$}}
+%	\renewcommand{\arg}[1]{{\tt\string{}\m{#1}{\tt\string}}}
+%	\newcommand{\oarg}[1]{{\tt[}\m{#1}{\tt]}}
+%	
+
+
+\newenvironment{desc}
+{\if@nobreak
+	\vskip-\lastskip
+	\vspace*{-2.5ex}%
+	\fi
+	\MakeShortVerb{\|}
+	\decl
+}
+{\enddecl
+	\DeleteShortVerb{\|}}
+\makeatother
+\def\metastyle{\normalfont\itshape\color{red!50!blue}}
+\newrobustcmd*\meta[1]{%
+	{\metastyle{%
+			\ensuremath\langle
+			#1\/%
+			\ensuremath\rangle
+	}}%
+}
+
+\newdimen\fbh \fbh=60pt % dimension for easy scaling:
+\newdimen\fbw \fbw=60pt % height and width of character box
+
+\newdimen\dh \newdimen\dw % height and width of current character box
+\newdimen\lh % height of previous character box
+\newdimen\lw \lw=.4pt % line width, instead of default .4pt
+
+\def\hdotfill{\noindent
+	\leaders\hbox{\vrule width 3pt height\lw\kern2pt\vrule width 6pt height \lw \kern 2pt}\hfill\hbox{}
+	}
+\def\hlinefill{\noindent
+	\leaders\hbox{\vrule width 5.5pt height\lw  }\hfill\hbox{}
+	}
+\def\hhrulefill{\leaders\hrule\hfill \null}
+
+
+
+\AtBeginDocument{\MakeShortVerb{\|}}
+\begin{document}
+
+\let\mycharacter=<
+\meaning\mycharacter
+
+\pgfkeys{
+	/handlers/first char syntax=true,
+	/handlers/first char syntax/the character "/.initial=\myquotemacro,
+	/handlers/first char syntax/the character </.initial=\mypointedmacro,
+}
+\def\myquotemacro#1{Quoted: #1, }
+\def\mypointedmacro#1{Pointed: #1, }
+\ttfamily \pgfkeys{"foo", <bar>}
+
+\pgfkeys{
+	/handlers/first char syntax=true,
+	/handlers/first char syntax/the character (/.initial=\myparamacro
+}
+\def\myparamacro#1{\myparaparser#1\someendtext}
+\def\myparaparser(#1)#2\someendtext{
+	\pgfmathparse{#1}
+	\ifx\pgfmathresult\onetext
+	\pgfkeysalso{#2}
+	\fi
+	}
+	\def\onetext{1}
+	\foreach \i in {1,...,4}
+	\tikz \node [draw, thick, rectangle, (pi>\i) circle, (pi>\i*2) draw=red] {x};
+
+A\kern 5pt B, \hbox{a}\kern10pt\hbox{b}, \hbox{a}\hskip 3pt\hbox{b},
+g{\vrule width 5pt height 10pt},\vbox{\hrule width 10pt height 10pt}
+	
+|<leaders> <box or rule> <vertical/horizontal/mathematical skip>|
+
+|<leaders>|表示|\leaders, \cleaders, or \xleaders|
+
+|<box or rule>|表示|<box>, \vrule, or \hrule|
+
+|<vertical/horizontal/mathematical skip>|表示|\hskip,\vskip,\hfil|,
+
+|\hfill,\vfil,\vfill|等。例如：
+
+|\noindent a\leaders\vrule width 1pt height .4pt  \hfill b|排版如下：
+
+\noindent a\leaders\vrule width 1pt height .4pt  \hfill b
+	
+\opt{abc}\hdotfill\opt{mon}
+
+\opt*{abc}\hlinefill \meta{mon}
+
+\opt{abc} \hhrulefill \meta{abc}
+
+	\meta{abc}
+
+
+\mycolor{meat}{mice}
+\rectangle \hspace{1em} \rectangle
+[
+width = .5cm,
+height =.5cm,
+color = red
+]
+	
+\declare{my smile.}
+	\begin{myenviro}
+		abcd\\
+		gfdg\\
+		gfd my bidrd
+	\end{myenviro}
+	
+	
+	\topic{theorem}fds
+	\topic asd
+	
+	
+\noer  {moon}
+
+	c
+	
+\Com{argument}
+	
+\Com[optional]{argument}
+	
+	
+	abc
+	
+	\Comm{my abc,your abc.我的数学}
+	
+	\Comm def
+	
+		\Comm{my abc,your abc.我的语文}
+	
+	\index{k kdkdkdk}
+	
+	\Commm {1abc}
+	
+	\Commm bac
+	
+	\pgfmathsubtract{1}{2}\pgfmathresult
+	
+	\pgfmathmultiply{1}{2}\pgfmathresult
+	
+	\pgfmathsqrt{3}\pgfmathresult
+	
+	\pgfmathfactorial{5}\pgfmathresult
+	
+	\def\mone{\futurelet\monon\esoxd}
+	\def\esoxd#1{\ifx\monon\bgroup print #1\else #1\fi}
+	\mone{qw34}
+	
+	相当于|\monon=\{|, |\esoxd{qw34}|
+	
+	\mone[fjls]
+	
+	相当于|\monon=[|,|\esoxd{[}fjls]|
+	
+	\index{abc}
+\printindex
+\end{document}

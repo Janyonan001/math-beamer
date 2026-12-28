@@ -1,4 +1,4 @@
-\documentclass[10pt,aspectratio=169,serif]{beamer}
+\documentclass[10pt,aspectratio=169,serif,fleqn]{beamer}
 
 \usepackage[fontset=none, scheme=plain]{ctex}
 \IfFontExistsTF{Songti SC}{%
@@ -16,7 +16,7 @@
 \usepackage{XyygU}
 \usepackage{caption}
 \captionsetup[figure]{name=图,labelsep=period}
-
+\usepackage{exam-zh-choices}
 \usetikzlibrary{arrows.meta,positioning,calc}
 
 \setlength{\abovedisplayskip}{0pt plus 2pt minus 2pt}
@@ -26,7 +26,7 @@
 \subtitle{复习巩固 \& 综合运用 \& 拓广探索}
 \author{}
 \institute{}
-\date{2026-10-16}
+\date{2026-12-23}
 
 \begin{document}
 
@@ -37,12 +37,12 @@
 % ========== 第1题 ==========
 \begin{frame}[t]{第1题：求三角函数值}
 \textbf{1.} 用定义法、公式一求下列角的三个三角函数值（可用计算工具）：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,top-sep=2ex,linesep=1ex]
   \item $-\dfrac{17\pi}{3}$；
   \item $\dfrac{21\pi}{4}$；
-  \item $-\dfrac{23\pi}{6}$；
+  \item $-\dfrac{23\pi}{6}$\rule[20pt]{0pt}{0pt}；
   \item $1500^\circ$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第1题 解答}
@@ -67,7 +67,7 @@ $\sin=\dfrac{\sqrt{3}}{2},\ \cos=\dfrac{1}{2},\ \tan=\sqrt{3}$。
 \textbf{2.} 已知角 $\alpha$ 的终边上有一点 $P$ 的坐标是 $(3a,4a)$，其中 $a\neq 0$，求 $\sin\alpha$，$\cos\alpha$，$\tan\alpha$ 的值。
 \end{frame}
 
-\begin{frame}[t]{第2题 解答}
+\begin{frame}[t]{第2题 解答}\vspace{-2em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 点 $P(3a,4a)$ 到原点距离：
 \[
@@ -95,12 +95,12 @@ r = \sqrt{(3a)^2+(4a)^2} = \sqrt{25a^2} = 5|a|.
 % ========== 第3题 ==========
 \begin{frame}[t]{第3题：计算特殊角三角函数值}
 \textbf{3.} 计算：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=1,linesep=1ex]
   \item $6\sin(-90^\circ)+3\sin 0^\circ-8\sin 270^\circ+12\cos 180^\circ$；
   \item $10\cos 270^\circ+4\sin 0^\circ+9\tan 0^\circ+15\cos 360^\circ$；
-  \item $2\cos\dfrac{\pi}{2}-\tan\dfrac{\pi}{4}+\dfrac{3}{4}\tan^2\dfrac{\pi}{6}-\sin\dfrac{\pi}{6}+\cos^2\dfrac{\pi}{6}+\sin\dfrac{3\pi}{2}$；
+  \item $2\cos\dfrac{\pi}{2}-\tan\dfrac{\pi}{4}+\dfrac{3}{4}\tan^2\dfrac{\pi}{6}-\sin\dfrac{\pi}{6}+\cos^2\dfrac{\pi}{6}+\sin\dfrac{3\pi}{2}$\rule[20pt]{0pt}{0pt}；
   \item $\sin^2\dfrac{\pi}{3}+\cos^4\dfrac{3\pi}{2}-\tan^2\dfrac{\pi}{3}$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第3题 解答}
@@ -120,12 +120,12 @@ $=0-1+\dfrac{1}{4}-\dfrac{1}{2}+\dfrac{3}{4}-1=\alert{-1}$。
 % ========== 第4题 ==========
 \begin{frame}[t]{第4题：化简}
 \textbf{4.} 化简：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=1,linesep=1ex]
   \item $a\sin 0^\circ+b\cos 90^\circ+c\tan 180^\circ$；
   \item $-p^2\cos 180^\circ+q^2\sin 90^\circ-2pq\cos 0^\circ$；
   \item $a^2\cos 2\pi-b^2\sin\dfrac{3\pi}{2}+ab\cos\pi-ab\sin\dfrac{\pi}{2}$；
   \item $m\tan 0+n\cos\dfrac{\pi}{2}-p\sin\pi-q\cos\dfrac{3\pi}{2}-r\sin 2\pi$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第4题 解答}
@@ -144,14 +144,14 @@ $=0-1+\dfrac{1}{4}-\dfrac{1}{2}+\dfrac{3}{4}-1=\alert{-1}$。
 % ========== 第5题 ==========
 \begin{frame}[t]{第5题：确定三角函数值的符号}
 \textbf{5.} 确定下列三角函数值的符号：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item $\sin 186^\circ$；
   \item $\tan 505^\circ$；
   \item $\sin 7.6\pi$；
   \item $\tan\left(-\dfrac{23\pi}{4}\right)$；
   \item $\cos 940^\circ$；
   \item $\cos\left(-\dfrac{59\pi}{17}\right)$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第5题 解答}
@@ -173,13 +173,13 @@ $=0-1+\dfrac{1}{4}-\dfrac{1}{2}+\dfrac{3}{4}-1=\alert{-1}$。
 
 % ========== 第6题 ==========
 \begin{frame}[t]{第6题：已知一个三角函数值求其他}
-\textbf{6.}
-\begin{enumerate}
+\textsc{}
+\begin{choices}[label=(\arabic*),columns=1,linesep=1ex]
   \item 已知 $\sin\alpha=-\dfrac{\sqrt{3}}{2}$，且 $\alpha$ 为第四象限角，求 $\cos\alpha$，$\tan\alpha$ 的值；
   \item 已知 $\cos\alpha=-\dfrac{5}{13}$，且 $\alpha$ 为第二象限角，求 $\sin\alpha$，$\tan\alpha$ 的值；
   \item 已知 $\tan\alpha=-\dfrac{3}{4}$，求 $\sin\alpha$，$\cos\alpha$ 的值；
   \item 已知 $\cos\alpha=0.68$，求 $\sin\alpha$，$\tan\alpha$ 的值（精确到 $0.01$）。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第6题 解答}
@@ -204,10 +204,10 @@ $\cos\alpha=0.68>0$，$\alpha$ 在第一或第四象限：
 % ========== 第7题 ==========
 \begin{frame}[t]{第7题：求函数值}
 \textbf{7.} 根据下列条件求函数 $f(x)=\sin\left(x+\dfrac{\pi}{4}\right)+2\sin\left(x-\dfrac{\pi}{4}\right)-4\cos 2x+3\cos\left(x+\dfrac{3\pi}{4}\right)$ 的值：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item $x=\dfrac{\pi}{4}$；
   \item $x=\dfrac{3\pi}{4}$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第7题 解答}
@@ -229,12 +229,12 @@ f\left(\frac{3\pi}{4}\right)=\sin\pi+2\sin\frac{\pi}{2}-4\cos\frac{3\pi}{2}+3\co
 % ========== 第8题 ==========
 \begin{frame}[t]{第8题：确定式子的符号}
 \textbf{8.} 确定下列式子的符号：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item $\tan 125^\circ\sin 273^\circ$；
   \item $\dfrac{\tan 108^\circ}{\cos 305^\circ}$；
   \item $\sin\dfrac{5\pi}{4}\cos\dfrac{4\pi}{5}\tan\dfrac{11\pi}{6}$；
   \item $\dfrac{\cos\dfrac{5\pi}{6}\tan\dfrac{11\pi}{6}}{\sin\dfrac{2\pi}{3}}$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第8题 解答}
@@ -253,12 +253,12 @@ f\left(\frac{3\pi}{4}\right)=\sin\pi+2\sin\frac{\pi}{2}-4\cos\frac{3\pi}{2}+3\co
 % ========== 第9题 ==========
 \begin{frame}[t]{第9题：求三角函数值}
 \textbf{9.} 求下列三角函数值（可用计算工具，第(1)(3)(4)题精确到 $0.0001$）：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item $\sin\left(-\dfrac{67\pi}{12}\right)$；
   \item $\tan\left(-\dfrac{15\pi}{4}\right)$；
   \item $\cos 398^\circ 13'$；
   \item $\tan 766^\circ 15'$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第9题 解答}
@@ -281,12 +281,12 @@ $\tan 766^\circ 15'=\tan 46^\circ 15'\approx 1.0445$。
 % ========== 第10题 ==========
 \begin{frame}[t]{第10题：充要条件证明}
 \textbf{10.} 求证：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=1,linesep=1ex]
   \item 角 $\theta$ 为第二或第三象限角的充要条件是 $\sin\theta\tan\theta<0$；
   \item 角 $\theta$ 为第三或第四象限角的充要条件是 $\cos\theta\tan\theta<0$；
   \item 角 $\theta$ 为第一或第四象限角的充要条件是 $\dfrac{\sin\theta}{\tan\theta}>0$；
   \item 角 $\theta$ 为第一或第三象限角的充要条件是 $\sin\theta\cos\theta>0$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第10题 解答}
@@ -309,7 +309,7 @@ $\tan 766^\circ 15'=\tan 46^\circ 15'\approx 1.0445$。
 \textbf{11.} 已知 $\sin x=-\dfrac{1}{3}$，求 $\cos x$，$\tan x$ 的值。
 \end{frame}
 
-\begin{frame}[t]{第11题 解答}
+\begin{frame}[t]{第11题 解答}\vspace{-2em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 \[
 \cos^2 x = 1-\sin^2 x = 1-\frac{1}{9} = \frac{8}{9},
@@ -355,10 +355,10 @@ $\tan\alpha=\sqrt{3}$ 且 $\pi<\alpha<\dfrac{3\pi}{2}$，所以 $\alpha=\dfrac{4
 % ========== 第13题 ==========
 \begin{frame}[t]{第13题：用一个三角函数表示另两个}
 \textbf{13.} 已知角 $\alpha$ 的终边不在坐标轴上，
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item 用 $\cos\alpha$ 表示 $\sin\alpha$，$\tan\alpha$；
   \item 用 $\sin\alpha$ 表示 $\cos\alpha$，$\tan\alpha$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第13题 解答}
@@ -381,12 +381,12 @@ $\tan\alpha=\sqrt{3}$ 且 $\pi<\alpha<\dfrac{3\pi}{2}$，所以 $\alpha=\dfrac{4
 % ========== 第14题 ==========
 \begin{frame}[t]{第14题：证明恒等式}
 \textbf{14.} 求证：
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=2,linesep=1ex]
   \item $\dfrac{1-2\sin x\cos x}{\cos^2 x-\sin^2 x}=\dfrac{1-\tan x}{1+\tan x}$；
   \item $\tan^2\alpha-\sin^2\alpha=\tan^2\alpha\sin^2\alpha$；
   \item $(\cos\beta-1)^2+\sin^2\beta=2-2\cos\beta$；
   \item $\sin^4 x+\cos^4 x=1-2\sin^2 x\cos^2 x$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
 \begin{frame}[t]{第14题 解答}
@@ -427,7 +427,7 @@ $\tan\alpha=\sqrt{3}$ 且 $\pi<\alpha<\dfrac{3\pi}{2}$，所以 $\alpha=\dfrac{4
 \textbf{16.} 化简 $\sqrt{\dfrac{1+\sin\alpha}{1-\sin\alpha}}-\sqrt{\dfrac{1-\sin\alpha}{1+\sin\alpha}}$，其中 $\alpha$ 为第二象限角。
 \end{frame}
 
-\begin{frame}[t]{第16题 解答}
+\begin{frame}[t]{第16题 解答}\vspace{-2em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 $\alpha$ 为第二象限角，$\cos\alpha<0$。
 对两式分别有理化：
@@ -470,14 +470,14 @@ $\alpha$ 为第二象限角，$\cos\alpha<0$。
 % ========== 第18题 ==========
 \begin{frame}[t]{第18题：探究恒等式}
 \textbf{18.}
-\begin{enumerate}
+\begin{choices}[label=(\arabic*),columns=1,linesep=1ex]
   \item 分别计算 $\sin^4\dfrac{\pi}{3}-\cos^4\dfrac{\pi}{3}$ 和 $\sin^2\dfrac{\pi}{3}-\cos^2\dfrac{\pi}{3}$ 的值，你有什么发现？
   \item 任取一个 $\alpha$ 的值，分别计算 $\sin^4\alpha-\cos^4\alpha$，$\sin^2\alpha-\cos^2\alpha$，你又有什么发现？
   \item 证明：$\forall x\in\mathbf{R}$，$\sin^2 x-\cos^2 x=\sin^4 x-\cos^4 x$。
-\end{enumerate}
+\end{choices}
 \end{frame}
 
-\begin{frame}[t]{第18题 解答}
+\begin{frame}[t]{第18题 解答}\vspace{-2em}
 \begin{tcolorbox}[colback=orange!10,colframe=orange,title=\textbf{解}]
 (1) $\sin\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}$，$\cos\dfrac{\pi}{3}=\dfrac{1}{2}$：
 \[
@@ -491,9 +491,10 @@ $\alpha$ 为第二象限角，$\cos\alpha<0$。
 (2) 任取 $\alpha$，两者均相等。
 
 (3) 证明：
-\[
+\(\begin{aligned}[t]
 \sin^4 x-\cos^4 x=(\sin^2 x-\cos^2 x)(\sin^2 x+\cos^2 x).
-\]
+\end{aligned}
+\)
 由 $\sin^2 x+\cos^2 x=1$，得 $\sin^4 x-\cos^4 x=\sin^2 x-\cos^2 x$。$\checkmark$
 \end{tcolorbox}
 \end{frame}

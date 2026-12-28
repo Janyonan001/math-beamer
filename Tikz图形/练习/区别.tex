@@ -1,0 +1,48 @@
+\documentclass[kernel]{l3doc}
+\usepackage{ctex}
+\usepackage{expl3}
+\usepackage{fancyvrb}
+\usepackage{tabularx}
+%\usepackage{newverbs}
+\usepackage{shortvrb}
+
+\makeatletter
+\renewcommand \verbatim@font {%
+	\normalfont \rmfamily
+	\catcode`\<=\active
+	\catcode`\>=\active	}
+
+
+\begingroup
+\catcode`\<=\active
+\catcode`\>=\active
+\gdef<{\@ifnextchar<\@lt\@meta}
+\gdef>{\@ifnextchar>\@gt\@gtr@err}
+\gdef\@meta#1>{\m{#1}}
+\gdef\@lt<{\char`\<}
+\gdef\@gt>{\char`\>}
+\endgroup
+\def\@gtr@err{}
+\def\verbatim@nolig@list{\do\`\do\,\do\'\do\-}
+\makeatother
+\newcommand{\m}[1]{\mbox{$\langle$\it #1\/$\rangle$}}
+
+\begin{document}
+	
+	
+
+
+	\begin{tabular}{c|c|c}
+		\hline
+		|\tl_new:N  {<tl ~var>} |&  |\seq_new:N |\meta{seq ~var} &  |\clist_new:N | \meta{clist ~var}\\
+		\hline
+		
+		 |\tl_set:Nn | \meta{tl ~var}\marg{tokens}& |\seq_set_split:Nnn | \meta{seq ~var}\marg{delimier}\marg{token ~list} & |\clist_set:Nn | \meta{clist  ~var} \marg{\meta{item1} , \meta{item2} , $\cdots$,  \meta{itemn}}\\\hline
+		
+	\end{tabular}
+
+
+	
+		
+	
+\end{document}

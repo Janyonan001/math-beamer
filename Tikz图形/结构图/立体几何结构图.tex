@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{ctex}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+
+\begin{document}
+	\newlength{\nodewidtha}
+	\settowidth\nodewidtha{现实世界中的物体}
+	\newlength{\nodewidthb}
+	\settowidth\nodewidthb{柱、锥、台、球的表面积与体积}
+	
+	\begin{tikzpicture}[every node/.style={draw},draw=cyan,>=stealth]
+	\node (a) {现实世界中的物体};
+	\node[below =1em ] at(a.south) (b){空间几何体};
+	\node[below  =2.5cm,text width=\nodewidtha] at(b.south)(c) {空间点、直线、平面的位置关系}; 
+\begin{scope}[text width=\nodewidthb]
+	\node[right=2em ] at(a.east)(d) {柱、锥、台、球的结构特征};
+	\node[below=1em] at(d.south) (e) {立体图形的直观图};
+	\node[below=1em] at(e.south) (f) {柱、锥、台、球的表面积与体积};
+	\node[below=1em] at(f.south) (g) {平面的基本性质};
+	\node[below=1em] at(g.south) (h) {空间中直线与直线的位置关系};	
+	\node[below=1em] at(h.south) (i) {空间中直线与平面的位置关系};	
+	\node[below=1em] at(i.south) (j) {空间中平面与平面的位置关系};		\node[right=2em ] at(h.south east) (k){空间中直线、平面的平行};
+	\node[right=2em ] at(j.north east) (l){空间中直线、平面的垂直};
+	
+\end{scope}
+	\draw[->] (a)--(b);
+	\draw (b)--(c) (d.west)--++(-1em,0em)|-(f.west) (b)--(e);
+	\draw (g.west)--++(-1em,0em)|-(j.west) (h.west)--++(-1em,0em)(i.west)--++(-1em,0em)(c.east)--+(1em,0em);
+	\draw (h.east)--++(1em,0em)|-(j.east) (i.east)--+(1.5em,0em);
+	\draw(k.west)--++(-0.5em,0em)|-(l.west);
+	\end{tikzpicture}
+	
+	\vspace{3em}
+	\begin{tikzpicture}[draw=cyan,>=stealth]
+		\begin{scope}[every node/.style={draw},]
+		\node (a) {直线与直线平行};
+		\node[right=6em of a] (b) {直线与平面平行};
+		\node[right=6em of b ] (c) {平面与平面平行};
+		\node[below=7em of a] (d) {直线与直线垂直};
+		\node[right=6em of d] (e) {直线与平面垂直};
+		\node[right=6em of e ] (f) {平面与平面垂直};
+	\end{scope}
+		\draw[->] ([yshift=.5em]a.east)--node[above]{判定}([yshift=.5em]b.west);
+		\draw[<-] ([yshift=-.5em]a.east)--node[below]{性质}([yshift=-.5em]b.west);
+		\draw[->] ([yshift=.5em]b.east)--node[above]{判定}([yshift=.5em]c.west);
+		\draw[->] (c.south)--++(0em,-1.5em)-|node[pos=0.25,below]{性质}(a.south);
+		\draw[<-] ([yshift=-.5em]b.east)--([yshift=-.5em]c.west);
+		\draw[->] ([yshift=.5em]d.east)--node[above]{判定}([yshift=.5em]e.west);
+		\draw[<-] ([yshift=-.5em]d.east)--([yshift=-.5em]e.west);
+		\draw[->] ([yshift=.5em]e.east)--node[above]{判定}([yshift=.5em]f.west);
+		\draw[<-] ([yshift=-.5em]e.east)--node[below]{性质}([yshift=-.5em]f.west);
+		\draw[->] (e.north)--++(0em,2em)-|node[pos=.25,above]{性质}([xshift=-1em]a.south);
+	\end{tikzpicture}	 	
+		
+\end{document}

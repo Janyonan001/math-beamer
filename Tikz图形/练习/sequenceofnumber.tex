@@ -1,0 +1,640 @@
+
+\section{数列}
+\label{sec:numlist}
+\topic[] 数列的通项$a_n$与前$n$项和$S_n$之间的关系
+\[a_n=\left\{\begin{array}{ll}
+	S_1,&n=1,\\
+	S_n-S_{n-1},&n\geq 2.
+\end{array}\right.\]
+
+\topic[] 素数(即质数)\index{素数/质数}是指除1和它本身之外不再有其它的约数的整数，比如2，3，5，7，11，13，$\cdots$，两整数互素是指两个整数的最大公约数是1.
+
+\topic[] 数列单调性的判断
+
+如果一个数列从第二项起每一项都大于前一项，则称此数列为\emph{递增数列}，如果从第二项起每一项都小于前一项，则称此数列为\emph{递减数列}。即满足$a_n-a_{n-1}>0(n\geq 2)$的数列是递增数列，满足$a_n-a_{n-1}<0(n\geq 2)$的数列是递减数列。
+
+\begin{example}
+	已知数列$\{a_n\}$的通项公式是$a_n=(n+1)\left(\frac{10}{11}\right)^n,n\in N^\ast$.试问：该数列有没有最大项？若有，求出最大项和最大项的序号；若没有，请说明理由。
+\end{example}
+\begin{solve}
+	$a_n+1-a_{n}=(n+2)\left(\frac{10}{11}\right)^{n+1}-(n+1)\left(\frac{10}{11}\right)^n=\frac{(9-n)\left(\di\frac{10}{11}\right)^n}{11}$.
+	
+	当$n<9$时，$a_{n+1}-a_n>0$，即$a_{n+1}>a_n$;
+	
+	当$n=9$时，$a_{n+1}-a_n=0$，即$a_{n+1}=a_n$；
+	
+	当$n>9$时，$a_{n+1}-a-n<0$，即$a_{n+1}<a_n$。
+	
+	则$a_1<a_2<a_3<\cdots<a_9=a_{10}$且$a_{10}>a_{11}>\cdots$.
+	
+	故数列$\{a_n\}$有最大项，为第9项和第10项，且$a_9=a_{10}=10\times \left(\frac{10}{11}\right)^9$.
+	
+\end{solve}
+
+\begin{example}
+	已知数列$\{a_n\}$中，$a_n=n^2-kn\;(n\in N^\ast)$，且$\{a_n\}$递增，则$k$的取值范围是\paren
+	\begin{choices}
+		\item $(-\infty,2]$
+		\item $(-\infty,2)$
+		\item $(-\infty,3]$
+		\item $(-\infty,3)$
+	\end{choices}
+\end{example}
+\begin{solve}
+	因为数列$\{a_n\}$是递增数列，所以
+	
+	$a_n-a_{n-1}=n^2-kn-[(n-1)^2-k(n-1)]=2n-1-k>0\;(n\geq 0)$
+	
+	$k<2n-1,(n\geq 2)$恒成立。故$k$小于$2n-1$的最小值，即$k<2\times 2-1=3$.
+	
+	故选$(D)$.
+\end{solve}
+
+\topic[$a_n$与$S_n$之间的关系]
+
+数列$\{a_n\}$的前$n$项和与通项之间的关系:
+\[a_n=\bigg\{\begin{array}{ll}
+	S_1,&n=1\\
+	S_n-S_{n-1},&n\geqslant2
+\end{array}\bigg.
+\]
+
+\begin{example}
+	数列$\{a_n\}$满足$a_1+3a_2+3^2a_3+\cdots+3^{n-1}a_n=\frac{n}{3}\;(n\in N^\ast)$.
+	\begin{examplelist}
+		\item 求数列$\{a_n\}$的通项公式;
+		\item 设$b_n=\frac{n}{a_n}$,求数列$\{b_n\}$的前$n$项和$S_n$.
+	\end{examplelist}	
+\end{example}
+\begin{analyze}
+	若令$c_n=3^{n-1}a_n$,数列$\{c_n\}$的前$n$项和为$T_n$,则已知条件为$T_n=\frac{n}{3}$,这就相当于已知数列的前$n$项和,求$c_n$的问题.
+\end{analyze}
+\begin{solve}
+	(1) 因为$a_1+3a_2+3^2a_3+\cdots+3^{n-1}a_n=\frac{n}{3}$\hfil\circlednumber{1}
+	
+	所以当$n=1$时,$a_1=\frac{1}{3}$;
+	
+	当$n\geqslant 2$时$a_1+3a_2+3^2a_3+\cdots+3^{n-2}a_{n-1}=\frac{n-1}{3}$\hfil\circlednumber{2}
+	
+	由$\circlednumber{1}-\circlednumber{2}$得,$3^{n-1}a_n=\frac{1}{3}$,
+	
+	所以$a_n=\frac{1}{3^n}$.
+	
+	当$n=1$时上式也成立,所以$a_n=\frac{1}{3^n}\;(n\in N^\ast)$.
+	
+	(2) $\because \;b_n=\frac{n}{a_n},\therefore\;b_n=n\times 3^n$.
+	
+	$\because \;S_n=3+2\times 3^2+3\times 3^3+\cdots+n\cdot3^n$,\hfil\circlednumber{3}
+	
+	$\therefore \;3S_n=3^2+2\times 3^3+3\times 3^4+\cdots+(n-1)\cdot 3^n+n\cdot 3^{n+1}$.\hfil\circlednumber{4}
+	
+	由$\circlednumber{4}-\circlednumber{3}$得,$2S_n=n\times 3^{n+1}-(3+3^2+\cdots+3^n)=n\times 3^{n+1}-\frac{3(1-3^n)}{1-3}$,
+	
+	$\therefore \;S_n=\frac{(2n-1)\times 3^{n+1}}{4}+\frac{3}{4}\;(n\in N^\ast)$.
+	
+	
+\end{solve}
+
+
+
+
+
+\begin{textbox}
+	\headline{关于数列中的最大(小)项问题的解决策略}
+	\begin{enumerate}
+		\item 利用数列单调性可以求数列中的最大(小)项问题，常见方法：
+		\begin{mylist}
+			\item 构造函数，确定函数的单调性，进一步求出数列的最值。
+			\item 利用$\bigg\{\begin{array}{l}
+				a_n\geqslant a_{n+1},\\
+				a_n\geqslant a_{n-1},
+			\end{array}\bigg.(n\geqslant2)$
+			求数列中的最大项$a_n$；利用
+			$\bigg\{\begin{array}{l}
+				a_n\leqslant a_{n+1},\\
+				a_n\leqslant a_{n-1}
+			\end{array}\bigg.\;(n\geqslant2)$
+			求数列中最小项$a_n$.当解不唯一时，比较各解大小即可确定。
+		\end{mylist}
+		\item 利用数列的单调性确定变量的取值范围，常利用以下等价关系：数列$\{a_n\}$递增$\Leftrightarrow a_{n+1}>a_n$恒成立；数列$\{a_n\}$递减$\Leftrightarrow a_{n+1}<a_n$恒成立，通过分离变量转化为代数式的最值来解决。
+	\end{enumerate}
+\end{textbox}
+
+\Topic {等差数列的通项公式}
+
+\[\begin{array}{ll}
+	a_n&=a_1+(n-1)d\quad (n\in N^\ast)\\
+	a_n&=a_m+(n-m)d\quad (n,m\in N^\ast)
+\end{array}\]
+
+\Topic {等差数列的函数性质}
+
+由等差数列的通项公式$a_n=a_1+(n-1)d$得$a_n=dn+(a_1-d)$，所以$a_n$可以看作是$n$的一次函数，反过来，任给一次函数$f(x)=kx+b\;(k,b$为常数)，则$f(1)=k+b,f(2)=2k+b,\cdots,f(n)=nk+b,\cdots $构成一个等差数列$\{nk+b\}$，其首项为$(k+b)$，公差为$k$。
+
+\begin{textbox}
+	\headline{判断等差数列常用的两种方法}
+	\begin{enumerate}
+		\item 定义法：指验证其通项是否满足$a_{n+1}-a_n=d\;(n\in N^\ast)$。具体步骤yl:
+		\begin{mylist}%[itemindent=2em]
+			\item 确定数列$\{a_n\}$的通项公式；
+			\item 由$a_n$表示$a_{n+1}$，即将$a_n$中的$n$替换为$n+1$得$a_{n+1}$；
+			\item 作差：$a_{n+1}-a_n$，并判断其结果是否是常数；
+			\item 总结：若$a_{n+1}-a_n$是常数(即一个与$n$无关的数)，则数列$\{a_n\}$是等差数列，否则数列$\{a_n\}$不是等差数列。
+		\end{mylist}
+		\item 等差中项法：$2a_{n+1}=a_n+a_{n+2}\;(n\in N^\ast)\Leftrightarrow\{a_n\}$为等差数列。
+	\end{enumerate}
+\end{textbox}
+
+\topic[] 等差数列的前$n$项和公式
+
+等差数列的前$n$项和公式：
+\begin{mylist}[itemindent=4em]
+	\item $S_n=\frac{n(a_1+a_n)}{2}$;
+	\item $S_n=na_1+\frac{n(n-1)}{2}d$.
+\end{mylist}
+
+\topic[] 由等差数列的前$n$项和公式得$S_n=\frac{d}{2}n^2+(a_1-\frac{d}{2})n$，由此可得等差数列前$n$项和公式的一个特征：当$d\neq 0$时前$n$项和是关于$n$的二次函数，并且常数项为0.
+
+\begin{example}
+	\declare{(2023$\cdot$全国乙卷)}记$S_n$为等差数列$\{a_n\}$的前$n$项和，已知$a_2=11$，$S_{10}=40$.
+	\begin{examplelist}
+		\item 求$\{a_n\}$的通项公式；
+		\item 求数列$\{|a_n|\}$的前$n$项和$T_n$.
+	\end{examplelist}
+\end{example}
+\begin{solve}
+	(1)设$\{a_n\}$的公差为$d$，则
+	
+	$\bigg\{\begin{array}{l}
+		a_2=a_1+d=11\\
+		S_{10}=10a_1+45d=40
+	\end{array}\bigg.$
+	
+	解得$a_1=13,d=-2$.
+	
+	所以$\{a_n\}$的通项公式为$a_n=13+(n-1)\cdot(-2)=15-2n$。
+	
+	(2) 由(1)得
+	
+	$|a_n|=\bigg\{
+	\begin{array}{ll}	
+		15-2n,&n\leqslant7,\\
+		2n-15,&n\geqslant8,
+	\end{array}
+	\bigg.$
+	
+	当$n\leqslant 7$时，$a_n > 0$，
+	
+	$T_n=a_1+a_2+\cdots+a_n=13n+\frac{n(n-1)}{2}\cdot(-2)=14n-n^2$;
+	
+	当$n\geqslant 8$时，$a_n<0$,所以
+	
+	$\begin{array}{ll}	
+		T_n&=a_1+a_2+\cdots+a_7-a_8-a_9-\cdots-a_n\hfill\null\\	
+		&=(a_1+a_2+\cdots+a_7)-(a_8+a_9+\cdots+a_n)\\	
+		&=S_7-(S_n-S_7)\\	
+		&=2S_7-S_n\\
+		&=\cdots=98-14n+n^2。
+	\end{array}$
+	
+	综上，$T_n=\bigg\{\begin{array}{ll}
+		14n-n^2,&n\leqslant 7\\
+		98-14n+n^2,&n\geqslant 8
+	\end{array}\bigg.$.	
+\end{solve}
+
+\topic[等差数列前$n$项和的性质]: 
+
+\begin{redlabel}
+	\item 若$\{a_n\}$是等差数列，则$\left\{\frac{S_n}{n}\right\}$也成等差数列，其首项与$\{a_n\}$首项相同，公差是$\{a_n\}$公差的一半。
+	\item $S_m,S_{2m},S_{3m}$分别为等差数列$\{a_n\}$的前$m$项、前$2m$项、前$3m$项的和，则$S_m,S_{2m}-S_m,S_{3m}-S_{2m}$成等差数列，且公差为$m^2d$.
+	\item 关于等差数列$\{a_n\}$的奇数项与偶数项和的性质：\label{item:numseq-1}
+	
+	若项数为$2n$，则$S_{\text{偶}}-S_{\text{奇}}=nd$，$\frac{S_{\text{奇}}}{S_{\text{偶}}}=\frac{a_n}{a_{n+1}}$；
+	
+	若项数为$2n+1$，则$S_{\text{偶}}=na_{n+1}$，$S_{\text{奇}}=(n+1)a_{n+1}$，$S_{\text{奇}}-S_{\text{偶}}=a_{n+1}$，$\frac{S_{\text{奇}}}{S_{\text{偶}}}=\frac{n+1}{n}$,$S_{2n+1}=(2n+1)\cdot a_{\text{中}}$.
+\end{redlabel}
+
+下面仅对性质\ref{item:numseq-1}进行简单的证明。
+
+\begin{proofii}	
+	记$S_{\text{奇}}$为所有奇数项的和，$S_{\text{偶}}$为所有偶数项的和。
+	
+	(1)当项数为偶数时，设为$2n$.则
+	
+	$S_{\text{偶}}=a_2+a_4+\cdots+a_{2n}=\frac{n\cdot(a_2+a_{2n})}{2}=\frac{n\cdot(2a_{n+1})}{2}=na_{n+1}$.
+	
+	$S_{\text{奇}}=a_1+a_3+\cdots+a_{2n-1}=\frac{n\cdot(a_1+a_{2n-1})}{2}=\frac{n\cdot(2a_n)}{2}=na_n$.
+	
+	所以$S_{\text{偶}}-S_{\text{奇}}=n(a_{n+1}-a_n)=nd$.
+	
+	$\frac{S_{\text{奇}}}{S_{\text{偶}}}=\frac{na_n}{na_{n+1}}=\frac{a_n}{a_{n+1}}$.
+	
+	所有项的和$S_{2n}=S_{\text{奇}}+S_{\text{偶}}=n(a_n+a_{n+1})=n(a_1+a_{2n})$.
+	
+	
+	
+	(2)当项数为奇数时，不妨设为$2n+1$，则奇数项有$n+1$项，偶数项共有$n$项。所以
+	
+	$S_{\text{奇}}=\frac{(n+1)(a_1+a_{2n+1})}{2}=\frac{(n+1)\cdot 2a_{n+1}}{2}=(n+1)a_{n+1}$.
+	
+	$S_{\text{偶}}=\frac{n(a_2+a_{2n})}{2}=\frac{n\cdot 2a_{n+1}}{2}=na_{n+1}$.
+	
+	所以$S_{\text{奇}}-S_{\text{偶}}=(n+1)a_{n+1}-na_{n+1}=a_{n+1}$.
+	
+	$\frac{S_{\text{奇}}}{S_{\text{偶}}}=\frac{(n+1)a_{n+1}}{na_{n+1}}=\frac{n+1}{n}$.
+	
+	$S_{2n+1}=S_{\text{奇}}+S_{\text{偶}}=\frac{(2n+1)(a_1+a_{2n+1})}{2}=\frac{(2n+1)\cdot 2a_{n+1}}{2}=(2n+1)a_{n+1}$.
+	
+	因为$a_{n+1}$是数列$\{a_n\}$的最中间一项，不妨记为$a_{\text{中}}$，则
+	
+	$S_{2n+1}=(2n+1)\cdot a_{\text{中}}$.
+	
+	也就是说，当项数为奇数时，前$2n+1$项和等于项数$2n+1$乘以最中间项$a_{\text{中}}$.\qedhere	
+\end{proofii}
+
+\begin{example}
+	等差数列$\{a_n\}$共有$2n+1$项，所有的奇数项之和为132，所有的偶数项之和为120，则$n$等于\fillin.
+\end{example}
+\begin{solve}
+	记所有奇数项之和为$S_{\text{奇}}$，所有偶数之和为$S_{\text{偶}}$，则$S_{\text{奇}}=132$，$S_{\text{偶}}=120$.
+	
+	于是，$S_{\text{奇}}-S_{\text{偶}}=a_{n+1}=12$，
+	
+	$S_{2n+1}=S_{\text{奇}}+S_{\text{偶}}=(2n+1)a_{n+1}$，
+	
+	所以$12\cdot(2n+1)=132+120$，解得$n=10$.
+	
+	\answer{10}
+\end{solve}
+
+\begin{example}
+	一个等差数列前20项和为75，其中的奇数项和与偶数项和之比为$1:2$，则公差$d$的值为\fillin.
+\end{example}
+
+\begin{solve}
+	依题意$\bigg\{\begin{array}{l}
+		S_{\text{奇}}+S_{\text{偶}}=75\\
+		\frac{S_{\text{奇}}}{S_{\text{偶}}}=\frac{1}{2}
+	\end{array}\bigg.$,
+	
+	解得$S_{\text{奇}}=25$，$S_{\text{偶}}=50$。
+	
+	所以$S_{\text{偶}}-S_{\text{奇}}=10d=25$,
+	
+	所以$d=\frac{5}{2}$。
+	
+	\answer{$\frac{5}{2}$}
+\end{solve}
+
+\begin{example}
+	已知等差数列$\{a_n\}$，$\{b_n\}$的前$n$项和公式分别为$S_n,T_n$，且$\frac{S_n}{T_n}=\frac{7n+2}{n+3}$，则$\frac{a_5}{b_5}=\fillin$。
+\end{example}
+\begin{solve}
+	$\frac{a_5}{b_5}
+	=\frac{2a_5}{2b_5}
+	=\frac{a_1+a_9}{b_1+b_9}
+	=\frac{\frac{9}{2}(a_1+a_9)}{\frac{9}{2}(b_1+b_9)}
+	=\frac{S_9}{T_9}
+	=\frac{7\times 9+2}{9+3}
+	=\frac{65}{12}$.
+	
+	\answer{$\frac{65}{12}$}
+\end{solve}
+
+\topic[] 定义：如果一个数列从第二项起，每一项与它的前一项的比都等于同一个常数，那么这个数列叫做\emph{等比数列}，\index{等比数列}这个常数叫做等比数列的\emph{公比}，公比通常用字母$q$表示(显然$q\neq 0$)。如果在$a$与$b$中间插入一个数$G$，使$a,G,b$成等比数列，那么$G$叫做$a$与$b$的\emph{等比中项}，\index{等比中项}此时，$G^2=ab$。
+
+\topic [等比数列的通项公式]：$a_n=a_1q^{n-1}$，推广形式：$a_n=a_mq^{n-m}$。
+
+\topic[] 等比数列的函数特征：由等比数列的通项公式$a_n=a_1q^{n-1}$得，$a_n=\frac{a_1}{q}\cdot q^n$，故等比数列$\{a_n\}$的第$n$项可以看作函数$f(x)=\frac{a_1}{q}\cdot q^x(x\in R,q>0,q\neq1)$当$x=n$时的函数值，即$a_n=f(n)$。反之，任给函数$f(x)=ka^x$($k,a$为常数，$k\neq 0,a>0,a\neq1$)，则$\{f(n)\}$是一个等比数列，其首项为$ka$，公比为$a$.
+
+\topic [形如$a_n=pa_{n-1}+q$的递推公式求通项公式]
+
+通过构造等比数列$\Big\{a_n+\frac{q}{p-1}\Big\}$，来求递推公式。
+
+\begin{example}
+	已知数列$\{a_n\}$的前$n$项和$S_n=2a_n+1$，求证：数列$\{a_n\}$是等比数列，并求出数列的通项公式。
+\end{example}
+
+\begin{solve}
+	当$n=1$时，$a_1=S_1=2a_1+1$，所以$a_1=-1$。
+	
+	当$n\geqslant 2$时，由$S_n=2a_n+1$\hfill\circlednumber{1}
+	
+	得$S_{n-1}=2a_{n-1}+1$\hfill\circlednumber{2}
+	
+	$\circlednumber{1}-\circlednumber{2}$，得$a_n=2a_n-2a_{n-1}$.
+	
+	所以$a_n=2a_{n_1}\;(n\geqslant 2)$.
+	
+	故$\{a_n\}$是等比数列，首项是$-1$，公比$q=2$。其通项公式$a_n=-2^{n-1}$.
+	
+\end{solve}
+
+\topic [等比数列的性质]：
+\begin{mylist}
+	\item 若数列$\{a_n\},\{b_n\}$是项数相同的等比数列，则$\{a_n\cdot b_n\}$也是等比数列。特别地，若$\{a_n\}$是等比数列，$c$是不等于0的常数，则$\{c\cdot a_n\}$也是等比数列。
+	\item 在等比数列$\{a_n\}$中，若正整数$m,n,s,t$满足$m+n=s+t$，则$a_ma_n=a_sa_t$.
+	\item 在等比数列$\{a_n\}$中，当$m,n,p\;(m,n,p\in N^\ast)$成等差数列时，$a_m,a_n,a_p$成等比数列。
+\end{mylist}
+
+\begin{example}
+	在等比数列$\{a_n\}$中，若$a_7+a_8+a_9+a_{10}=\frac{15}{8}$，$a_8a_9=-\frac{9}{8}$，则$\frac{1}{a_7}+\frac{1}{a_8}+\frac{1}{a_9}+\frac{1}{a_{10}}=\fillin$.
+\end{example}
+\begin{solve}
+	由等比数列的性质：$a_8a_9=a_7a_{10}$，所以$\frac{1}{a_7}+\frac{1}{a_8}+\frac{1}{a_9}+\frac{1}{a_{10}}$
+	
+	$=\frac{a_7+a_{10}}{a_7a_{10}}+\frac{a_8+a_9}{a_8a_9}$	
+	$=\frac{a_7+a_8+a_9+a_{10}}{a_8a_9}$\\[-5pt]
+	
+	$=\frac{\di\frac{15}{8}}{-\di\frac{9}{8}}$	
+	$=-\frac{5}{3}$
+	\answer{$-\frac{5}{3}$}
+\end{solve}
+
+\topic [{等比数列的前$n$项和公式}]
+\[\begin{array}{ll}
+	S_n&=\frac{a_1(1-q^n)}{1-q}\;(a\neq 1)\\[2ex]
+	
+	S_n&=\frac{a_1-a_nq}{1-q}\;(a\neq 1)
+\end{array}\]
+
+\topic [等比数列前$n$项和的性质]
+\begin{mylist}	
+	\item 等比数列前$n$项和公式的特点：$S_n=A(1-q^n)$.
+	\item 数列$\{a_n\}$为等比数列，公比$q\neq -1$，$S_n$是其前$n$项和，则$S_n,S_{2n}-S_n,S_{3n}-S_{2n},\cdots$成等比数列，公比为\declare{$q^n$}.
+	\item 若$\{a_n\}$是等比数列，$S_{\text{偶}},S_{\text{奇}}$分别是数列的偶数项和与奇数项和，则：
+		\begin{itemize}
+			\item 在其前$2n$项中，$\frac{S_{\text{偶}}}{S_{\text{奇}}}=q$;
+			\item 在其前$2n+1$项中，
+			
+			$\begin{array}{ll}		
+			S_{\text{奇}}-S_{\text{偶}}&=a_1-a_2+a_3-a_4+\cdots -a_{2n}+a_{2n+1}	\\			
+			&=\frac{a_1+a_{2n+1}q}{1-(-q)}=\frac{a_1+a_{2n+2}}{1+q}\;(q\neq -1)，\\			
+			\frac{S_{\text{奇}}-a_1}{S_{\text{偶}}}&=q.
+			\end{array}$
+		\end{itemize}
+\end{mylist}
+\topic[错位相减法]
+
+设$\{a_n\}$是等差数列，公差为$d$，$\{b_n\}$是等比数列，公比是$q$，数列$
+\{a_nb{n}\}$的前$n$项和为$T_n$，则$T_n$的计算可利用错位相减法来进行。
+
+具体过程如下:
+
+$\begin{array}{ll}
+	T_n&=a_1b_1+a_2b_2+\cdots+a_nb_n \hspace{2\parindent}\qquad\circlednumber{1}\\
+	qT_n&=a_1b_1q+a_2b_2q+\cdots+a_nb_nq\\
+	&=a_1b2+a_2b_3+\cdots+a_nb_{n+1}\hspace{2\parindent}\qquad\circlednumber{2}	
+\end{array}$
+
+$\circlednumber{1}-\circlednumber{2}$得:
+
+$\begin{array}{ll}
+	(1-q)T_n&=a_1b_1+(a_2-a_1)b_2+(a_3-a_2)b_3+\cdots+(a_n-a_{n-1})b_n+a_nb_{n+1}\\
+	&=a_1b_1+d(b_2+b_3+\cdots+b_n)-a_nb_{n+1}\\
+	&=a_1b_1+d\frac{b_2(1-q^{n-1})}{1-q}-a_nb_{n+1}\\	
+\end{array}$
+
+所以$T_n=\frac{1}{1-q}\bigg[a_1b_1+d\frac{b_2(1-q^{n-1})}{1-q}-a_nb_{n+1}\bigg]$
+
+\begin{example}
+	\declare{(2023$\cdot$全国甲卷)}记$S_n$为数列$\{a_n\}$的前$n$项和，已知$a_2=1,2S_n=na_n$，
+	\begin{examplelist}
+		\item 求$\{a_n\}$的通项公式；
+		\item 求数列$\bigg\{\frac{a_{n+1}}{2^n}\bigg\}$的前$n$项和$T_n$.
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	由$a_n=S_n-S_{n-1}$这一关系求通项公式,利用错位相减法求$T_n$.
+\end{analyze}
+\begin{solve}
+	(1)当$n=1$时,由$2S_1=a_1$,即$2a_1=a_1$,得$a_1=0$.
+	
+	当$n\geqslant2$时,由$2S_n=na_n$,得$2S_{n-1}=(n-1)a_{n-1}$.
+	
+	两式相减得$2a_n=na_n-(n-1)a_{n-1}$,
+	
+	所以得$(n-1)a_{n-1}=(n-2)a_{n}$,
+	
+	当$n=2$时,可得$a_1=0$.
+	
+	故当$n\geqslant 3$时,$\frac{a_n}{a_{n-1}}=\frac{n-1}{n-2}$.
+	
+	则
+	
+	$\begin{array}{ll}
+	a_n&=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_4}{a_3}\cdot\frac{a_3}{a_2}\cdot a_2;\\	
+	&=\frac{n-1}{n-2}\cdot\frac{n-2}{n-3}\cdots\frac{2}{1}\cdot 1;\\	
+	&=n-1
+	\end{array}.$
+	
+	当$n=1,n=2$时均满足上式,所以$a_n=n-1$.
+	
+	(2)令$b_n=\frac{a_{n+1}}{2^n}=\frac{n}{2^n}$,
+	
+	则
+	
+	$\begin{array}{ll}
+		T_n&=b_1+b_2+\cdots+b_{n-1}+b_n,\\
+		&=\frac{1}{2}+\frac{2}{2^2}+\frac{n-1}{2^{n-1}}+\frac{n}{2^n} , \hspace{4em}\circlednumber{1}
+	\end{array}$\\[0pt]
+	
+	$\frac{1}{2}T_n=\frac{1}{2^2}+\frac{2}{2^3}+\frac{3}{2^4}+\cdots+\frac{n-1}{2^n}+\frac{n}{2^{n+1}}$,\hspace{4em}\circlednumber{2}\\[3pt]
+	由$\circlednumber{1}-\circlednumber{2}$,得\\[0pt]	
+	$\frac{1}{2}T_n=\frac{1}{2}+\frac{1}{2^2}+\frac{1}{2^3}+\cdots+\frac{1}{2^n}-\frac{n}{2^{n+1}}$\\[0pt]
+	
+	$=\frac{\di\frac{1}{2}\Big(1-\di\frac{1}{2^n}\Big)}{1-\di\frac{1}{2}}-\frac{n}{2^{n+1}}$\\[0pt]
+	
+	$=1-\frac{2+n}{2^{n+1}}$,即$T_n=2-\frac{2+n}{2^n}$
+\end{solve}
+
+\Topic{裂项相消法}
+
+若数列$\{a_n\}$是等差数列,公差为$d$,对于通项形如$\frac{1}{a_na_{n+1}}$的数列的前$n$项和$S_n$可用裂项相消法求解.
+
+因为$\frac{1}{a_na_{n+1}}=\frac{1}{d}\Big(\frac{1}{a_n}-\frac{1}{a_{n+1}}\Big)$,
+
+所以
+
+$\begin{array}{ll}
+S_n &=\frac{1}{d}\Big(\frac{1}{a_1}-\frac{1}{a_2}\Big)+\frac{1}{d}\Big(\frac{1}{a_2}-\frac{1}{a_3}\Big)+\cdots+\frac{1}{d}\Big(\frac{1}{a_{n-1}}-\frac{1}{a_m}\Big),\\[10pt]
+&=\frac{1}{d}\Big(1-\frac{1}{a_n}\Big)
+\end{array}$
+
+\Topic 几种常见的裂项方式
+
+\begin{center}
+	\renewcommand\arraystretch{1.5}
+	\begin{tabular}{|*{2}{@{\hspace{2em}}c@{\hspace{2em}}|}}
+	
+		\hline
+		数列	&		\multirow{2}{*}{裂项方式}\\
+		($n$为正整数)	&	\\\hline
+		
+		\rule{0pt}{4ex}$\bigg\{\frac{1}{n(n+k)}\bigg\}$	&	\multirow{2}{*}{$\frac{1}{n(n+k)}=\frac{1}{k}\Big(\frac{1}{n}-\frac{1}{n+k}\Big)$}	\\
+		($k$为非零常数)	&	\\\hline
+		
+		\rule[-15pt]{0pt}{0pt}$\Big\{\frac{1}{4n^2-1}\Big\}$	&	$\frac{1}{4n^2-1}=\frac{1}{2}\Big(\frac{1}{2n-1}-\frac{1}{2n+1}\Big)$	\\\hline
+		
+		\rule[-15pt]{0pt}{0pt}$\Big\{\frac{1}{\sqrt{n}+\sqrt{n+1}}\Big\}$	&	$\frac{1}{\sqrt{n}+\sqrt{n+1}}=\sqrt{n+1}-\sqrt{n}$	\\\hline
+		
+		$\Big\{\log_a\Big(1+\frac{1}{n}\Big)\Big\}$	&	\multirow{2}{*}{$\log_a(n+1)-\log_an$}	\\
+		$(a>0,\text{且}a\neq 1)$	&	\\\hline		
+	\end{tabular}
+\end{center}
+\begin{example}
+	\declare{(2022$\cdot$新课标I卷)}记$S_n$为数列$\{a_n\}$的前$n$项和,已知$a_1=1,\Big\{\frac{S_n}{a_n}\Big\}$是公差为$\frac{1}{3}$的等差数列.
+	\begin{examplelist}
+		\item 求$\{a_n\}$的通项公式;
+		\item 求证:$\frac{1}{a_1}+\frac{1}{a_2}+\cdots+\frac{1}{a_n}<2$.
+	\end{examplelist}
+\end{example}
+\begin{solve}
+	(1)因为$a_1=1$,所以$\frac{S_1}{a_1}=1$.
+	
+	又$\Big\{\frac{S_n}{a_n}\Big\}$是公差为$\frac{1}{3}$的等差数列,所以
+	
+	$\frac{S_n}{a_n}=1+(n-1)\times \frac{1}{3}=\frac{n+2}{3}$.
+	
+	所以$S_n=\frac{n+2}{3}a_n$.
+	
+	因为当$n\geqslant 2$时,$a_n=S_n-S_{n_1}=\frac{n+2}{3}a_n-\frac{n+1}{3}a_{n-1}$,
+	
+	所以$\frac{n+1}{3}a_{n-1}=\frac{n-1}{3}a_n\;(n\geqslant2)$,
+	
+	所以$\frac{a_n}{a_{n-1}}=\frac{n+1}{n-1}(n\geqslant 2)$.
+	
+	所以 $\frac{a_2}{a_1}\times \frac{a_3}{a_2}\times \cdots \times \frac{a_{n-1}}{a_{n-2}}\times \frac{a_n}{a_{n-1}}=\frac{3}{1}\times \frac{4}{2}\times \frac{5}{3}\times \cdots \times \frac{n}{n-2} \times \frac{n+1}{n-1}=\frac{n(n+1)}{2}\;(n\geqslant 2)$,
+	
+	所以$a_n=\frac{n(n+1)}{2}\;(n\geqslant 2)$.
+	
+	又$a_1=1$也满足上式,所以$a_n=\frac{n(n+1)}{2}\;(n\in N^\ast)$.
+	
+	(2) 证明:因为$a_n=\frac{n(n+1)}{2}$.\\[3pt]	
+	所以$\frac{1}{a_n}=\frac{2}{n(n+1)}=2\Big(\frac{1}{n}-\frac{1}{n+1}\Big)$,\\[3pt]	
+	所以$\frac{1}{a_1}+\frac{1}{a_2}+\cdots+\frac{1}{a_n}$\\[3pt]	
+	$=2\Big[\Big(1-\frac{1}{2}\Big)+\Big(\frac{1}{2}-\frac{1}{3}\Big)+\cdots+\Big(\frac{1}{n-1}-\frac{1}{n}\Big)+\Big(\frac{1}{n}-\frac{1}{n+1}\Big)\Big]$\\[3pt]	
+	$=2\Big(1-\frac{1}{n+1}\Big)<2$.
+	\end{solve}
+
+\Topic  数列一章知识结构
+\begin{center}
+	
+\begin{tikzpicture}[every node/.style={draw=cyan,anchor=west},draw=cyan,
+	>=Stealth,
+	execute at end picture={\begin{pgfonlayer}{background}
+			\path[fill=red!10,rounded corners,draw=red!70]
+			($(current bounding box.south west)+(-1ex,-1ex)$) rectangle 
+			($(current bounding box.north east)+(1ex,1ex)$);
+			\end{pgfonlayer}}]
+	\node (shulie)   {数列};
+	\node[right=5em of shulie.east,yshift=2em ] (gainian) {概念};
+	\node[right=5em of shulie.east,yshift=-2em ] (biaoshi) {表示};
+	\node[right=5em of biaoshi.east,yshift=4em ] (biaoge) {表格};
+	\node[right=5em of biaoshi.east,yshift=1.4em ] (tuxiang) {图像};
+	\node[right=5em of biaoshi.east,yshift=-1.4em ] (gongshi) {通项公式};
+	\node[right=5em of biaoshi.east,yshift=-4em ] (ditui) {递推公式};
+	\node[below=14em of shulie,] (teshu) {特殊数列};
+	\node[right=4em of teshu,yshift=6em,dashed] (yici) {一次函数};
+	\node[right=4em of teshu,yshift=2em,] (dengcha) {等差数列};
+	\node[right=4em of teshu,yshift=-3em,] (dengbi) {等比数列};
+	\node[right=4em of teshu,yshift=-7em,dashed] (zhishu) {指数函数};
+	\node[right=4em of dengcha,yshift=1em](gn) {概念};
+	\node[right=4em of dengcha,yshift=-2.5em] (bs){表示};
+	\node[right=4em of dengcha,yshift=-6em] (nx) {前$n$项和公式};
+	\node [right=3em of bs] (txgs) {通项公式};
+	\node [right=3em of txgs,yshift=-2em] (yy) {应用}; 
+	\node[below=10em of teshu,] (guina) {数学归纳法};
+	\node[right=4em of guina,yshift=2em] (jiben) {基本原理};
+	\node[right=4em of guina,yshift=-2em] (jiandan) {简单应用};
+	\draw (shulie.east) -- ++(1em,0em) |- (gainian.west)
+		(shulie.east) -- ++(1em,0em) |- (biaoshi.west);
+	\draw (biaoshi.east) -- ++ (1em,0em) |- (biaoge.west)
+		(biaoshi.east) -- ++ (1em,0em) |- (tuxiang.west)
+		(biaoshi.east) -- ++ (1em,0em) |- (gongshi.west)
+		(biaoshi.east) -- ++ (1em,0em) |- (ditui.west);
+	\draw (teshu.east) -- ++(1em,0em) |- (dengcha.west)
+		(teshu.east) -- ++(1em,0em) |- (dengbi.west);
+	\draw (dengcha.east) -- ++(1em,0em) |- (gn)
+		(dengcha.east) -- ++(1em,0em) |- (bs)
+		(dengcha.east) -- ++(1em,0em) |- (nx)
+		(dengcha.east) -- ++(1em,0em) |- (dengbi);
+	\draw (bs) -- (txgs) -- +(3em,0em) |- (yy)
+		(txgs) -- +(3em,0em) |- (nx);
+	\draw (guina.east) -- +(1em,0em) |- (jiben)
+		(guina.east) -- +(1em,0em) |- (jiandan);
+	\draw[dashed,<->] (yici) -- (dengcha);
+	\draw [<->] (dengcha) --node[left,draw=none]{类比} (dengbi);
+	\draw[<->] (dengbi)  -- (zhishu);
+	\draw[->] (shulie) -- node[left,draw=none]{特殊化} (teshu);
+	\draw [->] (guina) -- (teshu);
+		
+	
+\end{tikzpicture}
+	
+\begin{tikzpicture}[grow'=right,sibling distance=3em,level distance=5em,draw=cyan,
+	>=Stealth,
+	level 2/.style={sibling distance=2.5em},
+	every node/.style={draw=cyan},
+	every child node/.style={anchor=west,draw=cyan},
+	edge from parent/.style={draw=cyan},
+	my edge/.style=
+	{edge from parent path= {(\tikzparentnode.east)	..controls +(.5,0) and +(-.5,0) .. (\tikzchildnode.west)},blue},
+	edge from parent path= {(\tikzparentnode.east)	--++(0:2em) |- (\tikzchildnode)},
+	execute at end picture={\begin{pgfonlayer}{background}
+			\path[fill=red!10,rounded corners,draw=red!70]
+			($(current bounding box.south west)+(-1ex,-1ex)$) rectangle 
+			($(current bounding box.north east)+(1ex,1ex)$);
+	\end{pgfonlayer}}]
+	
+	\node (shulie) {数列}
+	child {node(gainian){概念}}
+	child {node(biaoshi) {表示}
+		child {node(biaoge) {表格}}
+		child {node (tuxiang) {图像}}
+		child {node (tongxiang) {通项公式}}
+		child {node (ditui) {递推公式}}
+%		edge from parent[my edge,red]%放在最后时，对下一级child无效。
+	};
+	
+	\node[below=12em of shulie] (teshu)  {特殊数列}		
+	child[yshift=1em]{node(dengcha) {等差数列}		
+		child[yshift=-1.5em]{node (gn) {概念}}		
+		child[yshift=-2.5em]{node (bs) {表示}
+			child{node(txgs) {通项公式} %edge from parent[draw=red]
+				child[yshift=-2em]{node(yy) {应用}}}}		
+		child[yshift=-3.5em]{node (qn) {前$n$项和公式}}
+	}
+	child[yshift=-1em]{node(dengbi) {等比数列}};	
+	\node[above=2em of dengcha,dashed](yici) {一次函数};
+	\node[below=2em of dengbi,dashed](zhishu) {指数函数};
+	\draw (dengcha.east) -- ++(0:2em) |-(dengbi);
+	\draw[<->,dashed] (yici) -- (dengcha);
+	\draw[<->,dashed] (zhishu) -- (dengbi);
+	\draw[<->] (dengcha) --node[left,draw=none]{类比} (dengbi);
+	\draw (txgs.east) -- ++(2em,0em) |- (qn.east);
+	
+	\node[below=9em of teshu] (guina) {数学归纳法}
+	child[xshift=1em]{node(jiben) {基本原理}}
+	child[xshift=1em]{node(jiandan) {简单应用}};
+	\draw [->](shulie) -- node[left,draw=none] {特殊化} (teshu);
+	\draw [->](guina) -- (teshu);
+\end{tikzpicture}
+
+\end{center}
+
+
+\endinput
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,64 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{ctex}
+\usetikzlibrary{positioning,arrows.meta}
+\begin{document}
+	
+	\begin{tikzpicture}
+		\begin{scope}[every node/.style={draw=cyan}]
+		\node (a) {现实世界中的物体};
+		\node [below=1em of a] (b) {空间几何体};
+		\node [below=7em of b,text width=7em] (c) {空间点、直线、平面的位置关系};
+		\node [right=3em of b] (b2) {立体图形的直观图};
+		\node [right=3em of b,yshift=2.5em] (b1) {柱、锥、台、球的结构特征};
+		\node [right=3em of b,yshift=-2.5em] (b3) {柱、锥、台、球的表面积和体积};
+		\node [right=2em of c,yshift=4em] (c1) {平面的基本性质};
+		\node [right=2em of c,yshift=1.3em] (c2) {空间中直线与直线的位置关系};
+		\node [right=2em of c,yshift=-1.3em] (c3) {空间中直线与平面的位置关系};
+		\node [right=2em of c,yshift=-4em] (c4) {空间中平面与平面的位置关系};
+		\node [right = 2em of c3,yshift =2em] (c31) {空间中直线、平面的平行};
+		\node [right = 2em of c3,yshift =-2em] (c32) {空间中直线、平面的垂直};
+		\node [below=8em of c] (d) {直线与直线平行};
+		\node [right=5em of d] (e) {直线与平面平行};
+		\node [right=5em of e ] (f) {平面与平面平行};
+		\node [below=5em of d] (g) {直线与直线垂直};
+		\node [right=5em of g] (h) {直线与平面垂直};
+		\node [right=5em of h] (i) {平面与平面垂直};
+	\end{scope}
+	\begin{scope}[draw=cyan,>=stealth]
+		\draw[->] (a)--(b);
+		\draw (b)--(c);
+		\draw (b.east) --++(2em,0em)|-(b1.west);
+		\draw (b.east) --++(2em,0em)|-(b2.west);
+		\draw (b.east) --++(2em,0em)|-(b3.west);
+		\draw (c.east) --++(1em,0em)|-(c1.west);
+		\draw (c.east) --++(1em,0em)|-(c2.west);
+		\draw (c.east) --++(1em,0em)|-(c3.west);
+		\draw (c.east) --++(1em,0em)|-(c4.west);
+		\draw (c2.east) --++(.5em,0em)|-(c4.east);
+		\draw (c3.east) --++(1em,0em) |-(c31.west);
+		\draw (c3.east) --++(1em,0em) |-(c32.west);
+	\end{scope}
+	\begin{scope}[draw=cyan,->]
+	\draw(d.3)--node[above]{判定} (e.177);
+	\draw(e.183)--node[below]{性质} (d.-3);
+	\draw(e.3)--node[above]{判定} (f.177);
+	\draw(f.183)-- (e.-3);
+	\draw(g.3)--node[above]{判定} (h.177);
+	\draw(h.183)-- (g.-3);
+	\draw(h.3)--node[above]{判定} (i.177);
+	\draw(i.183)--node[below]{性质} (h.-3);
+	\draw(f.south)--++(0em,-1em)-|node[below,pos=.25]{性质} (d.south);
+	\draw(h.north) --++(0em,1.5em)-|node[above,pos=.25]{性质} ([xshift=-1em]d.south);
+	\draw ([xshift=-0.5em,yshift=4em]d.north west) rectangle ([xshift=.5em,yshift=-1em]i.south east);
+	\node[above=2em of e] {空间平行、垂直关系之间的转化};
+	\end{scope}
+
+	\end{tikzpicture}
+		
+	
+	
+	
+	
+	
+	
+\end{document}

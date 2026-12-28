@@ -1,0 +1,12 @@
+\documentclass[tikz]{standalone}
+
+\begin{document}
+	
+\begin{tikzpicture}[line width=1.5pt]
+	\draw[shorten <=3pt] (-60:1cm) arc(-60:240:1cm);
+	\draw(-120:1cm) ..  controls +(-30:.5cm) and +(150:.5cm) .. (-60:1cm);	
+	\draw[shorten >=3pt] (-60:1cm) arc(60:-240:1cm) ;	
+	\draw[shorten >=3pt,shorten <=3pt,line width=4pt,white] (-120:1cm).. controls +(30:.5cm) and +(-150:.5cm) .. (-60:1cm);
+	\draw[shorten >=3pt,shorten <=3pt] (-120:1cm).. controls +(30:.5cm) and +(-150:.5cm) .. (-60:1cm);
+\end{tikzpicture}
+\end{document}

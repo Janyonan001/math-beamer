@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{ctex}
+\usepackage{tikz}
+\usepackage{exam-zh-choices}
+\def\paren{(\qquad)}
+
+
+\begin{document}
+	11.下面四个绳结中，不能无损伤地变为右图中的绳结的有\paren
+	\begin{tikzpicture}
+		[very thick,baseline=.5cm,scale=.5]
+		\clip (-2.2,-2) rectangle (2.5,3.2);
+		\draw (0,0)..controls +(-140:3cm) and +(180:3cm) .. (0,2);
+		\draw[line width=6pt,white,shorten <=2pt] (0,0) .. controls +(140:3cm) and +(180:1cm) ..(90:3cm);
+		\draw[shorten <=2pt] (0,0) .. controls +(140:3cm) and +(180:1cm) ..(90:3cm);
+		\draw (90:3cm)..controls +(0:1cm) and (+40:3cm) .. (0,0);
+		\draw[line width=6pt,white,shorten >=2pt] (0,2).. controls +(0:3cm) and +(-40:3cm) .. (0,0);
+		\draw[shorten >=2pt] (0,2).. controls +(0:3cm) and +(-40:3cm) .. (0,0);
+	\end{tikzpicture}
+	\begin{choices}
+		\item \tikz[thick] \draw (0,0) circle (.6cm);
+		\item \includegraphics[scale=.6]{test-a1.pdf}
+		\item \includegraphics[scale=.6]{test-a2.pdf}
+		\item \includegraphics[scale=.6]{test-a3.pdf}		
+	\end{choices}
+\end{document}
+
+%附录：
+%test-a1
+%\begin{tikzpicture}[line width=1.5pt]
+%	\draw[shorten <=3pt] (-60:1cm) arc(-60:240:1cm);
+%	\draw(-120:1cm) ..  controls +(-30:.5cm) and +(150:.5cm) .. (-60:1cm);	
+%	\draw[shorten >=3pt] (-60:1cm) arc(60:-240:1cm) ;	
+%	\draw[shorten >=3pt,shorten <=3pt,line width=4pt,white] (-120:1cm).. controls +(30:.5cm) and +(-150:.5cm) .. (-60:1cm);
+%	\draw[shorten >=3pt,shorten <=3pt] (-120:1cm).. controls +(30:.5cm) and +(-150:.5cm) .. (-60:1cm);
+%\end{tikzpicture}
+
+%test-a2
+%\begin{tikzpicture}[line width=1.5pt]
+%	\draw[shorten >=3pt] (-60:1cm) arc(-60:240:1cm);	
+%	\draw[shorten <=3pt] (-60:1cm) arc(60:-240:1cm) ;
+%	\draw (-120:1cm).. controls +(30:.5cm) and +(-150:.5cm) .. (-60:1cm);
+%	\draw[shorten <=3pt,shorten >=3pt,line width=4pt,white](-120:1cm) ..  controls +(-30:.5cm) and +(150:.5cm) .. (-60:1cm);	
+%	\draw[shorten <=3pt,shorten >=3pt](-120:1cm) ..  controls +(-30:.5cm) and +(150:.5cm) .. (-60:1cm);	
+%\end{tikzpicture}
+
+%test-a3
+%\begin{tikzpicture}[line width=1.5pt,line cap=round,
+%	shorten/.style={shorten <=3pt,shorten >=3pt}]
+%	\coordinate (a) at (60:1cm);
+%	\coordinate (b) at (0,0);
+%	\coordinate(c) at (0:1cm);
+%	\coordinate(d) at ([xshift=1cm]a);
+%	\draw[shorten] (c) arc (-60:240:1cm);
+%	\draw[shorten] (c) arc (-60:-120:1cm);
+%	\draw[shorten] (a) arc (60:120:1cm);
+%	\draw[shorten] (a) arc (60:-240:1cm);
+%	\draw[shorten] (d) arc (60:240:1cm);
+%	\draw[shorten] (d) arc (60:-120:1cm);
+%\end{tikzpicture}

@@ -1,0 +1,741 @@
+\section{圆锥曲线}
+
+\Topic	关于一元二次方程
+\begin{equation}
+	\label{eq:a1}
+	ax^2+bx^2+c=0(a\neq 0)\tag{*}
+\end{equation}
+有如下结论:
+\begin{redlabel}
+	\item 方程(\ref{eq:a1})有实根的条件是判别式$\Delta=b^2-4ac\geq 0$
+	\item 方程(\ref{eq:a1})的两个根$\displaystyle x_{1,2}=\frac{-b\pm\sqrt{\Delta}}{2a}$
+	\item 设$x_1,x_2$是方程(\ref{eq:a1})的两个根，由韦达定理
+	\begin{align}
+		x_1+x_2&=-\frac{b}{a}\notag\\
+		x_1\cdot x_2&=\frac{c}{a}\notag
+	\end{align}
+	\item 两根之差的绝对值\[\declare{|x_1-x_2|=\frac{\sqrt{\Delta}}{|a|}}\]
+	
+\end{redlabel}
+
+\Topic 直线$Ax+By+C=0$与曲线$F(x,y)=0$相交于$A(x_1,y_1),B(x_2,y_2)$两点，把直线与曲线的方程联立，消去$y$,得关于$x$的一元二次方程,则弦长$|AB|$的公式：
+\begin{redlabel}
+	\item $|AB|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$;
+	\item $ |AB|=\sqrt{1+k^2}\cdot |x_2-x_1|=\sqrt{1+k^2}\cdot\sqrt{(x_1+x_2)^2-4x_1x_2}=\declare{\sqrt{1+k^2}\cdot \frac{\sqrt{\Delta}}{|a|}}$,其中$k$是直线的斜率;
+	\item $ |AB|=\sqrt{1+\frac{1}{k^2}}\cdot |y_2-y_1|=\sqrt{1+\frac{1}{k^2}}\cdot \sqrt{(y_1+y_2)^2-4y_1y_2}(k\neq 0)$;
+\end{redlabel}
+
+
+
+
+
+\begin{wrapfigure}{r}{.3\textwidth}	
+	\centering		
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2.5,0) -- (3,0) node[below] {$x$};
+			\draw (0,-2.5) -- (0,2.5) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\path let \n1=2,\n2={sqrt(2)},\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+		coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+		coordinate [label=below:$F_2$] (F2) at (\n3,0);
+		\fill (F1) circle(1.5pt);
+		\fill (F2) circle(1.5pt);
+		\path[name path=line1] (F1) -- +(30:3);
+		\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above]{$M$};
+		\path (M) pic[draw=cyan,angle radius=3mm,"$\theta$",angle eccentricity=1.8]  {angle=F1--M--F2};
+		\draw[draw=cyan] (F1) -- (M) -- (F2);	
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:a}
+\end{wrapfigure}
+
+\Topic{椭圆的焦点三角形问题}
+
+如图\ref{fig:a}所示，已知$F_1,F_2$分别为椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$的左右焦点，$M$为椭圆上一点，且$\angle F_1MF_2=\theta$，则$\triangle MF_1F_2$的面积等于$b^2\cdot \tan \frac{\theta}{2}$.
+
+\begin{proof}
+	因为点$M$在椭圆上，所以有$|MF_1|+|MF_2|=2a$.
+	
+	在$\triangle F_1MF_2$中，由余弦定理，
+	\begin{align*}
+		|F_1F_2|^2 &=|MF_1^2|+|MF_2^2|-2|MF_1|\cdot|MF_2|\cdot\cos \angle F_1MF_2\\
+		&=(|MF_1|+|MF_2|)^2-2|MF_1|\cdot|MF_2|-2|MF_1|\cdot|MF_2|\cos \theta\\
+		\text{所以} \hspace{3cm} 4c^2&=4a^2-2|MF_1\cdot|MF_2|\cdot(1+\cos \theta)\\
+		|MF_1|\cdot|MF_2|&=\frac{2(a^2-c^2)}{1+\cos \theta}=\frac{2b^2}{1+\cos\theta}\\
+		\text{故}\hspace{2cm} S_{\triangle MF_1F_2}&=\frac{1}{2}|MF_1|\cdot|MF_2|\cdot\sin\theta\\
+		&=\frac{b^2\sin \theta}{1+\cos\theta}\\
+		&=b^2\cdot\tan\frac{\theta}{2} \qedhere
+	\end{align*}
+\end{proof}
+\topic [双曲线中的焦点三角形问题]
+
+和椭圆类似，双曲线中焦点三角形的面积$S=\frac{b^2}{\tan\frac{\theta}{2}}$.证明方法和椭圆类似。
+
+\topic[] 椭圆上短轴端点对两焦点的张角最大。
+
+如图\ref{fig:a},$M$是椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$上任一点，则点$M$与短轴端点重合时对两焦点$F_1,F_2$的张角最大。
+\begin{proof}
+	因为$M$是椭圆上的点，所以$|MF_1|+|MF_2|=2a$.
+	
+	在$\triangle F_1MF_2$中，由余弦定理
+	\begin{align*}
+		\cos \angle F_1MF_2 &=\frac{|MF_1|^2+|MF_2|^2-|F_1F_2|^2}{2|MF_1|\cdot |MF_2|}\\
+		&=\frac{(|MF_1|+|MF_2|)^2-2|MF_1|\cdot |MF_2|-|F_1F_2|^2}{2|MF_1|\cdot |MF_2|}\\
+		&=\frac{(2a)^2-(2c)^2-2|MF_1|\cdot |MF_2|}{2|MF_1|\cdot |MF_2|}\\
+		&=\frac{4b^2-2|MF_1|\cdot |MF_2|}{2|MF_1|\cdot |MF_2|}\\
+		&=\frac{2b^2}{|MF_1|\cdot |MF_2|}-1	\geq \frac{2b^2}{(\frac{|MF_1|+|MF_2|}{2})^2}-1\\
+		&=\frac{2b^2}{(\frac{2a}{2})^2}-1
+		=\frac{2b^2}{a^2}-1
+	\end{align*}
+	上面不等式中等号成立的条件是$|MF_1|=|MF_2|$.
+	
+	故当$|MF_1|=|MF_2|$，即$M$与短轴端点重合时，$\cos \angle F_1MF_2$的值最小，从而$\angle F_1MF_2$最大。
+\end{proof}
+\topic[求双曲线的标准方程的方法与技巧]
+\begin{enumerate}[(1)]
+	\item 根据双曲线的某些几何性质求双曲线方程，一般用待定系数法转化为解方程(组)，但要注意焦点的位置，从而正确选择方程的形式。
+	\item 巧设双曲线方程的六种方法与技巧：		
+	\begin{redlabel}
+		\item 焦点在$x$轴上的双曲线的标准方程可设为$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1(a>0,b>0)$；
+		\item 焦点在$y$轴上的双曲线的标准方程可设为$\frac{y^2}{a^2}-\frac{x^2}{b^2}=1(a>0,b>0)$；
+		\item 与双曲线$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$共焦点的方程可设为$\frac{x^2}{a^2-\lambda}-\frac{y^2}{b^2+\lambda}=1(\lambda\neq 0,-b^2<\lambda<a^2)$；
+		\item 与双曲线$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$或$\frac{y^2}{a^2}-\frac{x^2}{b^2}=1(a>0,b>0)$共渐近线的双曲线方程可设为$\frac{x^2}{a^2}-\frac{y^2}{b^2}=\lambda$或$\frac{y^2}{a^2}-\frac{x^2}{b^2}=\lambda(\lambda\neq 0)$；
+		\item 渐近线为$y=kx$的双曲线方程可设为$k^2x^2-y^2=\lambda(\lambda\neq 0)$；
+		\item 渐近线为$ax\pm by=0$的双曲线方程可设为$a^2x^2-b^2y^2=\lambda(\lambda\neq 0)$。
+	\end{redlabel}
+\end{enumerate}
+\topic [椭圆中中点弦问题(点差法的应用)]
+
+\begin{wrapfigure}{r}{.3\textwidth}
+	\begin{tikzpicture}[thick,magenta,scale=.6]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-3.5,0) -- (4,0) node[below] {$x$};
+			\draw (0,-2.5) -- (0,3) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\path let \n1=3,\n2=2,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2);
+		\draw[name path=line1] (0.5,2.5) -- (3.2,-1);
+		\fill[name intersections={of=line1 and ellipse1,name=i}] (i-1) circle(1.5pt)node[above]{$A$} (i-2) circle(1.5pt)node[right]{$B$};
+		\fill[pin distance= 5mm] ($(i-1)!1/2!(i-2)$) circle (2pt) node[pin=above right:{$M(x_0,y_0)$}] {};
+		
+	\end{tikzpicture}	
+	\caption{}
+	\label{fig:b}
+\end{wrapfigure}
+如图\ref{fig:b},设$M(x_0,y_0)$是椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>b>0)$内一点，则以$M$为中点的弦所在直线的斜率$k$与$M$点的坐标之间的关系为$k=-\frac{b^2}{a^2}\cdot\frac{x_0}{y_0}(y_0\neq 0)$.当$y_0=0$时，直线与$x$轴垂直。
+
+\begin{proof}
+	因为$A,B$在椭圆上，所以有
+	\begin{numcases}{}							
+		\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1\\
+		\frac{x_2^2}{a^2}+\frac{y_2^2}{b^2}=1				
+	\end{numcases}
+	将上面两个方程相减，得
+	\[\frac{x_1^2-x_2^2}{a^2}+\frac{y_1^2-y_2^2}{b^2}=0\]
+	即\[\frac{(x_1+x_2)(x_1-x_2)}{a^2}=-\frac{(y_1+y_2)(y_1-y_2)}{b^2}\]
+	因为$x_1+x_2=2x_0,y_1+y_2=2y_0$，所以上式可化为
+	\[\frac{y_1-y_2}{x_1-x_2}=-\frac{b^2}{a^2}\cdot\frac{x_0}{y_0}\]
+	即为所求结论\[k=-\frac{b^2}{a^2}\cdot\frac{x_0}{y_0}(y_0\neq 0).\qedhere\]
+\end{proof}
+\topic[] 双曲线中也有类似的中点弦问题
+
+设$M(x_0,y_0)$是双曲线$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1(a>0,b>0)$外一点，则以$M$为中点的弦所在直线的斜率$k$与$M$点的坐标之间的关系为$k=\frac{b^2}{a^2}\cdot\frac{x_0}{y_0}(y_0\neq 0)$(注意没有负号).当$y_0=0$时，直线与$x$轴垂直。
+
+\topic 直线与双曲线的位置关系问题
+
+直线$y=kx+b$与双曲线$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1(a>0,b>0)$的位置关系的判断，可按如下步骤：
+\begin{redlabel}
+	\item 把直线与双曲线方程联立，消去$y$(或$x$),得到关于$x$的方程；
+	\item 若二次项系数等于0，则方程为一次方程，方程有一解或无解，则直线与双曲线没有交点或有一个交点；
+	\item 若二次项系数不等于0，则方程为一元二次方程，可通过计算判别式$\Delta$,并判断符号，若$\Delta>0$，则直线与双曲线有两个交点；若$\Delta=0$,则直线与双曲线有一个交点，此时直线与双曲线相切；若$\Delta<0$，则直线与双曲线无交点。
+	\item 当直线与双曲线相交时，可通过方程组的解求得交点坐标，并求得弦长，也可不解方程利用韦达定理和弦长公式求弦长。
+\end{redlabel}
+
+
+
+\begin{example}
+	已知椭圆的一个顶点为$A(0,-1)$，焦点在$x$轴上，若右焦点到直线$x-y+2\sqrt{2}=0$的距离为3.
+	\begin{examplelist}
+		\item 求椭圆的方程；
+		\item 设椭圆与直线$y=kx+m(k\neq 0)$相交于不同的两点$M,N$，当$|AM|=|AN|$时，求$m$的取值范围。
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	第(2)小题条件$|AM|=|AN|$等价于$AP\perp MN$
+\end{analyze}
+
+\begin{wrapfigure}[-2]{r}{.3\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2.5,0) -- (3,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2.5) node[left] {$y$};
+			\coordinate[label=below right:$O$] (O) at (0,0) ;
+		\end{scope}
+		\path let \n1={sqrt(3)},\n2=1,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2);
+		\fill (0,-1) circle(1.5pt) node[label=below right:$A$]{};
+		\draw[name path=line1] (.5,{1.5+sqrt(6)/6}) -- (-2.5,{-5*sqrt(6)/6+1.5});
+		\fill [name intersections={of=ellipse1 and line1,by={M,N}}] (M) circle(1.5pt)node[above]{$M$}
+		(N) circle(1.5pt)node[above left=-2pt]{$N$};
+		\coordinate[label=right:$P$] (P) at ($(M)!1/2!(N)$);
+		\fill (P) circle(1.5pt);
+		\draw[dashed] (P) -- (0,-1);		
+	\end{tikzpicture}
+	\caption{}
+\end{wrapfigure}
+
+\solved
+(1)依题意可设椭圆方程为$\frac{x^2}{a^2}+y^2=1(a>1)$，则右焦点$F(\sqrt{a^2-1},0)$.
+
+由题设，\[\frac{|\sqrt{a^2-1}+2\sqrt{2}|}{\sqrt{2}}=3\]
+解得\[a^2=3\]
+故所求椭圆的方程为\[\frac{x^2}{3}+y^2=1.\]
+(2) 设点$P$为弦$MN$的中点，由
+\begin{numcases}{}
+	y=kx+m\notag\\
+	\frac{x^2}{3}+y^2=1\notag
+\end{numcases}
+消去$y$，得
+\[(3k^2+1)x^2+6mkx+3(m^2-1)=0,\]
+由于直线与椭圆有两个不同的交点，所以
+\begin{align*}
+	\Delta&=36k^2m^2-4(1+3k^2)(3m^2-3)\\
+	&=36k^2-12m^2+12>0
+\end{align*}
+化简得
+\begin{equation}
+	m^2<3k^2+1\tag{1}
+	\label{eq:a}
+\end{equation}
+设$M(x_1,y_1),N(x_2,y_2)$，$MN$的中点$P(x_0,y_0)$，则
+\[x_0=\frac{x_1+x_2}{2}=-\frac{3mk}{1+3m^2}\]
+从而
+\[y_0=kx_P+m=\frac{m}{1+3k^2},\]
+所以
+\[k_{AP}=\frac{y_0+1}{x_0}=-\frac{m+3k^2+1}{3mk}\]
+又$|AM|=|AN|$，所以$AP\perp MN$，则
+\[-\frac{m+3k^2+1}{3mk}=-\frac{1}{k}\]
+即
+\begin{equation}
+	\label{eq:b}
+	2m=3k^2+1\tag{2},
+\end{equation}
+把(\ref{eq:b})代入(\ref{eq:a})得
+\[2m>m^2\]
+解得
+\[0<m<2,\]
+由(\ref{eq:b})及$k\neq 0$得
+\[2m=3k^2+1>1\]
+解得$m>\frac{1}{2}$，
+故所求$m$的取值范围是$\left(\frac{1}{2},2\right)$.	
+
+\begin{example}
+	人脸识别是基于人的脸部特征进行身份识别的一种生物识别技术。主要应用距离测试样本之间的相似度，常用测量距离的方式有3种。设$A(x_1,y_1),B(x_2,y_2)$,则欧几里德距离$D(A,B)$ $=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$；曼哈顿距离$d(A,B)=|x_1-x_2|+|y_1-y_2|$,余弦距离$e(A,B)=1-\cos(A,B)$，其中$\cos(A,B)=\cos \langle \overrightarrow{OA},\overrightarrow{OB}\rangle$($O$为坐标原点)。
+	\begin{examplelist}
+		\item 若$A(-1,2),B(\frac{3}{5},\frac{4}{5})$，求$A,B$之间的曼哈顿距离$d(A,B)$和余弦距离$e(A,B)$;
+		\item 若点$M(2,1),d(M,N)=1$，求$e(M,N)$的最大值；
+		\item 已知点$P,Q$是直线$l:y-1=k(x-1)$上的两动点，问是否存在直线$l$使得$d(O,P)_{min}=D(O,Q)_{min}$，若存在，求出所有满足条件的直线$l$的方程，若不存在，请说明理由。
+	\end{examplelist}
+\end{example}
+
+\solved
+(1)$d(A,B)=\left|-1-\frac{3}{5}\right|+\left|2-\frac{4}{5}\right|=\frac{8+6}{5}=\frac{14}{5}$，
+
+$\cos (A,B)=\cos\langle \overrightarrow{OA},\overrightarrow{OB}\rangle=\frac{\overrightarrow{OA}\cdot\overrightarrow{OB}}{|\overrightarrow{OA}||\overrightarrow{OB}|}=\frac{-\frac{3}{5}+\frac{8}{5}}{\sqrt{5}\times 1}=\frac{\sqrt{5}}{5},$
+
+$e(A,B)=1-\cos(A,B)=1-\frac{\sqrt{5}}{5}=\frac{5-\sqrt{5}}{5};$
+
+\begin{wrapfigure}{r}{0.3\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-0.5,0) -- (3.8,0) node[below] {$x$};
+			\draw (0,-.5) -- (0,3) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\coordinate ["$A$"below](A) at (2,0);
+		\coordinate ["$B$"right](B) at (3,1);
+		\coordinate ["$C$"above](C) at (2,2);
+		\coordinate ["$D$"left](D) at (1,1);
+		\draw (A)--(B)--(C)--(D)--cycle;	
+		\fill (2,1) circle(1.5pt) node[below]{$M$}; 
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:d}
+\end{wrapfigure}
+
+(2)设$N(x,y)$，由题意得：$d(M,N)=|2-x|+|1-y|$，
+
+即$|x-2|+|y-1|=1$，而$|x-2|+|y-1|=1$表示的图形是正方形$ABCD$如图\ref{fig:d}所示，
+
+其中$A(2,0),B(3,1),C(2,2),D(1,1)$。
+
+即点$N$在正方形$ABCD$的边上运动，$\overrightarrow{OM}=(2,1),\overrightarrow{ON}=(x,y)$,可知：当$\cos(M,N)=\cos \langle \overrightarrow{OM},\overrightarrow{ON}\rangle$取得最小值时，$\langle \overrightarrow{OM},\overrightarrow{ON}\rangle$最大，相应的$e(M,N)$有最大值。因此，点$N$有如下两种可能：
+
+\circled{1}点$N$为点$A$，则$\overrightarrow{ON}=(2,0)$，可得$\cos(M,N)=\cos \langle \overrightarrow{OM},\overrightarrow{ON}\rangle=\frac{4}{2\times\sqrt{5}}=\frac{2\sqrt{5}}{5}$;
+
+\circled{2}点$N$在线段$CD$上运动时，此时$\overrightarrow{ON}$与$\overrightarrow{DC}=(1,1)$同向，取$\overrightarrow{ON}=(1,1)$，
+
+则$\cos(M,N)=\cos\langle\overrightarrow{OM},\overrightarrow{ON}\rangle=\frac{3}{\sqrt{5}+\sqrt{2}}=\frac{3\sqrt{10}}{10}$.
+
+因为$\frac{3\sqrt{10}}{10}>\frac{2\sqrt{5}}{5}$，所以$e(M,N)$的最大值为$1-\frac{2\sqrt{5}}{5}$.
+
+(3)易知$D(O,P)_{min}=\frac{|1-k|}{\sqrt{k^2+1}}$，设$P(x,kx-k+1)$，则$d(O,P)=h(x)=|x|+|kx-k+1|$.
+
+当$k=0$时，$d(O,P)=h(x)=|x|+|1|$，则$d(O,P)_{min}=1,D(O,P)_{min}=1$，满足题意；
+
+当$k\neq 0$时，$d(O,P)=h(x)=|x|+|kx-k+1|=|x|+|k|\cdot\left|x-\frac{k-1}{k}\right|$,
+
+由分段函数性质\footnote{分段函数的最值在分段点处取得}可知$d(O,P)_{min}=\textrm{min}\left(h(0),h\left(\frac{
+	k-1}{k}\right)\right)$，
+
+又$h(0)=|1-k|\geq \frac{|1-k|}{\sqrt{k^2+1}}$，且$h\left(\frac{k-1}{k}\right)=\left|\frac{k-1}{k}\right|\geq \frac{|1-k|}{\sqrt{k^2+1}}$恒成立，当且仅当$k=1$时等号成立。
+
+综上，满足条件的直线有且只有两条，$l:y=1$和$y=x$。
+
+\begin{example}
+	如图\ref{fig:e}，曲线$C$是一条``双纽线''，其$C$上的点满足：到点$F_1(-2,0)$与到点$F_2(2,0)$的距离之积为$4$，则下列结论正确的是\paren
+\end{example}
+
+
+
+\begin{choices}
+	\item 点$D(2\sqrt{2},0)$在曲线$C$上；
+	\item 点$M(x,1)(x>0)$在$C$上，则$|MF_1|=2\sqrt{2}$;
+	\item 点$Q$在椭圆$\frac{x^2}{6}+\frac{y^2}{2}=1$上，若$F_1Q\perp F_2Q$，则$Q\in C$;
+	\item 过$F_2$作$x$轴的垂线交$C$于$A,B$两点，则$|AB|<2$.
+\end{choices}
+\begin{analyze}
+	定义：设直线段$AB$的长度为$2a$，记$A、B$坐标分别为$(-a,0)、(a,0)$，若有一动点$P(x,y)$满足$|PA|·|PB|=a²$，
+	那么点$P$的轨迹就是伯努利双纽线。
+	
+	其直角坐标方程$(x^2+y^2)^2=2a^2(x^2-y^2)$
+	
+	极坐标方程$\rho ^2=2a^2\cos 2\theta$
+\end{analyze}
+
+\begin{wrapfigure}{r}{0.3\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-3,0) -- (3.8,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw[domain=-pi/4:pi/4,samples=50] plot (\x r:{(sqrt(8*cos(2*\x r))) });
+		\draw[domain=-pi/4:pi/4,samples=50] plot (\x r:{-(sqrt(8*cos(2*\x r))) });
+		\fill (2,0) circle(1.5pt)node[below]{$F_2$};
+		\fill (-2,0) circle(1.5pt)node[below]{$F_1$};
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:e}
+\end{wrapfigure}
+
+\solved
+计算点$D$到$F_1(-2,0)、F_2(2,0)$两点的距离之积恰好是4，所以点$D$在双纽线上，$A$正确。
+
+计算$M(x,1)$到两定点$F_1、F_2$的距离之积为4，可得$x$的值，再计算出$|MF_1|$的值，$B$不正确。
+
+点$Q$在椭圆$\frac{x^2}{6}+\frac{y^2}{2}=1$上，此椭圆的两焦点恰好就是$F_1,F_2$，则$|QF_1|+|QF_2|=2\sqrt{6}$，又由$F_1Q\perp F_2Q$，得$|F_1Q|^2+|F_2Q|^2=4^2$，可由上面两式得出$|F_1Q|\cdot|F_2Q|=4$，故$Q\in C$,$C$正确。
+
+求出双纽线的方程$(x^2+y^2)^2=8(x^2-y^2)$，把$x=2$代入双纽线方程计算出$y^2=4\sqrt{5}-8$，由$y^2-1=4\sqrt{5}-9=\sqrt{80}-\sqrt{81}<0$可判断$D$为正确。
+
+\begin{example}
+	若椭圆的长轴长，短轴长分别等于双曲线的实轴长，虚轴长，且椭圆和双曲线的焦点在同一坐标轴上，则称椭圆是双曲线的共轭椭圆，双曲线是椭圆的共轭双曲线。已知椭圆$C_1:\frac{x^2}{4}+\frac{y^2}{3}=1$的共轭双曲线为$C_2$。
+	\begin{examplelist}
+		\item 求双曲线$C_2$的标准方程；
+		\item 已知点$A(-2,0)$，直线$l$(不过点$A$)与$C_2$相交于$M,N$两点，且$AM\perp AN$，求$A$到直线$l$的距离的最大值。
+	\end{examplelist}		
+\end{example}
+
+\begin{solve}
+	(1) 由题意可设$C_2$的标准方程为$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1(a>0,b>0)$，则$a=2,b=\sqrt{3}$。
+	
+	所以双曲线$C_2$的标准方程为$\frac{x^2}{4}-\frac{y^2}{3}=1$.
+	
+	(2) 当直线$l$的斜率存在时，设直线$l$的方程为$y=kx+m，M(x_1,y_1),N(x_2,y_2)$，联立
+	\begin{numcases}{}
+		\frac{x^2}{4}-\frac{y^2}{3}=1,\notag\\
+		y=kx+m\notag
+	\end{numcases}
+	得$(3-4k^2)x^2-8kmx-4m^2-12=0$，所以
+	
+	$3-4k^2\neq0$且$(-8km)^2+4(3-4k^2)(4m^2+12)>0$，
+	
+	即$k^2\neq \frac{3}{4}$且$m^2+3-4k^2>0$.
+	
+	$x_1+x_2=\frac{8km}{3-4k^2},x_1\cdot x_2=-\frac{4m^2+12}{3-4k^2}$.
+	
+	因为$AM \perp AN$,
+	
+	所以$\overrightarrow{AM}\cdot \overrightarrow{AN}=(x_1+2,y_1)\cdot (x_2+2,y_2)=x_1x_2+2(x_1+x_2)+4+y_1y_2$
+	
+	$=-\frac{4m^2+12}{3-4k^2}+\frac{16km}{3-4k^2}+4+\frac{3m^2-12k^2}{3-4k^2}$
+	
+	$=-\frac{(m-2k)(m-14k)}{3-4k^2}=0$.
+	
+	所以$m=2k$或$m=14k$。
+	
+	当$m=2k$时，直线$l:y=k(x+2)$恒过点$(-2,0)$，不合题意，
+	
+	当$m=14k$时，直线$l:y=k(x+14)$恒过点$D(-14,0)$，
+	
+	当直线$AD$垂直于直线$l$时，点$A$到直线$l$的距离最大，距离的最大值为$AD=12$。
+	
+\end{solve}
+
+\topic [抛物线的定义]：平面内到定点$F$的距离与到定直线$l$的距离相等(定点不在定直线上)的点的轨迹叫做抛物线。定点$F$叫做焦点，定直线$l$叫做准线。
+
+\topic [抛物线的标准方程]：
+
+\begin{center}
+	%\setlength\tabcolsep{5pt}%tabular 环境的表格项前后的间距
+	%\setlength\arrayrulewidth{.8pt}%更改表格线宽
+	%\renewcommand\arraystretch{1.2}
+	%LATEX 生成的表格看起来通常比较紧凑。修改参数 \arraystretch 可以得到行距更加宽松的表格
+	\itshape
+	\begin{tabularx}{.9\textwidth}{|c|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}p{8em}|}}
+		%\centering命令会破坏表格环境里的换行命令的定义，\arraybackslash用来恢复之
+		\hline
+		图形 &	标准方程	&		焦点坐标	&		准线方程\\\hline
+		\begin{tikzpicture}[thick,magenta,scale=.6,baseline=0pt,y=.8cm]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+				\draw (-2,0) -- (2.5,0) node[below] {$x$};
+				\draw (0,-2) -- (0,2) node[left] {$y$};
+				\coordinate[label=below left:$O$] (O) at (0,0) ;
+			\end{scope}
+			\draw (-1,-2) -- (-1,2);
+			\fill (1,0) circle(1.5pt)node[below]{$F$};
+			\draw[domain=-2:2] plot ({pow(\x,2)/4},\x);
+			\path (0,-2.2);%本行目的是增加一点和表格的下边距
+		\end{tikzpicture}
+		&	$y^2=2px\; (p>0)$	&	$(\frac{p}{2},0)$	&	$x=-\frac{p}{2}$	\\\hline
+		\begin{tikzpicture}[thick,magenta,scale=.6,baseline=0pt,y=.8cm]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+				\draw (-2,0) -- (2,0) node[below] {$x$};
+				\draw (0,-2) -- (0,2) node[left] {$y$};
+				\coordinate[label=below left:$O$] (O) at (0,0) ;
+			\end{scope}
+			\draw (1,-2) -- (1,2);
+			\fill (-1,0) circle(1.5pt)node[below]{$F$};
+			\draw[domain=-2:2] plot ({-pow(\x,2)/4},\x);
+			\path (0,-2.2);%本行目的是增加一点和表格的下边距
+		\end{tikzpicture}
+		&	$y^2=-2px\; (p>0)$	&	$(-\frac{p}{2},0)$	&	$x=\frac{p}{2}$	\\\hline
+		\begin{tikzpicture}[thick,magenta,scale=.6,baseline=0pt,y=.8cm]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+				\draw (-2,0) -- (2,0) node[below] {$x$};
+				\draw (0,-2) -- (0,2) node[left] {$y$};
+				\coordinate[label=below left:$O$] (O) at (0,0) ;
+			\end{scope}
+			\draw (-2,-1) -- (2,-1);
+			\fill (0,1) circle(1.5pt)node[right]{$F$};
+			\draw[domain=-2:2] plot (\x,{pow(\x,2)/4});
+			\path (0,-2.2);%本行目的是增加一点和表格的下边距
+		\end{tikzpicture}
+		&	$x^2=2py\; (p>0)$	&	$(0,\frac{p}{2})$	&	$y=-\frac{p}{2}$	\\\hline
+		\begin{tikzpicture}[thick,magenta,scale=.6,baseline=0pt,y=.8cm]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+				\draw (-2,0) -- (2,0) node[below] {$x$};
+				\draw (0,-2) -- (0,2.5) node[left] {$y$};
+				\coordinate[label=below left:$O$] (O) at (0,0) ;
+			\end{scope}
+			\draw (-2,1) -- (2,1);
+			\fill (0,-1) circle(1.5pt)node[right]{$F$};
+			\draw[domain=-2:2] plot (\x,{-pow(\x,2)/4});
+			\path (0,-2.2);%本行目的是增加一点和表格的下边距
+		\end{tikzpicture}
+		&	$x^2=-2py\; (p>0)$	&	$(0,-\frac{p}{2})$	&	$y=\frac{p}{2}$	\\\hline
+	\end{tabularx}
+\end{center}
+
+\begin{wrapfigure}{r}{.4\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,baseline={(0,0)}]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-2,0) -- (3,0) node[below] {$x$};
+			\draw (0,-2) -- (0,2.5) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw (-1/2,-2) -- (-1/2,2);
+		\coordinate (F) at (1/2,0);
+		\fill (1/2,0) circle(1.5pt)node[below right=-2pt]{$F$};
+		\draw[domain=-2:2,name path=parabola 1] plot ({pow(\x,2)/2},\x);
+		\draw[domain=-1.2:2.5,name path=line 1] plot (\x/2+.5,\x);
+		\fill[name intersections={of=parabola 1 and line 1,by={A,B}}](A) circle(1.5pt)node[right] {$A$} (B) circle(1.5pt)node[above left=-3pt]{$B$};
+		\coordinate ["$K$"below left](K) at (-.5,0);
+		\coordinate ["$C$"right](C) at ($(B)!1/2!(A)$);
+		\fill (C) circle(1.5pt);
+		\fill (-.5,0) circle(1.5pt);
+		\coordinate["$C'$"left] (C') at (C-|K) ;
+		\coordinate["$B'$"left] (B') at (B-|K) ;
+		\coordinate["$A'$"left] (A') at (A-|-.5,0) ;
+		\draw (B)--(B') (A) -- (A');
+		\draw[cyan!80!blue]  (C)--(C');
+		\coordinate (G) at (3,0);
+		\pic[at=(F),draw=cyan,"$\alpha$",angle radius=2.5mm,angle eccentricity=1.5] {angle=G--F--B};
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:parabola}
+\end{wrapfigure}
+
+\topic [抛物线的一些简单性质]
+
+如图\ref{fig:parabola},已知抛物线$y^2=2px(p>0)$，$AB$是抛物线的焦点弦，点$C$是$AB$的中点，$AA'$垂直于准线于$A'$，$BB'$垂直于准线于$B'$，$CC'$垂直于准线于$C'$，$CC'$交抛物线于点$M$,准线交$x$轴于点$K$,若$\angle BFx$为$\alpha$,设$A(x_1,y_1),B(x_2,y_2)$,则有如下结论：
+\begin{redlabel}
+	\item $|AF|=x_1+\frac{p}{2},|BF|=x_2+\frac{p}{2}$,
+	\item $|AB|=x_1+x_2+p$,
+	\item $|CC'|=\frac{1}{2}|AB|=\frac{1}{2}(|AA'|+|BB'|)$,
+	\item 以$AB$为直径的圆与准线相切于点$C'$,
+	\item $|BF|=\frac{p}{1-\cos \alpha},|AF|=\frac{p}{1+\cos \alpha}$
+	\item 抛物线的极坐标方程：$\rho=\frac{p}{1-\cos \theta}$,
+	\item $|AB|=\frac{2p}{\sin ^2\alpha}$,
+	\item $\frac{1}{|AF|}+\frac{1}{|BF|}=\frac{2}{p}$
+	\item $y_1y_2=-p^2,x_1x_2=\frac{p^2}{4}$,
+	\item 参数方程：$\bigg\{
+	\begin{array}{l}
+		x=2pt^2\\
+		y=2pt
+	\end{array}
+	\bigg. $，$t$为参数.
+\end{redlabel}
+
+\topic
+[椭圆的参数方程]是$\bigg\{\begin{array}{l}
+	x=a\cos \theta\\
+	y=b\sin \theta
+\end{array}\bigg.$(其中$\theta$为参数)。
+
+若椭圆上一点的坐标为$(x_0,y_0)$，则它对应的参数$\theta=\arctan \frac{ay_0}{bx_0}$.
+
+
+\begin{wrapfigure}{r}{.3\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,scale=.6]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-1,0) -- (4.5,0) node[below] {$x$};
+			\draw (0,-3) -- (0,3) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw [domain=-2.5:2.5] plot ({1/2*pow(\x,2)},\x)	;
+		\draw [domain=-.5:3,cyan] plot (\x,{sqrt(2)/2*(\x+1)}) ;
+		\draw [domain=.5:3,cyan] plot (\x,{-sqrt(2)*(\x-2)});
+		\fill (1/2,0) circle(1.5pt) coordinate["$F$"below](F);
+		\fill (1,{sqrt(2)}) circle(1.5pt) coordinate["above:$M$" ](M);
+		\fill (2,0) circle (1.5pt) coordinate["below:$N$"] (N);
+		\draw (F) -- (M) -- +(2,0) coordinate["above:$H$"] (H);
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:parabolaii}
+\end{wrapfigure}
+
+
+\topic [抛物线的光学性质]
+
+设抛物线$y^2=2px(p>0)$的焦点为$F$，从点$F$发出的光线经过抛物线上的点$M$(不同于抛物线的顶点)反射，证明反射光线平行于抛物线的对称轴。
+
+\begin{proofii}
+	如图\ref{fig:parabolaii}，设直线$y=kx+b\;(k\neq 0)$与抛物线$y^2=2px\;(p>0)$有唯一公共点$M$，从焦点$F$发出的光线经过点$M$反射，反射光线为$MH$，将$y=kx+b$代入$y^2=2px$，得$(kx+b)^2=2px$。整理得关于$x$的方程$k^2x^2+(2kb-2p)x+b^2=0$。于是$(2kb-2p)^2-4k^2b^2=0$，即$2kb=p$，可得点$M$的坐标为$\left(\frac{b}{k},2b\right)$.
+	
+	过点$M$作直线$MN$垂直于$y=kx+b$，$MN$与$x$轴交于点$N$，则直线$MN$的方程为$y-2b=-\frac{1}{k}\left(x-\frac{k}{k}\right)$，可得$N\left(2kb+\frac{b}{k},0\right)$，又$F\left(\frac{p}{2},0\right)$，得$|FM|=\sqrt{\left(\frac{b}{k}-\frac{p}{2}\right)^2+(2b)^2}=\sqrt{\left(\frac{b}{k}-kb\right)^2+4b^2}=kb+\frac{b}{k}$，$|FN|=kb+\frac{b}{k}$，所以$|FM|=|FN|$，因此$\angle FMN=\angle FNM$。由于光线的入射角等于反射角，所以$\angle FMN=\angle HMN$，因此$\angle FNM=\angle HMN$，于是$MH\parallel x$轴。所以反射光线平行于抛物线的对称轴。
+\end{proofii}
+
+\begin{example}
+	已知抛物线$C:y^2=3x$的焦点为$F$，斜率为$\frac{3}{2}$的直线$l$与$C$的交点为$A,B$，与$x$轴的交点为$P$。
+	\begin{examplelist}
+		\item 若$|AF|+|BF|=4$，求$l$的方程；
+		\item 若$\overrightarrow{AP}=3\overrightarrow{PB}$，求$|AB|$。	
+	\end{examplelist}
+\end{example}
+\begin{analyze}
+	注意将$\overrightarrow{AP}=3\overrightarrow{PB}$转化为$A,B$坐标之间的关系
+\end{analyze}
+
+
+\begin{solve}
+	设直线$l:y=\frac{3}{2}x+t$,$A(x_1,y_1)$，$B(x_2,y_2)$.
+	
+	(1)由题设得$F(\frac{3}{4},0)$，故$|AF|+|BF|=x_1+x_2+\frac{3}{2}$。
+	
+	又$|AF|+|BF|=4$，所以$x_1+x_2=\frac{5}{2}$.
+	
+	由$\left\{\begin{array}{l}
+		y=\frac{3}{2}x+t,\\
+		y^2=3x,
+	\end{array}\right.$，可得$9x^2+12(t-1)x+4t^2=0$，
+	
+	则$x_1+x_2=-\frac{12(t-1)}{9}$.
+	
+	从而$-\frac{12(t-1)}{9}=\frac{5}{2}$，得$t=-\frac{7}{8}$。
+	
+	所以$l$的方程为$y=\frac{3}{2}x-\frac{7}{8}$，即$12x-8y-7=0$。
+	
+	(2) 由$\overrightarrow{AP}=3\overrightarrow{PB}$可得$y_1=-3y_2$.
+	
+	由$\left\{\begin{array}{l}
+		y=\frac{3}{2}x+t,\\
+		y^2=3x,
+	\end{array}\right.$可得$y^2-2y+2t=0$，
+	
+	所以$y_1+y_2=2$，从而$-3y_2+y_2=2$，
+	
+	故$y_2=-1,y_1=3$。
+	
+	代入$C$的方程得$x_1=3,x_2=\frac{1}{3}$.
+	故由两点间的距离公式得$|AB|=\frac{4\sqrt{13}}{3}$.	
+\end{solve}
+
+\begin{example}
+	如图，已知$\triangle AOB$的一个顶点为抛物线$y^2=2x$的顶点$O$，$A,B$两点都在抛物线上，且$\angle AOB =90^\circ$.
+	\begin{examplelist}
+		\item 求证：直线$AB$必过一定点；
+		\item 求$\triangle AOB$面积的最小值。
+	\end{examplelist}
+\end{example}
+
+\begin{wrapfigure}{r}{.25\textwidth}
+	\centering
+	\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-1,0) -- (4,0) node[below] {$x$};
+			\draw (0,-3) -- (0,3) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw[domain=-2.6:2.6,name path= line 2] plot({pow(\x,2)/2},\x);
+		\path[name path=line 1] (3,{sqrt(6)}) --(0,0)-- +([turn]90:3cm) ; 
+		\fill [name intersections={of = line 1 and line 2,name=i}] foreach \x/\y/\c in {1/ /right ,2/A/above,3/B/below} {(i-\x) circle(1pt) coordinate["\c:$\y$"]};
+		\draw[cyan] (i-1) -- (i-2) --(i-3)--cycle;
+		
+	\end{tikzpicture}
+	\caption{}
+	\label{fig:para}
+\end{wrapfigure}
+\begin{solve}
+	(1)证明：显然直线$OA$斜率存在且不等于0.
+	
+	设$OA$所在直线的方程为$y=kx$，则直线$OB$的方程为$y=-\frac{1}{k}x$.
+	
+	联立$\bigg\{\begin{array}{l}
+		y=kx,\\
+		y^2=2x,
+	\end{array}\bigg.$解得$\bigg\{\begin{array}{l}
+		x=0,\\
+		y=0
+	\end{array}\bigg.$或$\left\{\begin{array}{l}
+		x=\frac{2}{k^2},\\[1em]
+		y=\frac{2}{k},
+	\end{array}\right.$
+	
+	即$A$点的坐标为$\left(\frac{2}{k^2},\frac{2}{k^2}\right)$.
+	
+	同样由$\left\{\begin{array}{l}
+		y=-\frac{1}{k}x,\\
+		y^2=2x,
+	\end{array}\right.$
+	
+	解得$B$点的坐标为$(2k^2,-2k)$。
+	
+	所以$AB$所在直线的方程为$y+2k=\frac{\di\frac{2}{k}+2k}{\di\frac{2}{k^2}-2k^2}(x-2k^2)$.
+	
+	化简并整理得$\left(\frac{1}{k}-k\right)y=x-2$.
+	
+	不论实数$k$取任何不等于0的实数，当$x=2$时恒有$y=0$.
+	
+	故直线过定点$P(2,0)$.
+	
+	(2)如图\ref{fig:para}，由于$AB$所在直线经过定点$(2,0)$，故可设$AB$所在直线的方程为$x=my+2$.
+	
+	由$\bigg\{\begin{array}{l}
+		x=my+2,\\
+		y^2=2x,
+	\end{array}\bigg.$消去$x$并整理得$y^2-2my-4=0$.
+	
+	设$A(x_1,y_1),B(x_2,y_2)$，则$y_1+y_2=2m,y_1y_2=-4$，
+	
+	于是，$|y_1-y_2|=\sqrt{(y_1-y_2)^2}$	
+	$=\sqrt{(y_1+y_2)^2-4y_1y_2}$ 
+	
+	$=\sqrt{(2m)^2+16}$  
+	$=2\sqrt{m_2+4}$.
+	
+	$S_{\triangle AOB}=\frac{1}{2}\times |OP|\times (|y_1|+|y_2|)=\frac{1}{2}|OP|\cdot |y_1-y_2|$
+	
+	$=\frac{1}{2}\times 2\times 2\sqrt{m^2+4}=2\sqrt{m^2+4}$.
+	
+	所以当$m=0$时,$\triangle AOB$的面积取得最小值4.
+	
+\end{solve}
+
+\begin{example}
+	已知椭圆的一个顶点为$A(0,-1)$，焦点在$x$轴上，若右焦点到直线$x-y+2\sqrt{2}=0$的距离为3.
+	\begin{examplelist}
+		\item 求椭圆的方程；
+		\item 设椭圆与直线$y=kx+m(k\neq 0)$相交于不两点$M,N$，当$|AM|=|AN|$时，求$m$的取值范围。
+	\end{examplelist}
+\end{example}
+
+\begin{analyze}
+	条件$|AM|=|AN|$的转化为$AP$垂直平分$MN$能简化计算。
+\end{analyze}
+
+\begin{solve}
+	(1)依题意可设椭圆方程为$\frac{x^2}{a^2}+y^2=1(a>1)$，则右焦点$F(\sqrt{a^2-1},0)$。
+	
+	由题设知，$\frac{|\sqrt{a^2-1}+2\sqrt{2}|}{\sqrt{2}}=3$，解得$a^2=3$，
+	
+	故所求椭圆的方程为$\frac{x^2}{3}+y^2=1$.
+	
+	\begin{wrapfigure}{r}{.35\textwidth}
+		\centering
+		\begin{tikzpicture}[thick,magenta]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+				\draw (-2.5,0) -- (2.5,0) node[below] {$x$};
+				\draw (0,-1.5) -- (0,2) node[left] {$y$};
+				\coordinate[label=below right:$O$] (O) at (0,0) ;
+			\end{scope}
+			\draw[name path=ellipse 1] (0,0) ellipse ({sqrt(3)} and 1);
+			\draw [name path= line 1,domain=-2.5:.5] plot (\x,{sqrt(6)*\x/3+3/2});
+			\fill[name intersections={of=line 1 and ellipse 1,by={M,N}}]
+			(M) circle (1pt) node[above left]{$M$}
+			(N) circle (1pt) node[above]{$N$};
+			\fill (0,-1) circle(1pt) coordinate["below right:$A$"](A);
+			\draw[thin,dashed] (M)-- (A) -- (N);
+			\fill ($(N)!1/2!(M)$) circle(1pt) coordinate["above left:$P$"];
+			
+		\end{tikzpicture}
+		\caption{}
+		\label{fig:ellip}
+	\end{wrapfigure}
+	
+	(2)设点$P$为弦$MN$的中点如图\ref{fig:ellip}，
+	
+	由$\bigg\{\begin{array}{l}
+		y=kx+m,\\
+		\frac{x^2}{3}+y^2=1,
+	\end{array}\bigg.$
+	
+	得$(3k^2+1)x^2+6mkx+3(m^2-1)=0$，
+	
+	由于直线与椭圆有两个交点，
+	
+	所以$\Delta>0$，即$m^2<3k^2+1$\hfill\circled{1}
+	
+	所以$x_P=\frac{x_M+x_N}{2}=-\frac{3mk}{3k^2+1}$，
+	
+	从而$y_P=kx_P+m=\frac{m}{3k^2+1}$，
+	
+	所以$k_{AP}=\frac{y_P+1}{x_P}=-\frac{m+3k^2+1}{3mk}$.
+	
+	又$|AM|=|AN|$，所以$AP\perp MN$，则$-\frac{m+3k^2+1}{3mk}=-\frac{1}{k}$，即$2m=3k^2+1$,\hfill\circled{2}
+	
+	把$\circled{2}$代入$\circled{1}$得$2m>m^2$，解得$0<m<2$，
+	
+	由$\circled{2}$得$k^2=\frac{2m-1}{3}>0$，解得$m>\frac{1}{2}$，
+	
+	故所求$m$的取值范围是$\left(\frac{1}{2},2\right)$.
+\end{solve}

@@ -51,7 +51,7 @@
 \subtitle{第五章\quad 三角函数}
 \author[好好学习，努力向上]{}
 \institute{}
-\date{2026-12-23}
+\date{2026-12-28}
 
 \begin{document}
 
@@ -117,13 +117,13 @@
   \draw (0,0) circle (1.25);
   \coordinate (P1) at ({1.25*cos(35)},{1.25*sin(35)});
   \coordinate (P5) at ({1.25*cos(55)},{1.25*sin(55)});
-  \draw[figb,thick] (0,0)--(P1);
-  \draw[figp,thick] (0,0)--(P5);
+  \draw[figb,thick] (0,0)--($(0,0)!1.2!(P1)$);
+  \draw[figp,thick] (0,0)--($(0,0)!1.2!(P5)$);
   \draw[figb!70,-stealth] (0.4,0) arc (0:35:0.4) node[pos=0.5,anchor=east,inner sep=0pt,yshift=-2pt]{$\alpha$};
   \draw[figb!70,-stealth] (90:0.5) arc (90:55:0.5) node[pos=0.5,anchor=south,inner sep=0pt,yshift=2pt]{$\alpha$};
   \draw[figp!80,-stealth] (0.5,0) arc (0:55:0.5) node[right=1pt]{$\frac{\pi}{2}-\alpha$};
-  \node[below right=2pt] at (P1) {$P_1$};
-  \node[above left=2pt] at (P5) {$P_5$};
+  \node[below right=-4pt and 2pt] at (P1) {$P_1$};
+  \node[above left=2pt and -4pt] at (P5) {$P_5$};
   \node[below right] at (0,0) {$O$};
 \end{tikzpicture}
 \par\centerline{\scriptsize 图 5.3-5}
@@ -164,8 +164,8 @@
   \draw (0,0) circle (1.25);
   \coordinate (P1) at ({1.25*cos(35)},{1.25*sin(35)});
   \coordinate (P6) at ({1.25*cos(125)},{1.25*sin(125)});
-  \draw[figb,thick] (0,0)--(P1);
-  \draw[figp,thick] (0,0)--(P6);
+  \draw[figb,thick] (0,0)--($(0,0)!1.2!(P1)$);
+  \draw[figp,thick] (0,0)--($(0,0)!1.2!(P6)$);
   \draw[figb!70,-stealth] (0.4,0) arc (0:35:0.4) node[below right=1pt,xshift=2pt,yshift=3pt]{$\alpha$};
   \draw[figp!80,-stealth] (0.5,0) arc (0:125:0.5) node[pos=0.5,anchor=south,inner sep =3pt]{$\frac{\pi}{2}+\alpha$};
   \node[below right=2pt] at (P1) {$P_1$};
@@ -257,15 +257,19 @@ $\cos\left(\dfrac{3\pi}{2}+\alpha\right)
 % ============================ 五、课堂小结 ============================
 \section{课堂小结}
 
-\begin{frame}[t]{本讲小结}
+\begin{frame}[t]{本讲小结}\vspace{-2em}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \begin{keybox}
 \footnotesize
 \textbf{两组诱导公式}
-\begin{itemize}\setlength{\itemsep}{1pt}
-  \item 公式五：$\sin\!\left(\dfrac{\pi}{2}-\alpha\right)=\cos\alpha$，$\cos\!\left(\dfrac{\pi}{2}-\alpha\right)=\sin\alpha$；
-  \item 公式六：$\sin\!\left(\dfrac{\pi}{2}+\alpha\right)=\cos\alpha$，$\cos\!\left(\dfrac{\pi}{2}+\alpha\right)=-\sin\alpha$；
+\begin{itemize}\setlength{\itemsep}{2pt}\linespread{1.8}\selectfont
+  \item 公式五：
+  
+  $\sin\!\left(\dfrac{\pi}{2}-\alpha\right)=\cos\alpha$，\\$\cos\!\left(\dfrac{\pi}{2}-\alpha\right)=\sin\alpha$；
+  \item 公式六：\\
+  $\sin\!\left(\dfrac{\pi}{2}+\alpha\right)=\cos\alpha$，\\
+  $\cos\!\left(\dfrac{\pi}{2}+\alpha\right)=-\sin\alpha$；
   \item 作用：实现正弦与余弦的相互转化。
 \end{itemize}
 \end{keybox}
@@ -284,6 +288,15 @@ $\cos\left(\dfrac{3\pi}{2}+\alpha\right)
 \end{columns}
 \end{frame}
 
+
+% =============================布置作业 ============================
+\begin{frame}[t]{布置作业}
+	\begin{enumerate}
+		\item 教材 P194 练习 1、2、3
+		\item 教材 P194---195 习题5.3 其余各题。
+	\end{enumerate}
+	
+\end{frame}
 % ============================ 六、课后练习 ============================
 \section{课后练习（每题附详细解答）}
 

@@ -1,0 +1,35 @@
+\documentclass[tikz, border=1cm]{standalone}
+\usetikzlibrary{calc}
+\makeatletter
+\pgfqkeys{/tikz}{
+	myscale/.store in = \cmd@myscale,
+	default/.style = {myscale=1}
+}
+
+\newcommand{\myCircle}[2][]{
+	% #1  - Options
+	% #2  - Origin
+	\pgfqkeys{/tikz}{default, #1}%
+	\draw[scale=\cmd@myscale] (#2) circle[radius=3.14159em];
+}
+
+\newcommand{\myRectangle}[3][]{
+	% #1  - Options
+	% #2  - Lower left
+	% #3  - Upper right
+	\pgfqkeys{/tikz}{default, #1}%
+	\draw[scale=\cmd@myscale] (#2) rectangle (#3);
+}
+
+\begin{document}
+	
+
+	
+	\begin{tikzpicture}
+		\myCircle[myscale=1]{3,2}
+		\myRectangle{0,1}{3,2}
+		
+		\myRectangle{-1,-1}{-4,-4}
+	\end{tikzpicture}
+	
+\end{document}

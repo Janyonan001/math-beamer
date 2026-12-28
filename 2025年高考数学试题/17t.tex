@@ -1,0 +1,12 @@
+\begin{tikzpicture}    
+    \tkzDefPoint(0,0){B}
+    \tkzDefShiftPoint[B](1.5,0){C}
+    \tkzDefShiftPoint[B](30:1){A}
+    \tkzDefShiftPoint[A](2.5,0){D}
+    \tkzDefShiftPoint[A](0,2){P}
+    \tkzDrawSegments(P,B P,C P,D B,C C,D)
+    \tkzDrawSegments[dashed](P,A A,B A,D)
+    \tkzLabelPoints(B,C,D)
+    \tkzLabelPoints[above](P)
+    \tkzLabelPoints[above right](A)    
+\end{tikzpicture}

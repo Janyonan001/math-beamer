@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{ctex}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+%为每一个图都加上框
+\tikzset{every picture/.style={%
+		execute at end picture={\draw[red!20,fill opacity=0.1,fill=red,line width=2pt,rounded corners] 
+			($(current bounding box.south west)+(-.5,-.5)$) rectangle ($(current bounding box.north east)+(0.5,0.5)$);} },}
+
+\usetikzlibrary{positioning,arrows.meta,shapes,calc,
+	intersections,trees,quotes,angles,backgrounds}
+
+\usepackage[inline]{enumitem}
+\usepackage{listings}
+\usepackage[,dvips]{xcolor}
+\usepackage{imakeidx}
+\makeindex
+
+\usepackage{fancyvrb}
+\usepackage{shortvrb}
+\usepackage{amsthm}
+\newtheoremstyle{abc}{}{}{\heiti}{5em}{\itshape\color{red}\fontsize{18}{20}}{:}{0em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{abc}
+
+\newtheorem*{thaaa}{注意}
+
+\usepackage{hyperref}
+\hypersetup{linkcolor=red,urlcolor=brown,colorlinks}
+%colorlinks:颜色开关
+%linkcolor:链接文字颜色
+%urlcolor:链接地址颜色
+
+\makeatletter
+\newenvironment{decl}[1][]%
+{\par\small\addvspace{4.5ex plus 1ex}%
+	\vskip -\parskip
+	\ifx\relax#1\relax		
+	\fi
+	\noindent\hspace{-\leftmargini}%
+	\renewcommand\arraystretch{1.5}%设置表格行距
+	\begin{tabular}{|l|}\hline\ignorespaces}%
+	{\\\hline\end{tabular}\nobreak\par\nobreak
+	\vspace{2.3ex}\vskip -\parskip}
+
+\let\o@verbatim\verbatim
+\def\verbatim{%
+	\ifhmode\unskip\par\fi
+	% \nopagebreak              % Overridden by list penalty
+	\ifx\@currsize\normalsize
+	\small
+	\fi
+	\o@verbatim	}
+
+\renewcommand\verbatim@font {%
+	\normalfont \ttfamily
+	\catcode`\<=\active
+	\catcode`\>=\active	}
+
+
+\begingroup
+\catcode`\<=\active
+\catcode`\>=\active
+\gdef<{\@ifnextchar<\@lt\@meta}
+\gdef>{\@ifnextchar>\@gt\@gtr@err}
+\gdef\@meta#1>{\m{#1}}
+\gdef\@lt<{\char`\<}%大括号前的<符号起了定界符的作用.
+\gdef\@gt>{\char`\>}
+\endgroup
+\def\@gtr@err{}
+\def\verbatim@nolig@list{\do\`\do\,\do\'\do\-}
+
+\newcommand{\m}[1]{\mbox{$\langle$\it #1\/$\rangle$}}
+%	\renewcommand{\arg}[1]{{\tt\string{}\m{#1}{\tt\string}}}
+%	\newcommand{\oarg}[1]{{\tt[}\m{#1}{\tt]}}
+%	
+
+
+\newenvironment{desc}
+{\if@nobreak
+	\vskip-\lastskip
+	\vspace*{-2.5ex}%
+	\fi
+	\MakeShortVerb{\|}
+	\decl
+}
+{\enddecl
+	\DeleteShortVerb{\|}}
+\makeatother
+% Various forms of argument:
+\def\mycommanda#1{\cmda#1\xx}
+\def\cmda#1(#2)#3\xx{\textcolor{red}{#1}\textcolor{blue}{ #2 }\textcolor{magenta}{#3}}
+
+%	\MakeShortVerb{\|}  %这两个命令来自shortvrb宏包
+%	\DeleteShortVerb{\|}
+\begin{document}
+
+	\begin{tikzpicture}[scale=2]
+		
+		\draw [->] (-3,0) -- (3,0) node [below left] {$x$};
+		\draw [->] (0,-3) -- (0,3) node [below left] {$y$};
+		%	\draw [help lines] (-3,-3) grid (3,3);
+%		\clip (-3.1,-3.1) rectangle (3.1,3.1);
+		\draw [thick,name path=cir] (2,0) arc (0:360:2 and 1) node at (-2,-2) {$\frac{x^2}{4}+y^2=1$};
+		
+		\node (O) at (0,0) [below left] {$O$};
+		\fill (1,2)                circle (1pt) coordinate (P)  node [above right] {$P(1,2)$};
+		\fill ({-sqrt(3)*1cm},0cm) circle (1pt) coordinate (F1) node [below]       {$F_1$};
+		\fill ({sqrt(3)*1cm},0cm)  circle (1pt) coordinate (F2) node [below]       {$F_2$};
+		
+		\draw let \p1=($(P)-(F2)$),\n1={veclen(\x1,\y1)}
+		in [dotted,name path=cirP] (P) circle (\n1);
+		
+		\draw [dotted,name path=cirF1] (F1) circle (4);
+		
+		\draw [name intersections={of=cirP and cirF1,by={J1,J2}},dashed]
+			node at (J1) {$J1$}
+			node at (J2) {$J2$} ;
+		
+		\draw[name path=line1] (J1) -- (F1);
+		
+		\draw [name path=line2] (J2) -- (F1);
+		
+		\draw [name intersections={of=cir and line1,by=T1},draw=blue,line width=2pt] (P) -- (T1);
+		\draw [name intersections={of=cir and line2,by={T2}},draw=blue,very thick] (P) -- (T2);
+	\end{tikzpicture}
+
+\end{document}

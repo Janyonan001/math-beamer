@@ -1,0 +1,1725 @@
+\documentclass{article}
+\usepackage{ctex}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+%为每一个图都加上框
+\tikzset{every picture/.style={%
+		execute at end picture={\draw[red!20,fill opacity=0.1,fill=red,line width=2pt,rounded corners] 
+			($(current bounding box.south west)+(-.5,-.5)$) rectangle ($(current bounding box.north east)+(0.5,0.5)$);} },}
+
+\usetikzlibrary{positioning,arrows.meta,shapes,calc,
+	intersections,trees,quotes,angles,backgrounds}
+
+\usepackage[inline]{enumitem}
+\usepackage{listings}
+\usepackage[,dvips]{xcolor}
+\usepackage{imakeidx}
+\makeindex
+
+\usepackage{fancyvrb}
+\usepackage{shortvrb}
+\usepackage{amsthm}
+\newtheoremstyle{abc}{}{}{\heiti}{5em}{\itshape\color{red}\fontsize{18}{20}}{:}{0em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{abc}
+
+\newtheorem*{thaaa}{注意}
+
+\usepackage{hyperref}
+\hypersetup{linkcolor=red,urlcolor=brown,colorlinks}
+	%colorlinks:颜色开关
+	%linkcolor:链接文字颜色
+	%urlcolor:链接地址颜色
+	
+\makeatletter
+\newenvironment{decl}[1][]%
+	{\par\small\addvspace{4.5ex plus 1ex}%
+		\vskip -\parskip
+		\ifx\relax#1\relax		
+		\fi
+		\noindent\hspace{-\leftmargini}%
+		\renewcommand\arraystretch{1.5}%设置表格行距
+		\begin{tabular}{|l|}\hline\ignorespaces}%
+		{\\\hline\end{tabular}\nobreak\par\nobreak
+		\vspace{2.3ex}\vskip -\parskip}
+
+	\let\o@verbatim\verbatim
+	\def\verbatim{%
+		\ifhmode\unskip\par\fi
+		% \nopagebreak              % Overridden by list penalty
+		\ifx\@currsize\normalsize
+		\small
+		\fi
+		\o@verbatim	}
+	
+\renewcommand\verbatim@font {%
+		\normalfont \ttfamily
+		\catcode`\<=\active
+		\catcode`\>=\active	}
+
+	
+	\begingroup
+	\catcode`\<=\active
+	\catcode`\>=\active
+	\gdef<{\@ifnextchar<\@lt\@meta}
+	\gdef>{\@ifnextchar>\@gt\@gtr@err}
+	\gdef\@meta#1>{\m{#1}}
+	\gdef\@lt<{\char`\<}%大括号前的<符号起了定界符的作用.
+	\gdef\@gt>{\char`\>}
+	\endgroup
+	\def\@gtr@err{}
+	\def\verbatim@nolig@list{\do\`\do\,\do\'\do\-}
+	
+	\newcommand{\m}[1]{\mbox{$\langle$\it #1\/$\rangle$}}
+%	\renewcommand{\arg}[1]{{\tt\string{}\m{#1}{\tt\string}}}
+%	\newcommand{\oarg}[1]{{\tt[}\m{#1}{\tt]}}
+%	
+
+	
+\newenvironment{desc}
+{\if@nobreak
+	\vskip-\lastskip
+	\vspace*{-2.5ex}%
+	\fi
+	\MakeShortVerb{\|}
+	\decl
+	}
+{\enddecl
+\DeleteShortVerb{\|}}
+\makeatother
+% Various forms of argument:
+\def\mycommanda#1{\cmda#1\xx}
+\def\cmda#1(#2)#3\xx{\textcolor{red}{#1}\textcolor{blue}{ #2 }\textcolor{magenta}{#3}}
+
+%	\MakeShortVerb{\|}  %这两个命令来自shortvrb宏包
+%	\DeleteShortVerb{\|}
+\begin{document}
+%	\begin{desc }
+%		|big medium small tiny|
+%	\end{desc }
+{\heiti\href{https://mirrors.tuna.tsinghua.edu.cn/adobe-fonts/}{清华大学开源软件镜像站(adobe字体)}}
+\begin{desc}
+	
+	
+	|\titlecontents*{<section>}[<left>]{<above-code>}|\\
+	|               {<numbered-entry-format>}{<numberless-entry-format>}|\\
+	|               {<filler-page-format>}[<separator>]|\\[3pt]
+	|        \textit{or ...}{<filler-page-format>}[<separator>][<end>]|\\
+	|        \textit{or ...}{<filler-page-format>}[<begin>][<separator>][<end>]|
+\end{desc}
+
+\begin{enumerate*}[label=(\arabic*),itemjoin={,}]
+	\item 12
+	\item 23
+	\item 24
+	\item 245
+\end{enumerate*}
+\index{abc}
+
+\begin{tikzpicture}[thick]
+	\draw ([shift={(-2pt,2pt)}]0,0) .. controls +(140:3cm) and +(180:1cm) ..(90:3cm);
+	 \draw (90:3cm)..controls +(0:1cm) and (+40:3cm) .. (0,0);
+	 \draw (0,0)..controls +(-140:3cm) and +(180:3cm) .. (0,2);
+	 \draw (0,2).. controls +(0:3cm) and +(-40:3cm) .. ([shift={(2pt,-2pt)}]0,0);
+\end{tikzpicture}
+\begin{tikzpicture}[thick]
+	\draw (0,0)..controls +(-140:3cm) and +(180:3cm) .. (0,2);
+	\draw[line width=8pt,white] ([shift={(-2pt,2pt)}]0,0) .. controls +(140:3cm) and +(180:1cm) ..(90:3cm);
+	\draw ([shift={(-2pt,2pt)}]0,0) .. controls +(140:3cm) and +(180:1cm) ..(90:3cm);
+	\draw (90:3cm)..controls +(0:1cm) and (+40:3cm) .. (0,0);
+	\draw[line width=8pt,white] (0,2).. controls +(0:3cm) and +(-40:3cm) .. ([shift={(2pt,-2pt)}]0,0);
+	\draw (0,2).. controls +(0:3cm) and +(-40:3cm) .. ([shift={(2pt,-2pt)}]0,0);
+\end{tikzpicture}
+
+\begin{tikzpicture}[thick]
+	\draw (-50:2cm) arc(-50:230:2cm);
+	\draw(-130:2cm) ..  controls +(-40:1cm) and +(140:1cm) .. (-50:2cm);
+	\draw (-50:2cm) arc(50:-230:2cm) ;
+	\draw (-130:2cm).. controls +(40:1cm) and +(-140:1cm) .. (-50:2cm);
+\end{tikzpicture}
+\begin{tikzpicture}[thick,scale=.5]
+	\draw[shorten <=3pt] (-60:2cm) arc(-60:240:2cm);
+	\draw(-120:2cm) ..  controls +(-30:1cm) and +(150:1cm) .. (-60:2cm);	
+	\draw[shorten >=3pt] (-60:2cm) arc(60:-240:2cm) ;	
+	\draw[shorten >=3pt,shorten <=3pt,line width=6pt,white] (-120:2cm).. controls +(30:1cm) and +(-150:1cm) .. (-60:2cm);
+	\draw[shorten >=3pt,shorten <=3pt] (-120:2cm).. controls +(30:1cm) and +(-150:1cm) .. (-60:2cm);
+\end{tikzpicture}
+\begin{tikzpicture}[thick,scale=.5]
+	\draw[shorten >=3pt] (-60:2cm) arc(-60:240:2cm);	
+	\draw[shorten <=3pt] (-60:2cm) arc(60:-240:2cm) ;
+	\draw (-120:2cm).. controls +(30:1cm) and +(-150:1cm) .. (-60:2cm);
+	\draw[shorten <=3pt,shorten >=3pt,line width=6pt,white](-120:2cm) ..  controls +(-30:1cm) and +(150:1cm) .. (-60:2cm);	
+	\draw[shorten <=3pt,shorten >=3pt](-120:2cm) ..  controls +(-30:1cm) and +(150:1cm) .. (-60:2cm);	
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\draw (0,0) circle (1cm);
+	\draw (0:1cm) circle (1cm);
+	\draw (60:1cm) circle (1cm);
+\end{tikzpicture}
+\begin{tikzpicture}[scale=.5,
+	shorten/.style={shorten <=2pt,shorten >=2pt}]
+	\coordinate (a) at (60:1cm);
+	\coordinate (b) at (0,0);
+	\coordinate(c) at (0:1cm);
+	\coordinate(d) at ([xshift=1cm]a);
+	\draw[shorten] (c) arc (-60:240:1cm);
+	\draw[shorten] (c) arc (-60:-120:1cm);
+	\draw[shorten] (a) arc (60:120:1cm);
+	\draw[shorten] (a) arc (60:-240:1cm);
+	\draw[shorten] (d) arc (60:240:1cm);
+	\draw[shorten] (d) arc (60:-120:1cm);
+\end{tikzpicture}
+
+\begin{lstlisting}[numbers=left,%caption={ABC},
+	numberstyle=\ttfamily,
+	frame=single,
+	language=TeX,
+	rulecolor=\color{blue},
+	backgroundcolor=\color{red!10},
+	fillcolor=\color{red!20},
+	keywordstyle=\color{red},
+	morekeywords={},
+	basicstyle=\ttfamily,
+	identifierstyle=\color{blue},
+	commentstyle=\color{magenta},
+	stringstyle=\color{orange},
+	columns=flexible,
+	texcsstyle=*\color{blue}
+	]
+\begin{tikzpicture}
+	\coordinate (o) at (0,0);
+	\coordinate (b) at (3,2);
+	\coordinate (a) at ($(o)!.7!40:(b)$);
+	\coordinate (d) at (-3,0);
+	\coordinate (c) at ($(a)!.7!-30:(d)$);
+	\fill [cyan] (a) circle (2pt);
+	\draw (b) node [right] {(3,2)}
+	-- (o) node [below] {(0,0)}
+	-- (a) node [above] {\lstinline&($(0,0)!.7!40:(3,2)$)&}
+	%这里\lstinline[⟨key=value list⟩]⟨character⟩⟨source code⟩⟨same character⟩
+	%是抄录命令 \lstinline &   &,两个&之间的内容是抄录的对象。
+	pic [draw, ->, "$40^\circ$", angle radius=7mm,
+	angle eccentricity=1.7]
+	{angle = b--o--a};
+	\fill [red] (c) circle (2pt);
+	\draw (d) node [below] {(-3,0)}
+	-- (a)
+	-- (c)node [left] {\lstinline&($(0,0)!.7!40:(3,2)!.7!-30:(-3,0)$)&}
+	pic [draw, <-, "$-30^\circ$", angle radius=7mm,
+	angle eccentricity=2]
+	{angle =c--a--d};
+\end{tikzpicture}
+\end{lstlisting}
+
+\begin{tikzpicture}
+	\coordinate[label={[label distance=1em]left:$P$}] (P) at (0,3);
+	\coordinate["$A$"left] (A) at (0,0);
+	\coordinate["$B$"below] (B) at (2,-1);
+	\coordinate["$C$"right] (C) at (3.5,0);
+	\coordinate["$D$"above right] (D) at (1.5,0.7);
+	\draw (P) --node[pin={[pin distance=1em,pin edge={<-,red,thick}]left:$PA$}]{} (A) -- (B) -- (C) -- cycle (P) -- (B);
+	\draw[dashed] (P) -- (D) -- (A) -- (C) -- (D);
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\draw (0,0) -- (3,0)--(3.5,1) -- (.5,1) -- cycle;
+	\fill (2.5,1.5) circle(1pt)node[above]{P};
+	\fill (1.5,0.5) circle(1pt)node[below]{$O$};
+	\draw[->] (1.5,.5) -- (2.5,1.5);
+	\draw[red] (2.5,1.5) -- (2.5,0.5)node[below]{$Q$}node[pos=0.25,right]{$\vec{n}$};
+	\node at(.3,.2) {$\alpha$};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\draw (0,0) -- (3,0)node[below]{$l$};
+	\fill (2.5,1) circle(1pt)node[right]{P};
+	\fill (1,0) circle(1pt)node[below]{$O$};
+	\draw[->] (1,0) -- (2.5,1);
+	\draw[red] (2.5,1) -- (2.5,0)node[below]{$Q$};
+\end{tikzpicture}
+
+	\begin{tikzpicture}
+	[level distance=15mm,level/.style={sibling distance=30mm/#1}]
+	\coordinate
+	child foreach \x in {0,1,m}
+	{child foreach \y in {0,1}
+		{child foreach \z in {0,1}}};
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	[my edge/.style={edge from parent path={(\tikzparentnode.east) -- ++(0:2em) |- (\tikzchildnode.west)}},	
+	]
+	
+	\node(root) {root}
+	child[grow=90,level distance=3cm,]
+	{node {A}[grow=0, level distance=5em,]
+		child{ edge from parent[my edge]}
+		child {edge from parent[my edge]}
+		child {edge from parent[my edge]}
+	}
+	child[grow=0,level distance=4cm]{node {B}
+		[level distance=5em]edge from parent[my edge,red]
+		child
+		child{node{M}}
+		child{node{N}} }
+	child[grow=-90,level distance=4cm]{node{C}
+		[grow'=0,level distance=5em]
+		child[anchor=west]{node{AA}edge from parent[my edge]}  
+		child[anchor=west]{node{BBB}edge from parent[my edge]} };
+\end{tikzpicture}
+
+
+\begin{tikzpicture}[every node/.style={draw=cyan},
+	my edge/.style={edge from parent path={(\tikzparentnode.east) -- ++(0:2em) |- (\tikzchildnode.west)}},
+	every child/.style={anchor=west},
+	]
+	
+	\node (shulie) {数列}
+	[grow'=0,sibling distance=3em,level distance=5em,draw=cyan,
+	]
+	
+	child {node(gainian){概念}edge from parent[my edge]}
+	child[yshift=-3em] {node(biaoshi) {表示}edge from parent[my edge]
+		child {node(biaoge) {表格}}
+		child {node (tuxiang) {图像}}
+		child {node (tongxiang) {通项公式}}
+		child {node (ditui) {递推公式}}}
+	%					
+	child[,grow=-90,level distance=16em,anchor=center] {node (teshu)  {特殊数列}	[grow'=0,level distance=6em,yshift=2em]	
+		child{node(dengcha) {等差数列}edge from parent[my edge]		
+			child{node (gn) {概念}}		
+			child{node (bs) {表示}
+				child{node(txgs) {通项公式} 
+					child{node(yy) {应用}}}}		
+			child{node (qn) {前$n$项和公式}}}
+		child[my edge,yshift=-2em]{node(dengbi) {等比数列}}
+		%						
+		child[grow=-90,anchor=center,level distance=8em]
+		{node(guina){数学归纳法}
+			[grow=0,level distance=6em]
+			child{node(jiben){基本原理}edge from parent[my edge]}
+			child{node(jiandan){简单应用}edge from parent[my edge]}}};
+\end{tikzpicture}
+
+
+
+\begin{tikzpicture}[grow'=right,sibling distance=3em,level distance=5em,draw=cyan,
+	>=Stealth,
+	every node/.style={draw=cyan},
+	every child node/.style={anchor=west,draw=cyan},
+	edge from parent/.style={draw=cyan},
+	my edge/.style=
+	{edge from parent path= {(\tikzparentnode.east)	..controls +(.5,0) and +(-.5,0) .. (\tikzchildnode.west)},blue},
+	edge from parent path= {(\tikzparentnode.east)	--++(0:2em) |- (\tikzchildnode)}
+	]
+	%		\def\tikzparentanchor{.east}
+	%		\def\tikzchildanchor{.west}
+	
+	\node (shulie) {数列}
+	child {node(gainian){概念}}
+	child {node(biaoshi) {表示}
+		child {node(biaoge) {表格}}
+		child {node (tuxiang) {图像}edge from parent[my edge]}
+		child {node (tongxiang) {通项公式}}
+		child {node (ditui) {递推公式}}
+		edge from parent[my edge,red]%放在最后时，对下一级child无效。
+	};
+	
+	\node[below=15em of shulie] (teshu)  {特殊数列}		
+	child[yshift=1em]{node(dengcha) {等差数列}		
+		child[yshift=-1em]{node (gn) {概念}}		
+		child[yshift=-2.5em]{node (bs) {表示}
+			child{node(txgs) {通项公式} edge from parent[draw=red]
+				child[yshift=-2em]{node(yy) {应用}}}}		
+		child[yshift=-4em]{node (qn) {前$n$项和公式}}
+	}
+	child[yshift=-2em]{node(dengbi) {等比数列}};	
+	\node[above=3em of dengcha,dashed](yici) {一次函数};
+	\node[below=3em of dengbi,dashed](zhishu) {指数函数};
+	\draw (dengcha.east) -- ++(0:2em) |-(dengbi);
+	\draw[<->,dashed] (yici) -- (dengcha);
+	\draw[<->,dashed] (zhishu) -- (dengbi);
+	\draw[<->] (dengcha) --node[left,draw=none]{类比} (dengbi);
+	\draw (txgs.east) -- ++(2em,0em) |- (qn.east);
+	
+	\node[below=11em of teshu] (guina) {数学归纳法}
+	child[xshift=1em]{node(jiben) {基本原理}}
+	child[xshift=1em]{node(jiandan) {简单应用}};
+	\draw [->](shulie) -- node[left,draw=none] {特殊化} (teshu);
+	\draw [->](guina) -- (teshu);
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\begin{scope}[every node/.style={draw=cyan}]
+		\node (a) {整数指数幂};
+		\node [right=3em of  a,] (b) {有理数指数幂};
+		\node [right=3em of b,] (c) {实指数幂};
+		
+		\node [below=3em of b,] (b1) {指数};
+		\node [left=3em of b1,yshift=1em,] (a1) {定义};
+		\node [left=3em of b1,yshift=-1em] (a2) {运算性质};
+		\node[right=4em of b1,] (c1){对数};
+		\node[right=3em of c1,yshift=1em] (d1){定义};
+		\node[right=3em of c1,yshift=-1em,] (d2){运算性质};
+		\node [below=3em of b1,] (b2) {指数函数};
+		\node [left=2em of b2,yshift=1.5em] (a3) {现实背景、定义};
+		\node [left=2em of b2,yshift=-1em] (a4) {图象、性质};
+		\node [right=2em of b2,] (c2) {对数函数};
+		\node [right =2em of c2,yshift=1.5em] (d3) {现实背景、定义};
+		\node [right =2em of c2,yshift=-1em] (d4) {图象、性质};
+		\node [below=2em of b2,xshift=3em](b3) {函数的应用};
+		\node[below=2em of b3,xshift=-5em] (a5) {函数零点与方程的解};
+		\node[below=2em of b3,xshift=5em] (c5) {函数模型的应用};	
+	\end{scope}
+	\begin{scope}[draw=cyan,>=stealth,]
+		\draw [->](a)--(b);
+		\draw [->](b)--(c);
+		\draw (a.south)--++(0em,-1em)-|(c.south);
+		\draw (b) --(b1);
+		\draw (b1.west)--++(-1em,0em)|-(a1.east);
+		\draw (b1.west)--++(-1em,0em)|-(a2.east);
+		\draw[<->] (b1)--(c1);
+		\draw (c1.east)--++(1em,0em)|-(d1.west);
+		\draw (c1.east)--++(1em,0em)|-(d2.west);
+		\draw (b2.west)--++(-1em,0em)|-(a3.east);
+		\draw (b2.west)--++(-1em,0em)|-(a4.east);
+		\draw[<->] (b2)--(c2);
+		\draw (c2.east)--++(1em,0em)|-(d3.west);
+		\draw (c2.east)--++(1em,0em)|-(d4.west);
+		\draw[->] (b2.south)--++(0em,-1em)-|(b3.north);
+		\draw[->] (c2.south)--++(0em,-1em)-|(b3.north);
+		\draw[->] (b3.south)--++(0em,-1em)-|(a5.north);
+		\draw[->] (b3.south)--++(0em,-1em)-|(c5.north);
+	\end{scope}
+	\begin{scope}[draw=cyan,->]
+		
+	\end{scope}
+	
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\begin{scope}[every node/.style={draw=cyan}]
+		\node[text width=4em] (a) {任意角与弧度制、单位圆};
+		\node [right=3em of  a,text width=4em] (b) {任意角的三角函数};
+		\node [right=3em of b,text width=4em] (c) {三角函数的图象和性质};
+		\node [right=3em of c,text width=4em] (d) {简单的三角恒等变换};
+		\node [right=2em of d,] (e) {函数$y=A\sin (\omega x +\varphi)$};
+		\node [right=2em of e,text width=4em] (f) {三角函数模型的简单应用};
+		\node [below=3em of b,xshift=-2em,text width=3em] (b1) {同角三角函数的基本关系式};
+		\node [below=3em of b,xshift=2em,text width=1em] (b2) {诱导公式};
+		\node [below=2em of c,text width=5em] (c1) {周期性、单调性、奇偶性、最大(小)值};
+		\node[below=2em of d,xshift=-3em,text width=1em] (d1){差角余弦公式};
+		\node[below=2em of d,text width=1em] (d2){和差角公式};
+		\node[below=2em of d,xshift=3em,text width=1em] (d3){倍角公式};
+	\end{scope}
+	\begin{scope}[draw=cyan,>=stealth,->]
+		\draw (a)--(b);
+		\draw (b)--(c);
+		\draw (c)--(d);
+		\draw (d)--(e);
+		\draw (e)--(f);
+		\draw (b.south)--++(0em,-1em)-|(b1.north);
+		\draw (b.south)--++(0em,-1em)-|(b2.north);
+		\draw (c.south)--(c1.north);
+		\draw (d.south)--++(0em,-1em)-|(d1.north);
+		\draw (d.south)--++(0em,-1em)-|(d2.north);
+		\draw (d.south)--++(0em,-1em)-|(d3.north);
+	\end{scope}
+	\begin{scope}[draw=cyan,->]
+		
+	\end{scope}
+	
+\end{tikzpicture}
+
+\begin{tikzpicture}[angle radius=.75cm]
+	
+	\node (A) at (-2,0)     [red,left]   {$A$};
+	\node (B) at ( 3,.5)    [red,right]  {$B$};
+	\node (C) at (-2,2)     [blue,left]  {$C$};
+	\node (D) at ( 3,2.5)   [blue,right] {$D$};
+	\node (E) at (60:-5mm)  [below]      {$E$};
+	\node (F) at (60:3.5cm) [above]      {$F$};
+	
+	\coordinate (X) at (intersection cs:first line={(A)--(B)}, second line={(E)--(F)});
+	\coordinate (Y) at (intersection cs:first line={(C)--(D)}, second line={(E)--(F)});
+	
+	\path
+	(A) edge [red, line width=3pt]  (B)
+	(C) edge [blue, thick] (D)
+	(E) edge [thick]       (F)
+	
+	pic ["$\alpha$", draw, fill=yellow]   {angle = F--X--A}
+	pic ["$\beta$",  draw, fill=green!30] {angle = B--X--F}
+	pic ["$\gamma$", draw, fill=yellow]   {angle = E--Y--D}
+	pic ["$\delta$", draw, fill=green!30] {angle = C--Y--E};
+	
+	\node at ($ (D)!.5!(B) $) [right=1cm,text width=6cm,rounded corners,fill=red!20,inner sep=1ex]
+	{
+		When we assume that $\color{red}AB$ and $\color{blue}CD$ are
+		parallel, i.\,e., ${\color{red}AB} \mathbin{\|} \color{blue}CD$,
+		then $\alpha = \gamma$ and $\beta = \delta$.
+	};
+	
+	
+	
+\end{tikzpicture}
+
+\section{}
+
+$\backslash$coordinate[$\langle$option$\rangle$] ($\langle$name$\rangle$) at ($\langle$coordinate$\rangle$);
+
+这里option可以给个label等选项。
+
+\begin{tikzpicture}
+	\coordinate[label=90:A] (A) at (-2,0) ;
+	\coordinate (B) at (3,0.5) ;
+	\coordinate (C) at (-2,2) ;
+	\coordinate (D) at (3,2.5) ;
+	\coordinate (E) at (60:-5mm) ;
+	\coordinate (F) at (60:3.5cm) ;
+	\coordinate (X) at (intersection cs:first line={(A)--(B)},second line ={(E)--(F)});
+	\coordinate (Y) at (intersection cs:first line={(C)--(D)}, second line={(E)--(F)});
+	
+	
+	\path[draw=green] 
+	(A)node [left] {$A$} -- (B)node [right] {$B$}
+	(C)node [left] {$C$} -- (D)node [right] {$D$}
+	(E)node [below] {$E$} -- (F)node [above] {$F$}
+	pic ["$\alpha$", draw, fill=yellow]   {angle = F--X--A}
+	pic ["$\beta$",  draw, fill=green!30] {angle = B--X--F}
+	pic ["$\gamma$", draw, fill=yellow]   {angle = E--Y--D}
+	pic ["$\delta$", draw, fill=green!30] {angle = C--Y--E};
+\end{tikzpicture}
+
+
+\section{}
+
+\usetikzlibrary {arrows.meta,trees}
+\begin{tikzpicture}
+	[edge from parent fork down, sibling distance=15mm, level distance=15mm,
+	every node/.style={fill=red!30,rounded corners,font=\fontsize{18}{20}\selectfont},
+	edge from parent/.style={red,-{Circle[open]},thick,draw}]
+	\node {root}
+	child {node {left}}
+	child {node {right}
+		child {node {child}}
+		child {node {child}}
+	};
+\end{tikzpicture}
+
+
+\section{}
+
+图层操作：
+
+\begin{tikzpicture}[execute at end picture=%
+	{
+		\begin{pgfonlayer}{background}
+			\path[fill=blue!20,rounded corners]
+			($(current bounding box.south west)+(-0.5,-0.5)$) rectangle
+			($(current bounding box.north east)+(0.5,0.5)$);
+		\end{pgfonlayer}
+	}
+	,parent anchor=east,child anchor=west,grow=east,
+	sibling distance=15mm, level distance=15mm,
+	every node/.style={ball color=red,circle,text=white},
+	edge from parent/.style={draw,dashed,thick,red}]
+	\node {root}
+	child {node {left}}
+	child {node {right}
+		child {node {child}}
+		child {node {child}}
+	};
+\end{tikzpicture}
+
+
+\section{}
+
+\tikz{
+	\coordinate["$A$"] (A) at (2,2);
+	\coordinate["$B$" below] (B) at (0,0);
+	\coordinate["$C$" below] (C) at (3,0);
+	\draw (A) -- (B) -- (C) -- cycle;
+	\path
+	let \p1 =($(A)-(B)$), \p2 =($(A)-(C)$),
+	\n1 = {veclen(\x1,\y1)}, \n2 = {veclen(\x2,\y2)}
+	in coordinate ["$D$" below]
+	(D) at ($ (B)!scalar(\n1/(\n1+\n2))!(C) $);
+	\draw (A) -- (D);
+}
+
+\section{}
+
+
+\begin{tikzpicture}
+	\draw [name path=p1] (0,0) ellipse (2 and 1);
+	\draw [name path=p2] (2,-1) ellipse (2 and 1);
+	\path [name intersections={of=p1 and p2,by={A,B}}];
+	\coordinate[label=90:A'] (A') at($(A)-(2,-1)$);
+	\coordinate[label=180:B'] (B') at($(B)-(2,-1)$);
+	\draw [red,line width=2pt]
+	let \p1=(A), \p2=(B)
+	in
+	(A) arc [start angle={atan(\y1/\x1)}, end angle={atan(\y2/\x2)+180},
+	x radius=2cm, y radius=1cm];
+	
+	\draw [cyan,line width=2pt]
+	let \p1=(A), \p2=(B)
+	in
+	(A) arc [start angle={atan(\y1/\x1)}, end angle={-atan(\y2/\x2)},
+	x radius=2cm, y radius=1cm];
+	\draw [green,line width=2pt]
+	let \p1=(A'), \p2=(B')
+	in
+	(A) arc [start angle={atan2(\y1,\x1)}, end angle={-atan2(\y2,\x2)},
+	x radius=2cm, y radius=1cm];
+	
+	\draw [orange,line width=2pt]
+	let \p1=(A'), \p2=(B')
+	in
+	(A) arc [start angle={atan2(\y1,\x1)}, end angle={atan2(\y2,\x2)},
+	x radius=2cm, y radius=1cm];
+	
+\end{tikzpicture}
+
+
+\section{}
+
+\begin{tikzpicture}
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		
+		\draw (-1.5,0) -- (2.8,0)node[below]{$x$};
+		\draw (0,-2.8) -- (0,1.3)node[right]{$y$};
+		\node [below left] at (0,0) {$O$};
+	\end{scope}
+	\fill (0.5,-1) circle (1.5pt)node[above left=-2pt]{$A$};
+	\draw [blue,thick](0.5,-1) circle (1.5cm);
+	\fill ($(0.5,-1)!1.5cm!-15:(2,-1)$) coordinate (a) circle(1.5pt)node[right]{$M$};
+	\draw (0.5,-1) -- (a)node[pos=0.5,sloped,above] {$r$};
+	
+\end{tikzpicture}
+
+\section{}
+
+\begin{tikzpicture}
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		
+		\draw (-1.5,0) -- (2.8,0)node[below]{$x$};
+		\draw (0,-2.8) -- (0,1.3)node[right]{$y$};
+		\node [below right] at (0,0) {$O$};
+	\end{scope}
+	\fill (0.5,-1) circle (1.5pt)node[below right=-2pt]{$A$};
+	\draw [blue,thick](0.5,-1) circle (1.5cm);
+	\fill ($(0.5,-1)!1.5cm!-15:(2,-1)$) coordinate (a) circle(1.5pt)node[right]{$M_1$};
+	\fill ($(0.5,-1)!1.2cm!150:(2,-1)$) coordinate (a) circle(1.5pt)node[below]{$M_2$};
+	
+\end{tikzpicture}
+
+\section{}
+
+\begin{tikzpicture}[scale=.3,thick]
+	
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		\draw (-8.5,0) -- (6,0)node[below] {$x$};
+		\draw (0,-8.5) -- (0,5)node[left] {$y$};
+		\node[below left=-2pt] at (0,0) {$O$};
+	\end{scope}
+	\coordinate [label=below:$C$] (C) at (-3,-2);
+	\draw [blue](C) circle(5cm);
+	\coordinate[label=right:$A$] (A) at (1,1);
+	\coordinate[label=right:$B$] (B) at (2,-2);
+	\coordinate (D) at ($(A)!.5!(B)$);
+	\draw [red] (A) -- (B);
+	\draw [red] ($(C)!-.5!(D)$) -- ($(C)!1.5!(D)$)node[above right=-3pt]{$l'$};
+	\node [below left=-4pt,yshift=-2pt] at (D) {$D$};
+	\draw[red] ($(C)!-.8!(2,3)$) -- ($(C)!1!(2,3)$)node[right]{$l$};
+	\fill[blue] (C) circle (2pt);
+\end{tikzpicture}
+
+\hspace{3em}
+\begin{tikzpicture}[scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		\draw (-3.5,0) -- (4.5,0) node[below] {$x$};
+		\draw (0,-2.5) -- (0,3.5) node[right] {$y$};
+		\node[below left=-3pt] at (0,0) {$O$};
+	\end{scope}
+	\draw (-1,0) circle (2cm)[cyan,thick];
+	\fill (4,3)coordinate (B) circle (2pt)node[above]  {$B$};
+	\coordinate [label=-90:$A$] (A) at ($(-1,0)+(50:2)$);
+	\fill (A) circle (2pt);
+	\draw (A) -- (B);
+	\fill ($(A)!0.5!(B)$)  circle (2pt)node [above] {$M$};
+	\draw [red,dashed](1.5,1.5) circle (1);
+\end{tikzpicture}
+
+\section{}
+
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		\draw (-3.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-3) -- (0,4) node[left] {$y$};
+		\path (0,0) node[below left=-2pt]  {$O$} node[above right=-2pt] {$E$};
+	\end{scope}
+	\draw [blue,thick] (0,3/8) circle ({3*sqrt(65)/8});
+	\draw (-3,0) -- (-1.5,3) -- (1.5,3) -- (3,0)[red,thick];
+	\path (-3,0) node[below left=-2pt] {$A$}
+	(-1.5,3) node [above] {$D$}
+	(1.5,3) node [above] {$C$}
+	(3,0) node [below right=-2pt] {$B$};
+\end{tikzpicture}
+
+\hspace{2cm}
+\begin{tikzpicture}[scale=1.5]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		\draw (-1.5,0) -- (2.5,0) node[below] {$x$};
+		\draw (0,-1.5) -- (0,2.5) node [left] {$y$};
+		\path (0,0) node [below left=-2pt] {$O$};
+	\end{scope}
+	\draw [blue,thick](0,0) circle [radius=1cm];
+	\path (2,1) coordinate [label=above:$P$];
+	\draw[red,thick] (-1.2,1) -- (2.4,1) (0.2,-1.4) -- (2.2,3.8/3);
+\end{tikzpicture}
+
+\begin{tikzpicture}
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		\draw (-1.5,0) -- (2.5,0) node[below] {$x$};
+		\draw (0,-1.5) -- (0,2.5) node [left] {$y$};
+		\path (0,0) node [below left=-2pt] {$O$};
+	\end{scope}
+	\node [circle,draw=blue,thick,minimum size=2cm] (o) at(0,0)   {} ;
+	\path (2,1) coordinate [label=above:$P$] (P);
+	\coordinate (E) at (tangent cs:node=o,point={(P)},solution=1);
+	\coordinate (F) at (tangent cs:node=o,point={(P)},solution=2);
+	\draw[red,thick] ($(P)!-0.2!(E)$) -- ($(P)!1.5!(E)$) ($(P)!-0.3!(F)$) -- ($(P)!1.5!(F)$);
+\end{tikzpicture}
+
+\begin{tikzpicture}[thick]
+	\coordinate[label=below:$A$] (A) at (-2,1);
+	\draw [draw=red](-2,1) arc(135:45:6)coordinate [label=below:$B$](B);
+	\draw[black](B) -- (A);
+	\path ($(A)!1/5!(B)$) coordinate [label=below:$A_1$] (A1) ;
+	\path ($(A)!2/5!(B)$) coordinate [label=below:$A_2$] (A2);
+	\path ($(A)!3/5!(B)$) coordinate [label=below:$A_3$] (A3); 
+	\path ($(A)!4/5!(B)$) coordinate [label=below:$A_4$] (A4);
+	\path ($(A)!1/2!(B)$) coordinate [label=below:$O$] (O);
+	\draw \foreach \s in {A1,A2,A3,A4} { (\s)-- +(0,.2)};
+	
+	\path [name path=curve](A) arc (135:90:6) coordinate[label=above:$P$] (P);
+	\draw[magenta] (O) -- (P);
+	\path[name path=line] (A2) -- +(0,3);
+	\path[name intersections={of=curve and line,by=p}];
+	\draw [magenta](A2) -- (p)node[above]{\textcolor{black}{$P_2$}};
+\end{tikzpicture}
+
+\begin{tikzpicture}[thick]
+	\coordinate[label=below:$A$] (A) at (-2,1);
+	\draw [draw=red](-2,1) arc(135:45:6)coordinate [label=below:$B$](B);
+	\draw[black](B) -- (A);
+	\path ($(A)!1/5!(B)$) coordinate [label=below:$A_1$] (A1) ;
+	\path ($(A)!2/5!(B)$) coordinate [label=below:$A_2$] (A2);
+	\path ($(A)!3/5!(B)$) coordinate [label=below:$A_3$] (A3); 
+	\path ($(A)!4/5!(B)$) coordinate [label=below:$A_4$] (A4);
+	\path ($(A)!1/2!(B)$) coordinate [label=below right:$O$] (O);
+	\draw \foreach \s in {A1,A2,A3,A4} { (\s)-- +(0,.2)};
+	
+	\path [name path=curve](A) arc (135:90:6) coordinate[label=above right:$P$] (P);
+	\draw[magenta] (O) -- (P);
+	\path[name path=line] (A2) -- +(0,3);
+	\path[name intersections={of=curve and line,by=p}];
+	\draw [magenta](A2) -- (p)node[above]{\textcolor{black}{$P_2$}};
+	\draw [-{Stealth[length=10pt,width=3pt,inset=2pt]}] ($(A)!-0.1!(B)$) --($(A)!1.1!(B)$)node[below] {$x$};
+	\draw [-{Stealth[length=10pt,width=3pt,inset=2pt]}] ($(O)!-0.5!(P)$) --($(O)!1.5!(P)$)node[left] {$y$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[thick,scale=.8]
+	\coordinate [label=left:$A$] (A) at (0,0); 
+	\coordinate[label=right:$B$](B) at (3.2,0);
+	\path[name path=rad] (B) circle (3.7cm);
+	\path[name path=line] (A) -- +(45:6cm);
+	\path[name intersections={of=rad and line,by=C}](C) node[above]{$C$};
+	\draw [draw=red](A) -- (B) -- (C) --cycle ;
+	\draw (A) circle (2cm);
+	\draw (B) circle (1.2cm);
+	\draw (C) circle (2.5cm);
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.4cm,y=0.4cm,thick]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+		\draw (-6.5,0) -- (6,0)node[below]{$x$};
+		\draw (0,-9.5) -- (0,6) node [left] {$y$};
+		\node[below left=-1pt] at (0,0) {$O$};
+	\end{scope}
+	\draw[blue,name path=cir1] (-1,-4) circle(5)node[below left] {$C_1$}; 
+	\fill[blue] (-1,-4) circle(1.5pt);
+	\draw[red,name path=cir2] (2,2) circle({sqrt(10)})node[above right] {$C_2$};
+	\fill[red] (2,2) circle(1.5pt);
+	\path[name intersections={of=cir1 and cir2,by={B,A}}] (B) node[ right=3pt] {$B$} (A) node [above left] {$A$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.4cm,y=0.4cm,thick]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+		\draw (-3,0) -- (13,0)node[below]{$x$};
+		\draw (0,-6) -- (0,7) node [left] {$y$};
+		\node[below left=-1pt] at (0,0) {$O$};
+	\end{scope}
+	\draw (0,0) circle (2);
+	\fill (6,0) circle (1.5pt)node[above] {$P$};
+	\draw[blue,dashed] (6,0) circle ({4*sqrt(2)}) ;
+	\coordinate[label=below left:$A$] (A) at (-2,0) ;
+	\coordinate[label=below right:$B$] (B) at (2,0) ;
+	\coordinate[label=above:$M$] (M) at ($(6,0)+(100:{4*sqrt(2)})$);
+	\draw [red](-2,0) -- (M) -- (2,0);
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,thick]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+		\draw (-4,0) -- (4,0)node[below]{$x$};
+		\draw (0,-4) -- (0,4) node [left] {$y$};
+		\node[below left=-1pt] at (0,0) {$O$};
+	\end{scope}
+	\draw[name path=cir] (0,0) circle ({2*sqrt(2)});
+	\fill (-1,2) circle (1.5pt) node[below] {$P_0$};
+	\draw [blue,name path=line]($(-1,2)!-.3!(-45:4)$)--($(-1,2)!1.2!(-45:4)$);
+	\path [name intersections={of=cir and line,by={A,B}}] (A) node [above]{$A$} (B) node[below] {$B$};
+	\draw [red](-4,1/2) -- (2,3.5);
+\end{tikzpicture}
+
+``veclen(x,y)''\quad 计算$\sqrt{x^2+y^2}$
+
+\begin{tikzpicture}[scale=2]
+	
+	\draw [->] (-3,0) -- (3,0) node [below left] {$x$};
+	\draw [->] (0,-3) -- (0,3) node [below left] {$y$};
+	\draw [help lines] (-3,-3) grid (3,3);
+	\clip (-3.1,-3.1) rectangle (3.1,3.1);
+	\draw [thick] (2,0) arc (0:360:2 and 1) node at (-2,-2) {$\frac{x^2}{4}+y^2=1$};
+	
+	\node (O) at (0,0) [below left] {$O$};
+	\fill (1,2)                circle (1pt) coordinate (P)  node [above right] {$P(1,2)$};
+	\fill ({-sqrt(3)*1cm},0cm) circle (1pt) coordinate (F1) node [below]       {$F_1$};
+	\fill ({sqrt(3)*1cm},0cm)  circle (1pt) coordinate (F2) node [below]       {$F_2$};
+	
+	\path let \p1=($(P)-(F2)$),\n1={veclen(\x1,\y1)}  %\p1表向量PF2,\n1表向量PF2的长度。
+	in [dotted,name path=cirP] (P) circle (\n1);
+	
+	\path [dotted,name path=cirF1] (F1) circle (4);
+	
+	\path [name intersections={of=cirP and cirF1,by={J1,J2}},dashed] (J1)--(F2) (J2)--(F2);
+	
+	\draw let \p1=(J1),\p2=(F2),\n1={\y2-\y1},\n2={\x2-\x1},\n3={atan{\n1/\n2}-90}
+	in [ultra thick,red] (P)--++(\n3:4cm);
+	
+	\draw let \p1=(J2),\p2=(F2),\n1={\y2-\y1},\n2={\x2-\x1},\n3={atan{\n1/\n2}-90}
+	in [ultra thick,red] (P)--++(\n3:3cm);
+	
+\end{tikzpicture}
+
+\section{过一点作椭圆的切线}
+
+\begin{tikzpicture}[scale=2]
+	
+	\draw [->] (-3,0) -- (3,0) node [below left] {$x$};
+	\draw [->] (0,-3) -- (0,3) node [below left] {$y$};
+	%	\draw [help lines] (-3,-3) grid (3,3);
+	\clip (-3.1,-3.1) rectangle (3.1,3.1);
+	\draw [thick,name path=cir] (2,0) arc (0:360:2 and 1) node at (-2,-2) {$\frac{x^2}{4}+y^2=1$};
+	
+	\node (O) at (0,0) [below left] {$O$};
+	\fill (1,2)                circle (1pt) coordinate (P)  node [above right] {$P(1,2)$};
+	\fill ({-sqrt(3)*1cm},0cm) circle (1pt) coordinate (F1) node [below]       {$F_1$};
+	\fill ({sqrt(3)*1cm},0cm)  circle (1pt) coordinate (F2) node [below]       {$F_2$};
+	
+	\path let \p1=($(P)-(F2)$),\n1={veclen(\x1,\y1)}
+	in [dotted,name path=cirP] (P) circle (\n1);
+	
+	\path [dotted,name path=cirF1] (F1) circle (4);
+	
+	\path [name intersections={of=cirP and cirF1,by={J1,J2}},dashed] ;
+	
+	\path[name path=line1] (J1) -- (F1);
+	
+	\path [name path=line2] (J2) -- (F1);
+	
+	\path [name intersections={of=cir and line1,by=T1},draw=blue,line width=2pt] (P) -- (T1);
+	\path [name intersections={of=cir and line2,by={T2}},draw=blue,very thick] (P) -- (T2);
+\end{tikzpicture}
+\begin{tikzpicture}
+	\draw [thick,blue,name path=ellipse1] (0,0) ellipse (2 and 1);
+	\path [name path= line1](0,0) -- (150:3);
+	\path[name intersections={of=ellipse1 and line1,by=M}] (M) coordinate[label=above:$M$] ;
+	\path ({-sqrt(3)},0) -- ($({-sqrt(3)},0)!4cm!(M)$)coordinate (N) ;
+	\coordinate (P) at ($(N)!.5!({sqrt(3)},0)$);
+	\draw[red,thick] ($(M)!-1!(P)$) -- ($(M)!1.2!(P)$);
+\end{tikzpicture}
+
+作平行线的方法。
+\begin{tikzpicture}
+	\coordinate[label=below:$A$] (A) at (0,0);
+	\coordinate[label=below:$B$] (B) at (2,3);
+	\coordinate [label=below:$C$] (C) at (1,0.5);
+	\draw (A) -- (B);
+	\coordinate[label=above left:$D$] (D) at ($(A)!(C)!(B)$);
+	\draw (C) -- (D);
+	\path[thick,red,draw] 
+	let \p1=($(B)-(A)$), \n1={atan(\y1/\x1)} 
+	in  (C) --  +(\n1:2cm) coordinate (E)node [right]{$E$};
+	\coordinate[label=above left:$F$] (F) at ($(A)!(E)!(B)$);
+	\draw (E) -- (F);
+\end{tikzpicture}
+
+过点$M(2,4)$向圆$(x-1)^2+(y+3)^2=1$引切线，求切线的方程。	
+
+\begin{tikzpicture}[draw=magenta,thick,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},line width=1pt,draw=blue]
+		\draw (-1,0) -- (4,0)node[below]{$x$};
+		\draw (0,-5) --(0,5) node[left] {$y$};
+		\node [below left=-2pt] at(0,0) {$O$};
+	\end{scope} 
+	\coordinate (C) at (1,-3); %圆心C的坐标。
+	\coordinate (M) at (2,4);
+	\draw [red,thick,name path =cir2] (C) circle (1cm);
+	\path[clip,rounded corners](-1.2,-5.2) rectangle (4.2,5.5);
+	\fill (M) circle(1.5pt)node[right] {$M$};
+	\path let \p1=($(M)-(C)$),\n1={veclen(\x1,\y1)}  %计算M到圆心的距离用\n1表示
+	in[name path=cir1] (M) circle (\n1);
+	\path[name intersections={of=cir1 and cir2,by={A,B}}] 
+	(A) node[right] {$A$}
+	(B) node[right] {$B$};
+	\draw ($(A)!-0.2!(2,4)$) -- ($(A)!1.1!(2,4)$) ;
+	\draw ($(B)!-0.2!(2,4)$) -- ($(B)!1.1!(2,4)$);
+%	
+\end{tikzpicture}
+
+
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-3.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-2.5) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=3,\n2=2,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+	in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\path[name path=line1] (O) -- (60:3);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above]{$M$};
+	\draw[draw=cyan] (F1) -- (M) -- (F2);
+\end{tikzpicture}
+
+\hspace{2cm}
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2.5,0) -- (3,0) node[below] {$x$};
+		\draw (0,-3.5) -- (0,4) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=2,\n2=3,\n3={sqrt(pow(\n2,2)-pow(\n1,2))}
+	in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=right:$F_1$] (F1) at (0,{-\n3})
+	coordinate [label=right:$F_2$] (F2) at (0,{\n3});
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\path[name path=line1] (O) -- (140:3);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[left]{$M$};
+	\draw[draw=cyan,dashed] (F1) -- (M) -- (F2);
+\end{tikzpicture}
+
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-3.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-2.5) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=3,\n2=2,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}
+	in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\path[name path=line1] (O) -- (90:3);
+	\fill [name intersections={of=ellipse1 and line1,by=P}] (P) circle(1.5pt)node[above right]{$P$};
+	\draw[draw=cyan] (F1) -- (P) -- (F2);
+\end{tikzpicture}	
+
+\begin{tikzpicture}[thick,magenta]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-3,0) -- (3,0) node[below] {$x$};
+		\draw (0,-3) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=2,\n2=1,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}
+	in	[name path=ellipse1,draw=red,dashed] (0,0) ellipse(\n1 and \n2)
+	coordinate [] (F1) at ({-\n3},0)
+	coordinate [] (F2) at (\n3,0);
+	\draw[blue,name path=cir1] (0,0) circle(2);
+	\coordinate[label=below:$D$] (D) at (.8,0);
+	\path[name path=line1] (D) -- +(90:2);
+	\path [name intersections={of= line1 and ellipse1,by=M}]coordinate[label={[label distance=-3pt]above right:$M$}] (M) at (M) ;
+	\path [name intersections={of= line1 and cir1,by=P},] coordinate[label={[label distance=-2pt]above right:$P$}] (P) at (P);
+	\draw (P) -- (D);
+	\draw ($(D)!2mm!(M)$) -- ($(D)!2mm!(M)!2mm!-90:(M)$) -- ([turn]-90:2mm);  %画直角符号
+\end{tikzpicture}		
+
+\begin{tikzpicture}[thick,magenta,scale=.5]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-6,0) -- (6.5,0) node[below] {$x$};
+		\draw (0,-5) -- (0,5) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=5,\n2={10/3}
+	in	[name path=ellipse1,draw=blue,dashed] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=above left:$A$] (A) at ({-\n1},0)
+	coordinate [label=above right:$B$] (B) at (\n1,0);
+	\path[name path=line1] (O) -- (60:5);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above ]{$M$};
+	\draw[draw=red] ($(A)!-0.1!(M)$) -- ($(A)!1.2!(M)$);
+	\draw[draw=red] ($(B)!-0.2!(M)$) -- ($(B)!1.4!(M)$);
+\end{tikzpicture}	
+
+\begin{tikzpicture}%[x=.3cm,y=0.5cm]
+	\draw [->](-3,0) -- (3,0);
+	\draw [->] (0,-3) -- (0,3);
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*sec(\x r)},{.8*tan(\x r)});
+	\draw[domain=-1.3:1.3,blue,thick] plot({-0.6*sec(\x r)},{.8*tan(\x r)});
+	\path let \n1={0.6},\n2={0.8},\n3={veclen(\n1,\n2)}  %赋值时小数也要加大括号。
+	in	
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\draw[dashed,draw=red] (F1) -- ({0.6*sec(1.2 r)},{0.8*tan(1.2 r)})node[above left=-3pt]{$M$} -- (F2);
+\end{tikzpicture}	
+
+\begin{tikzpicture}[blue,thick,scale=1.2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-2.5,0) -- (3,0)node[below] {$x$};
+		\draw (0,-1.5) -- (0,2) node[left] {$y$};
+		\node[below left] at (0,0) {$O$};
+	\end{scope}
+	\draw (0,0) ellipse (2 and 1);
+	\coordinate[label={below :$F_1$}] (F1) at ({-sqrt(3)},0);
+	\coordinate[label={below :$F_2$}] (F2) at ({sqrt(3)},0);
+	\draw[dashed,black] (-2,-1) rectangle (2,1);
+	\coordinate[label={[label distance=-2pt]above left:$A_1$}] (A1) at (-2,0);
+	\coordinate[label={[label distance=-2pt]above right:$A_2$}] (A2) at (2,0);
+	\coordinate[label={[label distance=-2pt]below right:$B_1$}] (B1) at (0,-1);
+	\coordinate[label={[label distance=-2pt]above right:$B_2$}] (B2) at (0,1);
+	\draw[draw=red] (B2) -- (F2) node[pos=0.5,,above right=-2pt]{$a$};
+	\node[left] at (0,.5) {$b$};
+	\node[below] at (0.8,0) {$c$};
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+\end{tikzpicture}	
+
+\begin{tikzpicture}[blue,thick,scale=1.2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-2.5,0) -- (3,0)node[below] {$x$};
+		\draw (0,-1.5) -- (0,2) node[left] {$y$};
+		\node[below left] at (0,0) {$O$};
+	\end{scope}
+	\draw[red] (0,0) ellipse (2 and 1);
+	\coordinate (F1) at ({-sqrt(3)},0);
+	\coordinate (F2) at ({sqrt(3)},0);
+	
+	\coordinate[label={[label distance=-2pt]above left:$A_1$}] (A1) at (-2,0);
+	\coordinate[label={[label distance=-2pt]above right:$A_2$}] (A2) at (2,0);
+	\coordinate[label={[label distance=-2pt]below right:$B_1$}] (B1) at (0,-1);
+	\coordinate[label={[label distance=-2pt]above right:$B_2$}] (B2) at (0,1);
+\end{tikzpicture}		
+
+\begin{tikzpicture}[thick]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-3,0) -- (3,0)node[below left]{$x$};
+		\draw  (0,-3) -- (0,3)node[below left] {$y$};
+		\node[below left=-2pt] at (0,0) {$O$};
+	\end{scope}
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{.8*sec(\x r)});
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{-.8*sec(\x r)});
+	\path let \n1={0.6},\n2={0.8},\n3={veclen(\n1,\n2)}  %赋值时小数也要加大括号。
+	in	
+	coordinate [label=below right:$F_1$] (F1) at (0,-\n3)
+	coordinate [label=above right:$F_2$] (F2) at (0,\n3);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\draw[dashed,draw=red] (F1) -- ({-0.6*tan(1.2 r)},{0.8*sec(1.2 r)})node[above right=-3pt]{$M$} -- (F2);
+\end{tikzpicture}		
+
+\begin{tikzpicture}[scale=1.5]
+	\draw[draw=red,thick] let \n1={sqrt(1.156)},\n2={sqrt(0.444)},\n3={veclen(\n1,\n2)}
+	in plot [draw=red,domain=-1.1:1.1]({\n1*sec(\x r)},{\n2*tan(\x r)})
+	coordinate [label={[label distance=-2pt]below:$A$}] (A) at (-\n3,0)
+	coordinate [label={[label distance=-2pt]below:$B$}] (B) at (\n3,0);
+	\draw [dashed] plot[domain=-1.1:1.1] ({-sqrt(1.156)*sec(\x r)},{sqrt(0.444)*tan(\x r)});
+\end{tikzpicture}	
+
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-5.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-5 )-- (0,5) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\draw[name path=cir1] (-1,0) circle(4);
+	\fill (-1,0)coordinate[label=above:$C$] (C) circle(1.5pt);
+	\fill (1,0)coordinate[label=below:$A$]  (A) circle (1.5pt);
+	\path [name path=line1] (C) -- (60:4.5);
+	\path[name intersections={of=cir1 and line1,by=Q}] (Q) coordinate[label=above:$Q$];
+	\draw[name path=line2] (Q) -- (C);
+	\draw (A) -- (Q);
+	\coordinate (E) at ($(A)!1/2!(Q)$);
+	\path[name path=line2] (A)-- (E)--([turn]90:2);
+	\path[name intersections={of= line2 and line1,by=M}] (M) coordinate[label=above:$M$];
+	\draw ($(E)!-3!(M)$)-- ($(E)!4!(M)$);
+\end{tikzpicture}
+
+
+
+
+\begin{tikzpicture}[>=Stealth]
+	\draw[->] (-.5,-.5) -- (3.5,-.5)node[below]{$x$};
+	\draw[->] (0,-0.9) -- (0,3.5) node[right]{$y$};
+	\node[below left=-2pt and -2pt] (O) at (0,-.5) {$O$};
+ 	\draw[thick,name path=curve] (.2,.2) .. controls (1.5,.3) and (3,.8) .. (3.3,3)node[left]{$y=f(x)$};
+	\draw[thick,name path=line] (.5,.1) -- (3.5,2.5);
+	\path[name intersections={of =line and curve ,by={i,j},sort by=line},fill] 
+	(i) circle(1pt) coordinate["$P_0(x_0{,}y_0)$"below right](P) 
+	(j) coordinate["$P(x{,}y)$"left](Q) ;
+	\draw[blue,thick] (3.4,1.5) -- ($(i)!-0.15!(3.4,1.5)$);
+	\draw[magenta,thick] (3.2,.7) -- ($(i)!-0.2!(3.2,.7)$)node[pos=0,right]{$T$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[every node/.style={draw=cyan,inner sep=5pt},draw=cyan,>=Stealth,
+	edge from parent path={(\tikzparentnode.south) -- +(-90:2em) -| (\tikzchildnode.north)},
+	level 1/.style={sibling distance=3cm,level distance=2cm},
+	my edge/.style={edge from parent path={(\tikzparentnode.east) -- +(0:1.5em) |-(\tikzchildnode.west)}},	
+		]
+	\node(pm) {用平面截圆锥}
+	child{node(ty) {椭圆}}
+	child{node (sqx) {双曲线}
+	  	child {node (dy) {三种圆锥曲线的定义}edge from parent[->]
+	  		child{node(bzh) {三种圆锥曲线的标准方程}
+	  			child {node(jh) {三种圆锥曲线的几何性质}
+	  				[grow'=0,level distance=3.5cm,sibling distance=3em]
+	  				child[grow=-90,level distance=4em]{node(yy) {三种圆锥曲线的应用}}
+	  				child[anchor=west]{node(fw) {范围}edge from parent[my edge,tips=false]}
+	  				child[anchor=west]{node(dd) {顶点}edge from parent[my edge,tips=false]}
+	  				child[anchor=west]{node(dch) {对称性}edge from parent[my edge,tips=false]}
+	  				child[anchor=west]{node(lxl) {离心率}edge from parent[my edge,tips=false]}
+	  				child[anchor=west]{node[text width=4em,align=center](jjx) {渐近线\\(双曲线)}
+	  					edge from parent[my edge,tips=false]}
+	  			}}}}
+  	child{node(pwx) {抛物线}};
+  	\draw (ty.south) -- +(-90:1.5em) -| (pwx.south);
+  	\node[right,draw=none] (a) at ($(dy.south)!.5!(bzh.north)$){坐标法};
+\end{tikzpicture}
+
+\begin{tikzpicture}[every node/.style={draw=cyan,inner ysep=5pt},draw=cyan,>=Stealth]
+	\node (lg) {两个计数原理};
+	\node[below = 2em of lg,xshift=-5.5em] (pl) {排列，排列数公式};
+	\node[below = 2em of lg,xshift=5.5em] (zh) {组合，组合数公式};
+	\node[below = 5.5em of lg,text width=6em,align=center] (yy) {应用};
+	\node[right = 10em of lg,yshift=-1.5em] (er) {二项式定理};
+	\draw [<-]($(pl.north east)+(0:-1em)$ )-- ({$(pl.north east)+(0:-1em)$} |- lg.south);
+	\draw [<-]($(zh.north west)+(0:1em)$) -- ({$(zh.north west)+(0:1em)$} |- lg.south);
+	\draw [->](lg) -- (yy);
+	\draw[->] ($(pl.south east)+(0:-1em)$) -- ({$(pl.south east)+(0:-1em)$} |- yy.north);
+	\draw [->]($(zh.south west)+(0:1em)$) -- ({$(zh.south west)+(0:1em)$} |- yy.north);
+	\draw [<-](er.west) -- +(-2em,0pt) |- (lg.east); 
+	\draw (er.west) -- +(-2em,0pt) |- (zh.east); 
+	\draw [->](er.south) |- (yy.east);
+	
+\end{tikzpicture}
+
+\begin{tikzpicture}[grow'=right,
+	every node/.style={draw=cyan},
+	every child/.style={anchor=west},
+	edge from parent/.style={draw=cyan},
+	edge from parent path={(\tikzparentnode.east) -- +(0:2em) |- (\tikzchildnode.west)},
+	level 1/.style={level distance=3cm,sibling distance=4em},
+	level 2/.style={sibling distance=3em,level distance=3em},
+	growth parent anchor=east,
+	]
+	\node (cdsj) {成对数据}
+	child {node[text width=5em,align=center] (xgx) {相关性}
+		child {node (ybxg) {样本相关系数}}
+		child {node (yyxx) {一元线性回归模型}}
+		edge from parent node[draw=none,above,pos=.75] {数值变量}
+		}
+	child {node (llb) {2$\times$2列联表}
+		child{node (dlxjy) {独立性检验}}
+		edge from parent node[draw=none,above,pos=.75] {分类变量}
+		};
+\end{tikzpicture}
+
+\begin{tikzpicture}[
+	every node/.style={draw=cyan},draw=cyan,->,>=Stealth,
+	grow'=right,level distance=3em,sibling distance=10mm,
+	every child/.style={anchor=west},
+	growth parent anchor=east,%本选项影响层间距的计算方式
+	edge from parent path={(\tikzparentnode.east) -- ++(0:2em) |- (\tikzchildnode.west)}
+	]
+	\node (tjgl) {条件概率}
+	child {node (cfgs) {乘法公式}
+		child {node[yshift=1.5em,text width=6em](qgl) {全概率公式，\\贝叶斯公式} }};
+		\node[above=1em of cfgs] (jfgs) {加法公式};
+	\draw[tips=false] (jfgs.east) -- +(0:2em) |- (cfgs.east);
+\end{tikzpicture}
+
+\begin{tikzpicture}[grow'=right,level distance=3em,
+	every child/.style={anchor=west},
+	growth parent anchor=east,%本选项影响层间距的计算方式
+	draw=cyan,
+	every node/.style={draw=cyan,inner ysep=5pt},
+	level 1/.style={sibling distance=6em},
+	level 2/.style={sibling distance=3em},
+	edge from parent path={(\tikzparentnode.east) -- +(0:1.5em) |- (\tikzchildnode.west)}]
+	
+	\node[text width=1em,inner xsep=.5em,](sjbl){随机变量}
+	child{node(lisan) {离散型随机变量}
+		child {node[text width=5em,align=center](fbl) {分布列}
+			child {node[text width=5em,align=center](er) {二项分布}}
+			child {node (chao) {超几何分布}} }
+		child {node(jzh) {均值和方差}}}
+%		
+	child{node(lianxu) {连续型随机变量}
+		 child {node(zht) {正态分布}
+		 	child{node(zhtmd) {正态密度曲线}}
+	 		child{node[text width=6em,align=center](sigma) {3$\sigma$原则}}}};
+\end{tikzpicture}
+
+	\section
+	{预定义node:}
+	
+	Predefined node: current bounding box
+	这个 node 的形状是 rectangle, 它是当前绘图环境创建的图形的边界盒子。在当前环境内，每
+	添加一个路径，这个盒子就会被计算一次，因此它的上、下、左、右界限可能不断改变.
+	
+	Predefined node: current page
+	将当前页面假想为一个图形——一个 node，就是 current page, 并且这个图形是“被记住”的，
+	因此你可以在任何绘图环境中引用这个 node，只要这个绘图环境也是“被记住”的。
+	下面的例子中，将一段文字放在当前页面的左下角，注意要使用适当的驱动来支持“记住图形
+	的功能”，否则文字会被插入到当前位置。
+	
+	选项 label 和 pin 是用于 node 的选项。
+	
+	\begin{Verbatim}[formatcom=\color{blue}\bfseries]
+/tikz/edge from parent path=⟨path⟩
+(no default, initially code shown below)
+这个选项可以重定义绘制边的代码。在《tikz.code.tex》中，本选项的定义是
+\tikzoption{edge from parent path}{\def\tikz@edge@to@parent@path{#1}}%
+可见本选项重定义宏 \tikz@edge@to@parent@path, 这个宏保存绘制边的代码，这个宏的
+最初定义是
+\def\tikz@edge@to@parent@path0.{(\tikzparentnode\tikzparentanchor) -- (
+	\tikzchildnode\tikzchildanchor)}%
+
+也就是说，初始之下的 ⟨path⟩ 是
+(\tikzparentnode\tikzparentanchor) -- (\tikzchildnode\tikzchildanchor)
+其中 \tikzparentnode 的展开值是父节点的名称（如果不手工为节点命名，就使用内
+部默认的名称）；\tikzchildnode 的展开值是子节点的名称；\tikzparentanchor 和
+\tikzchildanchor 的展开值分别是父节点和子节点的锚位置，在默认下这两个锚位置是
+空的，也就是说，默认下的 ⟨path⟩ 实际是
+(\tikzparentnode) -- (\tikzchildnode)
+因此默认下的 ⟨path⟩ 是从父节点的中心到子节点的中心的。
+下面的例子中重定义了父节点和子节点的锚位置：
+\begin{tikzpicture} [edge from parent/.style={draw,red,thick}]
+	\def\tikzparentanchor{.east}
+	\def\tikzchildanchor{.west}
+	\node {root}
+	child {node {left} edge from parent[dashed]}
+	child {node {right}
+		child {node {child}}
+		child {node {child} edge from parent[draw=none]}
+	};
+\end{tikzpicture}
+\end{Verbatim}
+
+\begin{tikzpicture} [edge from parent/.style={draw,red,thick
+	}]
+
+	\def\tikzparentanchor{.east}
+	\def\tikzchildanchor{.west}
+	\node {root}
+	child {node {left} edge from parent[dashed]}
+	child {node {right}
+		child {node {child}}
+		child {node {child} edge from parent[draw=none]}
+	};
+\end{tikzpicture}
+
+\section{}
+下面例子中的 child 命令会在 node 路径中创建树的子节点，所创建的子节点是 node，它有自己
+的形状、各种锚位置。也就是说，child 命令与 node 命令都创建 node，只是 node 命令创建根节点，
+child 命令创建子节点。
+首先注意，在用 node, child 操作创建树的句法中不能有空行。这个句法创建一个层级结构，每个
+child 操作创建一个“子结构”。
+
+TikZ 会计算各个子节点的位置，在创建一个子节点时，以该子节点的位置为原点创建一
+个坐标系（暂时称之为“子节点坐标系”），然后在这个坐标系中执行 ⟨child path⟩ 来绘制子节点；⟨child
+path⟩ 中的第一个 node （如果有的话）会被特殊对待，称之为 child node. 如果 ⟨child path⟩ 中没有使
+用 node, coordinate 命令，或者 ⟨child path⟩ 缺失（连花括号都没有），那么这个子节点就会被自动创建为一个形状是 coordinate 的空的子节点。
+\begin{thaaa}[1][2][3]
+	下面例子中，几个 child 命令的参数中都没有 node 命令，所以子节点都是 coordinate ——都没
+	有内部尺寸，从根节点 root 到子节点的边直接连到子节点坐标系的原点位置；注意在子节点内有画圆
+	的命令，画圆命令是在子节点坐标系中画圆的，为了方便，默认在画圆命令的前面使用 move-to (0,0)
+	操作，所以画出的圆心位于子节点坐标系的原点。
+\end{thaaa}
+下面例子中，几个 child 命令的参数中都没有 node 命令，所以子节点都是 coordinate ——都没
+有内部尺寸，从根节点 root 到子节点的边直接连到子节点坐标系的原点位置；注意在子节点内有画圆
+的命令，画圆命令是在子节点坐标系中画圆的，为了方便，默认在画圆命令的前面使用 move-to (0,0)
+操作，所以画出的圆心位于子节点坐标系的原点。
+在 ⟨child path⟩ 的结尾处，程序会自动使用一个特殊命令 edge from parent），你
+也可以手工添加这个命令并给这个命令带上选项，这样就可以设置从父节点到该子节点及它的子节点的边的外观，例如重画前面的图形
+
+\begin{tikzpicture}
+	\coordinate(a) %可以是\node{}
+	child 
+	child {
+		child {child  
+			child{(1,1)ellipse (0.1 and 0.2)} 
+			child{[fill=red] circle (20pt) edge from parent[dashed] 
+				child child}}
+		child
+	};
+\draw[dotted] (a) --(a-2-1-3-1);
+\end{tikzpicture}
+
+\section{}
+
+默认情况下，node 与 parent  和 child 的 anchor 都处于中心处。
+edge 连接的是parent 和 child 的 anchor ,node 排列的方式是中心( anchor )对齐。
+\begin{Verbatim}
+\def \tikzparentanchor{.east}
+\def \tikzchildanchor{.west}
+\end{Verbatim}
+
+可以设置 parent 与 child 的 anchor 位置，
+
+要想让每一个 node 左对齐， 就当设置 node 样式属性 
+
+every node/.style=\{anchor = west,\}
+
+当然，若要右对齐，只要 anchor = east ,
+
+还要设置 树 的生长属性，growth parent anchor = east/west/90/-90 等。
+
+这样就可以排列整齐了。
+
+grow =right 控制树的生长方向
+
+grow' = right 反向排列各 child
+
+若设置了edge path,则 定义 parent 和 child 的 anchor 可以不写。
+
+
+\begin{tikzpicture}[grow'=right,
+	every node/.style={draw=green,anchor=west},
+	every child node/.style={red},
+	child anchor=west,parent anchor=east,%与下面的\def定义的具有一样的效果。
+%	every child/.style={anchor=west},
+	growth parent anchor=east,%影响level distance 的计算方式。
+	,]
+
+%\def \tikzparentanchor{.east}
+%\def \tikzchildanchor{.west}
+
+	\node (a) {亚洲}
+	child {node {日本}}
+	child {node {朝鲜}}
+	child {node {韩国}}
+	child {node {$\cdots$}}
+	child {node {中国}
+		child {node {北京}}
+		child {node {黑龙江}}
+		child {node {新疆维吾尔族自治区}
+			child {node {天山}}
+			child {node {长白山山脉}}
+		}};
+	
+\end{tikzpicture}
+
+
+
+\begin{tikzpicture}
+	\node {root}
+child[grow=-120] { child child child}
+child [red,grow=120] { child child child[grow=210]}
+	child;
+\end{tikzpicture}
+
+
+
+
+
+
+\section{}
+\tikz	\node[fill=cyan,draw=cyan,align=center,text width=0.6cm](t1){{\color{white}\bfseries\CJKfontspec{微软雅黑}S }};
+
+\section{}
+	
+	\tikz{
+		%一个路径可以添加多个edge
+		\draw  (0,0)edge[name path=A,red] (2,2)
+		 edge[name path = C,cyan](3,1.5)
+		 --(3,1)[name path = D,magenta];
+		\draw [name path=B](1,0)--(1,2);
+		\fill [name intersections={of=B and C,by=x}](x) circle [radius=2pt];
+		\fill (0,0) circle [radius=2pt] coordinate[label={below:(0,0)}] (a)
+		(3,1.5) circle[radius=2pt] coordinate[label=90:{(3,1.5)}] (c)
+		(3,1) circle[radius=2pt] coordinate[label=-90:{(3,1)}] (d)
+		(1,0) circle[radius=2pt] coordinate[label=-90:{(1,0)}] (e)
+		(1,2) circle[radius=2pt] coordinate[pin=120:{\color{red}(1,2)}] (f)
+		(2,2) circle[radius=2pt] coordinate[label=90:{(2,2)}] (b);
+		
+	}
+	\section{}
+	
+	\begin{tikzpicture} [edge from parent/.style={draw,red,thick}]
+		
+		\def\tikzparentanchor{.east}
+		\def\tikzchildanchor{.west}
+		
+		\node {rootA}[grow = right]
+		child {node {left} edge from parent[dashed]}
+		child {node {right} [edge from parent path=
+			{(\tikzparentnode.east) .. controls +(.5,0) and +(-.5,0)
+				.. (\tikzchildnode.west)}]
+			child {node {child}}
+			child {node {child} edge from parent[draw=none]}
+		};
+	\end{tikzpicture}\vspace{1cm}
+	\section{}
+	\begin{tikzpicture}[grow=right,
+		%every node/.style={draw},
+		execute at end picture={\draw (current bounding box.south west) rectangle (current bounding box.north east);},		
+		every child/.style={anchor=west,nodes={shape=rectangle,draw}},
+		level distance=5mm, 
+		sibling distance=10mm,
+		growth parent anchor=east,%本选项影响层间距的计算方式
+		edge from parent/.style={draw,->},
+		edge from parent path={(\tikzparentnode.east) .. controls +(0.5,0) and +(-.5,0) .. (\tikzchildnode.west)}]
+			
+		
+			\fill[cyan] circle (2pt);
+			\node [draw](root){root}
+			child {node {left}}
+			child {node {right}
+				child {node {child}}
+				child {node {child}}
+			};
+			\draw[|<->|](root.east) -- +(0:5mm);
+			\draw[|<->|,red](root.center) -- +(0:5mm)node[pos=0.5,above=5mm]{5mm};
+	%	\draw [red](root.south)--++(-90:15mm);% 红色线的长度是 level distance=15mm
+	\end{tikzpicture}\vspace{1cm}
+	\section{}
+	% 对比下面的图形
+	\begin{tikzpicture}
+		[	
+		level distance=15mm, 
+		sibling distance=15mm,
+		growth parent anchor=south,%本选项影响层间距的计算方式
+		child anchor=north,
+		edge from parent/.style={draw,->,red},
+		edge from parent fork down,
+%		edge from parent path= {(\tikzparentnode.south)	--++(-90:1em) -| (\tikzchildnode)}
+		]
+			
+		{[every node/.style={draw}]
+			\node (root){root}
+			child {node {left}}
+			child {node {right}
+				child {node {child}}
+				child {node {child}}
+				};}
+		%	\draw [red](root.south)--++(-90:15mm);
+		\end{tikzpicture}\vspace{1cm}
+				
+	\section{}			
+	\begin{tikzpicture}
+		[every child node/.style={draw=purple,
+			rectangle,
+			rounded corners,
+			text=red,
+			anchor=west,
+			},
+%		execute at end picture={\draw[yellow] ($(current bounding box.south west)+(-1,-1)$) rectangle ($(current bounding box.north east)+(1,1)$);},
+		edge from parent/.style={draw,cyan},
+	%	edge from parent fork right, 需trees库
+		edge from parent path={(\tikzparentnode.east)--++(0:1em)|-(\tikzchildnode.west)},
+		growth parent anchor=east,%本选项影响层间距的计算方式
+		level distance=2em,
+		sibling distance=2.5em,
+		grow=right]
+		
+%	\def\parentanchor{.east}
+%	\def\childanchor{.west}
+	\node[text width=1em,font=\linespread{.8}\selectfont,draw=blue,text=green,inner xsep=5pt] (a){常用方法}
+		child {node {可以通过相反向量，把向量减法的运算转化为加法运算}}
+		child{node{运用向量加法的三角形法则，此时要注意两个向量要有共同的起点}}
+		child{node{引入点$O$，逆用向量加法的三角形法则，将各向量起点统一}};
+	
+	
+\end{tikzpicture}\vspace{1cm}
+	\section{}
+	\begin{tikzpicture}[
+		growth parent anchor=east,%本选项影响层间距的计算方式
+		every child node/.style={anchor=west},
+		level distance=1em,
+		sibling distance=1em,grow'=right]
+		
+		\def\tikzparentanchor{.east}
+		\def\tikzchildanchor{.west}
+		\node (start) [draw,shape=ellipse] {start}
+		child {node[xshift=2em,above=3em of start,shape=circle,draw=black,] (end){end} edge from parent[draw=none]
+		child{node{a}}
+		child{node{important}
+				child{node(c) {c}}
+				child{node {d}}
+		}};
+		\draw (start.west) .. controls +(-1,0) and +(-2,0) .. (end.west);
+	%	\draw[red] (start) to[out=180,in=90] (c);
+	%	\draw (start) to[out=180,in=180] (end) ;
+		\foreach \angle in {-90, -80, ..., 90}
+		\draw (node cs:name=start,angle=\angle)
+		.. controls +(\angle:1cm) and +(-1,0) .. (2.5,0);
+	\end{tikzpicture}\vspace{1cm}
+	\section{}
+	\begin{tikzpicture}[draw=cyan,>={Stealth[length=5pt,width=3pt]}]
+		\begin{scope}[every node/.style={draw},]
+			\node (a) {直线与直线平行};
+			\node[right=6em of a] (b) {直线与平面平行};
+			\node[right=6em of b ] (c) {平面与平面平行};
+			\node[below=7em of a] (d) {直线与直线垂直};
+			\node[right=6em of d] (e) {直线与平面垂直};
+			\node[right=6em of e ] (f) {平面与平面垂直};
+		\end{scope}
+		\draw[->] (a.5)--(b.175)node[above,pos=.5]{判定};%这里的属性是路径属性，pos=.5表示路径中点
+		\draw[<-] (a.-5)--node[below]{性质}(b.-175);
+		\draw[->] (b.5)--node[above]{判定}(c.175);
+		\draw[<-] (b.-5)--(c.185);		
+		\draw[->] (c.south)--++(0em,-1.5em)-|node[pos=0.25,below]{性质}(a.south);
+
+		\draw[->] ([yshift=.5em]d.east)--node[above]{判定}([yshift=.5em]e.west);
+		\draw[<-] ([yshift=-.5em]d.east)--([yshift=-.5em]e.west);
+		\draw[->] ([yshift=.5em]e.east)--node[above]{判定}([yshift=.5em]f.west);
+		\draw[<-] ([yshift=-.5em]e.east)--node[below]{性质}([yshift=-.5em]f.west);
+		\draw[->] (e.north)--++(0em,2em)-|node[pos=.25,above]{性质}([xshift=-1em]a.south);
+	\end{tikzpicture}	\vspace{1cm}
+	
+	
+		\begin{tikzpicture}
+		[my edge/.style={edge from parent path={(\tikzparentnode.east) -- ++(0:2em) |- (\tikzchildnode.west)}},	
+		]
+		
+		\node(root) {root}
+		child[grow=90,level distance=3cm,]
+		{node {A}[grow=0, level distance=5em,]
+			child{ edge from parent[my edge]}
+			child {edge from parent[my edge]}
+			child {edge from parent[my edge]}}
+		child[grow=0,level distance=3cm]{node {B}
+			[level distance=5em]edge from parent[my edge]
+			child{}
+			child{node{M}}
+			child{node{N}} }
+		child[grow=-90,level distance=4cm]{node{C}
+			[grow=0,level distance=5em]
+			child[anchor=west]{node{AA}edge from parent[my edge]}  
+			child[anchor=west]{node{BBB}edge from parent[my edge]} };
+	\end{tikzpicture}
+	
+	
+	\begin{tikzpicture}[every node/.style={draw=cyan},
+		my edge/.style={edge from parent path={(\tikzparentnode.east) -- ++(0:2em) |- (\tikzchildnode.west)}},
+		every child/.style={anchor=west},
+		]
+		
+		\node (shulie) {数列}
+		[grow'=0,sibling distance=3em,level distance=5em,draw=cyan,
+		]
+		
+		child {node(gainian){概念}edge from parent[my edge]}
+		child[yshift=-3em] {node(biaoshi) {表示}edge from parent[my edge]
+			child {node(biaoge) {表格}}
+			child {node (tuxiang) {图像}}
+			child {node (tongxiang) {通项公式}}
+			child {node (ditui) {递推公式}}}
+		%					
+		child[,grow=-90,level distance=16em,anchor=center] {node (teshu)  {特殊数列}	[grow'=0,level distance=6em,yshift=2em]	
+			child{node(dengcha) {等差数列}edge from parent[my edge]		
+				child{node (gn) {概念}}		
+				child{node (bs) {表示}
+					child{node(txgs) {通项公式} 
+						child{node(yy) {应用}}}}		
+				child{node (qn) {前$n$项和公式}}}
+			child[my edge,yshift=-2em]{node(dengbi) {等比数列}}
+			%						
+			child[grow=-90,anchor=center,level distance=8em]
+			{node(guina){数学归纳法}
+				[grow=0,level distance=6em]
+				child{node(jiben){基本原理}edge from parent[my edge]}
+				child{node(jiandan){简单应用}edge from parent[my edge]}}};
+	\end{tikzpicture}
+	
+	
+	
+	\begin{tikzpicture}[grow'=right,sibling distance=3em,level distance=5em,draw=cyan,
+		>=Stealth,
+		every node/.style={draw=cyan},
+		every child node/.style={anchor=west,draw=cyan},
+		edge from parent/.style={draw=cyan},
+		my edge/.style=
+		{edge from parent path= {(\tikzparentnode.east)	..controls +(.5,0) and +(-.5,0) .. (\tikzchildnode.west)},blue},
+		edge from parent path= {(\tikzparentnode.east)	--++(0:2em) |- (\tikzchildnode)}
+		]
+	
+		\node (shulie) {数列}
+		child {node(gainian){概念}}
+		child {node(biaoshi) {表示}
+			child {node(biaoge) {表格}}
+			child {node (tuxiang) {图像}}
+			child {node (tongxiang) {通项公式}}
+			child {node (ditui) {递推公式}}
+			edge from parent[my edge,red]%放在最后时，对下一级child无效。
+		};
+		
+		\node[below=15em of shulie] (teshu)  {特殊数列}		
+		child[yshift=1em]{node(dengcha) {等差数列}		
+			child[yshift=-1em]{node (gn) {概念}}		
+			child[yshift=-2.5em]{node (bs) {表示}
+				child{node(txgs) {通项公式} edge from parent[draw=red]
+					child[yshift=-2em]{node(yy) {应用}}}}		
+			child[yshift=-4em]{node (qn) {前$n$项和公式}}
+		}
+		child[yshift=-2em]{node(dengbi) {等比数列}};	
+		\node[above=3em of dengcha,dashed](yici) {一次函数};
+		\node[below=3em of dengbi,dashed](zhishu) {指数函数};
+		\draw (dengcha.east) -- ++(0:2em) |-(dengbi);
+		\draw[<->,dashed] (yici) -- (dengcha);
+		\draw[<->,dashed] (zhishu) -- (dengbi);
+		\draw[<->] (dengcha) --node[left,draw=none]{类比} (dengbi);
+		\draw (txgs.east) -- ++(2em,0em) |- (qn.east);
+		
+		\node[below=11em of teshu] (guina) {数学归纳法}
+		child[xshift=1em]{node(jiben) {基本原理}}
+		child[xshift=1em]{node(jiandan) {简单应用}};
+		\draw [->](shulie) -- node[left,draw=none] {特殊化} (teshu);
+		\draw [->](guina) -- (teshu);
+	\end{tikzpicture}
+\section{}
+	\tikz{
+		\node (x) [draw] {\Large Text};
+		\fill [green](x) +(1,0) circle (2pt);
+		%使用了相对坐标：从node x 的中心算起向右1cm的点为圆心。
+		\fill [red](x.north) +(1,0) circle (2pt);
+	} 	\vspace{1cm}
+	\section{}
+	\begin{tikzpicture}
+		\draw [help lines] (0,0) grid (3,3);
+		\node (A) at (0,0) {A};
+		\node (B) at (0,2) {B};
+		\node (C) at (A -| 2,2) {C};
+		\draw (A) -- (B) ;
+		\draw (A) -- (C);
+		\node at ({{$(A)!.5!(B)$} -| {$(A)!.5!(C)$}} |- B -| C) {D};
+%		\draw[red] (A)--(A |- 1,3 -| {2,0 -| 3,0});
+	\end{tikzpicture}\vspace{1cm}
+	
+	\section{}
+	$\backslash$usetikzlibrary\{intersections\}\quad 载入交点库
+	
+	计算两个路径交点的一般步骤是：在创建这两个路径时用选项 name path 给路径命名，然后再开
+	启一个路径或环境并使用选项 name intersections 计算交点。
+	
+	\textcolor{blue}{name path=$\langle$name$\rangle$} \quad 对路径命名
+	
+	\textcolor{blue}{name intersections=\{$\langle$options$\rangle$\}} \quad 创建路径的交点。
+	
+	\textcolor{purple}{of=$\langle$name path 1$\rangle$ and  $\langle$name path 2$\rangle$}\quad 这个选项指定针对哪两条路径计算其交点。
+	
+	\textcolor{purple}{name=$\langle$prefix$\rangle$} \quad 修改交点名称前缀
+	
+	\textcolor{purple}{total=$\langle$macro$\rangle$} \quad 交点个数总数储存在这个宏里
+	
+	\textcolor{purple}{by=\{$\langle$comma-separated list$\rangle$\}} \quad 交点别名(逗号分隔列表)
+	
+	\textcolor{purple}{sort by=$\langle$path name$\rangle$} \quad 按路径走向将交点排序，顺序命名。
+	
+	后面的5个都是intersection的option.
+	
+	\begin{tikzpicture}
+		\draw [name path=aaa] (0,0)--
+		(1,0) node[name path=aaa,circle,minimum size=2cm,draw]{}
+		--(0,1);
+		\draw [name path=bbb] (0,-1)--(1,1.5);
+		\fill [name intersections={of=aaa and bbb,name=i,total=\t}]
+		\foreach \s in {1,...,\t}
+		{(i-\s) circle (2pt) node [above] {\footnotesize\s}};
+	\end{tikzpicture}\vspace{1cm}
+	\section{}
+	\begin{tikzpicture}
+		\clip (-2,-2) rectangle (2,2);
+		\draw [name path=curve 1]
+		(-2,-1) .. controls (8,-1) and (-8,1) .. (2,1);
+		\draw [name path=curve 2]
+		(-1,-2) .. controls (-1,8) and (1,-8) .. (1,2);
+		\fill [name intersections={of=curve 1 and curve 2, name=i, total=
+			\t,sort by= curve 1},red, opacity=0.5, every node/.style={above left, black,
+			opacity=1}]	
+		\foreach \s in {1,...,\t}
+		{(i-\s) circle (2pt) node {\footnotesize\s}};
+		\fill[green] (-2,-2) circle (4pt);
+		\fill[green] (2,2) circle (4pt);
+	\end{tikzpicture}\vspace{1cm}
+	
+	
+	\section{使用剪切路径}
+	% ..controls ..创建三次曲线。
+	\begin{tikzpicture}
+		\clip (-2.2,-2.2) rectangle (2.2,2.2);
+		
+		\draw[->] (-2,0) -- (2,0)node[below]{$x$};
+		\draw[->] (0,-2) -- (0,2)node[below right ]{$y$};
+		\draw[thick,red,name path=curve 1] (-2,-1) .. controls (10,-1) and (-10,1) ..(2,1);
+		\draw[thick,blue,name path=curve 2] (-1,-2) .. controls (-1,8) and (1,-8) ..(1,2);
+		%\fill[name intersections={of=curve 1 and curve 2,name=i,total=\t},green] \foreach \s in {1,2,...,\t} {(i-\s) circle (2pt) node[above left] {\s}};
+	
+		%name= 指示交点的名称，by=指示交点的别名,列表项的个数要不多于交点个数 ，total=⟨macro⟩	
+		%这个选项会创建宏 ⟨macro⟩，并把交点的总个数保存在 ⟨macro⟩ 中。
+		
+		\fill[name intersections={of=curve 1 and curve 2,by={1,2,...,8},sort by=curve 1},green]\foreach \s in {1,2,...,8} {(\s) circle(2pt)node[above left]{\color{purple}$\s$}} ;
+	\end{tikzpicture}
+	
+	\section{}
+	
+	\begin{desc}
+		|<coordinate>!<number>!<angle>:<second coordinate>|\\
+		|<coordinate>!<dimension>!<angle>:<second coordinate> |\\
+		|<coordinate>!<projection coordinate>!<angle>:<second coordinate> |
+	\end{desc}
+	比例--角度定点句法  \qquad 距离—角度定点句法 \qquad 正射影—角度定点句法
+	
+	\begin{tikzpicture}
+		\coordinate[label=left:A] (A) at (0,0);
+		\coordinate [label=right:B](B) at (3,0);
+		\coordinate[label=above:C] (C) at  (2,3);
+		\draw[red] (A) -- (B) --(C) -- cycle;
+		\coordinate[label=-90:D] (D) at ($(A)!(C)!(B)$);
+		\draw [blue,name path= line 1] (D) -- (C);
+		\draw [blue] ($(D)!5pt!(B)$)--($(D)!5pt!(B)!5pt!90:(B)$) -- ([turn]90:5pt);
+		
+		\coordinate [label= above left:E](E) at ($(A)!0.3!(C)$);
+		\coordinate [label= below right:F](F) at ($(B)!.7!(C)$);
+		\draw[name path=line 2] ($(E)!-0.4!(F)$) -- ($(E)!1.4!(F)$);
+		\fill [name intersections={of=line 1 and line 2,name=i},red] (i-1)node[left,blue]{G} circle(2pt);
+	\end{tikzpicture})
+
+	\begin{tikzpicture}
+		\path 
+			(0,0) coordinate[label=left:A] (A) 
+			(1,1) coordinate[label=right:$B$](B);
+		\draw (A) -- (B);
+	\end{tikzpicture}
+	
+	
+\printindex
+\end{document}

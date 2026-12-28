@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{ctex}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage[margin=2.5cm,a4paper]{geometry}
+
+\tikzset{
+	every pin/.style={
+%		fill=yellow!50!white,rectangle,
+%		rounded corners=3pt,
+%		font=\small,
+		pin edge={white},
+		pin distance=-3pt,
+		opacity=0.9,scale=0.6},
+	small dot/.style={fill=black,circle,scale=0.2},
+}
+
+\pgfplotsset{width=4.5cm,height=6cm,}
+\pgfplotsset{every axis/.style={
+	xlabel =$x$,
+	ylabel=$y$,
+	axis lines=center,
+	no markers,
+	ymin=-9.9,ymax=9.9,
+	xmin=-3.2,xmax=3.2,
+	ytick=\empty,	%y轴无刻度
+	xtick={-2,1,2,3}, %\empty|data|{⟨coordinate list⟩}
+	xticklabel style={font={\small\itshape},red!70!black},%x轴刻度标签样式
+	xtick align=inside,  %inside|center|outside
+	%xtick pos=, %=lower|upper|bottom|top|left|right|both,This option is only useful for boxed axes.
+	xtick=\empty,
+	xtick style={color=green,thick,},%刻度线样式
+	tickwidth=2pt, %设置刻度线长度 同 major tick length={⟨dimension⟩}
+	%subtickwidth={⟨dimension⟩}，		
+	%xlabel style={red,xshift=5pt}, %x轴标签样式
+	%		width=5cm,	%图片宽度
+	%		height=6cm,	%图片高度
+	%		legend entries={$y=x^2$},  %加入图例
+	%		legend pos=outer north east,		%图例位置
+}}
+\begin{document}
+
+
+
+
+%绘制函数图 \addplot {};
+\begin{tikzpicture}
+	\begin{axis}
+		\addplot+[domain=-3:3] {x^3};
+		\draw[dashed] (-2,0) |- (0,-8);	%|-也可用于\addplot 中
+		\node[small dot,at={(-2,-8)},pin=-60:${(-2,-8)}$]{};
+		\node[small dot,pin=-60:$O$] at (0,0) {};	
+	\end{axis}	
+\end{tikzpicture}	
+\begin{tikzpicture}
+	\begin{axis}[ymin=-2]
+		\addplot+[domain=-3:3] {x^2};
+				\draw[dashed] (-2,0) |- (0,4);	%|-也可用于\addplot 中
+				\node[small dot,at={(-2,4)},pin=60:${(-2,4)}$]{};
+		\node[small dot,pin=-60:$O$] at (0,0) {};		
+	\end{axis}	
+\end{tikzpicture}	
+\begin{tikzpicture}
+	\begin{axis}[xmin=-0.5,ymin=-2,ymax=4,samples=80]
+		\addplot+[domain=0:5] {sqrt(x)};
+		%		\draw[dashed] (-2,0) |- (0,4);	%|-也可用于\addplot 中
+		%		\node[small dot,at={(-2,4)},pin=60:${(-2,4)}$]{};
+		\node[small dot,pin=-60:$O$] at (0,0) {};		
+	\end{axis}	
+\end{tikzpicture}	
+\begin{tikzpicture}
+	\begin{axis}[xlabel style={yshift=-13,xshift=3pt},]
+		\addplot+[domain=-3:-0.01] {1/x};
+		\addplot+[domain=-3:-0.01,rotate around={180:(0,0)},blue] {1/x};
+		%		\draw[dashed] (-2,0) |- (0,4);	%|-也可用于\addplot 中
+		%		\node[small dot,at={(-2,4)},pin=60:${(-2,4)}$]{};
+		\node[small dot,pin=-60:$O$] at (0,0) {};
+	%	\addplot[domain=0.01:3,red] {1/x};		
+	\end{axis}	
+\end{tikzpicture}	
+
+
+
+\end{document}

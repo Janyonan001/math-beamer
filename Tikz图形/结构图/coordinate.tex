@@ -1,0 +1,654 @@
+\documentclass{article}
+\usepackage{ctex}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{tikz}
+\usetikzlibrary {angles,calc,quotes,backgrounds,intersections,arrows.meta,}
+\begin{document}
+\number`\w \count255=\catcode `\#,\the\count255
+
+\setbox0=\hbox{aa} \copy0\setbox1=\hbox{\copy0 \hskip-\wd0}
+/\box1/
+
+\setbox0=\hbox{m} {\wd0=-50pt} ab \hbox spread 5cm {cdefg}
+
+\section{}
+\begin{tikzpicture}[angle radius=.75cm]
+
+\node (A) at (-2,0)     [red,left]   {$A$};
+\node (B) at ( 3,.5)    [red,right]  {$B$};
+\node (C) at (-2,2)     [blue,left]  {$C$};
+\node (D) at ( 3,2.5)   [blue,right] {$D$};
+\node (E) at (60:-5mm)  [below]      {$E$};
+\node (F) at (60:3.5cm) [above]      {$F$};
+
+\coordinate (X) at (intersection cs:first line={(A)--(B)}, second line={(E)--(F)});
+\coordinate (Y) at (intersection cs:first line={(C)--(D)}, second line={(E)--(F)});
+
+\path
+(A) edge [red, line width=3pt]  (B)
+(C) edge [blue, thick] (D)
+(E) edge [thick]       (F)
+
+pic ["$\alpha$", draw, fill=yellow]   {angle = F--X--A}
+pic ["$\beta$",  draw, fill=green!30] {angle = B--X--F}
+pic ["$\gamma$", draw, fill=yellow]   {angle = E--Y--D}
+pic ["$\delta$", draw, fill=green!30] {angle = C--Y--E};
+
+\node at ($ (D)!.5!(B) $) [right=1cm,text width=6cm,rounded corners,fill=red!20,inner sep=1ex]
+{
+When we assume that $\color{red}AB$ and $\color{blue}CD$ are
+parallel, i.\,e., ${\color{red}AB} \mathbin{\|} \color{blue}CD$,
+then $\alpha = \gamma$ and $\beta = \delta$.
+};
+
+
+
+\end{tikzpicture}
+
+\section{}
+
+$\backslash$coordinate[$\langle$option$\rangle$] ($\langle$name$\rangle$) at ($\langle$coordinate$\rangle$);
+
+这里option可以给个label等选项。
+
+\begin{tikzpicture}
+\coordinate[label=90:A] (A) at (-2,0) ;
+\coordinate (B) at (3,0.5) ;
+\coordinate (C) at (-2,2) ;
+\coordinate (D) at (3,2.5) ;
+\coordinate (E) at (60:-5mm) ;
+\coordinate (F) at (60:3.5cm) ;
+\coordinate (X) at (intersection cs:first line={(A)--(B)},second line ={(E)--(F)});
+\coordinate (Y) at (intersection cs:first line={(C)--(D)}, second line={(E)--(F)});
+
+
+\path[draw=green] 
+(A)node [left] {$A$} -- (B)node [right] {$B$}
+(C)node [left] {$C$} -- (D)node [right] {$D$}
+(E)node [below] {$E$} -- (F)node [above] {$F$}
+pic ["$\alpha$", draw, fill=yellow]   {angle = F--X--A}
+pic ["$\beta$",  draw, fill=green!30] {angle = B--X--F}
+pic ["$\gamma$", draw, fill=yellow]   {angle = E--Y--D}
+pic ["$\delta$", draw, fill=green!30] {angle = C--Y--E};
+\end{tikzpicture}
+
+
+\section{}
+
+\usetikzlibrary {arrows.meta,trees}
+\begin{tikzpicture}
+[edge from parent fork down, sibling distance=15mm, level distance=15mm,
+every node/.style={fill=red!30,rounded corners,font=\fontsize{18}{20}\selectfont},
+edge from parent/.style={red,-{Circle[open]},thick,draw}]
+\node {root}
+child {node {left}}
+child {node {right}
+	child {node {child}}
+	child {node {child}}
+};
+\end{tikzpicture}
+
+
+\section{}
+
+图层操作：
+
+\begin{tikzpicture}[execute at end picture=%
+{
+	\begin{pgfonlayer}{background}
+		\path[fill=blue!20,rounded corners]
+		($(current bounding box.south west)+(-0.5,-0.5)$) rectangle
+		($(current bounding box.north east)+(0.5,0.5)$);
+	\end{pgfonlayer}
+}
+,parent anchor=east,child anchor=west,grow=east,
+sibling distance=15mm, level distance=15mm,
+every node/.style={ball color=red,circle,text=white},
+edge from parent/.style={draw,dashed,thick,red}]
+\node {root}
+child {node {left}}
+child {node {right}
+	child {node {child}}
+	child {node {child}}
+};
+\end{tikzpicture}
+
+
+\section{}
+
+\tikz{
+\coordinate["$A$"] (A) at (2,2);
+\coordinate["$B$" below] (B) at (0,0);
+\coordinate["$C$" below] (C) at (3,0);
+\draw (A) -- (B) -- (C) -- cycle;
+\path
+let \p1 =($(A)-(B)$), \p2 =($(A)-(C)$),
+\n1 = {veclen(\x1,\y1)}, \n2 = {veclen(\x2,\y2)}
+in coordinate ["$D$" below]
+(D) at ($ (B)!scalar(\n1/(\n1+\n2))!(C) $);
+\draw (A) -- (D);
+}
+
+\section{}
+
+
+\begin{tikzpicture}
+	\draw [name path=p1] (0,0) ellipse (2 and 1);
+	\draw [name path=p2] (2,-1) ellipse (2 and 1);
+	\path [name intersections={of=p1 and p2,by={A,B}}];
+	\coordinate[label=90:A'] (A') at($(A)-(2,-1)$);
+	\coordinate[label=180:B'] (B') at($(B)-(2,-1)$);
+	\draw [red,line width=2pt]
+	let \p1=(A), \p2=(B)
+	in
+	(A) arc [start angle={atan(\y1/\x1)}, end angle={atan(\y2/\x2)+180},
+	x radius=2cm, y radius=1cm];
+	
+	\draw [cyan,line width=2pt]
+	let \p1=(A), \p2=(B)
+	in
+	(A) arc [start angle={atan(\y1/\x1)}, end angle={-atan(\y2/\x2)},
+	x radius=2cm, y radius=1cm];
+	\draw [green,line width=2pt]
+	let \p1=(A'), \p2=(B')
+	in
+	(A) arc [start angle={atan2(\y1,\x1)}, end angle={-atan2(\y2,\x2)},
+	x radius=2cm, y radius=1cm];
+	
+	\draw [orange,line width=2pt]
+	let \p1=(A'), \p2=(B')
+	in
+	(A) arc [start angle={atan2(\y1,\x1)}, end angle={atan2(\y2,\x2)},
+	x radius=2cm, y radius=1cm];
+	
+	\end{tikzpicture}
+	
+	
+		\section{}
+		
+	\begin{tikzpicture}
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+		
+			\draw (-1.5,0) -- (2.8,0)node[below]{$x$};
+			\draw (0,-2.8) -- (0,1.3)node[right]{$y$};
+			\node [below left] at (0,0) {$O$};
+		\end{scope}
+		\fill (0.5,-1) circle (1.5pt)node[above left=-2pt]{$A$};
+		\draw [blue,thick](0.5,-1) circle (1.5cm);
+		\fill ($(0.5,-1)!1.5cm!-15:(2,-1)$) coordinate (a) circle(1.5pt)node[right]{$M$};
+		\draw (0.5,-1) -- (a)node[pos=0.5,sloped,above] {$r$};
+		
+	\end{tikzpicture}
+	
+		\section{}
+		
+	\begin{tikzpicture}
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+			
+			\draw (-1.5,0) -- (2.8,0)node[below]{$x$};
+			\draw (0,-2.8) -- (0,1.3)node[right]{$y$};
+			\node [below right] at (0,0) {$O$};
+		\end{scope}
+		\fill (0.5,-1) circle (1.5pt)node[below right=-2pt]{$A$};
+		\draw [blue,thick](0.5,-1) circle (1.5cm);
+		\fill ($(0.5,-1)!1.5cm!-15:(2,-1)$) coordinate (a) circle(1.5pt)node[right]{$M_1$};
+		\fill ($(0.5,-1)!1.2cm!150:(2,-1)$) coordinate (a) circle(1.5pt)node[below]{$M_2$};
+		
+	\end{tikzpicture}
+	
+		\section{}
+		
+	\begin{tikzpicture}[scale=.3,thick]
+		
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+			\draw (-8.5,0) -- (6,0)node[below] {$x$};
+			\draw (0,-8.5) -- (0,5)node[left] {$y$};
+			\node[below left=-2pt] at (0,0) {$O$};
+		\end{scope}
+		\coordinate [label=below:$C$] (C) at (-3,-2);
+		\draw [blue](C) circle(5cm);
+		\coordinate[label=right:$A$] (A) at (1,1);
+		\coordinate[label=right:$B$] (B) at (2,-2);
+		\coordinate (D) at ($(A)!.5!(B)$);
+		\draw [red] (A) -- (B);
+		\draw [red] ($(C)!-.5!(D)$) -- ($(C)!1.5!(D)$)node[above right=-3pt]{$l'$};
+		\node [below left=-4pt,yshift=-2pt] at (D) {$D$};
+		\draw[red] ($(C)!-.8!(2,3)$) -- ($(C)!1!(2,3)$)node[right]{$l$};
+		\fill[blue] (C) circle (2pt);
+	\end{tikzpicture}
+	\hspace{3em}
+	\begin{tikzpicture}[scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+			\draw (-3.5,0) -- (4.5,0) node[below] {$x$};
+			\draw (0,-2.5) -- (0,3.5) node[right] {$y$};
+			\node[below left=-3pt] at (0,0) {$O$};
+		\end{scope}
+		\draw (-1,0) circle (2cm)[cyan,thick];
+		\fill (4,3)coordinate (B) circle (2pt)node[above]  {$B$};
+		\coordinate [label=-90:$A$] (A) at ($(-1,0)+(50:2)$);
+		\fill (A) circle (2pt);
+		\draw (A) -- (B);
+		\fill ($(A)!0.5!(B)$)  circle (2pt)node [above] {$M$};
+		\draw [red,dashed](1.5,1.5) circle (1);
+	\end{tikzpicture}
+	
+		\section{}
+		
+		\begin{tikzpicture}[x=.7cm,y=.7cm]
+			\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+				\draw (-3.5,0) -- (4,0) node[below] {$x$};
+				\draw (0,-3) -- (0,4) node[left] {$y$};
+				\path (0,0) node[below left=-2pt]  {$O$} node[above right=-2pt] {$E$};
+			\end{scope}
+			\draw [blue,thick] (0,3/8) circle ({3*sqrt(65)/8});
+			\draw (-3,0) -- (-1.5,3) -- (1.5,3) -- (3,0)[red,thick];
+			\path (-3,0) node[below left=-2pt] {$A$}
+			(-1.5,3) node [above] {$D$}
+			(1.5,3) node [above] {$C$}
+			(3,0) node [below right=-2pt] {$B$};
+		\end{tikzpicture}
+		\hspace{2cm}
+	\begin{tikzpicture}[scale=1.5]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+			\draw (-1.5,0) -- (2.5,0) node[below] {$x$};
+			\draw (0,-1.5) -- (0,2.5) node [left] {$y$};
+			\path (0,0) node [below left=-2pt] {$O$};
+		\end{scope}
+		\draw [blue,thick](0,0) circle [radius=1cm];
+		\path (2,1) coordinate [label=above:$P$];
+		\draw[red,thick] (-1.2,1) -- (2.4,1) (0.2,-1.4) -- (2.2,3.8/3);
+	\end{tikzpicture}
+	
+		\begin{tikzpicture}
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick]
+			\draw (-1.5,0) -- (2.5,0) node[below] {$x$};
+			\draw (0,-1.5) -- (0,2.5) node [left] {$y$};
+			\path (0,0) node [below left=-2pt] {$O$};
+		\end{scope}
+		\node [circle,draw=blue,thick,minimum size=2cm] (o) at(0,0)   {} ;
+		\path (2,1) coordinate [label=above:$P$] (P);
+		\coordinate (E) at (tangent cs:node=o,point={(P)},solution=1);
+		\coordinate (F) at (tangent cs:node=o,point={(P)},solution=2);
+		\draw[red,thick] ($(P)!-0.2!(E)$) -- ($(P)!1.5!(E)$) ($(P)!-0.3!(F)$) -- ($(P)!1.5!(F)$);
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick]
+		\coordinate[label=below:$A$] (A) at (-2,1);
+			\draw [draw=red](-2,1) arc(135:45:6)coordinate [label=below:$B$](B);
+			\draw[black](B) -- (A);
+			\path ($(A)!1/5!(B)$) coordinate [label=below:$A_1$] (A1) ;
+			\path ($(A)!2/5!(B)$) coordinate [label=below:$A_2$] (A2);
+			\path ($(A)!3/5!(B)$) coordinate [label=below:$A_3$] (A3); 
+			\path ($(A)!4/5!(B)$) coordinate [label=below:$A_4$] (A4);
+			\path ($(A)!1/2!(B)$) coordinate [label=below:$O$] (O);
+			\draw \foreach \s in {A1,A2,A3,A4} { (\s)-- +(0,.2)};
+			
+			\path [name path=curve](A) arc (135:90:6) coordinate[label=above:$P$] (P);
+			\draw[magenta] (O) -- (P);
+			\path[name path=line] (A2) -- +(0,3);
+			\path[name intersections={of=curve and line,by=p}];
+			\draw [magenta](A2) -- (p)node[above]{\textcolor{black}{$P_2$}};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick]
+		\coordinate[label=below:$A$] (A) at (-2,1);
+		\draw [draw=red](-2,1) arc(135:45:6)coordinate [label=below:$B$](B);
+		\draw[black](B) -- (A);
+		\path ($(A)!1/5!(B)$) coordinate [label=below:$A_1$] (A1) ;
+		\path ($(A)!2/5!(B)$) coordinate [label=below:$A_2$] (A2);
+		\path ($(A)!3/5!(B)$) coordinate [label=below:$A_3$] (A3); 
+		\path ($(A)!4/5!(B)$) coordinate [label=below:$A_4$] (A4);
+		\path ($(A)!1/2!(B)$) coordinate [label=below right:$O$] (O);
+		\draw \foreach \s in {A1,A2,A3,A4} { (\s)-- +(0,.2)};
+		
+		\path [name path=curve](A) arc (135:90:6) coordinate[label=above right:$P$] (P);
+		\draw[magenta] (O) -- (P);
+		\path[name path=line] (A2) -- +(0,3);
+		\path[name intersections={of=curve and line,by=p}];
+		\draw [magenta](A2) -- (p)node[above]{\textcolor{black}{$P_2$}};
+		\draw [-{Stealth[length=10pt,width=3pt,inset=2pt]}] ($(A)!-0.1!(B)$) --($(A)!1.1!(B)$)node[below] {$x$};
+		\draw [-{Stealth[length=10pt,width=3pt,inset=2pt]}] ($(O)!-0.5!(P)$) --($(O)!1.5!(P)$)node[left] {$y$};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[thick,scale=.8]
+		\coordinate [label=left:$A$] (A) at (0,0); 
+		\coordinate[label=right:$B$](B) at (3.2,0);
+		\path[name path=rad] (B) circle (3.7cm);
+		\path[name path=line] (A) -- +(45:6cm);
+		\path[name intersections={of=rad and line,by=C}](C) node[above]{$C$};
+		\draw [draw=red](A) -- (B) -- (C) --cycle ;
+			\draw (A) circle (2cm);
+			\draw (B) circle (1.2cm);
+			\draw (C) circle (2.5cm);
+	\end{tikzpicture}
+	\begin{tikzpicture}[x=0.4cm,y=0.4cm,thick]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+			\draw (-6.5,0) -- (6,0)node[below]{$x$};
+			\draw (0,-9.5) -- (0,6) node [left] {$y$};
+			\node[below left=-1pt] at (0,0) {$O$};
+		\end{scope}
+		\draw[blue,name path=cir1] (-1,-4) circle(5)node[below left] {$C_1$}; 
+		\fill[blue] (-1,-4) circle(1.5pt);
+		\draw[red,name path=cir2] (2,2) circle({sqrt(10)})node[above right] {$C_2$};
+		\fill[red] (2,2) circle(1.5pt);
+		\path[name intersections={of=cir1 and cir2,by={B,A}}] (B) node[ right=3pt] {$B$} (A) node [above left] {$A$};
+	\end{tikzpicture}
+	
+	\begin{tikzpicture}[x=0.4cm,y=0.4cm,thick]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+			\draw (-3,0) -- (13,0)node[below]{$x$};
+			\draw (0,-6) -- (0,7) node [left] {$y$};
+			\node[below left=-1pt] at (0,0) {$O$};
+		\end{scope}
+		\draw (0,0) circle (2);
+		\fill (6,0) circle (1.5pt)node[above] {$P$};
+		\draw[blue,dashed] (6,0) circle ({4*sqrt(2)}) ;
+		\coordinate[label=below left:$A$] (A) at (-2,0) ;
+		\coordinate[label=below right:$B$] (B) at (2,0) ;
+		\coordinate[label=above:$M$] (M) at ($(6,0)+(100:{4*sqrt(2)})$);
+		\draw [red](-2,0) -- (M) -- (2,0);
+	\end{tikzpicture}
+		\begin{tikzpicture}[x=0.8cm,y=0.8cm,thick]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=3pt]}]
+			\draw (-4,0) -- (4,0)node[below]{$x$};
+			\draw (0,-4) -- (0,4) node [left] {$y$};
+			\node[below left=-1pt] at (0,0) {$O$};
+		\end{scope}
+		\draw[name path=cir] (0,0) circle ({2*sqrt(2)});
+		\fill (-1,2) circle (1.5pt) node[below] {$P_0$};
+		\draw [blue,name path=line]($(-1,2)!-.3!(-45:4)$)--($(-1,2)!1.2!(-45:4)$);
+		\path [name intersections={of=cir and line,by={A,B}}] (A) node [above]{$A$} (B) node[below] {$B$};
+		\draw [red](-4,1/2) -- (2,3.5);
+	\end{tikzpicture}
+	
+		``veclen(x,y)''\quad 计算$\sqrt{x^2+y^2}$
+	
+	\begin{tikzpicture}[scale=2]
+		
+		\draw [->] (-3,0) -- (3,0) node [below left] {$x$};
+		\draw [->] (0,-3) -- (0,3) node [below left] {$y$};
+		\draw [help lines] (-3,-3) grid (3,3);
+		\clip (-3.1,-3.1) rectangle (3.1,3.1);
+		\draw [thick] (2,0) arc (0:360:2 and 1) node at (-2,-2) {$\frac{x^2}{4}+y^2=1$};
+		
+		\node (O) at (0,0) [below left] {$O$};
+		\fill (1,2)                circle (1pt) coordinate (P)  node [above right] {$P(1,2)$};
+		\fill ({-sqrt(3)*1cm},0cm) circle (1pt) coordinate (F1) node [below]       {$F_1$};
+		\fill ({sqrt(3)*1cm},0cm)  circle (1pt) coordinate (F2) node [below]       {$F_2$};
+		
+		\path let \p1=($(P)-(F2)$),\n1={veclen(\x1,\y1)}  %\p1表向量PF2,\n1表向量PF2的长度。
+		in [dotted,name path=cirP] (P) circle (\n1);
+		
+		\path [dotted,name path=cirF1] (F1) circle (4);
+		
+		\path [name intersections={of=cirP and cirF1,by={J1,J2}},dashed] (J1)--(F2) (J2)--(F2);
+		
+		\draw let \p1=(J1),\p2=(F2),\n1={\y2-\y1},\n2={\x2-\x1},\n3={atan{\n1/\n2}-90}
+		in [ultra thick,red] (P)--++(\n3:4cm);
+		
+		\draw let \p1=(J2),\p2=(F2),\n1={\y2-\y1},\n2={\x2-\x1},\n3={atan{\n1/\n2}-90}
+		in [ultra thick,red] (P)--++(\n3:3cm);
+		
+	\end{tikzpicture}
+	
+	\section{过一点作椭圆的切线}
+	
+	\begin{tikzpicture}[scale=2]
+		
+		\draw [->] (-3,0) -- (3,0) node [below left] {$x$};
+		\draw [->] (0,-3) -- (0,3) node [below left] {$y$};
+		%	\draw [help lines] (-3,-3) grid (3,3);
+		\clip (-3.1,-3.1) rectangle (3.1,3.1);
+		\draw [thick,name path=cir] (2,0) arc (0:360:2 and 1) node at (-2,-2) {$\frac{x^2}{4}+y^2=1$};
+		
+		\node (O) at (0,0) [below left] {$O$};
+		\fill (1,2)                circle (1pt) coordinate (P)  node [above right] {$P(1,2)$};
+		\fill ({-sqrt(3)*1cm},0cm) circle (1pt) coordinate (F1) node [below]       {$F_1$};
+		\fill ({sqrt(3)*1cm},0cm)  circle (1pt) coordinate (F2) node [below]       {$F_2$};
+		
+		\path let \p1=($(P)-(F2)$),\n1={veclen(\x1,\y1)}
+		in [dotted,name path=cirP] (P) circle (\n1);
+		
+		\path [dotted,name path=cirF1] (F1) circle (4);
+		
+		\path [name intersections={of=cirP and cirF1,by={J1,J2}},dashed] ;
+		
+		\path[name path=line1] (J1) -- (F1);
+		
+		\path [name path=line2] (J2) -- (F1);
+		
+		\path [name intersections={of=cir and line1,by=T1},draw=blue,line width=2pt] (P) -- (T1);
+		\path [name intersections={of=cir and line2,by={T2}},draw=blue,very thick] (P) -- (T2);
+	\end{tikzpicture}
+	\begin{tikzpicture}
+		\draw [thick,blue,name path=ellipse1] (0,0) ellipse (2 and 1);
+		\path [name path= line1](0,0) -- (150:3);
+		\path[name intersections={of=ellipse1 and line1,by=M}] (M) coordinate[label=above:$M$] ;
+		\path ({-sqrt(3)},0) -- ($({-sqrt(3)},0)!4cm!(M)$)coordinate (N) ;
+		\coordinate (P) at ($(N)!.5!({sqrt(3)},0)$);
+		\draw[red,thick] ($(M)!-1!(P)$) -- ($(M)!1.2!(P)$);
+	\end{tikzpicture}
+	
+	作平行线的方法。
+	\begin{tikzpicture}
+		\coordinate[label=below:$A$] (A) at (0,0);
+		\coordinate[label=below:$B$] (B) at (2,3);
+		\coordinate [label=below:$C$] (C) at (1,0.5);
+		\draw (A) -- (B);
+		\coordinate[label=above left:$D$] (D) at ($(A)!(C)!(B)$);
+		\draw (C) -- (D);
+		\path[thick,red,draw] 
+			let \p1=($(B)-(A)$), \n1={atan(\y1/\x1)} 
+		 	in  (C) --  +(\n1:2cm) coordinate (E)node [right]{$E$};
+		\coordinate[label=above left:$F$] (F) at ($(A)!(E)!(B)$);
+		\draw (E) -- (F);
+	\end{tikzpicture}
+	
+	过点$M(2,4)$向圆$(x-1)^2+(y+3)^2=1$引切线，求切线的方程。	
+\begin{tikzpicture}[draw=magenta,thick,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},line width=1pt,draw=blue]
+		\draw (-1,0) -- (4,0)node[below]{$x$};
+		\draw (0,-5) --(0,5) node[left] {$y$};
+		\node [below left=-2pt] at(0,0) {$O$};
+	\end{scope} 
+	\coordinate (C) at (1,-3); %圆心C的坐标。
+	\coordinate (M) at (2,4);
+	\draw [red,thick,name path =cir2] (C) circle (1cm);
+	\fill (2,4) circle(1.5pt)node[right] {$M$};
+	\path let \p1=($(M)-(C)$),\n1={veclen(\x1,\y1)}  %计算M到圆心的距离用\n1表示
+		in[name path=cir1] (2,4) circle (\n1);
+	\path[name intersections={of=cir1 and cir2,by={A,B}}] 
+		(A) node[right] {$A$}
+		(B) node[right] {$B$};
+	\draw ($(A)!-0.2!(2,4)$) -- ($(A)!1.1!(2,4)$) ;
+	\draw ($(B)!-0.2!(2,4)$) -- ($(B)!1.1!(2,4)$);
+\end{tikzpicture}
+
+
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-3.5,0) -- (4,0) node[below] {$x$};
+		\draw (0,-2.5) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=3,\n2=2,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}   %\n1=a,\n2=b,\n3=c.
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+		coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+		coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\path[name path=line1] (O) -- (60:3);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above]{$M$};
+	\draw[draw=cyan] (F1) -- (M) -- (F2);
+\end{tikzpicture}
+	\hspace{2cm}
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-2.5,0) -- (3,0) node[below] {$x$};
+		\draw (0,-3.5) -- (0,4) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=2,\n2=3,\n3={sqrt(pow(\n2,2)-pow(\n1,2))}
+		in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+		coordinate [label=right:$F_1$] (F1) at (0,{-\n3})
+		coordinate [label=right:$F_2$] (F2) at (0,{\n3});
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\path[name path=line1] (O) -- (140:3);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[left]{$M$};
+	\draw[draw=cyan,dashed] (F1) -- (M) -- (F2);
+\end{tikzpicture}
+		
+\begin{tikzpicture}[thick,magenta,scale=.8]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+	\draw (-3.5,0) -- (4,0) node[below] {$x$};
+	\draw (0,-2.5) -- (0,3) node[left] {$y$};
+	\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=3,\n2=2,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}
+	in	[name path=ellipse1,draw] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\path[name path=line1] (O) -- (90:3);
+	\fill [name intersections={of=ellipse1 and line1,by=P}] (P) circle(1.5pt)node[above right]{$P$};
+	\draw[draw=cyan] (F1) -- (P) -- (F2);
+\end{tikzpicture}	
+\begin{tikzpicture}[thick,magenta]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-3,0) -- (3,0) node[below] {$x$};
+		\draw (0,-3) -- (0,3) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=2,\n2=1,\n3={sqrt(pow(\n1,2)-pow(\n2,2))}
+	in	[name path=ellipse1,draw=red,dashed] (0,0) ellipse(\n1 and \n2)
+	coordinate [] (F1) at ({-\n3},0)
+	coordinate [] (F2) at (\n3,0);
+	\draw[blue,name path=cir1] (0,0) circle(2);
+	\coordinate[label=below:$D$] (D) at (.8,0);
+	\path[name path=line1] (D) -- +(90:2);
+	\path [name intersections={of= line1 and ellipse1,by=M}]coordinate[label={[label distance=-3pt]above right:$M$}] (M) at (M) ;
+	\path [name intersections={of= line1 and cir1,by=P},] coordinate[label={[label distance=-2pt]above right:$P$}] (P) at (P);
+	\draw (P) -- (D);
+	\draw ($(D)!2mm!(M)$) -- ($(D)!2mm!(M)!2mm!-90:(M)$) -- ([turn]-90:2mm);  %画直角符号
+\end{tikzpicture}		
+	
+\begin{tikzpicture}[thick,magenta,scale=.5]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+		\draw (-6,0) -- (6.5,0) node[below] {$x$};
+		\draw (0,-5) -- (0,5) node[left] {$y$};
+		\coordinate[label=below left:$O$] (O) at (0,0) ;
+	\end{scope}
+	\path let \n1=5,\n2={10/3}
+	in	[name path=ellipse1,draw=blue,dashed] (0,0) ellipse(\n1 and \n2)
+	coordinate [label=above left:$A$] (A) at ({-\n1},0)
+	coordinate [label=above right:$B$] (B) at (\n1,0);
+	\path[name path=line1] (O) -- (60:5);
+	\fill [name intersections={of=ellipse1 and line1,by=M}] (M) circle(1.5pt)node[above ]{$M$};
+	\draw[draw=red] ($(A)!-0.1!(M)$) -- ($(A)!1.2!(M)$);
+	\draw[draw=red] ($(B)!-0.2!(M)$) -- ($(B)!1.4!(M)$);
+\end{tikzpicture}	
+\begin{tikzpicture}%[x=.3cm,y=0.5cm]
+	\draw [->](-3,0) -- (3,0);
+	\draw [->] (0,-3) -- (0,3);
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*sec(\x r)},{.8*tan(\x r)});
+	\draw[domain=-1.3:1.3,blue,thick] plot({-0.6*sec(\x r)},{.8*tan(\x r)});
+	\path let \n1={0.6},\n2={0.8},\n3={veclen(\n1,\n2)}  %赋值时小数也要加大括号。
+	in	
+	coordinate [label=below:$F_1$] (F1) at ({-\n3},0)
+	coordinate [label=below:$F_2$] (F2) at (\n3,0);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\draw[dashed,draw=red] (F1) -- ({0.6*sec(1.2 r)},{0.8*tan(1.2 r)})node[above left=-3pt]{$M$} -- (F2);
+\end{tikzpicture}	
+	
+\begin{tikzpicture}[blue,thick,scale=1.2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-2.5,0) -- (3,0)node[below] {$x$};
+		\draw (0,-1.5) -- (0,2) node[left] {$y$};
+		\node[below left] at (0,0) {$O$};
+	\end{scope}
+	\draw (0,0) ellipse (2 and 1);
+	\coordinate[label={below :$F_1$}] (F1) at ({-sqrt(3)},0);
+	\coordinate[label={below :$F_2$}] (F2) at ({sqrt(3)},0);
+	\draw[dashed,black] (-2,-1) rectangle (2,1);
+	\coordinate[label={[label distance=-2pt]above left:$A_1$}] (A1) at (-2,0);
+	\coordinate[label={[label distance=-2pt]above right:$A_2$}] (A2) at (2,0);
+	\coordinate[label={[label distance=-2pt]below right:$B_1$}] (B1) at (0,-1);
+	\coordinate[label={[label distance=-2pt]above right:$B_2$}] (B2) at (0,1);
+	\draw[draw=red] (B2) -- (F2) node[pos=0.5,,above right=-2pt]{$a$};
+	\node[left] at (0,.5) {$b$};
+	\node[below] at (0.8,0) {$c$};
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+\end{tikzpicture}	
+\begin{tikzpicture}[blue,thick,scale=1.2]
+	\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+		\draw (-2.5,0) -- (3,0)node[below] {$x$};
+		\draw (0,-1.5) -- (0,2) node[left] {$y$};
+		\node[below left] at (0,0) {$O$};
+	\end{scope}
+	\draw[red] (0,0) ellipse (2 and 1);
+	\coordinate (F1) at ({-sqrt(3)},0);
+	\coordinate (F2) at ({sqrt(3)},0);
+
+	\coordinate[label={[label distance=-2pt]above left:$A_1$}] (A1) at (-2,0);
+	\coordinate[label={[label distance=-2pt]above right:$A_2$}] (A2) at (2,0);
+	\coordinate[label={[label distance=-2pt]below right:$B_1$}] (B1) at (0,-1);
+	\coordinate[label={[label distance=-2pt]above right:$B_2$}] (B2) at (0,1);
+\end{tikzpicture}		
+
+\begin{tikzpicture}[thick]
+\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]}]
+	\draw (-3,0) -- (3,0)node[below left]{$x$};
+	\draw  (0,-3) -- (0,3)node[below left] {$y$};
+	\node[below left=-2pt] at (0,0) {$O$};
+\end{scope}
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{.8*sec(\x r)});
+	\draw[domain=-1.3:1.3,blue,thick] plot({0.6*tan(\x r)},{-.8*sec(\x r)});
+	\path let \n1={0.6},\n2={0.8},\n3={veclen(\n1,\n2)}  %赋值时小数也要加大括号。
+	in	
+	coordinate [label=below right:$F_1$] (F1) at (0,-\n3)
+	coordinate [label=above right:$F_2$] (F2) at (0,\n3);
+	\fill (F1) circle(1.5pt);
+	\fill (F2) circle(1.5pt);
+	\draw[dashed,draw=red] (F1) -- ({-0.6*tan(1.2 r)},{0.8*sec(1.2 r)})node[above right=-3pt]{$M$} -- (F2);
+\end{tikzpicture}		
+\begin{tikzpicture}[scale=1.5]
+	\draw[draw=red,thick] let \n1={sqrt(1.156)},\n2={sqrt(0.444)},\n3={veclen(\n1,\n2)}
+	in plot [draw=red,domain=-1.1:1.1]({\n1*sec(\x r)},{\n2*tan(\x r)})
+	coordinate [label={[label distance=-2pt]below:$A$}] (A) at (-\n3,0)
+	coordinate [label={[label distance=-2pt]below:$B$}] (B) at (\n3,0);
+	\draw [dashed] plot[domain=-1.1:1.1] ({-sqrt(1.156)*sec(\x r)},{sqrt(0.444)*tan(\x r)});
+\end{tikzpicture}	
+	
+		\begin{tikzpicture}[thick,magenta,scale=.8]
+		\begin{scope}[-{Stealth[length=10pt,width=3pt,inset=2pt]},thick,blue]
+			\draw (-5.5,0) -- (4,0) node[below] {$x$};
+			\draw (0,-5 )-- (0,5) node[left] {$y$};
+			\coordinate[label=below left:$O$] (O) at (0,0) ;
+		\end{scope}
+		\draw[name path=cir1] (-1,0) circle(4);
+		\fill (-1,0)coordinate[label=above:$C$] (C) circle(1.5pt);
+		\fill (1,0)coordinate[label=below:$A$]  (A) circle (1.5pt);
+		\path [name path=line1] (C) -- (60:4.5);
+		\path[name intersections={of=cir1 and line1,by=Q}] (Q) coordinate[label=above:$Q$];
+		\draw[name path=line2] (Q) -- (C);
+		\draw (A) -- (Q);
+		\coordinate (E) at ($(A)!1/2!(Q)$);
+		\path[name path=line2] (A)-- (E)--([turn]90:2);
+		\path[name intersections={of= line2 and line1,by=M}] (M) coordinate[label=above:$M$];
+		\draw ($(E)!-3!(M)$)-- ($(E)!4!(M)$);
+	\end{tikzpicture}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+\end{document}			
+	
