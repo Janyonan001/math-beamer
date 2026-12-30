@@ -1,0 +1,1052 @@
+% !TeX program = xelatex
+% 2027届八省联合（T8）调研考试数学试卷（师生两用）
+% 学生版由 student.tex 编译，教师版由 teacher.tex 编译。
+\documentclass{exam-zh}
+
+\ifdefined\TEACHER\else\def\TEACHER{0}\fi
+\newif\ifteacher
+\ifnum\TEACHER=1\relax\teachertrue\else\teacherfalse\fi
+
+\examsetup{
+  page/size = a4paper,
+  paren/show-paren = true,
+  fillin/type = line,
+  fillin/width = 5em,
+  fillin/no-answer-type = none,
+  solution/label-content = {},
+  solution/label-indentation = false,
+  solution/show-qed = false,
+  choices/column-sep = 1.1em,
+  question/top-sep = .35em plus .2em minus .1em,
+  question/bottom-sep = .35em plus .2em minus .1em
+}
+
+\ifteacher
+  % 教师版将行间公式改为行内公式；\displaystyle 使其中的分式仍保持行间公式大小。
+  \renewcommand{\[}{\(\displaystyle}
+  \renewcommand{\]}{\)}
+
+  \examsetup{
+    question/show-answer = true,
+    choices/show-answer = true,
+    choices/answer-color = red,
+    paren/text-color = red,
+    fillin/text-color = red,
+    solution/show-solution = show-stay,
+    question/show-points = true,
+    page/foot-content = {数学试题与解析第;页（共;页）}
+  }
+\else
+  \examsetup{
+    question/show-answer = false,
+    choices/show-answer = false,
+    solution/show-solution = hide,
+    question/show-points = false,
+    page/foot-content = {数学试题第;页（共;页）}
+  }
+\fi
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, angles, quotes}
+
+\newcommand{\answerlabel}[1]{\par\noindent\textbf{【#1】}}
+\newcommand{\dianping}[1]{\par\noindent\textbf{【 点评】}#1}
+\newcommand{\studentspace}[1]{\ifteacher\else\par\vspace*{#1}\fi}
+
+\ifdefined\SUBJECTEXTRA\else\def\SUBJECTEXTRA{}\fi
+\title{2027届八省联合（T8）调研考试}
+\subject{数学\SUBJECTEXTRA}
+
+\begin{document}
+
+\noindent 高三年级\hfill 试卷来源： 讲数学\par
+\vspace{0.4em}
+
+\maketitle
+
+本卷共 19 小题，满分 150 分。考试用时 120 分钟。
+
+\begin{notice}
+  \item 答卷前，考生务必将自己的姓名、准考证号填写在答题卡上。
+  \item 回答选择题时，选出每小题答案后，用 2B 铅笔把答题卡上对应题目的答案标号涂黑。如需改动，用橡皮擦干净后，再选涂其他答案标号。
+  \item 回答非选择题时，将答案写在答题卡上。写在本试卷上无效。
+  \item 考试结束后，将本试卷和答题卡一并交回。
+\end{notice}
+
+\section{选择题：本题共 8 小题，每小题 5 分，共 40 分。在每小题给出的四个选项中，只有一个选项符合题目要求。}
+
+\begin{question}
+  若复数 \(z=1+2\mathrm{i}^2+2\mathrm{i}^3\)，则复数 \(\dfrac{1+\overline z}{1+\mathrm{i}}\) 在复平面内对应的点位于\paren[A]
+  \begin{choices}[columns=4]
+    \item* 第一象限
+    \item 第二象限
+    \item 第三象限
+    \item 第四象限
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}A
+
+    \answerlabel{解析}由 \(\mathrm{i}^2=-1,\mathrm{i}^3=-\mathrm{i}\)，得
+    \[
+      z=1-2-2\mathrm{i}=-1-2\mathrm{i},\qquad \overline z=-1+2\mathrm{i}.
+    \]
+    于是
+    \[
+      \frac{1+\overline z}{1+\mathrm{i}}
+      =\frac{2\mathrm{i}}{1+\mathrm{i}}
+      =\frac{2\mathrm{i}(1-\mathrm{i})}{2}
+      =1+\mathrm{i},
+    \]
+    对应的点为 \((1,1)\)，位于第一象限。
+  \end{solution}
+\end{question}
+
+\begin{question}
+  设 \(\mathbf e_1,\mathbf e_2\) 是同一平面内的两个单位向量，则“\(\mathbf e_1\cdot\mathbf e_2=1\)”是“\(\mathbf e_1=\mathbf e_2\)”的\paren[C]
+  \begin{choices}[columns=4]
+    \item 充分不必要条件
+    \item 必要不充分条件
+    \item* 充要条件
+    \item 既不充分也不必要条件
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}C
+
+    \answerlabel{解析}因为 \(|\mathbf e_1|=|\mathbf e_2|=1\)，所以
+    \[
+      |\mathbf e_1-\mathbf e_2|^2
+      =|\mathbf e_1|^2+|\mathbf e_2|^2-2\mathbf e_1\cdot\mathbf e_2
+      =2-2\mathbf e_1\cdot\mathbf e_2.
+    \]
+    故 \(\mathbf e_1\cdot\mathbf e_2=1\) 当且仅当 \(|\mathbf e_1-\mathbf e_2|=0\)，即 \(\mathbf e_1=\mathbf e_2\)。
+  \end{solution}
+\end{question}
+
+\begin{question}
+  下列各选项中是偶函数的是\paren[B]
+  \begin{choices}[columns=2]
+    \item \(f(x)=\ln(\mathrm e^{2x}-1)-x\)
+    \item* \(f(x)=\ln(\mathrm e^{2x}+1)-x\)
+    \item \(f(x)=\ln(\mathrm e^{-2x}-1)+x\)
+    \item \(f(x)=\ln(\mathrm e^{-2x}+1)-x\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}B
+
+    \answerlabel{解析}A、C 的定义域分别为 \((0,+\infty)\)、\((-\infty,0)\)，均不关于原点对称。
+
+    B 中，
+    \[
+      f(x)=\ln(\mathrm e^{2x}+1)-\ln \mathrm e^x
+      =\ln(\mathrm e^x+\mathrm e^{-x}),
+    \]
+    显然为偶函数。
+
+    D 中，
+    \[
+      f(x)=\ln(\mathrm e^x+\mathrm e^{-x})-2x,
+    \]
+    不满足 \(f(-x)=f(x)\)。
+  \end{solution}
+\end{question}
+
+\begin{question}
+  两条直线 \(x+y+1=0\)，\(x+y+3=0\) 与 \(\odot C\) 共有四个交点，若这四个交点恰好将圆周分成弧长相等的四段，则 \(\odot C\) 的半径长为\paren[A]
+  \begin{choices}[columns=4]
+    \item* \(1\)
+    \item \(\sqrt2\)
+    \item \(2\)
+    \item \(\dfrac{\sqrt2}{2}\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}A
+
+    \answerlabel{解析}四个交点构成正方形，两条直线经过其一组对边。边长等于两平行线间的距离
+
+    \[
+      \frac{|3-1|}{\sqrt{1^2+1^2}}=\sqrt2.
+    \]
+
+    故正方形的对角线长为 \(2\)，圆的半径为 \(1\)。
+  \end{solution}
+\end{question}
+
+\begin{question}
+  若锐角 \(\alpha,\beta\) 满足
+  \[
+    \left(1-\tan\frac{\alpha}{2}\right)
+    =\left(1+\tan\frac{\alpha}{2}\right)\tan\beta,
+  \]
+  则 \(\alpha+2\beta=\paren[A]\)
+  \begin{choices}[columns=4]
+    \item* \(\dfrac{\pi}{2}\)
+    \item \(\dfrac{\pi}{4}\)
+    \item \(\pi\)
+    \item \(\dfrac{\pi}{8}\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}A
+
+    \answerlabel{解析}将等式整理为
+    \[
+      \tan\beta
+      =\frac{1-\tan\frac{\alpha}{2}}{1+\tan\frac{\alpha}{2}}
+      =\tan\left(\frac{\pi}{4}-\frac{\alpha}{2}\right).
+    \]
+    因为 \(\beta\) 和 \(\dfrac{\pi}{4}-\dfrac{\alpha}{2}\) 均为锐角，所以
+    \[
+      \beta=\frac{\pi}{4}-\frac{\alpha}{2},
+      \]
+    即 \(\alpha+2\beta=\dfrac{\pi}{2}\)。
+  \end{solution}
+\end{question}
+
+\begin{question}
+  若 \(f(x)=\sin x+a\cos x\) 在区间 \((b,b+\pi)\) 上是减函数，则 \(g(x)=\cos x-a\sin x\) 在区间 \((b,b+\pi)\) 上\paren[D]
+  \begin{choices}[columns=4]
+    \item 是增函数
+    \item 是减函数
+    \item 有最大值
+    \item* 有最小值
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}D
+
+    \answerlabel{解析}由 \(g(x)=f'(x)\) 知，区间内 \(g(x)\le 0\)。由连续性，两个端点处的函数值也都不大于 \(0\)。又
+    \[
+      g(b+\pi)=-g(b),
+    \]
+    故 \(g(b)=g(b+\pi)=0\)。
+
+    将 \(g(x)\) 写成 \(\sqrt{1+a^2}\cos(x+\varphi)\)，相邻两个零点相距 \(\pi\)。因此区间内的图象恰好是横轴下方的半个周期，先减后增，在中点取得最小值 \(-\sqrt{1+a^2}\)，没有最大值。
+
+    \dianping{区间恰好长半个周期。两端的零点都取不到，别选 C。}
+  \end{solution}
+\end{question}
+
+\begin{question}
+  椭圆 \(\dfrac{x^2}{8}+\dfrac{y^2}{b^2}=1\)（\(b>0\)）的右焦点为 \(F\)，\(A,B\) 分别为椭圆的上、下顶点，\(P\) 是椭圆上一点，满足 \(AP\parallel BF\)，\(|AF|=|PB|\)，则椭圆的短轴长为\paren[D]
+  \begin{choices}[columns=4]
+    \item \(4\sqrt2\)
+    \item \(2\sqrt2\)
+    \item \(\dfrac{\sqrt{34}-\sqrt2}{2}\)
+    \item* \(\sqrt{34}-\sqrt2\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}D
+
+    \answerlabel{解析}设 \(F(c,0)\)，则 \(c^2=8-b^2\)，且
+    \[
+      A(0,b),\qquad B(0,-b).
+    \]
+    由 \(AP\parallel BF\)，可设 \(\overrightarrow{AP}=-t\overrightarrow{BF}\)，即
+    \[
+      P(-tc,(1-t)b),\qquad t\ne0.
+    \]
+
+    \begin{center}
+      \begin{tikzpicture}[scale=.72, >=Stealth, every node/.style={font=\small}]
+        \draw[thick] (0,0) ellipse (2.828 and 2.208);
+        \draw[dashed] (0,2.208)--(0,-2.208);
+        \draw[dashed] (0,0)--(1.767,0);
+        \draw[thick] (0,2.208)--(-2.541,-.967)--(0,-2.208)--(1.767,0)--(0,2.208);
+        \fill (0,2.208) circle (1.6pt);
+        \fill (0,-2.208) circle (1.6pt);
+        \fill (1.767,0) circle (1.6pt);
+        \fill (-2.541,-.967) circle (1.6pt);
+        \node[above] at (0,2.28) {$A$};
+        \node[below] at (0,-2.30) {$B$};
+        \node[right] at (1.84,0) {$F$};
+        \node[left] at (-2.62,-.967) {$P$};
+        \node[above left] at (0,0) {$O$};
+      \end{tikzpicture}
+    \end{center}
+
+    把 \(P\) 代入椭圆方程，得
+    \[
+      \frac{t^2c^2}{8}+(1-t)^2=1,\qquad
+      t=\frac{16}{16-b^2}>1.
+    \]
+    由 \(|PB|^2=|AF|^2=8\)，得
+    \[
+      t^2c^2+(2-t)^2b^2=8.
+    \]
+    用 \(c^2=8-b^2\) 消去 \(c^2\)，整理得
+    \[
+      (t-1)\bigl[8(t+1)-4b^2\bigr]=0.
+    \]
+    所以 \(b^2=2(t+1)\)。代入 \(t\) 的表达式，得
+    \[
+      b^4-18b^2+64=0.
+    \]
+    由 \(0<b^2<8\)，取 \(b^2=9-\sqrt{17}\)，故短轴长
+    \[
+      2b=\sqrt{34}-\sqrt2.
+    \]
+
+    \dianping{从已知交点 \(A\) 出发设参，\(t=0\) 就是一个根，另一个根可以直接读出。}
+  \end{solution}
+\end{question}
+
+\begin{question}
+  已知函数 \(f(x)=x^3+ax^2+bx+c\)（\(a,b,c\in\mathbb R\)）的导函数 \(f'(x)\) 的图象如图所示（图中 \(x_1\ne x_2\)）。若集合
+  \[
+    \{y\mid y=f(x),\,x\in D\}=\{m,n,s\},
+  \]
+  其中实数 \(m,n,s\) 均为常数，则所有满足条件的集合 \(D\) 的个数不可能是\paren[C]
+
+  \begin{center}
+    \begin{tikzpicture}[scale=.82, >=Stealth, every node/.style={font=\small}]
+      \draw[->] (-2.35,0)--(2.75,0) node[right] {$x$};
+      \draw[->] (0,-1.55)--(0,1.75) node[above] {$y$};
+      \draw[thick, domain=-1.85:2.25, samples=120] plot (\x,{0.55*(\x+1.2)*(\x-1.5)});
+      \node[below] at (-1.2,-.05) {$x_1$};
+      \node[below] at (1.5,-.05) {$x_2$};
+      \node[above left] at (0,0) {$O$};
+    \end{tikzpicture}
+  \end{center}
+
+  \begin{choices}[columns=4]
+    \item \(1\)
+    \item \(63\)
+    \item* \(27\)
+    \item \(343\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}C
+
+    \answerlabel{解析}由导函数图象可知，\(f\) 先增、后减、再增。记极大值为 \(M=f(x_1)\)，极小值为 \(L=f(x_2)\)，其中 \(L<M\)。
+
+    对值域中每个不同的数 \(y\)，若方程 \(f(x)=y\) 有 \(k\) 个不同的实根，则 \(D\) 必须从这 \(k\) 个根中至少选一个，共有 \(2^k-1\) 种选法。
+
+    \begin{center}
+      \begin{tabular}{|c|c|c|}
+        \hline
+        函数值 \(y\) 的位置 & 不同实根数 \(k\) & 非空选法数 \\ \hline
+        \(y<L\) 或 \(y>M\) & \(1\) & \(1\) \\ \hline
+        \(y=L\) 或 \(y=M\) & \(2\) & \(3\) \\ \hline
+        \(L<y<M\) & \(3\) & \(7\) \\ \hline
+      \end{tabular}
+    \end{center}
+
+    不同函数值对应的根互不相同，选法数相乘。要得到 \(27=3^3\)，必须有三个不同的函数值各对应两个实根，但这样的函数值只有 \(L,M\) 两个。
+
+    三个值都取在 \([L,M]\) 外，得 \(1\) 种；取两个极值和一个区间内部的值，得 \(3\times3\times7=63\) 种；三个值都取在 \((L,M)\) 内，得 \(7^3=343\) 种。
+
+    \dianping{同一条水平线上，三个交点可以选一个、两个或三个，共七种选法。}
+  \end{solution}
+\end{question}
+
+\section{选择题：本题共 3 小题，每小题 6 分，共 18 分。在每小题给出的选项中，有多项符合题目要求。全部选对的得 6 分，部分选对的得部分分，有选错的得 0 分。}
+\examsetup{question/index=9}
+
+\begin{question}
+  点 \(P\) 是棱长为 \(2\) 的正方体 \(ABCD-A_1B_1C_1D_1\) 表面上的动点，下列各选项中，点 \(P\) 的轨迹包含线段 \(BC_1\) 的是\paren[BD]
+  \begin{choices}[columns=2]
+    \item \(DP\perp B_1C\)
+    \item* \(A_1P\parallel\) 平面 \(AD_1C\)
+    \item 平面 \(PDC\perp\) 平面 \(AD_1C\)
+    \item* 四面体 \(AD_1PC\) 的体积为定值 \(\dfrac43\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}BD
+
+    \answerlabel{解析}以 \(A\) 为原点，分别以 \(AB,AD,AA_1\) 所在直线为 \(x,y,z\) 轴建系。线段 \(BC_1\) 上任一点可写成
+    \[
+      P(2,t,t),\qquad 0\le t\le2.
+    \]
+
+    \begin{center}
+      \begin{tikzpicture}[scale=.72, >=Stealth, every node/.style={font=\small}]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (3,0);
+        \coordinate (D) at (1.46,1.13);
+        \coordinate (C) at (4.46,1.13);
+        \coordinate (A1) at (0,2.66);
+        \coordinate (B1) at (3,2.66);
+        \coordinate (D1) at (1.46,3.79);
+        \coordinate (C1) at (4.46,3.79);
+        \coordinate (P) at (3.62,1.61);
+
+        \fill[black!7] (A)--(D1)--(C)--cycle;
+
+        \draw[dashed] (A)--(D) (D)--(C) (D)--(D1);
+        \draw[dashed] (A)--(D1) (D1)--(C) (C)--(A);
+        \draw[dashed] (A1)--(P);
+
+        \draw[thick] (A)--(B) (B)--(C) (C)--(C1)
+                     (C1)--(D1) (D1)--(A1) (A1)--(A)
+                     (A1)--(B1) (B1)--(B) (B1)--(C1);
+        \draw[line width=1.2pt] (B)--(C1);
+        \fill (P) circle (2pt);
+
+        \node[below left, yshift=2pt] at (A) {$A$};
+        \node[below] at (B) {$B$};
+        \node[above left] at (D) {$D$};
+        \node[right] at (C) {$C$};
+        \node[left] at (A1) {$A_1$};
+        \node[above, xshift=-2pt] at (B1) {$B_1$};
+        \node[above left, yshift=-4pt] at (D1) {$D_1$};
+        \node[above right, yshift=-4pt] at (C1) {$C_1$};
+        \node[above right, yshift=3pt] at (P) {$P$};
+      \end{tikzpicture}
+    \end{center}
+
+    平面 \(AD_1C\) 经过 \(A(0,0,0)\)、\(D_1(0,2,2)\)、\(C(2,2,0)\)，方程为
+    \[
+      x-y+z=0,
+    \]
+    法向量可取 \((1,-1,1)\)。
+
+    对 A、C，取 \(P=B\)。此时
+    \[
+      \overrightarrow{DB}\cdot\overrightarrow{B_1C}
+      =(2,-2,0)\cdot(0,2,-2)=-4,
+    \]
+    故 A 错。平面 \(PDC\) 即底面，其法向量 \((0,0,1)\) 与 \((1,-1,1)\) 不垂直，故 C 错。
+
+    对 B，\(A_1(0,0,2)\) 与 \(P\) 都在平面 \(x-y+z=2\) 内，该平面与平面 \(AD_1C\) 平行，故 B 对。
+
+    对 D，\(P\) 到平面 \(AD_1C\) 的距离恒为 \(\dfrac{2}{\sqrt3}\)，且 \(\triangle AD_1C\) 是边长为 \(2\sqrt2\) 的等边三角形，故
+    \[
+      V=\frac13\times 2\sqrt3\times\frac{2}{\sqrt3}=\frac43,
+    \]
+    D 对。
+
+    \dianping{“包含线段”要求每一点都满足条件。先试端点 \(B\)，就能排除 A、C。}
+  \end{solution}
+\end{question}
+
+\begin{question}
+  2026 年 11 月，国内首个冷门绝学学院成立，致力于甲骨学、简帛学等濒危学科的人才培养。为检验学院“鼎堂班”学员的古文释读基本功，分别记录了甲、乙、丙三位学员在连续 5 次模拟考核中成功释读的简牍数量，得到了三组数据，每组数据均由 5 个整数组成。各组数据满足下列条件。
+
+  甲的中位数是 6，众数是 4。乙的中位数是 7，平均数是 5。丙的数据中有 1 个数是 12，平均数是 6，方差是 9.6。
+
+  根据以上信息，下列推断正确的是\paren[ACD]
+  \begin{choices}[columns=2]
+    \item* 甲学员的数据均不低于 4
+    \item 乙学员的数据极差有可能是 4
+    \item* 丙学员的数据中存在小于 5 的项
+    \item* 丙学员的数据第 60 百分位数不大于 5
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}ACD
+
+    \answerlabel{解析}将每组数据从小到大排列。
+
+    甲的第 3 个数为 6，众数 4 至少出现两次，只能排在前两位，故 A 对。
+
+    乙的后三个数均不小于 7，前两个数之和至多为 \(25-3\times7=4\)，故最小值不超过 2，极差至少是 \(7-2=5\)，B 错。
+
+    丙去掉 12 后，剩余四个数之和为 18，平均数为 4.5，故至少有一项小于 5，C 对。
+
+    设这四个数与 6 的差为 \(d_1,d_2,d_3,d_4\)，则
+    \[
+      \sum_{i=1}^4 d_i=-6,\qquad
+      \sum_{i=1}^4 d_i^2=5\times9.6-6^2=12.
+    \]
+    四个整数的平方和为 12，只能是 \(9+1+1+1\) 或 \(4+4+4+0\)。再由和为 \(-6\)，知非零的差均为负数。原数据只能是
+    \[
+      (3,5,5,5,12)\quad\text{或}\quad(4,4,4,6,12).
+    \]
+    由于 \(5\times60\%=3\)，第 60 百分位数取第 3、4 项的平均数，两组均为 5，D 对。
+
+    \dianping{丙的数据里，12 这一项已经用掉了离差平方和中的 36。剩下的 12 拆成四个整数的平方和，只有两种拆法。}
+  \end{solution}
+\end{question}
+
+\begin{question}
+  已知曲线 \(C_1:x^3+\dfrac{y^3}{8}=1\)，\(C_2:x^3-\dfrac{y^3}{8}=1\)。定义：若存在 \(P\in C_1\)，\(Q\in C_2\)，使得 \(OP\perp OQ\)，则称曲线 \(C_1\) 与 \(C_2\) 为“正交关联曲线”，并称 \((P,Q)\) 为 \(C_1\) 与 \(C_2\) 的一组“正交关联点对”。下列结论正确的是\paren[AD]
+  \begin{choices}[columns=1]
+    \item* \(C_1\) 与 \(C_2\) 是“正交关联曲线”
+    \item 对任意的点 \(P\in C_1\)，都存在点 \(Q\in C_2\)，使得 \((P,Q)\) 为 \(C_1\) 与 \(C_2\) 的一组“正交关联点对”
+    \item 若 \((P,Q)\) 为 \(C_1\) 与 \(C_2\) 的一组“正交关联点对”，则当 \(|OP|\) 趋近于无穷大时，\(|OQ|\) 也趋近于无穷大
+    \item* 若 \((P,Q)\) 为 \(C_1\) 与 \(C_2\) 的一组“正交关联点对”，当点 \(P\) 是第一象限内的动点时，则 \(\triangle OPQ\) 面积的取值范围为
+      \(\left[\dfrac{4}{3^{4/3}},\left(\dfrac{65}{63}\right)^{2/3}\right]\)
+  \end{choices}
+  \begin{solution}
+    \answerlabel{答案}AD
+
+    \answerlabel{解析}对 A，取 \(P(1,0)\)，\(Q(0,-2)\) 即可，故 A 对。
+
+    对 B，直线 \(y=2x\) 与 \(C_2\) 无交点。取 \(P\) 为 \(y=-\dfrac{x}{2}\) 与 \(C_1\) 的交点（此时 \(x^3=\dfrac{64}{63}\)），过原点且垂直于 \(OP\) 的直线恰为 \(y=2x\)，故 B 错。
+
+    对 C，设 \(P(x,y)\)。当 \(|OP|\) 趋于无穷大时，由 \(8x^3+y^3=8\) 知 \(|x|\) 趋于无穷大，且
+    \[
+      \left(\frac yx\right)^3=\frac{8}{x^3}-8\longrightarrow -8.
+    \]
+    于是 \(OQ\) 的斜率
+    \[
+      k=-\frac{x}{y}\longrightarrow\frac12.
+    \]
+    设 \(Q(u,ku)\)，代入 \(C_2\) 得
+    \[
+      u^3=\frac{8}{8-k^3}\longrightarrow\frac{64}{63}.
+    \]
+    因此 \(|OQ|=|u|\sqrt{1+k^2}\) 趋于有限值，C 错。
+
+    对 D，设 \(P(x,y)\)，其中 \(x,y>0\)。由 \(OP\perp OQ\)，可设
+    \[
+      Q(\lambda y,-\lambda x).
+    \]
+    代入 \(C_2\) 得
+    \[
+      \lambda^3=\frac{8}{x^3+8y^3}>0.
+    \]
+    记 \(\triangle OPQ\) 的面积为 \(S\)，则
+    \[
+      S=\frac12\lambda(x^2+y^2).
+    \]
+    利用 \(8x^3+y^3=8\)，得
+    \[
+      S^3=\frac{8(x^2+y^2)^3}{(8x^3+y^3)(x^3+8y^3)}.
+    \]
+    将分母展开，利用
+    \[
+      x^6+y^6=(x^2+y^2)^3-3x^2y^2(x^2+y^2),
+    \]
+    令 \(t=\dfrac{xy}{x^2+y^2}\)，得
+    \[
+      S^3=\frac{8}{8-24t^2+65t^3}.
+    \]
+    当 \(P\) 在第一象限内运动时，\(k=\dfrac yx\) 可取任意正数，因为代入 \(C_1\) 后有
+    \[
+      x^3=\frac{8}{8+k^3}.
+    \]
+    于是
+    \[
+      t=\frac{k}{1+k^2}
+    \]
+    取遍 \(\left(0,\dfrac12\right]\)。
+
+    设 \(g(t)=8-24t^2+65t^3\)，则
+    \[
+      g'(t)=3t(65t-16).
+    \]
+    所以 \(g\) 先减后增，且
+    \[
+      g(0)=8<g\left(\frac12\right),
+    \]
+    从而
+    \[
+      8\left(\frac{63}{65}\right)^2
+      =g\left(\frac{16}{65}\right)
+      \le g(t)\le g\left(\frac12\right)
+      =\frac{81}{8}.
+    \]
+    由 \(S^3=\dfrac8{g(t)}\) 和连续性，\(S\) 的取值范围恰为
+    \[
+      \left[\frac{4}{3^{4/3}},\left(\frac{65}{63}\right)^{2/3}\right].
+    \]
+    两端都能取到，D 对。故选 AD。
+
+    \dianping{面积立方后，给分母 \(x^3+8y^3\) 配上 \(8x^3+y^3\)，就能把分母写成 \(x^2+y^2\) 和 \(xy\) 的组合。}
+  \end{solution}
+\end{question}
+
+\section{填空题：本题共 3 小题，每小题 5 分，共 15 分。}
+\examsetup{question/index=12}
+
+\begin{question}
+  设等差数列 \(\{a_n\}\) 前 \(n\) 项和为 \(S_n\)，若 \(a_5=3\)，\(S_8=12\)，则 \(S_{11}=\fillin[66]\)。
+  \begin{solution}
+    \answerlabel{答案}66
+
+    \answerlabel{解析}由
+    \[
+      S_8=4(a_4+a_5)=12,
+    \]
+    得 \(a_4=0\)，故公差 \(d=3\)，\(a_6=6\)。前 11 项的平均数是中间项 \(a_6\)，故
+    \[
+      S_{11}=11a_6=66.
+    \]
+  \end{solution}
+\end{question}
+
+\begin{question}
+  某智能分拣系统由扫描仪甲、乙和传送带丙三台设备组成。只要扫描仪甲或乙正常工作，且传送带丙正常工作，系统就能正常工作。设三台设备的使用寿命（单位：\(\mathrm h\)）均服从正态分布 \(N(2000,\sigma^2)\)，每台设备使用寿命在 \(1800\text{～}2000\,\mathrm h\) 之间的概率均为 \(0.3\)，三台设备能否正常工作互不影响。则该系统的使用寿命超过了 \(2200\,\mathrm h\) 的概率为 \(\fillin[0.072]\)。
+  \begin{solution}
+    \answerlabel{答案}0.072
+
+    \answerlabel{解析}正态分布关于 \(2000\) 对称，故每台设备的使用寿命超过 \(2200\,\mathrm h\) 的概率为
+    \[
+      0.5-0.3=0.2.
+    \]
+    两台扫描仪至少有一台仍在工作的概率为
+    \[
+      1-0.8^2=0.36.
+    \]
+    由独立性，所求概率为
+    \[
+      0.36\times0.2=0.072.
+    \]
+  \end{solution}
+\end{question}
+
+\begin{question}
+  两个有相同球心 \(O\) 的大球与小球，半径分别为 \(R,r\)，已知 \(R=\sqrt3\)。四面体 \(ABCD\) 的四个顶点均在大球的球面上，且它的六条棱均与小球相切，动点 \(P\) 在大球 \(O\) 的球面上运动。设四面体 \(ABCD\) 的体积为 \(V\)，\(\triangle PAB\) 的面积为 \(S\)，若 \(8Sr=3\sqrt6\,V\)，则直线 \(OP\) 与平面 \(PAB\) 所成角的正弦值的最大值为 \fillin[\(\dfrac{\sqrt{11}}6\)]。
+  \begin{solution}
+    \answerlabel{答案}\(\dfrac{\sqrt{11}}6\)
+
+    \answerlabel{解析}六条棱是大球中到球心距离相等的弦，故六棱等长，\(ABCD\) 是正四面体。取 \(M\) 为 \(AB\) 的中点，则 \(OM=r\)。
+
+    正四面体可看作正方体的四个互不相邻的顶点。正方体的体对角线长为
+    \[
+      2R=2\sqrt3,
+    \]
+    故棱长为 \(2\)。于是
+    \[
+      AB=2\sqrt2,\qquad
+      r=\sqrt{R^2-AM^2}=1.
+    \]
+    从正方体中去掉四个直角四面体，得
+    \[
+      V=2^3-4\times\frac16\times2^3=\frac83.
+    \]
+    代入 \(8Sr=3\sqrt6\,V\)，得 \(S=\sqrt6\)，故点 \(P\) 到直线 \(AB\) 的距离为
+    \[
+      \frac{2S}{AB}=\sqrt3.
+    \]
+
+    设 \(H\) 是 \(O\) 在平面 \(PAB\) 上的射影，即截圆的圆心。令 \(HM=t\)，由勾股定理得
+    \[
+      OH^2=1-t^2,\qquad
+      PH^2=OP^2-OH^2=2+t^2.
+    \]
+    由于 \(M\) 在直线 \(AB\) 上，故
+    \[
+      \sqrt3\le PM\le PH+HM=\sqrt{2+t^2}+t,
+    \]
+    解得
+    \[
+      t\ge\frac1{2\sqrt3}.
+    \]
+    记线面角为 \(\theta\)，则
+    \[
+      \sin\theta=\frac{OH}{OP}
+      =\frac{\sqrt{1-t^2}}{\sqrt3}
+      \le\frac{\sqrt{11}}6.
+    \]
+    绕 \(AB\) 转动截面，\(HM\) 可从 \(0\) 连续变到 \(1\)。取 \(HM=\dfrac1{2\sqrt3}\)，令射线 \(MH\) 交截圆于 \(P\)。此时 \(MH\perp AB\)，且
+    \[
+      PM=MH+HP=\sqrt3,
+    \]
+    满足面积条件，等号成立。
+
+    \begin{center}
+      \begin{tikzpicture}[scale=.82, >=Stealth, every node/.style={font=\small}]
+        \draw[thick] (0,0) circle (2.2);
+        \coordinate (H) at (0,0);
+        \coordinate (M) at (0,-.44);
+        \coordinate (A) at (-2.156,-.44);
+        \coordinate (B) at (2.156,-.44);
+        \coordinate (P) at (0,2.2);
+        \draw[thick] (A)--(B) (A)--(P) (P)--(B) (P)--(M);
+        \fill (H) circle (1.7pt);
+        \fill (M) circle (1.7pt);
+        \fill (P) circle (1.7pt);
+        \draw (0,-.44)--(.22,-.44)--(.22,-.22);
+        \node[above] at (P) {$P$};
+        \node[left] at (A) {$A$};
+        \node[right] at (B) {$B$};
+        \node[above left] at (H) {$H$};
+        \node[below] at (M) {$M$};
+      \end{tikzpicture}
+      \\[0.4em]
+      取等时的截面
+    \end{center}
+
+    \dianping{面积固定，就把 \(P\) 到 \(AB\) 的距离固定了。过 \(AB\) 的截圆上，离这条弦最远的点就在弦的垂直平分线上。}
+  \end{solution}
+\end{question}
+
+\section{解答题：本题共 5 小题，共 77 分。解答应写出文字说明、证明过程或演算步骤。}
+\examsetup{question/index=15}
+
+\begin{problem}[points=13]
+  如图，\(\triangle ABC\) 内接于 \(\odot O\)，\(AB\) 为 \(\odot O\) 的直径，\(CD\perp\) 平面 \(ABC\)，\(E\) 在线段 \(AD\) 上，且 \(AE=\dfrac13AD\)。
+
+  \begin{center}
+    \begin{tikzpicture}[scale=.86, >=Stealth, every node/.style={font=\large}]
+      \coordinate (A) at (-2.6,0);
+      \coordinate (B) at (2.6,0);
+      \coordinate (O) at (0,0);
+      \coordinate (C) at (1.55,.62);
+      \coordinate (D) at (1.55,3.25);
+      \coordinate (E) at (-1.217,1.083);
+
+      \draw[dashed] (0,0) ellipse (2.6 and .8);
+      \draw[thick] (-2.6,0) arc[start angle=180, end angle=360, x radius=2.6, y radius=.8];
+
+      \draw[dashed] (A)--(C) (C)--(B) (E)--(C) (C)--(D);
+      \draw[thick] (A)--(B) (A)--(D) (D)--(B) (E)--(B);
+      \fill (O) circle (2.2pt);
+
+      \node[left] at (A) {$A$};
+      \node[right] at (B) {$B$};
+      \node[below] at (O) {$O$};
+      \node[above right] at (C) {$C$};
+      \node[above] at (D) {$D$};
+      \node[above left] at (E) {$E$};
+    \end{tikzpicture}
+  \end{center}
+
+  （1）求证：平面 \(BCE\perp\) 平面 \(ACD\)；
+
+  （2）若 \(AB=\sqrt5\)，\(BC=1\)，\(CD=3\)，求平面 \(BCE\) 与平面 \(BDE\) 夹角的余弦值。
+  \begin{solution}
+    \answerlabel{答案}（1）证明见解析。\quad（2）\(\dfrac1{35}\)。
+
+    \answerlabel{解析}（1）因为 \(AB\) 是直径，所以 \(BC\perp AC\)。又 \(CD\perp\) 平面 \(ABC\)，故 \(BC\perp CD\)。直线 \(AC,CD\) 相交于 \(C\)，故 \(BC\perp\) 平面 \(ACD\)。由 \(BC\subset\) 平面 \(BCE\)，得平面 \(BCE\perp\) 平面 \(ACD\)。
+
+    （2）由
+    \[
+      AC=\sqrt{AB^2-BC^2}=2,
+    \]
+    以 \(C\) 为原点，分别以 \(CA,CB,CD\) 所在直线为 \(x,y,z\) 轴建系，则
+    \[
+      A(2,0,0),\quad B(0,1,0),\quad D(0,0,3),\quad
+      E\left(\frac43,0,1\right).
+    \]
+    平面 \(BCE\) 内有
+    \[
+      \overrightarrow{CB}=(0,1,0),\qquad
+      \overrightarrow{CE}=\left(\frac43,0,1\right),
+    \]
+    故可取法向量 \(\boldsymbol m=(3,0,-4)\)。
+
+    因为 \(A,E,D\) 共线，平面 \(BDE\) 即平面 \(BAD\)。由三轴截距直接写出其方程
+    \[
+      \frac x2+y+\frac z3=1,
+    \]
+    故可取法向量 \(\boldsymbol n=(3,6,2)\)。所求夹角的余弦值为
+    \[
+      \frac{|\boldsymbol m\cdot\boldsymbol n|}
+      {|\boldsymbol m|\,|\boldsymbol n|}
+      =\frac{|9-8|}{5\times7}
+      =\frac1{35}.
+    \]
+
+    \dianping{平面 \(BDE\) 已经过了三个坐标轴上的截点 \(A,B,D\)，直接写截距式，法向量就有了。}
+  \end{solution}
+  \studentspace{5.8cm}
+\end{problem}
+
+\begin{problem}[points=15]
+  已知函数
+  \[
+    f(x)=(1+\ln x-a)(x-1),\qquad a\in\mathbb R.
+  \]
+  （1）若 \(1\) 为函数 \(f(x)\) 的极值点，求 \(a\)；
+
+  （2）若 \(f(x)\ge x\ln x+a\) 恒成立，求 \(a\) 的最大值。
+  \begin{solution}
+    \answerlabel{答案}（1）\(a=1\)。\quad（2）\(a\) 的最大值为 \(0\)。
+
+    \answerlabel{解析}（1）函数的定义域为 \((0,+\infty)\)，且
+    \[
+      f'(x)=2+\ln x-a-\frac1x.
+    \]
+    由 \(f'(1)=0\) 得 \(a=1\)。此时
+    \[
+      f(x)=(x-1)\ln x\ge0=f(1),
+    \]
+    故 \(1\) 是极小值点。
+
+    （2）取 \(x=1\)，得 \(0\ge a\)。下面验证 \(a=0\) 满足条件。此时
+    \[
+      f(x)-x\ln x=x-1-\ln x.
+    \]
+    令 \(g(x)=x-1-\ln x\)，则
+    \[
+      g'(x)=\frac{x-1}{x}.
+    \]
+    故 \(g\) 在 \((0,1)\) 上递减，在 \((1,+\infty)\) 上递增，
+    \[
+      g(x)\ge g(1)=0.
+    \]
+    所以 \(a\) 的最大值为 \(0\)。
+
+    \dianping{第二问先代 \(x=1\)，再验 \(a=0\)，可以省去一整段参数讨论。}
+  \end{solution}
+  \studentspace{6.2cm}
+\end{problem}
+
+\begin{problem}[points=15]
+  记 \(\triangle ABC\) 的内角 \(A,B,C\) 的对边分别为 \(a,b,c\)，已知 \(B\ge\dfrac{\pi}{3}\)，且
+  \[
+    c\cos B-2a\cos A=b\cos A\cos B-a\sin^2B.
+  \]
+  （1）求 \(A\)；
+
+  （2）设 \(D\) 为边 \(BC\) 上一点，且 \(BD:DC=1:2\)。
+
+  ① 用 \(a,b,c\) 表示 \(AD^2\)；
+
+  ② 若 \(AD=\sqrt7\)，求 \(a\) 的最小值。
+  \begin{solution}
+    \answerlabel{答案}（1）\(A=\dfrac{\pi}{3}\)。
+
+    （2）① \(AD^2=\dfrac{2c^2+b^2}{3}-\dfrac{2a^2}{9}\)。\quad② \(a\) 的最小值为 \(3\)。
+
+    \answerlabel{解析}（1）由正弦定理及 \(\sin C=\sin(A+B)\)，得
+    \[
+      c=a\cos B+b\cos A.
+    \]
+    把已知等式整理为
+    \[
+      (c-b\cos A)\cos B+a\sin^2B=2a\cos A.
+    \]
+    左边等于
+    \[
+      a\cos^2B+a\sin^2B=a,
+    \]
+    故 \(\cos A=\dfrac12\)。又 \(0<A<\pi\)，所以 \(A=\dfrac{\pi}{3}\)。
+
+    （2）① 由 \(BD:DC=1:2\)，得
+    \[
+      \overrightarrow{AD}=\frac23\overrightarrow{AB}+\frac13\overrightarrow{AC}.
+    \]
+    两边平方，得
+    \[
+      9AD^2=4c^2+b^2+4bc\cos A=4c^2+b^2+2bc.
+    \]
+    由余弦定理，
+    \[
+      a^2=b^2+c^2-bc,
+    \]
+    故
+    \[
+      9AD^2=6c^2+3b^2-2a^2,
+    \]
+    即
+    \[
+      AD^2=\frac{2c^2+b^2}{3}-\frac{2a^2}{9}.
+    \]
+
+    ② 由 \(B\ge\dfrac{\pi}{3}=A\)，得
+    \[
+      C\le\frac{\pi}{3}\le B,
+    \]
+    故 \(b\ge c\)。于是
+    \[
+      7a^2-9AD^2
+      =6b^2-9bc+3c^2
+      =3(b-c)(2b-c)\ge0.
+    \]
+    代入 \(AD^2=7\) 得 \(a\ge3\)。当 \(a=b=c=3\) 时，\(B=\dfrac{\pi}{3}\)，\(AD=\sqrt7\)，故 \(a\) 的最小值为 \(3\)。
+
+    \dianping{系数 7 可以先试出来。取 \(b=c\)，就有 \(9AD^2=7a^2\)。再作差，必然能提出因式 \(b-c\)。}
+  \end{solution}
+  \studentspace{7.2cm}
+\end{problem}
+
+\begin{problem}[points=17]
+  已知双曲线 \(E:\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)（\(a>0,b>0\)）的一条渐近线方程为 \(x-2y=0\)，且经过点 \((2\sqrt2,1)\)。设点 \(A\) 为 \(E\) 的左顶点，点 \(B\) 的坐标为 \((0,-b)\)。
+
+  （1）求双曲线 \(E\) 的标准方程；
+
+  （2）设 \(P(x_0,y_0)\) 为双曲线 \(E\) 在第一象限上一点，直线 \(PA\) 与 \(y\) 轴交于点 \(M\)，直线 \(PB\) 与 \(x\) 轴交于点 \(N\)。
+
+  ① 若直线 \(PA,PB,AB,MN\) 的斜率分别为 \(k_{PA},k_{PB},k_{AB},k_{MN}\)，求证：
+  \[
+    k_{PA}\cdot k_{PB}=k_{AB}\cdot k_{MN};
+  \]
+
+  ② 求四边形 \(AMNB\) 的面积的取值范围。
+  \begin{solution}
+    \answerlabel{答案}（1）\(\dfrac{x^2}{4}-y^2=1\)。\quad（2）① 证明见解析。\quad② \((2,4)\)。
+
+    \answerlabel{解析}（1）由 \(\dfrac ba=\dfrac12\)，\(\dfrac8{a^2}-\dfrac1{b^2}=1\)，得 \(a=2,b=1\)，故
+    \[
+      \frac{x^2}{4}-y^2=1.
+    \]
+
+    （2）① 由 \(A(-2,0)\)、\(B(0,-1)\)，设 \(M(0,u)\)、\(N(2v,0)\)，其中 \(u,v>0\)。
+
+    \begin{center}
+      \begin{tikzpicture}[scale=.78, >=Stealth, every node/.style={font=\small}]
+        \draw[->] (-4.2,0)--(4.7,0) node[right] {$x$};
+        \draw[->] (0,-2.15)--(0,2.45) node[above] {$y$};
+
+        \draw[thick,domain=2.05:4.15,samples=90] plot (\x,{sqrt(\x*\x/4-1)});
+        \draw[thick,domain=2.05:4.15,samples=90] plot (\x,{-sqrt(\x*\x/4-1)});
+        \draw[thick,domain=-4.15:-2.05,samples=90] plot (\x,{sqrt(\x*\x/4-1)});
+        \draw[thick,domain=-4.15:-2.05,samples=90] plot (\x,{-sqrt(\x*\x/4-1)});
+
+        \coordinate (A) at (-2,0);
+        \coordinate (B) at (0,-1);
+        \coordinate (M) at (0,.48);
+        \coordinate (N) at (1.423,0);
+        \coordinate (P) at (3.2,1.249);
+
+        \fill[gray!22] (A)--(M)--(N)--(B)--cycle;
+        \draw[thick] (A)--(P);
+        \draw[thick] (B)--(P);
+        \draw[thick] (M)--(N);
+        \draw[thick] (A)--(B);
+        \foreach \pt in {A,B,M,N,P} {\fill (\pt) circle (1.8pt);}
+
+        \node[above left] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[above left] at (M) {$M$};
+        \node[below right] at (N) {$N$};
+        \node[above right] at (P) {$P$};
+        \node[above right] at (0,0) {$O$};
+      \end{tikzpicture}
+    \end{center}
+
+    由 \(A,M,P\) 共线及 \(B,N,P\) 共线，得
+    \[
+      k_{PA}=\frac u2,\qquad
+      k_{PB}=\frac1{2v},\qquad
+      k_{AB}=-\frac12,\qquad
+      k_{MN}=-\frac u{2v}.
+    \]
+    故
+    \[
+      k_{PA}\cdot k_{PB}
+      =\frac u{4v}
+      =k_{AB}\cdot k_{MN}.
+    \]
+
+    ② 四边形 \(AMNB\) 的两条对角线 \(AN\) 与 \(MB\) 垂直，所以面积为
+    \[
+      S=\frac12|AN|\cdot|MB|=(1+u)(1+v).
+    \]
+    由直线 \(PA\) 的斜率得
+    \[
+      u=\frac{2y_0}{x_0+2}.
+    \]
+    结合 \(x_0^2-4y_0^2=4\)，有
+    \[
+      u^2=\frac{x_0-2}{x_0+2},\qquad
+      x_0=\frac{2(1+u^2)}{1-u^2},\qquad
+      y_0=\frac{2u}{1-u^2}.
+    \]
+    当 \(x_0\) 取遍 \((2,+\infty)\) 时，\(u\) 取遍 \((0,1)\)。又由 \(PB\) 的斜率得
+    \[
+      v=\frac{x_0}{2(y_0+1)}
+      =\frac{1+u^2}{1+2u-u^2}.
+    \]
+    将 \(v\) 代入面积公式，得到
+    \[
+      S=\frac{2(1+u)^2}{1+2u-u^2}
+      =2+\frac{4u^2}{1+2u-u^2}.
+    \]
+    对 \(u\) 求导，得
+    \[
+      S'(u)=\frac{8u(1+u)}{(1+2u-u^2)^2}>0.
+    \]
+    将 \(u=0,1\) 分别代入面积表达式得 \(2,4\)。由连续性及严格单调性，面积的取值范围为 \((2,4)\)。
+
+    \dianping{第①问用截距算斜率，第②问用截距算对角线长。}
+  \end{solution}
+  \studentspace{8.2cm}
+\end{problem}
+
+\begin{problem}[points=17]
+  已知首项为 \(1\)，公差为 \(1\) 的有限等差数列 \(\{a_n\}\) 的项数为 \(N\)，其中 \(N\ge3\)。将 \(\{a_n\}\) 的所有项重新排列成数列 \(\{b_n\}\)，排序要求如下。
+
+  ① \(1\le i<j\le N\) 时，\(a_i+b_i\le a_j+b_j\)；
+
+  ② 任意 \(3\le k\le N\)，都有 \(2b_{k-1}\ne b_{k-2}+b_k\)。
+
+  称满足要求①②的数列 \(\{b_n\}\) 为“好数列”。
+
+  （1）当 \(N=3\) 时，直接写出所有好数列 \(\{b_n\}\)；
+
+  （2）求证：“\(1\le i<j\le N\) 时，\(a_i+b_i\le a_j+b_j\)”是“\(1\le i\le N-1\) 时，\(b_i\le b_{i+1}+1\)”的充要条件；
+
+  （3）① 若 \(N=6\)，数列 \(\{b_n\}\) 的首项为 \(1\)，直接写出所有的好数列 \(\{b_n\}\)；
+
+  ② 设项数为 \(N\) 的好数列 \(\{b_n\}\) 的个数为 \(S_N\)，求满足 \(S_N>100\) 的最小正整数 \(N\)。
+  \begin{solution}
+    \answerlabel{答案}（1）\((1,3,2)\)，\((2,1,3)\)。\quad（2）证明见解析。
+
+    （3）① \((1,2,4,3,5,6)\)，\((1,2,4,3,6,5)\)，\((1,3,2,5,4,6)\)。\quad② \(N=18\)。
+
+    \answerlabel{解析}（1）六个排列中，\((1,2,3)\) 和 \((3,2,1)\) 有连续三项成等差数列，\((2,3,1)\) 和 \((3,1,2)\) 中均出现了从 \(3\) 降到 \(1\)，不满足①。余下的 \((1,3,2)\) 与 \((2,1,3)\) 均符合要求。
+
+    （2）因为 \(a_i=i\)，令 \(c_i=i+b_i\)。条件①等价于数列 \(\{c_i\}\) 单调不减，也等价于对每个 \(1\le i\le N-1\) 都有 \(c_i\le c_{i+1}\)。又有
+    \[
+      c_i\le c_{i+1}
+      \Longleftrightarrow i+b_i\le i+1+b_{i+1}
+      \Longleftrightarrow b_i\le b_{i+1}+1.
+    \]
+    故两条件互为充要条件。
+
+    （3）先确定排列的结构。由（2）可知，相邻两项若下降，只能下降 \(1\)。
+
+    若首项是 \(m>1\)，则从 \(m\) 到 \(1\) 必须逐个下降。中途不能上升，否则再降到 \(1\) 时必然重复已经出现过的数。所以开头一段是
+    \[
+      m,m-1,\ldots,1.
+    \]
+    若首项是 \(1\)，则它单独成段。对余下的数重复这一过程即可。段内的数依次减 \(1\)，长度达到 \(3\) 就违反②，故每段长度只能为 \(1\) 或 \(2\)。用 \(1\) 表示单个数，用 \(2\) 表示把相邻两个数倒排。例如，段长为 \(1,2,2,1\) 时，排列为
+    \[
+      (1)\quad(3,2)\quad(5,4)\quad(6).
+    \]
+    三项中若有一步下降，另一步必上升，不会成等差数列。若两步都上升，这三项就跨越相邻的三段，中间一段的长度必为 \(1\)。设中间的数为 \(r\)，左右两段的长度分别为 \(p,q\)。左段末项是它的最小数，右段首项是它的最大数，故所考察的三项依次为
+    \[
+      r-p,\qquad r,\qquad r+q.
+    \]
+    它们成等差数列当且仅当 \(p=q\)。因此只须排除两种连续段长 \(1,1,1\) 和 \(2,1,2\)。
+
+    ① 首项为 \(1\) 的六项排列：第一段长为 \(1\)。若第二段长为 \(1\)，第三段只能长为 \(2\)，剩下的长度 \(2\) 可以拆成 \(1,1\)，也可以单独成段。若第二段长为 \(2\)，剩下的长度 \(3\) 只能排成 \(2,1\)。因此得到：
+
+    \begin{center}
+      \begin{tabular}{|c|c|}
+        \hline
+        各段长度 & 对应的好数列 \\ \hline
+        \(1,1,2,1,1\) & \((1,2,4,3,5,6)\) \\ \hline
+        \(1,1,2,2\) & \((1,2,4,3,6,5)\) \\ \hline
+        \(1,2,2,1\) & \((1,3,2,5,4,6)\) \\ \hline
+      \end{tabular}
+    \end{center}
+
+    ② 记 \(T_n\) 为总长度为 \(n\) 且第一段长为 \(2\) 的合法排法数。直接列举得
+    \[
+      T_1=0,\qquad T_2=1,\qquad T_3=1,\qquad T_4=2.
+    \]
+    当 \(n\ge5\) 时，若第二段长为 \(2\)，删去第一段，余下 \(T_{n-2}\) 种。
+
+    若第二段长为 \(1\)，为了避开 \(2,1,2\) 和 \(1,1,1\)，开头只能是 \(2,1,1,2\)。删去前三段 \(2,1,1\)，余下 \(T_{n-4}\) 种。当 \(n=5\) 时长度不够，这一类有 \(T_1=0\) 种。
+
+    在上述两类段长序列前补回删去的部分，都不会出现禁排情形。故
+    \[
+      T_n=T_{n-2}+T_{n-4}\qquad(n\ge5).
+    \]
+    当 \(n\ge3\) 时，一定有长度为 \(2\) 的段。在第一个 \(2\) 前面可以有 \(0,1,2\) 个 \(1\)，故
+    \[
+      S_n=T_n+T_{n-1}+T_{n-2}.
+    \]
+    从而 \(S_3=2\)，\(S_4=S_5=4\)，\(S_6=6\)。当 \(n\ge7\) 时，将三个 \(T\) 项分别递推，得
+    \[
+      S_n=S_{n-2}+S_{n-4}.
+    \]
+    计算结果如下。
+
+    \begin{center}
+      \small
+      \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \(n\) & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+        \(S_n\) & 2 & 4 & 4 & 6 & 6 & 10 & 10 & 16 \\ \hline
+      \end{tabular}
+      \vspace{0.6em}
+
+      \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \(n\) & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\ \hline
+        \(S_n\) & 16 & 26 & 26 & 42 & 42 & 68 & 68 & 110 \\ \hline
+      \end{tabular}
+    \end{center}
+
+    由表知，\(S_{18}=110\)，此前各项均不超过 \(100\)，故所求最小正整数为 \(18\)。
+
+    \dianping{最容易漏掉的是段长 \(2,1,2\)。看排列 \(2,1,3,5,4\)，夹在中间的 \(1,3,5\) 恰好成等差数列。}
+  \end{solution}
+  \studentspace{4cm}
+\end{problem}
+
+\end{document}

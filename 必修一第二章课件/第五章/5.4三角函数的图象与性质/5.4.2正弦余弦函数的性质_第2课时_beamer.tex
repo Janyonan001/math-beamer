@@ -115,14 +115,14 @@ f(x+T)=f(x),
 \begin{column}{0.54\textwidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[trigax,width=5.7cm,height=3.9cm,
-  xmin=-2*pi-1.1,xmax=4*pi+1.1,ymin=-1.5,ymax=1.5,
+\begin{axis}[trigax,width=6cm,height=3.9cm,
+  xmin=-2*pi-1.1,xmax=4*pi+2.1,ymin=-1.5,ymax=1.5,
   xtick={-2*pi,0,2*pi,4*pi},
   xticklabels={$-2\pi$,$O$,$2\pi$,$4\pi$},
   ytick={-1,1},yticklabels={$-1$,$1$},
   xticklabel style={font=\scriptsize}]
-  \fill[figb!10] (axis cs:0,-1.4) rectangle (axis cs:2*pi,1.4);
-  \fill[figg!12] (axis cs:2*pi,-1.4) rectangle (axis cs:4*pi,1.4);
+  \fill[figb!30,opacity=0.5] (axis cs:0,-1.4) rectangle (axis cs:2*pi,1.4);
+  \fill[figg!62,opacity=0.5] (axis cs:2*pi,-1.4) rectangle (axis cs:4*pi,1.4);
   \addplot[figp,very thick,domain=-2*pi:4*pi,samples=300] {sin(x)};
   \draw[figo,->,thick] (axis cs:pi/2,1.28) -- (axis cs:5*pi/2,1.28)
     node[midway,above,font=\scriptsize]{$T=2\pi$};
@@ -343,7 +343,7 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
   xticklabels={$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$},
   ytick={-1,1},yticklabels={$-1$,$1$}]
   \addplot[figp,very thick,domain=-2*pi:2*pi,samples=300] {sin(x)};
-  \node[figp,font=\scriptsize] at (axis cs:1.9,1.2){$y=\sin x$};
+  \node[figp,font=\scriptsize,anchor=west] at (axis cs:1.9,1.2){$y=\sin x$};
 \end{axis}
 \end{tikzpicture}
 \\{\footnotesize 关于原点对称 $\Rightarrow$ 奇函数}
@@ -357,7 +357,7 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
   xticklabels={$-2\pi$,$-\pi$,$O$,$\pi$,$2\pi$},
   ytick={-1,1},yticklabels={$-1$,$1$}]
   \addplot[figb,very thick,domain=-2*pi:2*pi,samples=300] {cos(x)};
-  \node[figb,font=\scriptsize] at (axis cs:1.7,1.2){$y=\cos x$};
+  \node[figb,font=\scriptsize,anchor=west] at (axis cs:1.7,1.2){$y=\cos x$};
 \end{axis}
 \end{tikzpicture}
 \\{\footnotesize 关于 $y$ 轴对称 $\Rightarrow$ 偶函数}
@@ -419,6 +419,13 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
 \end{columns}
 \end{frame}
 
+% ============================ 课后练习 P203 ============================
+\begin{frame}[t]{布置作业}
+	\begin{enumerate}
+		\item 教材 P203 练习 1、2、3、4
+		\item 教材 P213 习题5.4 \quad 2、3
+	\end{enumerate}
+\end{frame}
 % ============================ 课后练习 P203 ============================
 \section{六、课后练习（教材 P203，每题附详细解答）}
 
@@ -498,9 +505,9 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
 \begin{column}{0.5\textwidth}
 \centering\footnotesize (1) $y=\sin\frac34x$，$T=\frac{8\pi}{3}$
 \begin{tikzpicture}
-\begin{axis}[mini,xmin=-8*pi/3,xmax=8*pi/3,ymin=-1.3,ymax=1.3,
+\begin{axis}[mini,xmin=-8*pi/3,xmax=8*pi/3+1,ymin=-1.3,ymax=1.3,
   xtick={-8*pi/3,0,8*pi/3},xticklabels={$-\frac{8\pi}{3}$,$O$,$\frac{8\pi}{3}$},
-  ytick={-1,1},yticklabels={$-1$,$1$}]
+  ytick={-1,1},yticklabels={$-1$,$1$},enlarge x limits={0.2}]
   \addplot[figp,very thick,domain=-8*pi/3:8*pi/3,samples=200] {sin(3/4*x)};
 \end{axis}
 \end{tikzpicture}
@@ -510,7 +517,7 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
 \begin{tikzpicture}
 \begin{axis}[mini,xmin=-pi,xmax=pi,ymin=-1.3,ymax=1.3,
   xtick={-pi,0,pi},xticklabels={$-\pi$,$O$,$\pi$},
-  ytick={-1,1},yticklabels={$-1$,$1$}]
+  ytick={-1,1},yticklabels={$-1$,$1$},enlarge x limits={0.1}]
   \addplot[figb,very thick,domain=-pi:pi,samples=300] {cos(4*x)};
 \end{axis}
 \end{tikzpicture}
@@ -518,9 +525,9 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
 \begin{column}{0.5\textwidth}
 \centering\footnotesize (3) $y=\frac12\cos(2x-\frac{\pi}{3})$，$T=\pi$
 \begin{tikzpicture}
-\begin{axis}[mini,xmin=-pi,xmax=pi,ymin=-0.8,ymax=0.8,
+\begin{axis}[mini,xmin=-pi,xmax=pi+0.5,ymin=-0.8,ymax=0.8,
   xtick={-pi,0,pi},xticklabels={$-\pi$,$O$,$\pi$},
-  ytick={-0.5,0.5},yticklabels={$-\frac12$,$\frac12$}]
+  ytick={-0.5,0.5},yticklabels={$-\frac12$,$\frac12$},enlarge x limits={0.1}]
   \addplot[figg,very thick,domain=-pi:pi,samples=300] {0.5*cos(2*x-pi/3)};
 \end{axis}
 \end{tikzpicture}
@@ -528,9 +535,9 @@ A\cos\!\left[\omega(x+T)+\varphi\right]=A\cos(\omega x+\varphi).
 
 \centering\footnotesize (4) $y=\sin(\frac13x+\frac{\pi}{4})$，$T=6\pi$
 \begin{tikzpicture}
-\begin{axis}[mini,xmin=-6*pi,xmax=6*pi,ymin=-1.3,ymax=1.3,
+\begin{axis}[mini,xmin=-6*pi,xmax=6*pi+1,ymin=-1.3,ymax=1.3,
   xtick={-6*pi,0,6*pi},xticklabels={$-6\pi$,$O$,$6\pi$},
-  ytick={-1,1},yticklabels={$-1$,$1$}]
+  ytick={-1,1},yticklabels={$-1$,$1$},enlarge x limits={0.1}]
   \addplot[figo,very thick,domain=-6*pi:6*pi,samples=300] {sin(x/3+pi/4)};
 \end{axis}
 \end{tikzpicture}
@@ -593,17 +600,17 @@ $f(3)=f(3-2)=f(1)=(1-1)^2=\alert{0}$。
 
 \vspace{0.6em}
 $f\left(\dfrac72\right)=f\left(\dfrac72-2\right)=f\left(\dfrac32\right)$，
-\[
-f\left(\frac32\right)=\left(\frac32-1\right)^2
-=\left(\frac12\right)^2=\alert{\frac14}.
-\]
+$
+f\left(\dfrac32\right)=\left(\dfrac32-1\right)^2
+=\left(\dfrac12\right)^2=\alert{\dfrac14}.
+$
 \end{ansbox}
 \end{column}
 \begin{column}{0.48\textwidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[trigax,width=6.0cm,height=4.4cm,
-  xmin=-0.4,xmax=6.4,ymin=-0.35,ymax=1.3,
+\begin{axis}[trigax,width=8.5cm,height=4.4cm,
+  xmin=-2.4,xmax=8.4,ymin=-0.35,ymax=1.3,
   xtick={0,1,2,3,3.5,4,6},
   xticklabels={$O$,$1$,$2$,$3$,$\frac72$,$4$,$6$},
   xticklabel style={font=\tiny},
